@@ -32,6 +32,10 @@
 
 - [ ] Panel live ControlActivity: bên trả lời SAI / không có điểm vẫn hiện tên (Combined: TestTongHop + Kit); bên đã nhận diện nhưng chưa có câu nào hiện 0đ·0c — (2026-10-05)
 
+## Mầm non Casa MGB tuần 5 — 14 game Mgb* (2026-10-28)
+- [ ] Duyệt 14 game (web builder → File → Game mới → `Mgb…`); Unity: `Tools → FloorStoryGame → Import Pack Zips`, build aar + APK, chạy thử trên K02 (xem `docs/mam-non-mgb-tuan5-halloween.md`).
+- [ ] Thu giọng Việt: 70 file `v_*.wav` đang là WAV im lặng giữ chỗ (bảng trong doc).
+
 ## Git / hạ tầng
 - [ ] Merge `scorescene-mvp-tiachop` → `main` (cách 1: `commit-tree` hoặc merge --allow-unrelated-histories -X theirs; squash khi về sau) — (2026-10-04)
 - [ ] Khôi phục lại `ProjectSettings/EditorBuildSettings.asset` nếu scene lại bị bỏ tick — (2026-10-04)

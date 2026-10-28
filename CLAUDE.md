@@ -96,6 +96,7 @@ Deployment K02 song song luồng MenuScene: tablet xuất HDMI ra máy chiếu, 
 | Báo cáo đánh giá năng lực học sinh (công thức điểm, mã HS, tool dựng báo cáo) | `docs/danh-gia-nang-luc/README.md` |
 | Web báo cáo kết quả theo khối/lớp/học sinh cho máy chiếu sàn, nhúng vào web khác | `docs/danh-gia-nang-luc/web/INTEGRATION.md` |
 | Game FloorStory (Ngày của bé, Hình học, Bé khỏe mạnh, Vỡ bóng bay, Sàn kỳ diệu, Dài-ngắn, Trên-dưới, Đồng hồ khổng lồ) | `docs/floor-story-game.md`, `docs/floor-story-mechanics.md` (web builder "flow") |
+| 14 game mầm non Casa tuần 5 Halloween (Mgb*, bé 2-3 tuổi, thu giọng, import Unity) | `docs/mam-non-mgb-tuan5-halloween.md` |
 | Import zip GenericGame, scene riêng | `docs/generic-game-import.md`, `WebTools/GenericGameBuilder/CLAUDE.md` |
 | Thiết kế lại web game builder (8 lớp, thời gian thực, giao diện kiểu PowerPoint) — bản nháp | `docs/game-builder-design.md` |
 | Kiến trúc tổng quát hoá game builder (đối tượng v2 + ổ cắm Kiểu hiển thị / Kiểu chấm / Hiệu ứng) — đang phân tích | `docs/game-builder-architecture.md`; khảo sát các họ game: `docs/game-builder-generalization.md` |
