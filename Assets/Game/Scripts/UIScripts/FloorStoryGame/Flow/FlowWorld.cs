@@ -91,7 +91,7 @@ public sealed partial class FlowWorld : StoryWorld, IFlowCore
     }
     public void SfxRight() => ctx.SfxRight();
     public void Point() => AddPoint();
-    public void Burst(Vector2 c, int n, bool sound = true) => Confetti(c, n, sound);
+    public void Burst(Vector2 c, int n, bool sound = true, float spread = 1f) => Confetti(c, n, sound, spread);
     public void Talk(string text, Vector2 pos, Color color, float sec) { if (!string.IsNullOrEmpty(text)) Say(text, pos, color, sec); }
     public FsRng NextFsRng() { _sharedNo++; return new FsRng(ctx.sharedSeed * 7919L + _sharedNo * 104729L); }
     public bool Stale(Dictionary<string, object> q) => !ReferenceEquals(q, Q);
@@ -173,7 +173,8 @@ public sealed partial class FlowWorld : StoryWorld, IFlowCore
     }
     int _itemGen; bool _itemBusy;
     public override bool ItemBusy => _itemBusy;
-    public override void StopVoice() { if (_voiceSrc != null) _voiceSrc.Stop(); }
+    int _seqGen;
+    public override void StopVoice() { _seqGen++; if (_voiceSrc != null) _voiceSrc.Stop(); }
     /// <summary>Nhận chạm vật: DỪNG âm câu hỏi đang phát → nghỉ 0,2s cho ngắt quãng → mới phát tiếng của vật. Chế độ chung: âm câu hỏi do đội trái phát nên báo controller dừng nó
     /// (dù đội nào chạm); trong lúc chờ + lúc tiếng vật phát, vòng lặp câu hỏi giữ nguyên (ItemBusy). Khớp playItemVoice (web).</summary>
     public bool PlayItem(object item)
@@ -197,7 +198,7 @@ public sealed partial class FlowWorld : StoryWorld, IFlowCore
     void PlayTargetItem()
     {
         if (Sync) return;   // chế độ chung: controller phát + lặp lại 1 lần cho cả 2 đội (PlayPrompt) — tránh 2 đội phát chồng nhau
-        PlayFile(PromptSoundFile(), true);
+        PlayPromptNow();
     }
     /// <summary>File âm đọc câu hỏi: round.sound &gt; flow.sounds.prompt &gt; tiếng của vật là đáp án.</summary>
     string PromptSoundFile()
@@ -209,11 +210,42 @@ public sealed partial class FlowWorld : StoryWorld, IFlowCore
         int t = (int)J.Num(Q, "target", -1); var its = J.Arr(J.Get(Q, "items"));
         return t >= 0 && t < its.Count ? J.Str(its[t], "sound") : "";
     }
-    public override float PlayPrompt()
+    /// <summary>Danh sách file âm đọc câu hỏi, phát NỐI TIẾP: round.sound &gt; flow.sounds.parts (mảng biểu thức/tên file, vd ["=q.subject.sound","=q.targetItem.sound"]) &gt; PromptSoundFile. Khớp promptFiles (web).</summary>
+    List<string> PromptSoundFiles()
     {
-        string f = PromptSoundFile(); var clip = LoadClip(f); if (clip == null) return 0f;
-        PlayFile(f, true); return clip.length;
+        var r = new List<string>(); if (Q == null) return r;
+        var fsnd = Flow != null ? J.Obj(Flow, "sounds") : null; var parts = fsnd != null ? J.List(fsnd, "parts") : null;
+        if (J.Str(Q, "rsound") == "" && parts != null && parts.Count > 0)
+        {
+            var sc = Scope();
+            foreach (var p in parts) { string f = ""; try { f = FsExpr.Val(p, sc) as string ?? ""; } catch (Exception) { } if (f != "") r.Add(f); }
+            if (r.Count > 0) return r;
+        }
+        string one = PromptSoundFile(); if (one != "") r.Add(one);
+        return r;
     }
+    /// <summary>Phát câu hỏi ngay (nối tiếp các file); trả tổng thời lượng để controller nghỉ N giây (GameSettings.QuestionAudioRepeat) rồi phát lại.</summary>
+    float PlayPromptNow()
+    {
+        var clips = new List<AudioClip>();
+        foreach (var f in PromptSoundFiles()) { var c = LoadClip(f); if (c != null) clips.Add(c); }
+        if (clips.Count == 0) return 0f;
+        float total = 0f; foreach (var c in clips) total += c.length;
+        if (clips.Count == 1) { var v = Src(ref _voiceSrc); _seqGen++; v.Stop(); v.clip = clips[0]; v.Play(); return total; }
+        _seqGen++; ctx.Run(PromptSeq(clips, _seqGen));
+        return total;
+    }
+    IEnumerator PromptSeq(List<AudioClip> clips, int gen)
+    {
+        var v = Src(ref _voiceSrc);
+        foreach (var c in clips)
+        {
+            if (gen != _seqGen) yield break;   // bị ngắt (chạm vật / phát lại câu hỏi)
+            v.Stop(); v.clip = c; v.Play(); yield return null;
+            while (gen == _seqGen && v != null && v.isPlaying) yield return null;
+        }
+    }
+    public override float PlayPrompt() => PlayPromptNow();
     string GameSound(string key) { var s = J.Obj(_data, "sounds"); return s == null ? "" : J.Str(s, key); }
     /// <summary>Tiếng của DẠNG CÂU HỎI hiện tại (flow.sounds[key]) nếu có, không thì tiếng chung cả game (sounds[key]).</summary>
     string SoundOf(string key) { var s = Flow != null ? J.Obj(Flow, "sounds") : null; if (s != null && J.Str(s, key) != "") return J.Str(s, key); return GameSound(key); }

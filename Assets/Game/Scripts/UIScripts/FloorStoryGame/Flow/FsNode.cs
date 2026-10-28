@@ -40,6 +40,8 @@ public sealed class FsElem
     public FsNode fig;
     public Dictionary<string, object> item;
     public string itemId = "";
+    public bool locked;          // equals: chạm đầu tiên đã đổi trạng thái ô → không nhận chạm lại (LiDAR: 1 lần dẫm = nhiều chạm)
+    public float lockT;          // pairs: sau khi úp lại, bỏ qua chạm tới thời điểm này
     // lưới thẻ (lật)
     public FsNode back, front;
     public bool faceUp, matched;

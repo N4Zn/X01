@@ -118,7 +118,7 @@ public abstract class StoryWorld
     static readonly string[] ConfettiColors = { "#FFD93D", "#FF6B6B", "#6BCB77", "#4D96FF", "#FF9F45", "#C77DFF" };
 
     /// <summary>Pháo hoa giấy: sao/tim/tròn toả ra rồi mờ dần — ăn mừng khi xong 1 phần lớn.</summary>
-    protected void Confetti(Vector2 center, int count = 16, bool sound = true)
+    protected void Confetti(Vector2 center, int count = 16, bool sound = true, float spread = 1f)
     {
         string[] shapes = { "star", "heart", "circle" };
         for (int i = 0; i < count; i++)
@@ -127,7 +127,7 @@ public abstract class StoryWorld
                                   center, Vector2.one * U * 0.055f);
             img.transform.SetAsLastSibling();
             float ang = (i / (float)count) * Mathf.PI * 2f + (float)rng.NextDouble() * 0.4f;
-            float dist = U * (0.22f + (float)rng.NextDouble() * 0.28f);
+            float dist = U * (0.22f + (float)rng.NextDouble() * 0.28f) * (spread > 0f ? spread : 1f);
             Run(StoryUI.MoveTo(img.rectTransform, center + new Vector2(Mathf.Cos(ang), Mathf.Sin(ang)) * dist, 0.8f));
             Run(FadeAndDestroy(img, 0.5f, 0.5f));
         }

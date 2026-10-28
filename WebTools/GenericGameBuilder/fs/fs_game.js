@@ -5,7 +5,7 @@ const F = window.FSW;
 const { UI, hex, col, WHITE, Rng, tw, T, SFX, buildIcon } = F;
 
 const CONFETTI = ['#FFD93D','#FF6B6B','#6BCB77','#4D96FF','#FF9F45','#C77DFF'];
-const SHAPES = ['circle','square','rect','triangle','diamond','star','heart','moon','flower'];
+const SHAPES = ['circle','square','rect','triangle','diamond','star','heart','moon','flower','dashring'];
 
 class World {
   constructor(game, team, rootNode, data){
@@ -44,7 +44,21 @@ class World {
   }
   /** Tiếng câu hỏi lúc đặt câu. Chế độ CHUNG (sync): chỉ 1 luồng âm cho cả 2 đội — đội TRÁI khởi động vòng lặp (phát → nghỉ 4s → phát lại, tới khi cả 2 đội xong câu),
    *  đội phải KHÔNG phát gì (tránh 2 đội phát đè nhau). Chế độ riêng: mỗi đội tự phát. */
-  playPrompt(Q){ const f = this.promptFile(Q); if (this.sync){ if (this.team === 0) this.g.promptLoop(f); return; } if (f) this.g.playSound(f, 'voice'); }
+  /** Danh sách file âm đọc câu hỏi, phát NỐI TIẾP: round.sound > flow.sounds.parts (mảng biểu thức/tên file, vd ["=q.subject.sound","=q.targetItem.sound"] → "Gấu trúc" + "ở trên cái bàn") > promptFile.
+   *  Khớp FlowWorld.PromptSoundFiles. */
+  promptFiles(Q){
+    const S = (this.flow && this.flow.sounds) || {};
+    if (!(Q && Q.rsound) && Array.isArray(S.parts) && S.parts.length && this.scope){
+      const sc = this.scope(), l = S.parts.map(p=> { try{ return F.expr.val(p, sc); } catch(e){ return ''; } }).filter(x=> typeof x === 'string' && x);
+      if (l.length) return l;
+    }
+    const f = this.promptFile(Q); return f ? [f] : [];
+  }
+  playPrompt(Q){
+    const l = this.promptFiles(Q);
+    if (this.sync){ if (this.team === 0) this.g.promptLoop(l); return; }
+    if (l.length) this.g.playSeq(l);
+  }
   img(name){ return this.g.imgUrl(name); }
   theme(key, d){ const t = this.data.theme || {}; return t[key] || d; }
 
@@ -67,13 +81,14 @@ class World {
   /** Tên hiển thị của item (label, hoặc tên icon). */
   nameOf(item){ return (item && (item.label || (item.icon && F.ICON_NAMES[item.icon]) || item.id)) || ''; }
 
-  confetti(cx, cy, count, sound){
-    count = count || 16;
+  /** Pháo hoa / pháo giấy: sao-tim-tròn nhiều màu toả ra rồi mờ dần. `spread` = độ toả (1 = như cũ). Khớp StoryWorld.Confetti. */
+  confetti(cx, cy, count, sound, spread){
+    count = count || 16; spread = spread > 0 ? spread : 1;
     const shapes = ['star','heart','circle'];
     for (let i=0;i<count;i++){
       const n = UI.pic(this.root, shapes[i%3], hex(CONFETTI[i%CONFETTI.length]), cx, cy, this.U*.055, this.U*.055);
       n.setAsLast();
-      const ang = (i/count)*Math.PI*2 + this.rng.next()*.4, dist = this.U*(.22 + this.rng.next()*.28);
+      const ang = (i/count)*Math.PI*2 + this.rng.next()*.4, dist = this.U*(.22 + this.rng.next()*.28)*spread;
       this.run(tw.moveTo(n, { x: cx + Math.cos(ang)*dist, y: cy + Math.sin(ang)*dist }, .8));
       this.run(this._fadeDestroy(n, .5, .5));
     }
@@ -196,6 +211,18 @@ class Game {
   itemBusy(){ const it = this._item; return !!(it && (it.pending || (it.a && !it.a.ended && !it.a.paused && !it.a._blocked))); }
   /** Vòng lặp âm câu hỏi CHUNG 2 đội (chế độ sync): phát 1 lần → nghỉ 4s → phát lại, tới khi cả 2 đội đã xong câu hiện tại (khớp MiniGameControllerBase.QuestionAudioLoop).
    *  Gọi lại trong cùng 1 câu (vd lời "ready" của game ghi nhớ) thì bỏ qua — vòng đang chạy. Câu không có âm thì không lặp. */
+  /** Phát nối tiếp các file (mỗi file chờ phát xong). Trả về true nếu file đầu phát được. Bị ngắt (chạm vật → _stopped) hoặc `alive()` sai thì dừng giữa chừng. */
+  *seqVoice(names, alive){
+    const l = Array.isArray(names) ? names : (names ? [names] : []);
+    for (let i = 0; i < l.length && (!alive || alive()); i++){
+      const a = this.playSound(l[i], 'voice'); if (!a){ if (i === 0) return false; continue; }
+      let ended = false; a.addEventListener('ended', ()=> ended = true); a.addEventListener('error', ()=> ended = true);
+      while (!ended && !a._blocked && !a._stopped && (!alive || alive())) yield null;
+      if (a._stopped || a._blocked) return true;
+    }
+    return true;
+  }
+  playSeq(names){ if (!Array.isArray(names) || names.length < 2){ const f = Array.isArray(names) ? names[0] : names; if (f) this.playSound(f, 'voice'); return; } const self = this; this.run((function*(){ yield* self.seqVoice(names); })()); }
   promptLoop(name){
     const idx = this.begun[0] - 1;
     if (this._pl && this._pl.idx === idx && this._pl.open) return;
@@ -205,9 +232,7 @@ class Game {
     const self = this;
     this.run((function*(){
       while (stillOpen()){
-        const a = self.playSound(name, 'voice'); if (!a) break;   // không có âm (hoặc tắt tiếng) → không lặp
-        let ended = false; a.addEventListener('ended', ()=> ended = true); a.addEventListener('error', ()=> ended = true);
-        while (!ended && !a._blocked && !a._stopped && stillOpen()) yield null;   // _stopped: bị ngắt vì có chạm vật
+        if (!(yield* self.seqVoice(name, stillOpen))) break;   // không có âm (hoặc tắt tiếng) → không lặp; _stopped: bị ngắt vì có chạm vật
         for (let t = 0; t < 4 && stillOpen(); t += T.dt){ if (self.itemBusy()) t = 0; yield null; }   // nghỉ 4s chỉ đếm khi không có tiếng vật
       }
       pl.open = false;

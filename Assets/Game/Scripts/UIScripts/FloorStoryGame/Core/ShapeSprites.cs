@@ -35,6 +35,12 @@ public static class ShapeSprites
         bool cut = cx * cx + cy * cy <= 0.78f * 0.78f;
         return outer && !cut;
     });
+    /// <summary>Vòng tròn nét đứt (20 đoạn) — đánh dấu vị trí. Khớp INSIDE.dashring (fs_core.js).</summary>
+    public static Sprite DashRing => Get("dashring", (x, y) =>
+    {
+        float r = Mathf.Sqrt(x * x + y * y); if (r < 0.8f || r > 0.95f) return false;
+        float t = ((Mathf.Atan2(y, x) / (2f * Mathf.PI)) + 1f) % 1f * 20f; return t % 1f < 0.6f;
+    });
     public static Sprite Flower => Get("flower", (x, y) =>
     {
         if (x * x + y * y <= 0.27f * 0.27f) return true;
@@ -94,6 +100,7 @@ public static class ShapeSprites
             case "heart":    return Heart;
             case "moon":     return Moon;
             case "flower":   return Flower;
+            case "dashring": return DashRing;
             default:         return Square;
         }
     }

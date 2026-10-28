@@ -113,6 +113,7 @@ Nhiều doc có thể lỗi thời so với code: kiểm tra dòng "Cập nhật
 
 - **Một tham số / một dữ liệu chỉ lưu ở MỘT nguồn** (tối đa 2 chỗ: 1 bản Unity + 1 bản web). Không nhân bản setting qua nhiều file/script sinh → nhiều phiên bản, khó maintain. Game FloorStory: **zip trong `WebTools/FloorStoryFlows/` là nguồn duy nhất**; luồng: zip → mở web builder → sửa → xuất zip → import Unity. Bản Resources/StoryData và mẫu nhúng trong HTML chỉ là sản phẩm SINH từ zip (`sync_storydata.py`, `inline_web.py`), không sửa tay.
 - **Định hướng game builder**: là tool dựng game CHUNG, luồng duy nhất zip → web builder → sửa → xuất zip → import Unity. Tạm chấp nhận tính năng đặc thù của game gắn thành code kèm trong zip; dài hạn không có đặc thù nào thiếu option tương ứng trên web (`docs/game-builder-architecture.md` §1).
+- **LiDAR: 1 lần dẫm = NHIỀU chạm liên tiếp tại cùng vùng/điểm.** Chạm 1 lần là đổi trạng thái, KHÔNG tính chạm lại, KHÔNG dùng timeout chống lặp. 3 kiểu: (1) ô đáp án: chạm đầu đổi đúng/sai và khoá ô; (2) chạm-đâu-cũng-ra-hiệu-ứng: nhận mọi chạm, lượt hết theo giờ/điều kiện (`seconds`/`endWhen`), không đếm số chạm; (3) ghép cặp: thẻ sai úp lại rồi khoá `lockSec` (1s). Chi tiết `docs/floor-story-mechanics.md` mục "LiDAR".
 - **Mặc định 2 đội có thứ tự câu khác nhau** (seed riêng); chỉ chế độ chơi chung (`sync`) mới cùng câu.
 
 ## Phase roadmap

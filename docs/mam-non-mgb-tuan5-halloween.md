@@ -15,23 +15,33 @@
 | LQVH thơ "Bé đến lớp"; ngoại khóa vệ sinh cá nhân | `MgbBeDenLop`, `MgbHwBeLamGi` |
 | Góc phân vai (gia đình/bán hàng: nấu ăn, mua đồ); KN không cười đùa khi ăn | `MgbHwAiAnGi`, `MgbHwBeLamGi` |
 
-## 14 game
-| # | Game (id) | Chơi thế nào | Cơ chế FloorStory |
-|---|---|---|---|
-| 1 | Bí ngô, ma, dơi đâu rồi? (`MgbHwNhanBiet`) | Nghe tên → chạm đúng hình Halloween; mở dần từ 3 → 9 vật | `set` + `cards` + `equals` |
-| 2 | Màu của bạn Halloween (`MgbHwMauSac`) | Bí ngô/ma/dơi/táo/chuối… màu gì? Chạm ô màu đúng | `match` + `cards` |
-| 3 | Đếm kẹo cho ma (`MgbHwDemKeo`) | Có mấy cái kẹo/bí ngô/ma (1–3)? Chạm số | `number` + `stack` (3 flow xen kẽ) |
-| 4 | Tìm đôi Halloween (`MgbHwGhepCap`) | Lật 2 thẻ giống nhau, 2 → 4 cặp | `pairs` + `grid` |
-| 5 | Sàn ma thuật (`MgbHwSanMaThuat`) | Chạm đâu hiện bí ngô/ma/dơi đó, đổi nền mỗi lượt; không đúng/sai | `none` + `floor` + `taps` |
-| 6 | Chổi phù thủy: dài – ngắn (`MgbHwChoiDaiNgan`) | Chọn chổi DÀI hơn / NGẮN hơn (xen kẽ) | `calc` + `props` |
-| 7 | Bí ngô to – nhỏ (`MgbHwBiNgoToNho`) | Chọn quả TO hơn / NHỎ hơn (xen kẽ) | `calc` + `props` |
-| 8 | Mặt bí ngô còn thiếu gì? (`MgbHwMatBiNgo`) | Thiếu mắt/mũi/miệng → chọn bộ phận, mặt hiện đủ | `match` + `cards` + cảnh có `bind` |
-| 9 | Ai thích ăn gì? (`MgbHwAiAnGi`) | Khỉ–chuối, thỏ–cà rốt, gấu–mật ong… | `match` |
-| 10 | Bé cần gì? (`MgbHwBeLamGi`) | Đói→thìa, khát→cốc, tay bẩn→xà phòng, răng→bàn chải, buồn ngủ→giường, đi học→cặp | `match` |
-| 11 | Ghép hình mặt nạ (`MgbHwGhepHinh`) | Chọn hình giống hình mặt nạ (tròn, vuông, tam giác, chữ nhật, sao, tim) | `match` |
-| 12 | Bước chân kiễng gót (`MgbHwBuocChan`) | Chạm dấu chân 1-2-3(-4-5) theo thứ tự | `sequence` viết tay + `props` + `order` |
-| 13 | Bé đến lớp mang gì? (`MgbBeDenLop`) | Cặp, giày, mũ, sách, bút… nghe tên → chạm | `set` + `cards` |
-| 14 | Bóng nảy cao (`MgbBongNayCao`) | Chạm đâu, quả bóng nảy cao lên từ đó | `none` + `floor` + `taps` + hành động `spawn/move` |
+## Quy tắc thiết kế cho máy chiếu sàn LiDAR
+1 lần dẫm = nhiều chạm liên tiếp tại cùng vùng/điểm: chạm đầu tiên vào ô đáp án đổi trạng thái ngay và ô đó không nhận chạm lại (không timeout); chạm-đâu-cũng-ra-hiệu-ứng thì nhận mọi chạm nhưng lượt chỉ hết khi hết giờ hoặc đủ điều kiện (không đếm số chạm); ghép cặp: thẻ sai úp lại rồi khoá 1s. Chi tiết `docs/floor-story-mechanics.md` mục "LiDAR". Hai game chạm sàn (5, 14) mỗi lượt = 20 giây.
+
+## Quy tắc âm thanh khi chạm đáp án
+Dẫm đáp án → NGAY tiếng đúng/sai (bé biết đã được nhận) → sau 0,5s mới đọc tên vật. Engine tự làm (`nameAfterSec`); game viết `on.right/on.wrong` riêng phải có `sfx right/wrong`. Chi tiết `docs/floor-story-mechanics.md`.
+
+## 14 game — mô tả và cách chơi
+**Quy tắc chung (cả 14 game):** chơi chung — 2 đội thấy CÙNG 1 câu, chỉ có 1 giọng đọc (lặp lại sau 4s nếu chưa ai trả lời); đội xong trước chờ, cả 2 xong mới sang câu sau. Trên màn có dòng chữ đề cho giáo viên (bé đọc bằng giọng). Chạm sai thì thử lại (có nhấp nháy gợi ý sau 2 lần sai); đúng NGAY lần đầu mới +1 điểm. Khen "Giỏi quá!", nhắc "Chưa đúng, thử lại nhé!".
+
+| # | Game | Màn hình hiện | Bé làm gì | Đúng khi | Độ khó tăng |
+|---|---|---|---|---|---|
+| 1 | `MgbHwNhanBiet` Bí ngô, ma, dơi đâu rồi? | 3 thẻ hình Halloween | Nghe/đọc tên ("Chạm vào Con ma!") → chạm hình đó | chạm đúng hình | cứ 3 câu mở thêm 2 vật (3 → 9 vật) |
+| 2 | `MgbHwMauSac` Màu của bạn Halloween | 1 vật to ở giữa (bí ngô, ma, dơi, táo, chuối, ếch, nho, việt quất) + 3 ô màu | "Con ếch màu gì?" → chạm ô màu | ô màu đúng với vật | — |
+| 3 | `MgbHwDemKeo` Đếm kẹo cho ma | một đống 1–3 cái kẹo / quả bí ngô / con ma + 3 ô số | Đếm → chạm số đúng | số bằng số lượng | tối đa 3, xen kẽ 3 loại vật |
+| 4 | `MgbHwGhepCap` Tìm đôi Halloween | các thẻ úp (4 → 8 thẻ) | Lật 2 thẻ; giống nhau thì ăn (+1 điểm), khác thì úp lại | tìm hết các cặp | bảng sau nhiều hơn 1 cặp (2 → 4 cặp) |
+| 5 | `MgbHwSanMaThuat` Sàn ma thuật | nền trống | Chạm đâu hiện bí ngô/ma/dơi/kẹo… đó (không đúng/sai) | hết 20 giây = xong lượt | đổi màu nền mỗi lượt |
+| 6 | `MgbHwChoiDaiNgan` Chổi phù thủy: dài – ngắn | 2 cây chổi dài ngắn khác nhau (mép trái thẳng hàng) | "Cây chổi nào DÀI hơn?" (hoặc NGẮN hơn, xen kẽ) → chạm chổi | chọn đúng chổi | — |
+| 7 | `MgbHwBiNgoToNho` Bí ngô to – nhỏ | 2 quả bí ngô to nhỏ khác nhau | "quả nào TO hơn?" (hoặc NHỎ hơn, xen kẽ) → chạm quả | chọn đúng quả | — |
+| 8 | `MgbHwMatBiNgo` Mặt bí ngô còn thiếu gì? | quả bí ngô thiếu mắt / mũi / miệng (chỗ thiếu nhấp nháy vàng) + 3 ô bộ phận | Chạm bộ phận còn thiếu | đúng bộ phận → mặt hiện đủ | — |
+| 9 | `MgbHwAiAnGi` Ai thích ăn gì? | 1 con vật (khỉ, thỏ, gấu, chó, gà con, bò, gấu trúc) + 3 món ăn | "Khỉ thích ăn gì?" → chạm món | khỉ–chuối, thỏ–cà rốt, gấu–mật ong, chó–xương, gà–bắp, bò–cỏ, gấu trúc–tre | — |
+| 10 | `MgbHwBeLamGi` Bé cần gì? | 1 tình huống của bé (đói, khát, tay bẩn, răng, buồn ngủ, đi học) + 3 đồ dùng | "Bé đang đói. Bé cần dùng gì?" → chạm đồ | đói–thìa, khát–cốc, tay bẩn–xà phòng, răng–bàn chải, ngủ–giường, đi học–cặp | — |
+| 11 | `MgbHwGhepHinh` Ghép hình mặt nạ | 1 hình màu cam to + 3 hình xám | Chạm hình xám giống hình cam | cùng hình (tròn, vuông, tam giác, chữ nhật, sao, tim) | — |
+| 12 | `MgbHwBuocChan` Bước chân kiễng gót | các dấu chân đánh số 1, 2, 3… | Chạm theo thứ tự 1 → 2 → 3 (vừa chạm vừa kiễng gót) | chạm đúng thứ tự | 2 → 3 → 4 → 5 dấu chân |
+| 13 | `MgbBeDenLop` Bé đến lớp mang gì? | 3 thẻ đồ dùng (cặp, giày, mũ, sách, bút chì, bút màu, gấu bông, hộp nước) | "Bé đến lớp cần Cái mũ. Chạm vào Cái mũ!" | chạm đúng thẻ | cứ 3 câu mở thêm 2 vật (3 → 8) |
+| 14 | `MgbBongNayCao` Bóng nảy cao | nền trời | Chạm đâu, quả bóng nảy cao lên từ đó (không đúng/sai) | hết 20 giây = xong lượt | — |
+
+Cơ chế FloorStory dùng (ý nghĩa kỹ thuật): 1 `set`+`cards`; 2, 8, 9, 10, 11 `match`+`cards`; 3 `number`+`stack`; 4 `pairs`+`grid`; 5, 14 `none`+`floor`+`taps`; 6, 7 `calc`+`props`; 12 `sequence` viết tay+`props`+`order`; 13 `set`+`cards`.
 
 Toàn bộ dùng cơ chế sẵn có của engine (không thêm cơ chế mới, JS ⇄ C# không đổi). Ảnh: Resources (`GameImages/Animal`, `Story/Food`) + emoji render sang PNG; mặt bí ngô (mắt/mũi/miệng) và dấu chân đánh số vẽ bằng Pillow.
 
@@ -145,7 +155,7 @@ Mỗi file bên dưới hiện là WAV im lặng 0,05s nằm trong `assets/` c�
 - `v_juice.wav` — Hộp nước
 
 ## Trạng thái & việc user làm khi duyệt (2026-10-28)
-- **Web**: cả 14 game đã chạy thử trong engine web (nạp được, chạm đúng tính điểm, ghép cặp sang bảng sau, thứ tự 1-2, chạm sàn sinh vật). Mẫu đã nhúng vào `game_builder_v4.19.html` (File → Game mới → chọn `Mgb…`).
+- **Web**: cả 14 game đã chạy thử trong engine web (cả 14 để `sync` = chơi chung, có dòng chữ đề; đã kiểm tra đội xong trước chờ đội kia) (nạp được, chạm đúng tính điểm, ghép cặp sang bảng sau, thứ tự 1-2, chạm sàn sinh vật). Mẫu đã nhúng vào `game_builder_v4.19.html` (File → Game mới → chọn `Mgb…`).
 - **Unity: CHƯA import** (Editor đang mở, không chạy batch; user không cho điều khiển Editor). Làm: `Tools → FloorStoryGame → Import Pack Zips` (hoặc `Tools/GenericGame/Import Zip`) → dựng 14 scene `Assets/Game/Scenes/FloorStory/Mgb*.unity` + `Resources/StoryData/Mgb*` + đăng ký registry → `sh Tools/build-aar.sh controlui` → build APK. C# FloorStory vẫn chưa từng chạy trong Editor: nếu game nào lệch web thì ghi lại tên game.
 - Điểm cần nhìn kỹ trên Unity: `MgbHwMatBiNgo` (cảnh `bind show` + ảnh trong `scene`), `MgbHwChoiDaiNgan`/`MgbHwBiNgoToNho` (props `tpl` theo giá trị `opt.v`), `MgbBongNayCao` (`spawn` + `move` với đích `{ref:"@tap", dy}`), `MgbHwBuocChan` (round viết tay + judge `order`).
 - Zip là nguồn duy nhất (không còn script sinh trong repo): sửa bằng web builder → xuất zip → ghi đè.

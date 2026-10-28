@@ -40,6 +40,7 @@ const INSIDE = {
   star:    (x,y)=> inPoly(STAR,x,y),
   heart:   (x,y)=>{ const hx=x*1.3, hy=y*1.3+.1, a=hx*hx+hy*hy-1; return a*a*a - hx*hx*hy*hy*hy <= 0; },
   moon:    (x,y)=>{ const o=x*x+y*y <= .81; const cx=x-.42, cy=y-.18; return o && !(cx*cx+cy*cy <= .6084); },
+  dashring:(x,y)=>{ const r = Math.sqrt(x*x+y*y); if (r < .8 || r > .95) return false; const t = (Math.atan2(y,x)/(2*Math.PI) + 1) % 1 * 20; return t % 1 < .6; },   // vòng tròn nét đứt (20 đoạn) — đánh dấu vị trí
   flower:  (x,y)=>{ if (x*x+y*y <= .0729) return true; for (let i=0;i<5;i++){ const a=Math.PI*.5+i*Math.PI*2/5, dx=x-Math.cos(a)*.58, dy=y-Math.sin(a)*.58; if (dx*dx+dy*dy <= .1296) return true; } return false; },
 };
 const maskCache = {};

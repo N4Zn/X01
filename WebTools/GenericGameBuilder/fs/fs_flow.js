@@ -70,13 +70,13 @@ const MOD = {
   },
   judge: {
     equals: { name:'Chạm đúng đáp án', desc:'Chạm vật/số đúng = đúng; sai thì thử lại. Đúng/sai chạy hành động on.right / on.wrong (mặc định: bounce + confetti + câu khen; rung + câu sai).',
-      p: { hintAfter:I('Gợi ý sau (lần sai)',2,1,5), finishSec:FL('Giây chờ trước câu sau',1.8,.5,4), soundWrong:I('Phát tiếng của vật khi chạm SAI (1 = có, 0 = chỉ thẻ đúng mới kêu)',1,0,1) } },
+      p: { hintAfter:I('Gợi ý sau (lần sai)',2,1,5), finishSec:FL('Giây chờ trước câu sau',1.8,.5,4), nameAfterSec:FL('Tiếng tên vật phát sau tiếng đúng/sai (giây)',.5,0,2,'Chạm xong phải nghe tiếng đúng/sai NGAY (bé biết đã được nhận), sau đó mới đọc tên vật (hình tròn, hình vuông…)'), soundWrong:I('Phát tiếng của vật khi chạm SAI (1 = có, 0 = chỉ thẻ đúng mới kêu)',1,0,1) } },
     order: { name:'Chạm theo đúng thứ tự chuỗi', desc:'Chạm các vật theo thứ tự chuỗi. Mỗi bước đúng chạy on.step; xong chạy on.right. Nếu có view "Dải hình" thì ô tương ứng lật ra.',
       p: { hintAfter:I('Gợi ý sau (lần sai ở 1 bước)',2,1,5), finishSec:FL('Giây chờ trước câu sau',2.2,.5,4) } },
     pairs: { name:'Lật 2 thẻ ghép cặp', desc:'Chạm lật 2 thẻ: giống nhau thì ăn (+1 điểm ngay), khác nhau thì úp lại sau vài giây.',
-      p: { hideSec:FL('Giây hiện thẻ sai trước khi úp lại',1.5,.8,4), bonus:I('Thưởng khi xong bảng không nhầm (1/0)',1,0,1), finishSec:FL('Giây chờ trước bảng sau',2.2,.5,4) } },
+      p: { hideSec:FL('Giây hiện thẻ sai trước khi úp lại',1.5,.8,4), lockSec:FL('Sau khi úp lại, 2 thẻ đó bỏ qua chạm trong (giây)',1,0,3,'Tránh vừa úp xong lại nhận chạm (1 lần dẫm ra nhiều chạm) và lật lên ngay'), bonus:I('Thưởng khi xong bảng không nhầm (1/0)',1,0,1), finishSec:FL('Giây chờ trước bảng sau',2.2,.5,4) } },
     taps: { name:'Đếm lượt chạm', desc:'Mỗi lần chạm trên view "Nền chạm" chạy on.step; đủ số lần thì xong lượt (on.right). Không có đúng/sai.',
-      p: { count:I('Số lần chạm mỗi lượt',6,1,30), finishSec:FL('Giây chờ trước lượt sau',1,.2,4) } },
+      p: { seconds:FL('Hết lượt sau (giây)',20,0,300,'Mỗi chạm chạy on.step (chấp nhận nhiều chạm tại 1 điểm). LiDAR: KHÔNG tính theo số lần chạm; lượt hết khi hết giờ hoặc khi biểu thức endWhen đúng. 0 = không giới hạn giờ'), endWhen:S('Hết lượt khi (biểu thức, kiểm tra sau mỗi chạm)','','vd: $planted >= 6 (biến tăng bằng hành động inc trong on.step)'), count:I('(cũ) Số lần chạm — KHÔNG khuyến khích',0,0,30,'0 = không dùng. Chỉ để tương thích game cũ'), finishSec:FL('Giây chờ trước lượt sau',1,.2,4) } },
   },
   reveal: {
     p: { mode:SEL('Hiện','none',['none','sequential','all'],'none = hiện luôn; sequential = từng vật cách nhau; all = cùng lúc'), showSec:FL('Giây giữa 2 vật',.6,.2,3), hold:FL('Giữ thêm (giây)',1.2,0,6), holdPerItem:FL('Giữ thêm mỗi vật (giây)',.35,0,2),
@@ -523,17 +523,22 @@ const JUDGE = {
     const elems = allElems(V).filter(e=> e.key != null);
     const onTap = function*(el){
       if (!w.active || answered || busy || !w.isReady()) return;
+      if (el._locked) return; el._locked = true;   // LiDAR: chạm đầu tiên đổi trạng thái ô (đúng/sai) và KHÔNG nhận chạm lại nữa
       const cx = { tapped: el, tap: { x: el.node.x, y: el.node.y }, mistakes };
-      // soundWrong=0: thẻ sai không kêu tên vật. Thứ tự: chạm → tiếng vật → nghỉ 0,2s → icon + tiếng đúng/sai (hiệu ứng khác)
-      if ((P('soundWrong') || el.key === Q.target) && w.playItem(Q.items && Q.items[el.key])){
-        busy = true;
-        for (let t = 0; t < 8 && w.g.itemBusy(); t += F.T.dt){ if (w.stale(Q)) return; yield null; }
-        yield .2; busy = false;
-        if (!w.active || w.stale(Q)) return;
-      }
+      // soundWrong=0: thẻ sai không đọc tên vật. Thứ tự: chạm → NGAY tiếng đúng/sai + icon/hiệu ứng → (sau nameAfterSec) đọc tên vật; câu chỉ đi tiếp khi tên đọc xong
+      const nm = { done: false }, nameVoice = function*(){
+        if (P('soundWrong') || el.key === Q.target){
+          yield P('nameAfterSec'); if (!w.active || w.stale(Q)){ nm.done = true; return; }
+          if (w.playItem(Q.items && Q.items[el.key])) for (let t = 0; t < 8 && w.g.itemBusy(); t += F.T.dt){ if (w.stale(Q)) break; yield null; }
+        }
+        nm.done = true;
+      };
+      const waitName = function*(){ while (!nm.done){ if (w.stale(Q)) return true; yield null; } return false; };
       if (el.key === Q.target){
         answered = true; hint = false; busy = true;
+        w.run(nameVoice());
         yield* w.fire('right', cx, w._stdRight.bind(w));
+        if (yield* waitName()) return;
         const solved = V.find(v=> v.solved);
         if (solved){ const st = { done:false }; w.run(solved.countAloud(()=> st.done = true)); while (!st.done){ if (w.stale(Q)) return; yield null; } w.confetti(solved.solvedAt.x, solved.solvedAt.y, 14); }
         yield P('finishSec');
@@ -542,7 +547,9 @@ const JUDGE = {
         finish(mistakes === 0, [mistakes === 0 ? Q.target : firstWrong]);
       } else {
         mistakes++; if (firstWrong < 0) firstWrong = el.key; busy = true;
+        w.run(nameVoice());
         yield* w.fire('wrong', cx, w._stdWrong.bind(w));
+        if (yield* waitName()) return;
         if (w.wrongEnds){
           answered = true; w.showIcon(false);   // sai là hết câu: icon ✖, chờ rồi sang câu sau (câu tính sai)
           yield P('finishSec'); if (w.stale(Q)) return;
@@ -561,13 +568,14 @@ const JUDGE = {
   order(w, spec, Q, V, finish){
     const P = k=> par('judge', spec, k), T = w.flow.text || {}, strip = V.find(v=> v.mark);
     const elems = allElems(V).filter(e=> e.key != null), len = Q.seq.length, taps = [];
-    let cur = 0, stepMist = 0, total = 0, hint = false, finished = false, busy = false;
+    let cur = 0, stepMist = 0, total = 0, hint = false, finished = false, busy = false, lastOk = -1;
     const onTap = function*(el){
       if (!w.active || !w.isReady() || finished || busy) return;
+      if (el.key === lastOk && el.key !== Q.seq[cur]) return;   // LiDAR: ô vừa chạm đúng không nhận chạm lại (trừ khi bước kế cũng là ô này)
       taps.push(el.key);
       const cx = { tapped: el, tap: { x: el.node.x, y: el.node.y }, step: cur, last: false };
       if (el.key === Q.seq[cur]){
-        hint = false; stepMist = 0; const my = cur; cur++;
+        hint = false; stepMist = 0; const my = cur; cur++; lastOk = el.key;
         if (strip) strip.mark(my);
         const last = cur >= len; cx.last = last;
         if (last) finished = true;
@@ -615,10 +623,12 @@ const JUDGE = {
         yield Math.max(0, P('hideSec') - .75);
         if (!w.active || w.stale(Q)) return;
         w.run(grid.flip(a, false)); yield* grid.flip(b, false); busy = false;
+        a._lockT = b._lockT = performance.now() / 1000 + P('lockSec');   // vừa úp lại: bỏ qua chạm thêm lockSec giây (tránh lật lại ngay)
       }
     };
     allElems(V).forEach(el=> UI.onTap(el.node, ()=>{
       if (!w.active || !w.isReady() || busy || el.matched || el.faceUp) return;
+      if (el._lockT && performance.now() / 1000 < el._lockT) return;
       w.sfx('tap'); w.run(grid.flip(el, true)); open.push(el);
       if (open.length < 2) return;
       busy = true; const a = open[0], b = open[1]; open.length = 0; w.run(resolve(a, b));
@@ -627,17 +637,23 @@ const JUDGE = {
   taps(w, spec, Q, V, finish){
     const P = k=> par('judge', spec, k), fl = V.find(v=> 'onTap' in v);
     if (!fl) throw new Error('Cách chấm "đếm lượt chạm" cần 1 view "Nền chạm".');
+    // LiDAR: 1 lần dẫm = nhiều chạm tại 1 điểm → mọi chạm đều chạy on.step (cây mọc/bóng nổ… nhiều cũng được); KHÔNG tính hết lượt theo số lần chạm:
+    // hết lượt khi hết giờ (seconds) hoặc khi biểu thức endWhen đúng (vd đủ cây trong vườn). count (cũ) chỉ để tương thích.
     let count = 0, done = false;
+    const endRound = function*(cx){
+      if (done) return; done = true;
+      yield* w.fire('right', cx, function*(){ w.right(); }); yield P('finishSec'); if (w.stale(Q)) return; yield* w.fire('end', cx); finish(true, [count]);
+    };
     fl.onTap = function(p){
       if (!w.active || done || !w.isReady()) return;
       count++; const cx = { tap: p, step: count - 1 };
       w.run((function*(){
         yield* w.fire('step', cx);
-        if (count >= P('count') && !done){
-          done = true; yield* w.fire('right', cx, function*(){ w.right(); }); yield P('finishSec'); if (w.stale(Q)) return; yield* w.fire('end', cx); finish(true, [count]);
-        }
+        const ew = P('endWhen');
+        if (!done && ((P('count') > 0 && count >= P('count')) || (ew && X.truthy(w.ev('=' + ew, cx))))) yield* endRound(cx);
       })());
     };
+    if (P('seconds') > 0) w.onReadyOnce(()=> w.run((function*(){ yield P('seconds'); if (done || !w.active || w.stale(Q)) return; yield* endRound({ tap: { x: 0, y: 0 }, step: count }); })()));
   },
 };
 

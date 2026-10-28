@@ -6,7 +6,7 @@
      x,y: toạ độ 0..1 của world (gốc dưới-trái, như P()); w,h: theo đơn vị U (h mặc định = w); dx,dy: lệch (đơn vị U); số hoặc "=biểu thức".
      bind: mỗi frame tính lại, làm mượt (smooth giây): show x y w h scale rot alpha color(#hex) item text
    Hành động ({do:...}; tham số "=biểu thức" được tính lúc chạy):
-     sfx{k} say{text,fy,color,sec} confetti{at,n} bounce{on,amount,sec} shake{on} pulse{on,sec} move{on,to,sec,wait} scale{on,to,sec} fade{on,to,sec} tint{on,color,sec}
+     sfx{k} say{text,fy,color,sec} confetti{at,n,size,sound} bounce{on,amount,sec} shake{on} pulse{on,sec} move{on,to,sec,wait} scale{on,to,sec} fade{on,to,sec} tint{on,color,sec}
      rotate{on,to,sec} show{on} hide{on} pop{on} destroy{on} spawn{look,at,size,pop,id} set{var,expr} inc{var,by,mod} bag{var,values} pickItem{var,tag,value}
      if{cond,then,else} wait{sec} fly{from,to,sec,look} par{acts} text{on,text} std{ev:'right'|'wrong'}
    Đích (on/at/to/from): "@tapped" "@target" "@actor" "#id" | "=biểu thức(trả id)" | {fx,fy} */
@@ -164,7 +164,7 @@ P.runActs = function*(list, cx){
       case 'sfx': this.sfx(String(this.ev(a.k, cx) || 'tap')); break;
       case 'std': if (a.ev === 'wrong') yield* this._stdWrong(cx); else yield* this._stdRight(cx); break;
       case 'say': this.say(X.template(a.text, (this._Q||{}).vars, this.scope(cx)), this.P(.5, nz('fy', .14)), hex(this.ev(a.color, cx) || '#FFFFFF'), nz('sec', 1.6)); break;
-      case 'confetti': { const p = a.at ? this.pointOf(a.at, cx) : { x:0, y:0 }; this.confetti(p.x, p.y, nz('n', 12), a.sound !== 0); break; }
+      case 'confetti': { const p = a.at ? this.pointOf(a.at, cx) : { x:0, y:0 }; this.confetti(p.x, p.y, nz('n', 12), a.sound !== 0, nz('size', 1)); break; }
       case 'bounce': this.nodesOf(a.on, cx).forEach(nd=> this.run(tw.bounce(nd, nz('amount', .25), nz('sec', .5)))); break;
       case 'shake': this.nodesOf(a.on, cx).forEach(nd=> this.run(tw.shake(nd, nz('sec', .35), nz('amp', 10)))); break;
       case 'pulse': this.nodesOf(a.on, cx).forEach(nd=> this.run(tw.pulse(nd, ()=> true, .12, 7))); break;

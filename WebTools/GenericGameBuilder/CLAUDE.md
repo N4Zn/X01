@@ -104,7 +104,8 @@ Nguồn: `game_builder_v4.16.html` trên Drive. Phần HTML vỏ của bản đ�
 
 Zip mới nạp: `NhoChuoiHinh2` (ghi đè), `LatTheNhoGiong2` (game mới — cần chạy Unity importer để tạo scene/registry/ảnh).
 
-## Thứ tự phản hồi khi đáp án có tiếng (2026-10-14)
+## Thứ tự phản hồi khi đáp án có tiếng (2026-10-14; ĐẢO LẠI 2026-10-28)
+**Từ 2026-10-28: chạm đáp án → NGAY tiếng đúng/sai + icon → sau `nameAfterSec` (0,5s) đọc tên vật** (chi tiết `docs/floor-story-mechanics.md`). Đoạn dưới là thứ tự CŨ (tên vật trước), không còn đúng:
 Chạm đáp án → phát NGAY tiếng của vật → chờ tiếng xong + nghỉ 0,2s → mới hiện icon + phát tiếng đúng/sai (hiệu ứng khác). Áp cho judge `equals` (cả chạm sai khi `soundWrong`=1). JS `JUDGE.equals` + `World.playItem/playItemVoice` ↔ C# `FlowJudges.Equals` + `FlowWorld.PlayItem` (trả bool = có phát). Trước đây nghỉ 0,2s nằm TRƯỚC tiếng vật và icon/tiếng đúng phát chồng lên.
 
 ## `wrongEndsRound` — 1 giá trị, 2 chỗ lưu (2026-10-14)
@@ -124,3 +125,7 @@ Cài đặt game `fsData.iconAlign = "answers"` (builder: tab Hiệu ứng → �
 - UI: tab Cài đặt chung → nhóm "Đáp án" (2 ô tick). Game cũ thiếu 2 field → mặc định (xáo + lật) như trước, không đổi hành vi.
 - **Game FloorStory (fsData) không cần 2 cài đặt này**: round viết tay (`flow.rounds`) vốn giữ nguyên thứ tự `items/options` do người soạn ghi (không xáo; chỉ `pairs` xáo vì đó là luật chơi), và bố cục thẻ/vật vốn KHÔNG lật gương cho đội phải (chỉ ảnh nền có tick `mirror`). Nguồn tự động (`gen`) có tham số `shuffle` riêng.
 - Chế độ "Tự đặt từng ô": thêm ô nhập `Rộng ô% / Cao ô%` của ô ĐANG CHỌN (`syncManualSizeUi`; Vuông/Tròn thì cao tự khoá theo rộng) và nút "Áp cho tất cả ô" (đặt mọi ô của nhóm bằng cỡ ô đang chọn, giữ vị trí, dịch vào trong nếu tràn). Vẫn kéo góc dưới-phải được như cũ. Chỉ web, schema không đổi (slot `wPct/hPct` sẵn có).
+
+## Nút lớn + Thông số chi tiết (2026-10-28)
+- Thanh trên: **📂 Mở game** và **⬆ Xuất game** là 2 nút lớn cạnh ▶ Chơi thử (`#btnOpenBig`, `#btnExportBig` — chỉ ủy quyền click sang `#btnOpenGame`/`#btnExport` trong `#fileMenu` ẩn; vẫn hiện ở chế độ gói FloorStory).
+- Tab **Cài đặt chung** có nhóm cuối **Thông số chi tiết** (`#fsdDetail`, vẽ trong `renderFsd`): toàn bộ thông số của cách chấm sinh từ `FSW.MOD.judge` (hết giờ `seconds`, `endWhen`, `lockSec`, `nameAfterSec`, `finishSec`, `hintAfter`, `soundWrong`, `hideSec`…) — thêm tham số vào `MOD` là tự hiện, KHÔNG phải sửa zip bằng tay. Bỏ khỏi tab Luật chơi "Cơ bản" (1 chỗ duy nhất; mục Nâng cao vẫn có cùng dữ liệu).
