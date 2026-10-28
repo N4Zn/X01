@@ -36,7 +36,7 @@
 Toàn bộ dùng cơ chế sẵn có của engine (không thêm cơ chế mới, JS ⇄ C# không đổi). Ảnh: Resources (`GameImages/Animal`, `Story/Food`) + emoji render sang PNG; mặt bí ngô (mắt/mũi/miệng) và dấu chân đánh số vẽ bằng Pillow.
 
 ## Giọng đọc (chưa có — chỗ trống)
-Mỗi file bên dưới hiện là WAV im lặng 0,4s nằm trong `assets/` của zip. Thu giọng Việt rồi thay đúng tên (đuôi `.wav`/`.mp3` đều được nếu đổi tên trong `game.json`): mở zip trong web builder (File → Mở) → thẻ vật → "Chèn audio", hoặc ghi đè file trong zip rồi `python Tools/floorstory_pack/sync_storydata.py`.
+Mỗi file bên dưới hiện là WAV im lặng 0,05s nằm trong `assets/` của zip. Thu giọng Việt rồi thay đúng tên (đuôi `.wav`/`.mp3` đều được nếu đổi tên trong `game.json`): mở zip trong web builder (File → Mở) → thẻ vật → "Chèn audio", hoặc ghi đè file trong zip rồi `python Tools/floorstory_pack/sync_storydata.py`.
 - `v_<vật>.wav` = tên vật; phát khi câu hỏi nhắc tới vật (game `set`) và khi bé chạm vào vật.
 - `v_q_*.wav` = câu đọc đề chung của cả dạng câu hỏi (game `match`/`calc`/`number`); trong game `match` KHÔNG đọc tên đáp án trong câu đề vì sẽ lộ đáp án.
 
