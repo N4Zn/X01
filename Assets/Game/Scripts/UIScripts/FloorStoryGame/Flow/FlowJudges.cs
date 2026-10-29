@@ -198,11 +198,20 @@ public static class FlowJudges
         var grid = views.Find(v => v is FlowViews.GridView) as FlowViews.GridView;
         if (grid == null) throw new FormatException("Cách chấm \"ghép cặp\" cần 1 view \"Lưới thẻ\".");
         int mistakes = 0, matched = 0, pairs = (int)J.Num(q, "pairs"); bool busy = false; var open = new List<FsElem>();
+        // Nguồn "cặp thẻ có tổng" (q.sum) / "cặp thẻ bằng nhau" (q.byValue): thẻ ngửa sẵn, chạm 2 thẻ có tổng value = sum (hoặc cùng value) thì ăn; sai thì bỏ chọn (không lật). Chạm lại thẻ đang chọn: bỏ qua. Khớp JS JUDGE.pairs.
+        bool sumMode = q.ContainsKey("sum"), byValue = q.ContainsKey("byValue"), selMode = sumMode || byValue; int sumTo = sumMode ? (int)J.Num(q, "sum") : 0; var qItems = J.Arr(J.Get(q, "items"));
+        int ValOf(FsElem e) => (int)Math.Round(J.Num(qItems[e.key], "value"));
+        var c0 = new Dictionary<FsElem, Color>();
+        void Mark(FsElem e, bool on)
+        {
+            if (e.front == null) return; if (!c0.ContainsKey(e)) c0[e] = e.front.Color;
+            e.front.Color = on ? StoryUI.Hex("#FFF59D") : c0[e]; if (on) w.Go(StoryUI.Bounce(e.node.rt, 0.12f, 0.25f));
+        }
         IEnumerator Resolve(FsElem a, FsElem b)
         {
             yield return new WaitForSeconds(0.45f);
             if (!w.Active || w.Stale(q)) yield break;
-            if (a.key == b.key)
+            if (sumMode ? ValOf(a) + ValOf(b) == sumTo : byValue ? ValOf(a) == ValOf(b) : a.key == b.key)
             {
                 a.matched = b.matched = true; matched++; w.SfxRight(); w.Point();
                 w.Burst(new Vector2(a.node.X, a.node.Y), 6, false); w.Burst(new Vector2(b.node.X, b.node.Y), 6, false);
@@ -220,6 +229,14 @@ public static class FlowJudges
                     finish(P(spec, "bonus") != 0 && perfect, new[] { mistakes });
                 }
             }
+            else if (selMode)
+            {
+                mistakes++; w.Sfx("wrong"); w.Go(StoryUI.Shake(a.node.rt, 0.3f, 8f)); yield return StoryUI.Shake(b.node.rt, 0.3f, 8f);
+                yield return new WaitForSeconds(Mathf.Max(0f, (float)P(spec, "hideSec") - 0.75f));
+                if (!w.Active || w.Stale(q)) yield break;
+                Mark(a, false); Mark(b, false); busy = false;
+                a.lockT = b.lockT = Time.unscaledTime + (float)P(spec, "lockSec");
+            }
             else
             {
                 mistakes++; w.Sfx("plop"); yield return StoryUI.Shake(b.node.rt, 0.3f, 8f);
@@ -234,9 +251,11 @@ public static class FlowJudges
             var e = el;
             Tap(e.node, () =>
             {
-                if (!w.Active || !w.Ready || busy || e.matched || e.faceUp) return;
+                if (!w.Active || !w.Ready || busy || e.matched || (!selMode && e.faceUp)) return;
                 if (e.lockT > 0f && Time.unscaledTime < e.lockT) return;
-                w.Sfx("tap"); w.Go(grid.Flip(e, true)); open.Add(e);
+                if (selMode) { if (open.Contains(e)) return; w.Sfx("tap"); Mark(e, true); }
+                else { w.Sfx("tap"); w.Go(grid.Flip(e, true)); }
+                open.Add(e);
                 if (open.Count < 2) return;
                 busy = true; var a = open[0]; var b = open[1]; open.Clear(); w.Go(Resolve(a, b));
             });

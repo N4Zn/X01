@@ -157,6 +157,8 @@ public static class FlowGens
             case "values": return Values(w, spec);
             case "sequence": return Sequence(w, spec);
             case "pairs": return Pairs(w, spec);
+            case "sumpairs": return SumPairs(w, spec);
+            case "eqpairs": return EqPairs(w, spec);
             case "number": return Number(w, spec);
             case "none": return Base(new List<object>(), -1, new Dictionary<string, object>(), "NONE", "", new List<object>());
             default: throw new FormatException("Nguồn không có: " + J.Str(spec, "type"));
@@ -346,6 +348,60 @@ public static class FlowGens
         var facesL = new List<object>(); foreach (var f in faces) facesL.Add((double)f);
         var q = Base(items, 0, new Dictionary<string, object> { { "pairs", (double)pairs } }, "PAIRS_" + pairs, "Lật thẻ giống nhau: " + pairs + " cặp", new List<object> { string.Join(",", faces) });
         q.Remove("target"); q["target"] = 0.0; q["faces"] = facesL; q["pairs"] = (double)pairs;
+        return q;
+    }
+
+    // Khớp JS GEN.sumpairs: thẻ = vật có value 0..maxDot (mỗi value 1 vật, xếp theo value); luôn đủ `pairs` cặp có tổng `sum`.
+    static Dictionary<string, object> SumPairs(IFlowCore w, object spec)
+    {
+        int maxDot = (int)P(spec, "maxDot");
+        int pairs = (int)Math.Max(2, Math.Min(P(spec, "maxPairs"), P(spec, "startPairs") + Math.Floor((w.TaskNo - 1) / Math.Max(1.0, P(spec, "growEvery")))));
+        int lo = (int)Math.Max(0, Math.Min(P(spec, "minSum"), P(spec, "maxSum"))), hi = (int)Math.Min(2 * maxDot, Math.Max(P(spec, "minSum"), P(spec, "maxSum")));
+        int sMin = Math.Min(lo, hi), sum = w.Rng.Range(sMin, hi + 1);
+        if (sum.ToString() == w.LastTarget && hi > sMin) sum = sum + 1 > hi ? sMin : sum + 1;   // không lặp tổng của câu trước
+        w.LastTarget = sum.ToString();
+        var byVal = new Dictionary<int, object>();
+        foreach (var it in w.Items) { int v = (int)Math.Round(J.Num(it, "value")); if (v >= 0 && v <= maxDot && !byVal.ContainsKey(v)) byVal[v] = it; }
+        var vs = new List<int>(byVal.Keys); vs.Sort();
+        var items = new List<object>(); foreach (var v in vs) items.Add(byVal[v]);
+        var types = new List<int>();
+        for (int a = Math.Max(0, sum - maxDot); a <= sum / 2; a++) if (byVal.ContainsKey(a) && byVal.ContainsKey(sum - a)) types.Add(a);
+        if (types.Count == 0) types.Add(sum / 2);
+        var chosen = new List<int>(); var pool = new List<int>();
+        while (chosen.Count < pairs) { if (pool.Count == 0) { pool = new List<int>(types); w.ShuffleList(pool); } chosen.Add(pool[pool.Count - 1]); pool.RemoveAt(pool.Count - 1); }
+        var vals = new List<int>(); foreach (var a in chosen) { vals.Add(a); vals.Add(sum - a); }
+        w.ShuffleList(vals);
+        var facesL = new List<object>(); foreach (var v in vals) facesL.Add((double)Math.Max(0, vs.IndexOf(v)));
+        var q = Base(items, 0, new Dictionary<string, object> { { "pairs", (double)pairs }, { "sum", (double)sum } }, "SUMPAIRS_" + sum + "_" + string.Join("", vals),
+                     "Cặp thẻ có tổng " + sum + ": " + pairs + " cặp", new List<object> { string.Join(",", vals) });
+        q["faces"] = facesL; q["pairs"] = (double)pairs; q["sum"] = (double)sum;
+        return q;
+    }
+
+    // Khớp JS GEN.eqpairs: mỗi cặp = 2 vật KHÁC nhau cùng value (minVal..maxVal); giá trị các cặp khác nhau trước, hết loại mới lặp.
+    static Dictionary<string, object> EqPairs(IFlowCore w, object spec)
+    {
+        int pairs = (int)Math.Max(2, Math.Min(P(spec, "maxPairs"), P(spec, "startPairs") + Math.Floor((w.TaskNo - 1) / Math.Max(1.0, P(spec, "growEvery")))));
+        double minV = P(spec, "minVal"), maxV = P(spec, "maxVal");
+        var groups = new Dictionary<int, List<object>>();
+        foreach (var it in w.Items)
+        {
+            var raw = J.Get(it, "value"); if (raw == null || FsExpr.Str(raw) == "") continue;
+            int v = (int)Math.Round(FsExpr.ToNum(raw)); if (v < minV || v > maxV) continue;
+            if (!groups.ContainsKey(v)) groups[v] = new List<object>(); groups[v].Add(it);
+        }
+        var keys = new List<int>(); foreach (var kv in groups) if (kv.Value.Count >= 2) keys.Add(kv.Key); keys.Sort();
+        if (keys.Count == 0) throw new FormatException("Nguồn \"cặp thẻ bằng nhau\" cần mỗi giá trị có ≥ 2 vật trong kho.");
+        var chosen = new List<int>(); var pool = new List<int>();
+        while (chosen.Count < pairs) { if (pool.Count == 0) { pool = new List<int>(keys); w.ShuffleList(pool); } chosen.Add(pool[pool.Count - 1]); pool.RemoveAt(pool.Count - 1); }
+        var items = new List<object>();
+        foreach (var v in chosen) { var g = new List<object>(groups[v]); w.ShuffleList(g); items.Add(g[0]); items.Add(g[1]); }
+        var faces = new List<int>(); for (int i = 0; i < items.Count; i++) faces.Add(i);
+        w.ShuffleList(faces);
+        var facesL = new List<object>(); foreach (var f in faces) facesL.Add((double)f);
+        var q = Base(items, 0, new Dictionary<string, object> { { "pairs", (double)pairs } }, "EQPAIRS_" + string.Join("", chosen) + "_" + string.Join("", faces),
+                     "Cặp thẻ bằng nhau: " + pairs + " cặp", new List<object> { string.Join(",", faces) });
+        q["faces"] = facesL; q["pairs"] = (double)pairs; q["byValue"] = true;
         return q;
     }
 

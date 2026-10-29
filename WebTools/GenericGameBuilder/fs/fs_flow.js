@@ -47,6 +47,12 @@ const MOD = {
       vars:'{len} = độ dài chuỗi, {names} = tên các hình nối bằng ", rồi "' },
     pairs: { name:'Các cặp thẻ giống nhau', desc:'Bốc số cặp tăng dần (mỗi bảng +1 cặp); mỗi vật xuất hiện 2 lần, xáo trộn.', minItems: p=> Math.max(2, p.startPairs||2),
       p: { startPairs:I('Số cặp bảng đầu',2,2,6), maxPairs:I('Số cặp tối đa',6,2,8) }, vars:'{pairs} = số cặp' },
+    sumpairs: { name:'Các cặp thẻ có tổng bằng số cho trước', desc:'Chọn 1 tổng (minSum..maxSum); bày 2×số cặp thẻ ngửa (giá trị 0..maxDot lấy từ cột "Giá trị" của kho), luôn ghép đủ cặp có tổng đó. Dùng với view "Lưới thẻ" (covered=0) + chấm "ghép cặp".', minItems:()=> 2,
+      p: { startPairs:I('Số cặp bảng đầu',2,2,6), maxPairs:I('Số cặp tối đa',5,2,8), growEvery:I('Thêm 1 cặp sau mỗi (câu)',3,1,10), minSum:I('Tổng nhỏ nhất',3,1,12), maxSum:I('Tổng lớn nhất',10,1,12), maxDot:I('Giá trị thẻ lớn nhất',6,1,9) },
+      vars:'{pairs} = số cặp, {sum} = tổng cần' },
+    eqpairs: { name:'Các cặp thẻ có giá trị bằng nhau', desc:'Bày 2×số cặp thẻ ngửa; mỗi cặp = 2 thẻ KHÁC HÌNH nhưng cùng giá trị (vd 1+3 và 4, 2+2 và 4). Thẻ = vật trong kho có "Giá trị" (minVal..maxVal); mỗi giá trị cần ≥ 2 vật. Dùng với view "Lưới thẻ" (covered=0) + chấm "ghép cặp".', minItems:()=> 4,
+      p: { startPairs:I('Số cặp bảng đầu',2,2,6), maxPairs:I('Số cặp tối đa',5,2,8), growEvery:I('Thêm 1 cặp sau mỗi (câu)',3,1,10), minVal:I('Giá trị nhỏ nhất',2,0,12), maxVal:I('Giá trị lớn nhất',6,1,12) },
+      vars:'{pairs} = số cặp' },
     number: { name:'Một số đếm', desc:'Chọn 1 số (tăng dần theo lượt) + các số gần nó làm đáp án. Dùng với view "Đống khối" để đếm.', minItems:()=> 0,
       p: { minStart:I('Số nhỏ nhất lúc đầu',1,1,6), startMax:I('Số lớn nhất lúc đầu',3,2,12), maxCount:I('Số lớn nhất tối đa',10,3,12), growEvery:I('Tăng độ khó sau mỗi (lượt đúng ngay lần đầu; nếu có giai đoạn dễ: sau mỗi câu)',2,1,10),
            easyCount:I('Giai đoạn dễ: số câu đầu (0 = tắt)',0,0,20), easyMax:I('Giai đoạn dễ: số lớn nhất',3,2,12), rampFrom:I('Sau giai đoạn dễ: số lớn nhất ban đầu (tăng +1 mỗi bước)',5,2,12),
@@ -183,6 +189,34 @@ const GEN = {
     const all = w.items.map((_,i)=> i); w.shuffle(all);
     const faces = []; for (let i=0;i<pairs;i++) faces.push(i, i); w.shuffle(faces);
     return { items: all.slice(0, pairs).map(i=> w.items[i]), faces, pairs, vars:{ pairs }, id:'PAIRS_' + pairs, desc:'Lật thẻ giống nhau: ' + pairs + ' cặp', answers:[faces.join(',')] };
+  },
+  sumpairs(w, spec){
+    const P = k=> par('gen', spec, k), maxDot = P('maxDot');
+    const pairs = Math.max(2, Math.min(P('maxPairs'), P('startPairs') + Math.floor((w.taskNo-1) / Math.max(1, P('growEvery')))));
+    const lo = Math.max(0, Math.min(P('minSum'), P('maxSum'))), hi = Math.min(2*maxDot, Math.max(P('minSum'), P('maxSum')));
+    const sMin = Math.min(lo, hi); let sum = w.rand(sMin, hi + 1);
+    if (String(sum) === w._lastTarget && hi > sMin) sum = sum + 1 > hi ? sMin : sum + 1;   // không lặp tổng của câu trước
+    w._lastTarget = String(sum);
+    // thẻ = vật có value trong 0..maxDot (mỗi value 1 vật), xếp theo value
+    const byVal = {}; w.items.forEach(it=>{ const v = Math.round(+it.value); if (v >= 0 && v <= maxDot && !byVal[v]) byVal[v] = it; });
+    const vs = Object.keys(byVal).map(Number).sort((a,b)=> a-b), items = vs.map(v=> byVal[v]);
+    const types = []; for (let a = Math.max(0, sum - maxDot); a <= Math.floor(sum/2); a++) if (byVal[a] && byVal[sum-a]) types.push(a);
+    if (!types.length) types.push(Math.floor(sum/2));
+    const chosen = []; let pool = []; while (chosen.length < pairs){ if (!pool.length){ pool = types.slice(); w.shuffle(pool); } chosen.push(pool.pop()); }
+    const vals = []; chosen.forEach(a=>{ vals.push(a, sum - a); }); w.shuffle(vals);
+    const faces = vals.map(v=> Math.max(0, vs.indexOf(v)));
+    return { items, faces, pairs, sum, target: 0, vars:{ pairs, sum }, id:'SUMPAIRS_' + sum + '_' + vals.join(''), desc:'Cặp thẻ có tổng ' + sum + ': ' + pairs + ' cặp', answers:[vals.join(',')] };
+  },
+  eqpairs(w, spec){
+    const P = k=> par('gen', spec, k);
+    const pairs = Math.max(2, Math.min(P('maxPairs'), P('startPairs') + Math.floor((w.taskNo-1) / Math.max(1, P('growEvery')))));
+    const groups = {}; w.items.forEach(it=>{ if (it.value === undefined || it.value === null || it.value === '') return; const v = Math.round(+it.value); if (v >= P('minVal') && v <= P('maxVal')) (groups[v] = groups[v] || []).push(it); });
+    const keys = Object.keys(groups).map(Number).filter(v=> groups[v].length >= 2).sort((a,b)=> a-b);
+    if (!keys.length) throw new Error('Nguồn "cặp thẻ bằng nhau" cần mỗi giá trị có ≥ 2 vật trong kho.');
+    const chosen = []; let pool = []; while (chosen.length < pairs){ if (!pool.length){ pool = keys.slice(); w.shuffle(pool); } chosen.push(pool.pop()); }
+    const items = []; chosen.forEach(v=>{ const g = groups[v].slice(); w.shuffle(g); items.push(g[0], g[1]); });
+    const faces = items.map((_,i)=> i); w.shuffle(faces);
+    return { items, faces, pairs, byValue: true, target: 0, vars:{ pairs }, id:'EQPAIRS_' + chosen.join('') + '_' + faces.join(''), desc:'Cặp thẻ bằng nhau: ' + pairs + ' cặp', answers:[faces.join(',')] };
   },
   number(w, spec){
     const P = k=> par('gen', spec, k), maxC = Math.min(12, P('maxCount')), easy = P('easyCount');
@@ -604,9 +638,12 @@ const JUDGE = {
     const P = k=> par('judge', spec, k), T = w.flow.text || {}, grid = V.find(v=> v.flip);
     if (!grid) throw new Error('Cách chấm "ghép cặp" cần 1 view "Lưới thẻ".');
     let mistakes = 0, matched = 0, busy = false; const open = [];
+    // Nguồn "cặp thẻ có tổng" (Q.sum) / "cặp thẻ bằng nhau" (Q.byValue): thẻ ngửa sẵn, chạm 2 thẻ có tổng value = Q.sum (hoặc 2 thẻ cùng value) thì ăn; sai thì 2 thẻ bỏ chọn (không lật). Chạm lại thẻ đã chọn: bỏ qua (1 lần dẫm = nhiều chạm).
+    const sumMode = Q.sum !== undefined, byValue = !!Q.byValue, selMode = sumMode || byValue, valOf = e=> +((Q.items[e.key] || {}).value) || 0;
+    const mark = (e, on)=>{ if (!e.front) return; if (e._c0 === undefined) e._c0 = e.front.color; e.front.color = on ? hex('#FFF59D') : e._c0; if (on) w.run(tw.bounce(e.node, .12, .25)); };
     const resolve = function*(a, b){
       yield .45; if (!w.active || w.stale(Q)) return;
-      if (a.key === b.key){
+      if (sumMode ? valOf(a) + valOf(b) === Q.sum : byValue ? valOf(a) === valOf(b) : a.key === b.key){
         a.matched = b.matched = true; matched++; w.right(); w.addPoint();
         w.confetti(a.node.x, a.node.y, 6, false); w.confetti(b.node.x, b.node.y, 6, false);
         w.run(tw.bounce(a.node, .25, .4)); yield* tw.bounce(b.node, .25, .4);
@@ -618,6 +655,12 @@ const JUDGE = {
           w.confetti(0, 0, 16); w.say(X.template(perfect ? T.say : (T.sayOk || T.say), Q.vars, w.scope()), w.P(.5,.5), hex('#1B5E20'), 1.8);
           yield P('finishSec'); finish(!!P('bonus') && perfect, [mistakes]);
         }
+      } else if (selMode){
+        mistakes++; w.sfx('wrong'); w.run(tw.shake(a.node, .3, 8)); yield* tw.shake(b.node, .3, 8);
+        yield Math.max(0, P('hideSec') - .75);
+        if (!w.active || w.stale(Q)) return;
+        mark(a, false); mark(b, false); busy = false;
+        a._lockT = b._lockT = performance.now() / 1000 + P('lockSec');
       } else {
         mistakes++; w.sfx('plop'); yield* tw.shake(b.node, .3, 8);
         yield Math.max(0, P('hideSec') - .75);
@@ -627,9 +670,11 @@ const JUDGE = {
       }
     };
     allElems(V).forEach(el=> UI.onTap(el.node, ()=>{
-      if (!w.active || !w.isReady() || busy || el.matched || el.faceUp) return;
+      if (!w.active || !w.isReady() || busy || el.matched || (!selMode && el.faceUp)) return;
       if (el._lockT && performance.now() / 1000 < el._lockT) return;
-      w.sfx('tap'); w.run(grid.flip(el, true)); open.push(el);
+      if (selMode){ if (open.indexOf(el) >= 0) return; w.sfx('tap'); mark(el, true); }
+      else w.sfx('tap'), w.run(grid.flip(el, true));
+      open.push(el);
       if (open.length < 2) return;
       busy = true; const a = open[0], b = open[1]; open.length = 0; w.run(resolve(a, b));
     }));
@@ -773,13 +818,14 @@ F.validate = function(d){
     if (!MOD.judge[f.judge.type]) return tag + 'Cách chấm không có: ' + f.judge.type;
     const has = t=> f.views.some(v=> v.type === t), gt = f.gen.type, jt = f.judge.type;
     if (jt === 'order' && gt !== 'sequence') return tag + 'Chấm "theo thứ tự" cần nguồn "Chuỗi hình".';
-    if (jt === 'pairs' && (gt !== 'pairs' || !has('grid'))) return tag + 'Chấm "ghép cặp" cần nguồn "Các cặp thẻ" + view "Lưới thẻ".';
-    if (jt === 'equals' && gt === 'pairs') return tag + 'Nguồn "Các cặp thẻ" chỉ chấm được bằng "ghép cặp".';
+    const gPairs = gt === 'pairs' || gt === 'sumpairs' || gt === 'eqpairs';
+    if (jt === 'pairs' && (!gPairs || !has('grid'))) return tag + 'Chấm "ghép cặp" cần nguồn "Các cặp thẻ" + view "Lưới thẻ".';
+    if (jt === 'equals' && gPairs) return tag + 'Nguồn "Các cặp thẻ" chỉ chấm được bằng "ghép cặp".';
     if (jt === 'taps' && !has('floor')) return tag + 'Chấm "đếm lượt chạm" cần view "Nền chạm".';
     if (has('seesaw') && gt !== 'values') return tag + 'View "Bập bênh" cần nguồn "Bốc vật khác giá trị".';
     if (has('stack') && gt !== 'number') return tag + 'View "Đống khối" cần nguồn "Một số đếm".';
     if (has('strip') && gt !== 'sequence') return tag + 'View "Dải hình" cần nguồn "Chuỗi hình".';
-    if (has('grid') && gt !== 'pairs') return tag + 'View "Lưới thẻ" cần nguồn "Các cặp thẻ".';
+    if (has('grid') && !gPairs) return tag + 'View "Lưới thẻ" cần nguồn "Các cặp thẻ".';
     if ((jt === 'equals' || jt === 'order') && !f.views.some(v=> ['cards','seesaw','props'].indexOf(v.type) >= 0)) return tag + 'Cần view chạm được (Hàng thẻ / Bập bênh / Vật đặt tự do).';
     for (const k of ['tpl','pos','defs','options']){ for (const o of [f.views.map(v=> v.p), [f.gen.p]].reduce((a,b)=> a.concat(b), [])){ const v = o && o[k]; if (typeof v === 'string' && v.trim()){ try { JSON.parse(v); } catch(e){ return `${tag}JSON sai ở "${k}": ${e.message}`; } } } }
   }

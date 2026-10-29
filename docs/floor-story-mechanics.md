@@ -13,10 +13,10 @@
 ## 7 lớp độc lập
 | Lớp | Có sẵn | Ghi chú |
 |---|---|---|
-| 1 Nguồn (`gen`) | `set` (bốc n hỏi 1, lọc đáp án/nhiễu bằng biểu thức, khác nhóm theo tag, mở dần vật) · `match` (chủ thể → đáp án theo tag, hoặc ngẫu nhiên) · `calc` (biến + lựa chọn tính bằng biểu thức, đáp án max/min) · `values` (khác giá trị, hỏi lớn/nhỏ) · `sequence` (chuỗi có lặp/khác nhau) · `pairs` · `number` · `none` | thêm gen = thêm hàm vào `GEN` (JS) + `FlowGens.cs` |
+| 1 Nguồn (`gen`) | `set` (bốc n hỏi 1, lọc đáp án/nhiễu bằng biểu thức, khác nhóm theo tag, mở dần vật) · `match` (chủ thể → đáp án theo tag, hoặc ngẫu nhiên) · `calc` (biến + lựa chọn tính bằng biểu thức, đáp án max/min) · `values` (khác giá trị, hỏi lớn/nhỏ) · `sequence` (chuỗi có lặp/khác nhau) · `pairs` · `sumpairs` (cặp thẻ có tổng cho trước) · `number` · `none` | thêm gen = thêm hàm vào `GEN` (JS) + `FlowGens.cs` |
 | 2 Hiển thị (`views`) | `cards` hàng thẻ · `props` vật tự do (hàng/cột/vòng/lưới/ngẫu nhiên/cố định + mẫu hình `tpl` bằng đối tượng) · `strip` dải hình · `grid` lưới thẻ · `seesaw` bập bênh · `stack` đống khối 3D · `floor` nền chạm | bập bênh/đống khối chỉ là view |
 | 3 Dòng thời gian | `reveal` trên mỗi view: `none/sequential/all` → giữ → `cover/hide/keep`; view khác `appear: afterReveal` | |
-| 4 Chạm / 5 Chấm (`judge`) | `equals` · `order` · `pairs` (lật 2 thẻ) · `taps` (đếm lượt chạm, không đúng/sai) | |
+| 4 Chạm / 5 Chấm (`judge`) | `equals` · `order` · `pairs` (lật 2 thẻ; với nguồn `sumpairs` thì chọn 2 thẻ ngửa có tổng = `q.sum`) · `taps` (đếm lượt chạm, không đúng/sai) | |
 | 6 Phản hồi (`on`) | hành động theo sự kiện `start setup step right wrong end`; trống = mặc định | xem "Hành động" |
 | 7 Trạng thái | `vars` (số/chuỗi, giữ qua lượt, mỗi đội riêng) + `scene` (đối tượng ràng buộc `bind`, hoạt hình `anim`) + `sync` (chế độ chung) | NgayCuaBe/BeKhoe/HinhHoc dùng vars+scene |
 
@@ -44,7 +44,7 @@
 
 **Hành động** (`fs_act.js` / `FlowWorld.Objects.cs`): `sfx say confetti bounce shake pulse move scale fade tint rotate show hide pop destroy spawn set inc bag pickItem if wait fly par text std`. Đích `on/at/to`: `"@tapped"` `"@target"` `"@actor"` `"#id"` `"=biểu thức trả id"` `{fx,fy,dx,dy}` `{ref:đích,dx,dy}` `"@tap"`. `wait:0` = không chờ xong.
 
-**Q** (câu hỏi dạng dữ liệu): `{items, target, subject?, seq?, faces?, pairs?, number?, options?, optv?, v{}, vars{}, id, desc, answers}`. Quy tắc điểm: đúng NGAY lần đầu = +1 (`done(true)`); riêng `pairs` cộng +1 mỗi cặp. Sai `hintAfter` lần thì nhấp nháy đáp án.
+**Q** (câu hỏi dạng dữ liệu): `{items, target, subject?, seq?, faces?, pairs?, sum?, number?, options?, optv?, v{}, vars{}, id, desc, answers}`. Quy tắc điểm: đúng NGAY lần đầu = +1 (`done(true)`); riêng `pairs` cộng +1 mỗi cặp. Sai `hintAfter` lần thì nhấp nháy đáp án.
 
 ## Công cụ (đều cần python; một số cần node)
 | Việc | Lệnh |
@@ -107,3 +107,36 @@ Bé dẫm vào đáp án thì PHẢI nghe ngay tiếng đúng/sai (+ icon/hiệu
 - Hình `dashring` = vòng tròn nét đứt (20 đoạn), dùng làm `look.shape` để đánh dấu vị trí (JS `INSIDE.dashring` ⇄ `ShapeSprites.DashRing`). DatDoVaoCho: tpl của view props = vòng `#0D47A1` bao quanh 2 vòng trắng mờ.
 - Hành động `confetti` (builder: "🎆 Pháo hoa", nhóm Hiệu ứng vật) có thêm `size` (độ toả, 1 = vừa) và `sound` (0 = tắt tiếng riêng). SanKyDieu bắn 1 đợt (`n:8, sound:0`) ở mỗi chạm. Ảnh nk_*.png của SanKyDieu đã cắt sát nội dung (gốc chỉ 3–13% khung 512 là hình nên hiện rất bé).
 - Giọng cần thu cho DatDoVaoCho (silent placeholder `v_dd_*.wav`): Chú thỏ / Chú gấu / Chú chó / Chú gà con / Chú lợn / Chú vịt / Gấu trúc; "ở trên cái bàn" / "ở dưới cái bàn" / "ở bên trái cái bàn" / "ở bên phải cái bàn".
+
+## 4 game cộng (2026-10-29) — chỉ dữ liệu zip, KHÔNG sửa engine/C#
+`CanThangBang` (cân thăng bằng: a + ? = c, đòn cân nghiêng rồi cân bằng), `XeBuytDonKhach` (a bạn trên xe + b bạn ở bến = ?; số trên xe `$bus` giữ sang lượt sau, ≥ 8 thì xe "về bến" và đặt lại), `NauMonCongThuc` (cần c quả, đã có a, chọn rổ b), `XucXacTong` (4 cặp xúc xắc, chỉ 1 cặp cộng ra s). Cùng khuôn: nguồn `calc` (`defs` sinh a/b/c + 3 số gây nhiễu cách đáp án đúng 1 và 2 đơn vị; `options[].v = 0-abs(oN - đáp án)` nên `answer:max` ra đúng đáp án) + view `props` (hàng số) + `objects` vẽ cảnh bằng biểu thức theo `q.*`; độ khó theo `$_task` (c tối đa 10, tăng dần).
+- **Cân**: đòn xoay bằng `bind.rot = $tgt` (dương = đầu trái chúi xuống); dây/đĩa/quả cân bám 2 đầu đòn bằng `bind.x/y` có `cos/sin($tgt*0.0174533)/wr`/`/hr`. `on.setup` đặt `$tgt = q.sg*q.tilt` (bên nặng ngẫu nhiên `q.sg=±1`), `on.right` đặt `$tgt=0` → đòn tự nằm ngang (làm mượt `smooth:0.5`). Không dùng view `seesaw` (nó chỉ so `item.value` của các vật).
+- **Xúc xắc**: `shuffle:0` bắt buộc (vị trí thẻ `i` = chỉ số trong `defs pa0..pa3/pb0..pb3`); thứ tự `defs` quan trọng (biến sau đọc biến trước).
+- Lời hỏi ghép `sounds.parts`: `="v_n"+q.a+".wav"` (số 0–12) + cụm cố định. Export chỉ giữ file có trong `item.sound`, nên mọi file giọng đều là vật trong kho (cụm `w_*` chỉ để giữ file, không vẽ).
+- Giọng cần thu (file câm giữ chỗ, đặt tên đúng rồi thay): số `v_n0..v_n12.wav` (không, một … mười hai; cả 4 zip dùng CHUNG tên → thu 1 lần, chép vào 4 zip); `v_w_congmaybang` "cộng mấy bằng"; `v_w_trenxeco` "Trên xe có"; `v_w_banthem` "bạn, thêm"; `v_w_banhoi` "bạn nữa lên xe. Trên xe có tất cả mấy bạn?"; `v_w_can` "Cần"; `v_w_quadaco` "quả cà chua. Đã có"; `v_w_themmay` "quả. Cần thêm mấy quả?"; `v_w_xucxac` "Chạm vào hai xúc xắc cộng lại bằng". Chạm đáp án: đọc số (tiếng của vật).
+- Web đã chạy thử: 60 câu/game sinh hợp lệ (đáp án duy nhất, số trong 1–12), chạm sai rồi đúng, 6 chạm liền 1 ô chỉ tính 1 lần. Chưa import Unity (importer tự dựng scene + đăng ký; cần build lại aar).
+
+## 4 game cộng từ SGK Toán 1 Tập 1 – Kết nối tri thức (2026-10-29) — dữ liệu zip, không sửa engine/C#
+Nguồn: Bài 10 (tr.56–67), Bài 12 (tr.80–83), Bài 18 (tr.106–107). Cùng khuôn `calc` + `props` + `objects` như 4 game trước.
+- `GopLaiBangMay` (tr.56–59, 62): 2 nhóm hình khác màu gộp lại, chạm tổng. 3 flow xen kẽ (táo đỏ/xanh, xe đỏ/xanh, cam/táo); cứ 5 lượt có 1 lượt "cộng 0" (b=0 → đĩa trống nét đứt). Vị trí hình căn giữa bằng biến `x0`/`gap` trong `defs`.
+- `DuongDuaOTo` (tr.61): 10 ô phép tính cố định (bảng `TAB` trong script, tăng dần 1+1 … 7+3) vẽ trong `scene`; xe bám `$pos` bằng `bind.x/y = pick($pos, …)` (tự trượt `smooth:0.7`), ô hiện tại sáng nhờ `bind.show = $pos==k`; `on.right` tăng `pos`, tới ô cuối bắn pháo hoa, `on.start` đặt lại `pos` khi ≥ 10. Hai đội cùng đường nên cùng thứ tự phép tính (chỉ vị trí đáp án khác) — đây là đua nên chấp nhận.
+- `ThoOngTimNha` (tr.63, tr.81): 2 flow xen kẽ — thỏ ghi phép tính, 6 chuồng số 4–9 (`shuffle:0`, hàng cố định); ong ghi phép tính, hoa 4 cánh (bố cục vòng tròn). Đúng thì con vật (`role:actor`) bay tới chuồng/cánh hoa (`move @actor → @tapped`).
+- `ThapSo` (tr.67): tháp 3 tầng, gạch trên = tổng 2 gạch dưới; che 1 gạch tổng bằng "?" (`q.m` = 3,4,5). Gạch đáp án có `id` `k3..k5` / chữ `t3..t5` nên `on.right` dùng `"on":"=\"t\"+q.m"` để điền số + `tint` xanh. Số tới 16 nên zip này có `v_n0..v_n20` (8 file giọng thêm: 13…20).
+- Giọng cần thu thêm (file câm giữ chỗ): `v_w_cong` "cộng", `v_w_bangmay` "bằng mấy?", `v_w_thochuong` "bằng mấy? Thỏ về chuồng nào?", `v_w_ongcanh` "bằng mấy? Ong đậu cánh hoa nào?", `v_w_thap` "Gạch trên bằng tổng hai gạch dưới. Số nào còn thiếu?"; số `v_n0..v_n12` (ThapSo thêm 13–20), dùng chung tên với 4 game trước.
+- Chưa làm (cần code engine/C#): hái bóng/hoa có kết quả bằng 10 (nhiều đáp án đúng cùng lúc, tr.67/tr.107) và lật thẻ anh em (ghép thẻ phép tính với thẻ kết quả, tr.65).
+
+## Lật thẻ anh em — nguồn `sumpairs` (2026-10-29) — CÓ sửa engine JS + C#
+Zip `LatTheAnhEm`: thẻ xúc xắc 0–6 chấm NGỬA sẵn, chạm 2 thẻ có tổng = số cho trước (3–10) thì ăn (+1/cặp).
+- Nguồn mới `sumpairs` (`fs_flow.js` `GEN.sumpairs` ⇄ `FlowGens.SumPairs`): tham số `startPairs 2`, `maxPairs 5`, `growEvery 3` (câu 1–3: 2 cặp, 4–6: 3, 7–9: 4, từ câu 10: 5), `minSum 3`, `maxSum 10`, `maxDot 6`. Thẻ = vật có `value` 0..maxDot, **mỗi value lấy vật ĐẦU TIÊN trong kho** (nên xúc xắc phải đứng đầu kho, và số đọc tên `n*` không được có `value`). Mỗi cặp = (a, tổng−a) chọn từ các loại cặp khả dĩ, dùng hết loại rồi mới lặp (tổng 10 chỉ có {4,6},{5,5}); xáo vị trí; tổng không lặp câu trước (`lastTarget`). Q thêm `sum`, vars `{sum}`/`{pairs}`.
+- Chấm `pairs` có thêm chế độ "chọn tổng" khi `Q.sum` tồn tại (JS `JUDGE.pairs` ⇄ `FlowJudges.Pairs`): view `grid` đặt `covered:0`; chạm thẻ = chọn (tô vàng + nhún), chạm lại thẻ đang chọn thì bỏ qua (LiDAR: 1 lần dẫm nhiều chạm); đủ 2 thẻ: tổng khớp → ăn như `pairs` thường; sai → tiếng sai, 2 thẻ rung, sau `hideSec` bỏ chọn rồi khoá `lockSec`. Bất biến: mọi cặp đúng đều gỡ được nên bảng luôn giải hết (không bế tắc dù chọn cặp nào có tổng đúng).
+- Validate: nguồn `sumpairs` dùng với view `grid` + chấm `pairs` (cùng bộ luật như `pairs`). Cơ chế builder: "Chọn cặp thẻ có tổng cho trước".
+- Web đã chạy thử: 120 câu sinh hợp lệ (đủ cặp, tổng 3–10 đều xuất hiện, không lặp tổng liền nhau, số cặp 2→5 đúng nhịp), chơi hết 8 câu không bế tắc, sai-rồi-đúng và 6 chạm liền 1 thẻ OK. C# đã biên dịch bằng Roslyn của Unity (0 lỗi), CHƯA chạy trong Editor.
+- Giọng cần thu: `v_w_chonhai` "Chọn hai thẻ xúc xắc có tổng bằng" (+ số `v_n3..v_n10` dùng chung với các game cộng khác; file câm giữ chỗ).
+
+## Lật thẻ anh em (chấm bằng nhau) — nguồn `eqpairs` (2026-10-29) — sửa engine JS + C#
+Zip `LatTheAnhEmBangNhau`: thẻ ngửa, mỗi cặp = 2 thẻ KHÁC hình cùng giá trị (thẻ 1+3 với thẻ 4 hoặc 2+2). 14 loại thẻ giá trị 2..6 (1 xúc xắc hoặc 2 xúc xắc có dấu +), ảnh vẽ bằng PIL: mọi xúc xắc cùng cỡ (116/256), thẻ 1 xúc xắc đặt giữa.
+- Nguồn `eqpairs` (`GEN.eqpairs` ⇄ `FlowGens.EqPairs`): `startPairs 2`, `maxPairs 5`, `growEvery 3`, `minVal 2`, `maxVal 6`. Nhóm vật có `value` theo giá trị; chỉ giá trị có ≥ 2 vật mới dùng; chọn giá trị khác nhau cho các cặp (hết loại mới lặp), mỗi cặp lấy 2 vật khác nhau trong nhóm. Q có `byValue:true`.
+- Chấm `pairs` chế độ "chọn" (cùng chế độ `sumpairs`, khi `Q.sum` hoặc `Q.byValue`): thẻ ngửa, chạm chọn 2 thẻ; cùng `value` thì ăn. Bảng luôn giải hết.
+- Web đã chạy thử: 120 câu hợp lệ; chơi các bảng đầu không bế tắc, chọn sai rồi đúng OK. C# biên dịch lại bằng Roslyn, chưa chạy Editor.
+- Giọng cần thu: `v_w_cungbang` "Tìm hai thẻ có số chấm bằng nhau".
+
