@@ -789,6 +789,15 @@ public class GenericGameController : MiniGameControllerBase
         var list = _qUis[team];
         var pos = ComputePositions(g, team);
         OrderQuestionSlots(list, g.slots);
+        // Mỗi slot có Canvas riêng: cùng sortingOrder thì thứ tự vẽ giữa các Canvas không ổn định (số "1" ở ô vàng lúc hiện lúc bị ảnh đè) →
+        // đánh số tăng dần theo thứ tự sibling (slot sau vẽ trên slot trước).
+        var byZ = new List<QuestionSlotUi>(list);
+        byZ.Sort((x, y) => x.root.GetSiblingIndex().CompareTo(y.root.GetSiblingIndex()));
+        for (int k = 0; k < byZ.Count; k++)
+        {
+            var qc = byZ[k].root.GetComponent<Canvas>();
+            if (qc != null) qc.sortingOrder = LayerOrderOf("question") + Mathf.Min(k, 98);
+        }
         for (int i = 0; i < list.Count && i < g.slots.Length; i++)
         {
             var ui = list[i];
@@ -1193,7 +1202,7 @@ public class GenericGameController : MiniGameControllerBase
         {
             _layerIndex = new Dictionary<string, int>();
             var keys = NormalizeLayerKeys(_package.layout);
-            for (int i = 0; i < keys.Count; i++) _layerIndex[keys[i]] = (i + 1) * 10;
+            for (int i = 0; i < keys.Count; i++) _layerIndex[keys[i]] = (i + 1) * 100; // 100/layer: chừa chỗ cho từng slot câu hỏi (≤ 98 slot) có sortingOrder riêng
         }
         return _layerIndex.TryGetValue(key, out var v) ? v : 0;
     }
@@ -1577,7 +1586,10 @@ public class GenericGameController : MiniGameControllerBase
                 // MultiSelect: Kit sẽ SetActive(false) bản gốc NGAY sau khi callback này return —
                 // nhân bản 1 ảnh y hệt TRƯỚC khi điều đó xảy ra rồi chạy hiệu ứng trên bản sao, bản
                 // gốc ẩn phựt theo đúng hành vi Kit, không ảnh hưởng gì tới nhau.
-                PlayCorrectRemoveClone(team, btn, rt, Pick(slotFx?.onCorrectRemove, _package.effects.onCorrectRemove));
+                var partialFx = Pick(slotFx?.onCorrectRemove, _package.effects.onCorrectRemove);
+                PlayCorrectRemoveClone(team, btn, rt, partialFx);
+                // OrderedSequence: Kit chỉ khoá nút (không ẩn) → đáp án gốc vẫn nằm ở hàng dưới trong khi bản sao đã bay lên. Bay đi = ẩn gốc (như đáp án cuối).
+                if (HasFlyToStay(partialFx)) btn.gameObject.SetActive(false);
                 FireItems(team, ItemTrigger.Partial);
                 // "perCorrectCount": mỗi đáp án đúng CHƯA hết round cũng phải +1 vào điểm round
                 // hiển thị NGAY (không đợi tới lúc round kết thúc mới cộng dồn 1 lần) — đáp án

@@ -139,7 +139,8 @@ public static class NumberTextStyle
         var o = t.GetComponent<Outline>();
         if (!IsNumber(text)) { if (o != null) o.enabled = false; return; } // Text dùng lại cho chữ ở câu sau: tắt viền
         if (o == null) o = t.gameObject.AddComponent<Outline>();
-        o.effectColor = OutlineColor;
+        // Chữ do người soạn đặt màu TỐI (vd #2B1B17) + viền đen = 1 mảng đen nhoè như số bị đè nhiều lớp → viền TRẮNG cho chữ tối.
+        o.effectColor = t.color.grayscale < 0.4f ? Color.white : OutlineColor;
         o.effectDistance = new Vector2(3f, -3f);
         o.enabled = true;
     }
