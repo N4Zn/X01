@@ -36,6 +36,7 @@
 - [ ] Duyệt `CanThangBang`, `XeBuytDonKhach`, `NauMonCongThuc`, `XucXacTong` (web builder → Game mới); thu giọng (số 0–12 + 8 cụm, danh sách ở `docs/floor-story-mechanics.md` cuối file), import Unity, build aar (game mới cần registry) + APK, thử K02 — (2026-10-29)
 - [ ] 4 game từ SGK Toán 1 (`GopLaiBangMay`, `DuongDuaOTo`, `ThoOngTimNha`, `ThapSo`): duyệt, thu giọng thêm (xem cuối `docs/floor-story-mechanics.md`), import Unity + build aar — (2026-10-29)
 - [ ] Game SGK còn lại cần code engine+C#: hái bóng/hoa kết quả bằng 10 (judge nhiều đáp án đúng) — (2026-10-29)
+- [ ] Game Sâu cộng/trừ/cộng-trừ nối tiếp (3 zip ở Drive `Game_file_zip`): thêm effect `Fireworks` + `settings.partialPoints/completeBonus` + `wrongEndsRound=true`; Unity cần mở Editor để biên dịch (`FireworksEffect.cs`, `GenericGameController` chấm điểm) rồi import lại 3 zip, test điểm (1/ô đúng, +3 khi trọn round) trên K02 — (2026-10-29)
 - [ ] `LatTheAnhEmBangNhau` (thẻ 1+3 với 4; nguồn `eqpairs`): như dòng dưới, thu giọng `v_w_cungbang` — (2026-10-29)
 - [ ] `LatTheAnhEm` (lật thẻ xúc xắc ghép tổng, nguồn mới `sumpairs`): web OK, C# biên dịch 0 lỗi (`FlowGens.SumPairs`, `FlowJudges.Pairs`); cần import Unity, thu giọng `v_w_chonhai`, build aar + APK, test K02 — (2026-10-29)
 - [ ] Ý tưởng 5 "Cầu thang số" (leo bậc cộng liên tiếp, 2 đội đua) — luật khó trình bày, nghĩ thêm — (2026-10-29)

@@ -48,10 +48,10 @@ const MOD = {
     pairs: { name:'Các cặp thẻ giống nhau', desc:'Bốc số cặp tăng dần (mỗi bảng +1 cặp); mỗi vật xuất hiện 2 lần, xáo trộn.', minItems: p=> Math.max(2, p.startPairs||2),
       p: { startPairs:I('Số cặp bảng đầu',2,2,6), maxPairs:I('Số cặp tối đa',6,2,8) }, vars:'{pairs} = số cặp' },
     sumpairs: { name:'Các cặp thẻ có tổng bằng số cho trước', desc:'Chọn 1 tổng (minSum..maxSum); bày 2×số cặp thẻ ngửa (giá trị 0..maxDot lấy từ cột "Giá trị" của kho), luôn ghép đủ cặp có tổng đó. Dùng với view "Lưới thẻ" (covered=0) + chấm "ghép cặp".', minItems:()=> 2,
-      p: { startPairs:I('Số cặp bảng đầu',2,2,6), maxPairs:I('Số cặp tối đa',5,2,8), growEvery:I('Thêm 1 cặp sau mỗi (câu)',3,1,10), minSum:I('Tổng nhỏ nhất',3,1,12), maxSum:I('Tổng lớn nhất',10,1,12), maxDot:I('Giá trị thẻ lớn nhất',6,1,9) },
+      p: { startPairs:I('Số cặp bảng đầu',2,2,6), maxPairs:I('Số cặp tối đa',4,2,8), growEvery:I('Thêm 1 cặp sau mỗi (câu)',3,1,10), minSum:I('Tổng nhỏ nhất',3,1,12), maxSum:I('Tổng lớn nhất',10,1,12), maxDot:I('Giá trị thẻ lớn nhất',6,1,9) },
       vars:'{pairs} = số cặp, {sum} = tổng cần' },
     eqpairs: { name:'Các cặp thẻ có giá trị bằng nhau', desc:'Bày 2×số cặp thẻ ngửa; mỗi cặp = 2 thẻ KHÁC HÌNH nhưng cùng giá trị (vd 1+3 và 4, 2+2 và 4). Thẻ = vật trong kho có "Giá trị" (minVal..maxVal); mỗi giá trị cần ≥ 2 vật. Dùng với view "Lưới thẻ" (covered=0) + chấm "ghép cặp".', minItems:()=> 4,
-      p: { startPairs:I('Số cặp bảng đầu',2,2,6), maxPairs:I('Số cặp tối đa',5,2,8), growEvery:I('Thêm 1 cặp sau mỗi (câu)',3,1,10), minVal:I('Giá trị nhỏ nhất',2,0,12), maxVal:I('Giá trị lớn nhất',6,1,12) },
+      p: { startPairs:I('Số cặp bảng đầu',2,2,6), maxPairs:I('Số cặp tối đa',4,2,8), growEvery:I('Thêm 1 cặp sau mỗi (câu)',3,1,10), minVal:I('Giá trị nhỏ nhất',2,0,12), maxVal:I('Giá trị lớn nhất',6,1,12) },
       vars:'{pairs} = số cặp' },
     number: { name:'Một số đếm', desc:'Chọn 1 số (tăng dần theo lượt) + các số gần nó làm đáp án. Dùng với view "Đống khối" để đếm.', minItems:()=> 0,
       p: { minStart:I('Số nhỏ nhất lúc đầu',1,1,6), startMax:I('Số lớn nhất lúc đầu',3,2,12), maxCount:I('Số lớn nhất tối đa',10,3,12), growEvery:I('Tăng độ khó sau mỗi (lượt đúng ngay lần đầu; nếu có giai đoạn dễ: sau mỗi câu)',2,1,10),
@@ -638,11 +638,11 @@ const JUDGE = {
     const P = k=> par('judge', spec, k), T = w.flow.text || {}, grid = V.find(v=> v.flip);
     if (!grid) throw new Error('Cách chấm "ghép cặp" cần 1 view "Lưới thẻ".');
     let mistakes = 0, matched = 0, busy = false; const open = [];
-    // Nguồn "cặp thẻ có tổng" (Q.sum) / "cặp thẻ bằng nhau" (Q.byValue): thẻ ngửa sẵn, chạm 2 thẻ có tổng value = Q.sum (hoặc 2 thẻ cùng value) thì ăn; sai thì 2 thẻ bỏ chọn (không lật). Chạm lại thẻ đã chọn: bỏ qua (1 lần dẫm = nhiều chạm).
+    // Nguồn "cặp thẻ có tổng" (Q.sum) / "cặp thẻ bằng nhau" (Q.byValue): thẻ ngửa sẵn, chạm 2 thẻ có tổng value = Q.sum (hoặc 2 thẻ cùng value) thì ăn; sai thì 2 thẻ bỏ chọn (không lật). Chạm lại thẻ đã chọn: bỏ qua (1 lần dẫm = nhiều chạm). Chế độ chọn KHÔNG khoá cả bảng khi 1 cặp đang chạy hiệu ứng: chỉ 2 thẻ của cặp đó (`_pend`) bị bỏ qua, các thẻ khác chạm tiếp được.
     const sumMode = Q.sum !== undefined, byValue = !!Q.byValue, selMode = sumMode || byValue, valOf = e=> +((Q.items[e.key] || {}).value) || 0;
     const mark = (e, on)=>{ if (!e.front) return; if (e._c0 === undefined) e._c0 = e.front.color; e.front.color = on ? hex('#FFF59D') : e._c0; if (on) w.run(tw.bounce(e.node, .12, .25)); };
     const resolve = function*(a, b){
-      yield .45; if (!w.active || w.stale(Q)) return;
+      yield selMode ? .2 : .45; if (!w.active || w.stale(Q)) return;
       if (sumMode ? valOf(a) + valOf(b) === Q.sum : byValue ? valOf(a) === valOf(b) : a.key === b.key){
         a.matched = b.matched = true; matched++; w.right(); w.addPoint();
         w.confetti(a.node.x, a.node.y, 6, false); w.confetti(b.node.x, b.node.y, 6, false);
@@ -659,7 +659,7 @@ const JUDGE = {
         mistakes++; w.sfx('wrong'); w.run(tw.shake(a.node, .3, 8)); yield* tw.shake(b.node, .3, 8);
         yield Math.max(0, P('hideSec') - .75);
         if (!w.active || w.stale(Q)) return;
-        mark(a, false); mark(b, false); busy = false;
+        mark(a, false); mark(b, false); a._pend = b._pend = false;
         a._lockT = b._lockT = performance.now() / 1000 + P('lockSec');
       } else {
         mistakes++; w.sfx('plop'); yield* tw.shake(b.node, .3, 8);
@@ -670,13 +670,15 @@ const JUDGE = {
       }
     };
     allElems(V).forEach(el=> UI.onTap(el.node, ()=>{
-      if (!w.active || !w.isReady() || busy || el.matched || (!selMode && el.faceUp)) return;
+      if (!w.active || !w.isReady() || (busy && !selMode) || el.matched || el._pend || (!selMode && el.faceUp)) return;
       if (el._lockT && performance.now() / 1000 < el._lockT) return;
       if (selMode){ if (open.indexOf(el) >= 0) return; w.sfx('tap'); mark(el, true); }
       else w.sfx('tap'), w.run(grid.flip(el, true));
       open.push(el);
       if (open.length < 2) return;
-      busy = true; const a = open[0], b = open[1]; open.length = 0; w.run(resolve(a, b));
+      const a = open[0], b = open[1]; open.length = 0;
+      if (selMode) a._pend = b._pend = true; else busy = true;
+      w.run(resolve(a, b));
     }));
   },
   taps(w, spec, Q, V, finish){

@@ -1583,7 +1583,15 @@ public class GenericGameController : MiniGameControllerBase
                 // hiển thị NGAY (không đợi tới lúc round kết thúc mới cộng dồn 1 lần) — đáp án
                 // CUỐI (CorrectFinal) đã được AwardDefaultPoint/OnRoundResult set đúng tổng cuối
                 // cùng rồi, không cần cộng thêm ở đây.
-                if (_package.settings.scoringMode == "perCorrectCount")
+                if (PartialPoints)
+                {
+                    // partialPoints: điểm THẬT cộng ngay mỗi đáp án đúng (round có thể kết thúc vì chạm sai sau đó, điểm đã có vẫn giữ)
+                    ScoreManager.AddPoint(team);
+                    _lastRoundPoints.TryGetValue(team, out var cur0);
+                    _lastRoundPoints[team] = cur0 + 1;
+                    RefreshDecoScoreTexts();
+                }
+                else if (_package.settings.scoringMode == "perCorrectCount")
                 {
                     _lastRoundPoints.TryGetValue(team, out var cur);
                     _lastRoundPoints[team] = cur + 1;
@@ -1874,8 +1882,22 @@ public class GenericGameController : MiniGameControllerBase
 
     // ── Scoring ────────────────────────────────────────────────────────────────
 
+    bool PartialPoints => _package.settings.partialPoints && !SumMode;
+    int CompleteBonus => Mathf.Max(0, _package.settings.completeBonus);
+
+    /// <summary>partialPoints: đáp án cuối +1 (các đáp án trước đã cộng lúc chạm) và thêm completeBonus; Independent thì Kit không tự +1 nữa.</summary>
+    protected override bool AwardTaskPoint(Team team) => !PartialPoints;
+
     protected override void AwardDefaultPoint(Team team)
     {
+        if (PartialPoints)
+        {
+            int fin = 1 + CompleteBonus;
+            _lastRoundPoints.TryGetValue(team, out var before);
+            _lastRoundPoints[team] = before + fin;
+            ScoreManager.AddPoints(team, fin);
+            return;
+        }
         int pts = _package.settings.scoringMode == "perCorrectCount"
             ? Mathf.Max(1, SumMode ? _sumPicked[team] : (CurrentQuestion?.correctAnswers?.Length ?? 1))
             : Mathf.Max(1, _package.settings.flatPoints);
@@ -1889,6 +1911,15 @@ public class GenericGameController : MiniGameControllerBase
         // cộng THÊM phần chênh lệch ở đây. Combined/Solo mode đã xử lý đủ qua AwardDefaultPoint ở
         // trên (HandleResult gọi AwardDefaultPoint TRƯỚC khi gọi OnRoundResult).
         if (!correct || playMode != MiniGamePlayMode.Independent) return;
+        if (PartialPoints)
+        {
+            int fin = 1 + CompleteBonus;
+            _lastRoundPoints.TryGetValue(team, out var before);
+            _lastRoundPoints[team] = before + fin;
+            ScoreManager.AddPoints(team, fin);
+            RefreshDecoScoreTexts();
+            return;
+        }
         int pts = _package.settings.scoringMode == "perCorrectCount"
             ? Mathf.Max(1, SumMode ? _sumPicked[team] : (playerAnswer?.Length ?? 1))
             : Mathf.Max(1, _package.settings.flatPoints);

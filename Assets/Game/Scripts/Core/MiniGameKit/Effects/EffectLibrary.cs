@@ -18,6 +18,7 @@ public static class EffectLibrary
             case EffectType.FlyToStay: return new FlyToStayEffect();
             case EffectType.Breathing: return new BreathingEffect();
             case EffectType.Burst:     return new BurstEffect();
+            case EffectType.Fireworks: return new FireworksEffect();
             default:                   return null;
         }
     }

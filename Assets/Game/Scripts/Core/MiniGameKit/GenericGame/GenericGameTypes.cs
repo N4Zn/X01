@@ -74,6 +74,11 @@ public class GenericGameSettings
     /// <summary>true (mặc định, hành vi gốc) = nửa phải (đội phải) lật đối xứng vị trí/vùng các ô đáp án. false = 2 bên đặt ô đáp án GIỐNG HỆT nhau
     /// (không lật). Chung cho mọi round; thay cho `answers.mirror` từng round (field đó chỉ còn ý nghĩa với nhóm câu hỏi/thu thập).</summary>
     public bool mirrorAnswers = true;
+    /// <summary>true = tính điểm theo TỪNG đáp án đúng: mỗi đáp án đúng +1 điểm NGAY khi chạm (kể cả round sau đó kết thúc vì chạm sai), đáp án cuối +1 và thêm
+    /// `completeBonus` khi đúng trọn round. Thay cho scoringMode/flatPoints (bỏ qua chúng) ở mọi answerMode trừ SumToTarget. false (mặc định) = hành vi cũ.</summary>
+    public bool partialPoints = false;
+    /// <summary>Điểm thưởng thêm khi trả lời đúng TOÀN BỘ round (đáp án cuối đúng), chỉ có tác dụng khi partialPoints = true. 0 = không thưởng.</summary>
+    public int completeBonus = 0;
 }
 
 /// <summary>Toạ độ/kích thước tính theo % — dùng CHUNG cho cả 2 nửa màn hình (bên phải tự mirror
