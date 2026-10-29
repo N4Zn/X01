@@ -118,6 +118,89 @@ def PoseTest():
     return c
 GAMES.update({'BongBay': BongBay, 'PoseTest': PoseTest})
 
+# ── 13 game nhập 2026-10-29 (Sâu nối tiếp ×3, Bóng bay trừ, Đo ước lệ, Đúng/Sai, Đường về nhà bí ngô, Cân thăng bằng, Đường đua ô tô, Gộp lại bằng máy, Lật thẻ anh em ×2, Lật thẻ cộng) ──
+def sdimg(g, f): return Image.open(os.path.join(SD, g, f)).convert('RGBA')
+def label(c, cx, cy, text, size, fill=(255, 255, 255), stroke=(60, 40, 30), sw=3):
+    d = ImageDraw.Draw(c); f = font(size); bb = d.textbbox((0, 0), text, font=f); tw, th = bb[2] - bb[0], bb[3] - bb[1]
+    d.text((cx * S - tw / 2 - bb[0], cy * S - th / 2 - bb[1]), text, font=f, fill=fill, stroke_width=int(sw * S), stroke_fill=stroke)
+def sau(g, head, body, arrow, ops, nums):
+    c = cover(gimg(g, 'nen_dong_co_v2.jpg'), W * S, H * S)
+    paste(c, gimg(g, 'than_vang.png'), 78, 130, 92); label(c, 78, 128, nums[0], 40)
+    for i in range(3):
+        paste(c, gimg(g, body + '.png'), 170 + i * 92, 130, 92); label(c, 170 + i * 92, 128, nums[i + 1], 40)
+        paste(c, gimg(g, arrow + '.png'), 124 + i * 92, 60, 52); label(c, 124 + i * 92, 60, ops[i], 22, stroke=(90, 20, 20))
+    paste(c, gimg(g, head + '.png'), 440, 124, 86)
+    return c
+def SauCongNoiTiep(): return sau('SauCongNoiTiep', 'dau_do', 'than_do', 'muiten_do', ['+2', '+3', '+3'], ['1', '3', '6', '9'])
+def SauTruNoiTiep(): return sau('SauTruNoiTiep', 'dau_xanh', 'than_xanh', 'muiten_xanh', ['-1', '-2', '-3'], ['10', '9', '7', '4'])
+def SauCongTruNoiTiep():
+    g = 'SauCongTruNoiTiep'; c = cover(gimg(g, 'nen_dong_co_v2.jpg'), W * S, H * S)
+    paste(c, gimg(g, 'than_vang.png'), 78, 130, 92); label(c, 78, 128, '5', 40)
+    for i, (b, a, op, n) in enumerate([('than_do', 'muiten_do', '+3', '8'), ('than_xanh', 'muiten_xanh', '-2', '6'), ('than_do', 'muiten_do', '+4', '10')]):
+        paste(c, gimg(g, b + '.png'), 170 + i * 92, 130, 92); label(c, 170 + i * 92, 128, n, 40)
+        paste(c, gimg(g, a + '.png'), 124 + i * 92, 60, 52); label(c, 124 + i * 92, 60, op, 22, stroke=(60, 40, 80))
+    paste(c, gimg(g, 'dau_do.png'), 440, 124, 86)
+    return c
+def BongBayTru10():
+    g = 'BongBayTru10'; c = bokeh(gradient(hexc('#BBDEFB'), hexc('#E3F2FD')))
+    spots = [('bong_cam', 58, 130, 112, -6, '10'), ('bong_do', 150, 100, 116, 5, '-'), ('bong_vang', 246, 140, 114, -4, '4'),
+             ('bong_tim', 338, 100, 116, 6, '='), ('bong_xanhla', 428, 140, 112, -6, '6'), ('bong_hong', 26, 40, 56, 8, ''), ('bong_xanhduong', 470, 50, 52, -8, '')]
+    for name, cx, cy, size, rot, t in spots:
+        paste(c, gimg(g, name + '.png'), cx, cy, size, rot)
+        if t: label(c, cx, cy - size * .06, t, size * .42, stroke=(60, 60, 60))
+    return c
+def DoUocLe():
+    g = 'DoUocLe'; c = cover(gimg(g, 'bg_0.png'), W * S, H * S)
+    for i, f in enumerate(['a7_0_33.png', 'a7_1_34.png', 'a8_0_36.png', 'a8_1_37.png']):
+        cx = 66 + i * 116; shadow(c, cx, 190, 80, 12); paste(c, gimg(g, f), cx, 150, 98)
+    paste(c, gimg(g, 'q3_0_16.png'), 240, 56, 380); return c
+def DungHaySai():
+    g = 'DungHaySai'; c = cover(gimg(g, 'nen_dong_co.jpg'), W * S, H * S)
+    paste(c, gimg(g, 'cu_meo_bang.png'), 240, 118, 230); label(c, 240, 150, '3 + 4 = 7', 34, fill=(60, 40, 30), stroke=(255, 255, 255), sw=2)
+    paste(c, gimg(g, 'o_dung.png'), 96, 222, 120); paste(c, gimg(g, 'o_sai.png'), 384, 222, 120); return c
+def Ngandai():
+    g = 'Ngandai'; c = cover(gimg(g, 'nen_tim.png'), W * S, H * S)
+    for i, f in enumerate(['duong_B_keo.jpg', 'duong_E_vac.jpg', 'duong_C_trai.jpg']):
+        cx = 84 + i * 156; card(c, cx, 142, 140, fill=(255, 255, 255, 255)); paste(c, gimg(g, f), cx, 142, 124)
+    return c
+def CanThangBang():
+    c = gradient(hexc('#E8F5E9'), hexc('#A5D6A7')); d = ImageDraw.Draw(c)
+    d.polygon([(240 * S, 190 * S), (205 * S, 255 * S), (275 * S, 255 * S)], fill=(120, 85, 60))
+    plank = Image.new('RGBA', (380 * S, 16 * S), (0, 0, 0, 0)); ImageDraw.Draw(plank).rounded_rectangle([0, 0, 380 * S - 1, 16 * S - 1], 8 * S, fill=(176, 125, 80)); plank = plank.rotate(5, expand=True, resample=Image.BICUBIC)
+    c.alpha_composite(plank, (int(240 * S - plank.width / 2), int(188 * S - plank.height / 2)))
+    for cx, cy, col, t in [(92, 130, '#1E88E5', '3'), (388, 100, '#E53935', '5')]:
+        card(c, cx, cy, 86, border=hexc(col)); label(c, cx, cy, t, 52, fill=hexc(col), stroke=(255, 255, 255), sw=2)
+    return c
+def DuongDuaOTo():
+    c = gradient(hexc('#B3E5FC'), hexc('#E1F5FE')); d = ImageDraw.Draw(c)
+    d.rectangle([0, 170 * S, W * S, H * S], fill=hexc('#66BB6A')); d.rectangle([0, 150 * S, W * S, 232 * S], fill=hexc('#546E7A'))
+    for x in range(10, 480, 60): d.rectangle([x * S, 188 * S, (x + 32) * S, 194 * S], fill=(255, 255, 255))
+    paste(c, sdimg('DuongDuaOTo', 'flag.png'), 424, 110, 62); shadow(c, 150, 220, 130, 14); paste(c, sdimg('DuongDuaOTo', 'car.png'), 150, 170, 140); return c
+def GopLaiBangMay():
+    g = 'GopLaiBangMay'; c = bokeh(gradient(hexc('#FFF3E0'), hexc('#FFCC80')))
+    for cx, f, sz in [(62, 'apple_r.png', 74), (142, 'apple_g.png', 74)]: shadow(c, cx, 168, 60, 10); paste(c, sdimg(g, f), cx, 120, sz)
+    label(c, 200, 118, '+', 52, fill=(90, 60, 30), stroke=(255, 255, 255), sw=2)
+    for cx, f, sz in [(262, 'car_r.png', 80), (352, 'car_b.png', 80)]: shadow(c, cx, 168, 70, 10); paste(c, sdimg(g, f), cx, 120, sz)
+    label(c, 408, 118, '=', 52, fill=(90, 60, 30), stroke=(255, 255, 255), sw=2)
+    paste(c, sdimg(g, 'orange.png'), 448, 120, 62); return c
+def LatTheAnhEm():
+    g = 'LatTheAnhEm'; c = bokeh(gradient(hexc('#E3F2FD'), hexc('#90CAF9')))
+    for i, (a, b) in enumerate([(1, 3), (4, 0), (2, 2), (3, 1)]):
+        cx = 66 + i * 116; cy = 112 if i % 2 == 0 else 160
+        card(c, cx, cy, 98, fill=(255, 255, 255, 255), border=hexc('#42A5F5')); paste(c, sdimg(g, 'die%d.png' % a), cx - 22, cy - 12, 42); paste(c, sdimg(g, 'die%d.png' % b), cx + 22, cy + 12, 42)
+    return c
+def LatTheAnhEmBangNhau():
+    g = 'LatTheAnhEmBangNhau'; c = bokeh(gradient(hexc('#F3E5F5'), hexc('#CE93D8')))
+    for i, f in enumerate(['c_d2.png', 'c_d2_2.png', 'c_d3.png', 'c_d4.png']):
+        cx = 66 + i * 116; cy = 112 if i % 2 == 0 else 160; card(c, cx, cy, 98, border=hexc('#AB47BC')); paste(c, sdimg(g, f), cx, cy, 78)
+    return c
+def LatTheCongPhamVi10():
+    g = 'LatTheCongPhamVi10'; c = cover(sdimg(g, 'nen_3.png'), W * S, H * S)
+    for i, f in enumerate(['the_cong_1_3_2_1.png', 'the_cong_7_6_5_1.png', 'the_cong_3_5_2_3.png']):
+        cx = 84 + i * 156; shadow(c, cx, 190, 110, 12); paste(c, sdimg(g, f), cx, 132, 136)
+    return c
+GAMES.update({f.__name__: f for f in [SauCongNoiTiep, SauTruNoiTiep, SauCongTruNoiTiep, BongBayTru10, DoUocLe, DungHaySai, Ngandai, CanThangBang, DuongDuaOTo, GopLaiBangMay, LatTheAnhEm, LatTheAnhEmBangNhau, LatTheCongPhamVi10]})
+
 if __name__ == '__main__':
     for gid in (sys.argv[1:] or GAMES):
         im = GAMES[gid]().convert('RGB').resize((W, H), Image.LANCZOS)

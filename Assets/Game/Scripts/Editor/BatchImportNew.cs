@@ -72,9 +72,18 @@ public static class BatchImportNew
             }
             catch (Exception e) { Debug.LogError($"[BatchImportNew] Lỗi flow '{z}': {e}"); }
         }
+        // 3) Tutorial zip (gameId trong tutorial.json phải = tên game trong registry)
+        string tdir = Arg("-tutorialDir");
+        if (!string.IsNullOrEmpty(tdir) && Directory.Exists(tdir))
+            foreach (var z in Directory.GetFiles(tdir, "*.zip"))
+            {
+                try { Debug.Log("[BatchImportNew] Tutorial → " + TutorialZipImporter.Import(z)); }
+                catch (Exception e) { Debug.LogError($"[BatchImportNew] Lỗi tutorial '{z}': {e}"); }
+            }
         AssetDatabase.SaveAssets();
         AssetDatabase.Refresh();
         Debug.Log($"[BatchImportNew] Xong. Flow: {n} game.");
+        if (Array.IndexOf(Environment.GetCommandLineArgs(), "-buildApk") >= 0) BuildAndroid.BuildAPK();
     }
 
     static void PreRegister(string id, string display, string group)

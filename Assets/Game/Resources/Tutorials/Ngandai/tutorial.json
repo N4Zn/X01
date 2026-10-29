@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "kind": "tutorial",
+  "gameId": "Ngandai",
+  "frame": {
+    "xPct": 11,
+    "yPct": 5,
+    "wPct": 78,
+    "hPct": 78
+  },
+  "dim": 0.62,
+  "musicVolume": 0.35,
+  "startButton": {
+    "xPct": 89.5,
+    "yPct": 86,
+    "wPct": 9,
+    "hPct": 11,
+    "text": "BẮT ĐẦU"
+  },
+  "foot": {
+    "image": "",
+    "wPct": 3.9,
+    "hPct": 10.53,
+    "tipFromTop": 0.4,
+    "homeLeft": {
+      "xPct": 30.5,
+      "yPct": 91.58
+    },
+    "homeRight": {
+      "xPct": 69.5,
+      "yPct": 91.58
+    }
+  },
+  "firstImage": "tutorial/scene_1.png",
+  "mirrorDefault": false,
+  "steps": [
+    {
+      "type": "say",
+      "audio": "tutorial/say_0.mp3",
+      "text": "Ví dụ 1: nghe câu hỏi rồi dẫm vào bục của con đường đúng.",
+      "wait": true
+    },
+    {
+      "type": "tap",
+      "left": {
+        "xPct": 15.6,
+        "yPct": 76.4
+      },
+      "right": {
+        "xPct": 65.6,
+        "yPct": 76.4
+      },
+      "mark": "correct",
+      "after": "tutorial/scene_1.png",
+      "mirror": false
+    },
+    {
+      "type": "wait",
+      "sec": 1.2
+    },
+    {
+      "type": "home"
+    },
+    {
+      "type": "scene",
+      "image": "tutorial/scene_2.png"
+    },
+    {
+      "type": "say",
+      "audio": "tutorial/say_2.mp3",
+      "text": "Ví dụ 2: nghe câu hỏi rồi dẫm vào bục của con đường đúng.",
+      "wait": true
+    },
+    {
+      "type": "tap",
+      "left": {
+        "xPct": 9.0,
+        "yPct": 79.1
+      },
+      "right": {
+        "xPct": 59.0,
+        "yPct": 79.1
+      },
+      "mark": "correct",
+      "after": "tutorial/scene_2.png",
+      "mirror": false
+    },
+    {
+      "type": "wait",
+      "sec": 1.2
+    },
+    {
+      "type": "home"
+    }
+  ]
+}

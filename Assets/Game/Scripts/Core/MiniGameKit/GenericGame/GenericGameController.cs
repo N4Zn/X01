@@ -692,7 +692,7 @@ public class GenericGameController : MiniGameControllerBase
         ui.text.fontStyle = FontStyle.Bold;
         ui.text.raycastTarget = false;
         ui.text.horizontalOverflow = HorizontalWrapMode.Wrap;
-        ui.text.verticalOverflow = VerticalWrapMode.Truncate;
+        ui.text.verticalOverflow = VerticalWrapMode.Overflow; // Truncate ẩn cả chữ khi ô thấp hơn 1 dòng (vd "+2" ở ô cao 7% với cỡ chữ 40) → số lúc hiện lúc không
 
         go.SetActive(false);
         return ui;
