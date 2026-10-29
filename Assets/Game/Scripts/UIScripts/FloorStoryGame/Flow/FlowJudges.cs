@@ -205,7 +205,7 @@ public static class FlowJudges
         void Mark(FsElem e, bool on)
         {
             if (e.front == null) return; if (!c0.ContainsKey(e)) c0[e] = e.front.Color;
-            e.front.Color = on ? StoryUI.Hex("#FFF59D") : c0[e]; if (on) w.Go(StoryUI.Bounce(e.node.rt, 0.12f, 0.25f));
+            e.front.Color = on ? StoryUI.Hex("#1E6FE8") : c0[e]; if (on) w.Go(StoryUI.Bounce(e.node.rt, 0.12f, 0.25f));
         }
         IEnumerator Resolve(FsElem a, FsElem b)
         {

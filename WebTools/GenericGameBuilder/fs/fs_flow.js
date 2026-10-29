@@ -640,7 +640,7 @@ const JUDGE = {
     let mistakes = 0, matched = 0, busy = false; const open = [];
     // Nguồn "cặp thẻ có tổng" (Q.sum) / "cặp thẻ bằng nhau" (Q.byValue): thẻ ngửa sẵn, chạm 2 thẻ có tổng value = Q.sum (hoặc 2 thẻ cùng value) thì ăn; sai thì 2 thẻ bỏ chọn (không lật). Chạm lại thẻ đã chọn: bỏ qua (1 lần dẫm = nhiều chạm). Chế độ chọn KHÔNG khoá cả bảng khi 1 cặp đang chạy hiệu ứng: chỉ 2 thẻ của cặp đó (`_pend`) bị bỏ qua, các thẻ khác chạm tiếp được.
     const sumMode = Q.sum !== undefined, byValue = !!Q.byValue, selMode = sumMode || byValue, valOf = e=> +((Q.items[e.key] || {}).value) || 0;
-    const mark = (e, on)=>{ if (!e.front) return; if (e._c0 === undefined) e._c0 = e.front.color; e.front.color = on ? hex('#FFF59D') : e._c0; if (on) w.run(tw.bounce(e.node, .12, .25)); };
+    const mark = (e, on)=>{ if (!e.front) return; if (e._c0 === undefined) e._c0 = e.front.color; e.front.color = on ? hex('#1E6FE8') : e._c0; if (on) w.run(tw.bounce(e.node, .12, .25)); };
     const resolve = function*(a, b){
       yield selMode ? .2 : .45; if (!w.active || w.stale(Q)) return;
       if (sumMode ? valOf(a) + valOf(b) === Q.sum : byValue ? valOf(a) === valOf(b) : a.key === b.key){
