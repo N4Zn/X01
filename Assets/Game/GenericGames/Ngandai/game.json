@@ -1,0 +1,1263 @@
+{
+  "schemaVersion": 2,
+  "meta": {
+    "gameId": "Ngandai",
+    "displayName": "ngandai",
+    "category": "Dài ngắn"
+  },
+  "settings": {
+    "playMode": "Combined",
+    "answerMode": "Single",
+    "scoringMode": "flat",
+    "flatPoints": 1,
+    "countdownMode": "nextInN",
+    "countdownSeconds": 3,
+    "hasTargetScore": false,
+    "targetScore": 10,
+    "wrongEndsRound": true,
+    "waitBothTeams": true,
+    "showCorrectWrongTint": false,
+    "questionAudioOnly": false,
+    "questionFontSize": 100,
+    "answerFontSize": 48,
+    "questionTextColor": "#22306B",
+    "answerTextColor": "#FFFFFF",
+    "iconColumns": 2,
+    "keepAnswerOrder": true,
+    "mirrorAnswers": false
+  },
+  "layout": {
+    "spawnFlow": {
+      "enabled": false,
+      "direction": "BottomToTop",
+      "itemWPct": 15,
+      "itemHPct": 15,
+      "speedPct": 25,
+      "spawnIntervalSec": 1,
+      "maxConcurrent": 4
+    },
+    "background": "nen_tim.png",
+    "backgroundAudio": null,
+    "qFrame": null,
+    "slotFrames": [],
+    "layerOrder": [
+      "question",
+      "answers",
+      "collect",
+      "feedback"
+    ],
+    "decorations": [],
+    "questionSpace": "stage"
+  },
+  "effects": {
+    "onIdle": {
+      "effects": [
+        {
+          "type": "Breathing",
+          "effectParams": {
+            "duration": 0.9,
+            "scale": 1.06
+          }
+        }
+      ],
+      "sound": null,
+      "playSound": true,
+      "showIcon": true
+    },
+    "onCorrectTap": {
+      "effects": [
+        {
+          "type": "Punch",
+          "effectParams": {
+            "duration": 0.5,
+            "scale": 1.25
+          }
+        }
+      ],
+      "sound": null,
+      "playSound": true,
+      "showIcon": true
+    },
+    "onWrongTap": {
+      "effects": [
+        {
+          "type": "Shake",
+          "effectParams": {
+            "duration": 0.5,
+            "amplitudePct": 4,
+            "speed": 40
+          }
+        }
+      ],
+      "sound": null,
+      "playSound": true,
+      "showIcon": true
+    },
+    "onCorrectRemove": {
+      "effects": [],
+      "sound": null,
+      "playSound": true,
+      "showIcon": true
+    }
+  },
+  "rounds": [
+    {
+      "target": 0,
+      "question": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 0,
+          "wPct": 100,
+          "hPct": 100
+        },
+        "matrix": {
+          "cols": 5,
+          "itemWPct": 8,
+          "itemHPct": 30
+        },
+        "random": {
+          "itemWPct": 7.5,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 0,
+            "yPct": 12.081203007518795,
+            "wPct": 50,
+            "hPct": 75.83759398496241,
+            "image": "duong_r1.jpg",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": "sndq0_0_1.mp3",
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "fx": {}
+          },
+          {
+            "xPct": 50,
+            "yPct": 12.081203007518795,
+            "wPct": 50,
+            "hPct": 75.83759398496241,
+            "image": "duong_r1.jpg",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "fx": {}
+          }
+        ]
+      },
+      "answers": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 60,
+          "wPct": 100,
+          "hPct": 40
+        },
+        "matrix": {
+          "cols": 5,
+          "itemWPct": 16,
+          "itemHPct": 30
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 17,
+          "gapPct": 2.5
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 20.902255639097746,
+            "yPct": 70.01804511278196,
+            "wPct": 20.601503759398497,
+            "hPct": 12.767919799498747,
+            "image": "bucvang_r1.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": true,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "fx": {}
+          },
+          {
+            "xPct": 56.2406015037594,
+            "yPct": 70.01804511278196,
+            "wPct": 21.353383458646615,
+            "hPct": 12.767919799498747,
+            "image": "buccam_r1.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "fx": {}
+          }
+        ]
+      },
+      "collect": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 30,
+          "yPct": 2,
+          "wPct": 40,
+          "hPct": 36
+        },
+        "matrix": {
+          "cols": 5,
+          "itemWPct": 16,
+          "itemHPct": 30
+        },
+        "random": {
+          "itemWPct": 15,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": []
+      }
+    },
+    {
+      "target": 0,
+      "question": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 0,
+          "wPct": 100,
+          "hPct": 100
+        },
+        "matrix": {
+          "cols": 5,
+          "itemWPct": 8,
+          "itemHPct": 30
+        },
+        "random": {
+          "itemWPct": 7.5,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 0,
+            "yPct": 12.081203007518795,
+            "wPct": 50,
+            "hPct": 75.83759398496241,
+            "image": "duong_D_nhakeo.jpg",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": "sndq1_0_2.mp3",
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "fx": {}
+          },
+          {
+            "xPct": 50,
+            "yPct": 12.081203007518795,
+            "wPct": 50,
+            "hPct": 75.83759398496241,
+            "image": "duong_D_nhakeo.jpg",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "fx": {}
+          }
+        ]
+      },
+      "answers": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 60,
+          "wPct": 100,
+          "hPct": 40
+        },
+        "matrix": {
+          "cols": 5,
+          "itemWPct": 16,
+          "itemHPct": 30
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 17,
+          "gapPct": 2.5
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 7.368421052631578,
+            "yPct": 74.31679197994987,
+            "wPct": 19.248120300751882,
+            "hPct": 11.292230576441103,
+            "image": "buc_D_nhakeo_blue.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "fx": {}
+          },
+          {
+            "xPct": 39.3984962406015,
+            "yPct": 73.86766917293232,
+            "wPct": 20,
+            "hPct": 12.447117794486214,
+            "image": "buc_D_nhakeo_orange.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": true,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "fx": {}
+          },
+          {
+            "xPct": 73.0827067669173,
+            "yPct": 73.03358395989974,
+            "wPct": 19.32330827067669,
+            "hPct": 11.16390977443609,
+            "image": "buc_D_nhakeo_purple.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "fx": {}
+          }
+        ]
+      },
+      "collect": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 30,
+          "yPct": 2,
+          "wPct": 40,
+          "hPct": 36
+        },
+        "matrix": {
+          "cols": 5,
+          "itemWPct": 16,
+          "itemHPct": 30
+        },
+        "random": {
+          "itemWPct": 15,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": []
+      }
+    },
+    {
+      "target": 0,
+      "question": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 0,
+          "wPct": 100,
+          "hPct": 100
+        },
+        "matrix": {
+          "cols": 5,
+          "itemWPct": 8,
+          "itemHPct": 30
+        },
+        "random": {
+          "itemWPct": 7.5,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 0,
+            "yPct": 12.081203007518795,
+            "wPct": 50,
+            "hPct": 75.83759398496241,
+            "image": "duong_F_laudai.jpg",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": "sndq2_0_3.mp3",
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "fx": {}
+          },
+          {
+            "xPct": 50,
+            "yPct": 12.081203007518795,
+            "wPct": 50,
+            "hPct": 75.83759398496241,
+            "image": "duong_F_laudai.jpg",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "fx": {}
+          }
+        ]
+      },
+      "answers": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 60,
+          "wPct": 100,
+          "hPct": 40
+        },
+        "matrix": {
+          "cols": 5,
+          "itemWPct": 16,
+          "itemHPct": 30
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 17,
+          "gapPct": 2.5
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 8.045112781954886,
+            "yPct": 73.80350877192983,
+            "wPct": 19.849624060150376,
+            "hPct": 10.522305764411028,
+            "image": "buc_F_laudai_purple.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": true,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "fx": {}
+          },
+          {
+            "xPct": 38.94736842105263,
+            "yPct": 74.06015037593986,
+            "wPct": 20.225563909774436,
+            "hPct": 12.382957393483709,
+            "image": "buc_F_laudai_orange.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "fx": {}
+          },
+          {
+            "xPct": 70.97744360902256,
+            "yPct": 73.86766917293232,
+            "wPct": 20,
+            "hPct": 12.703759398496242,
+            "image": "buc_F_laudai_yellow.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "fx": {}
+          }
+        ]
+      },
+      "collect": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 30,
+          "yPct": 2,
+          "wPct": 40,
+          "hPct": 36
+        },
+        "matrix": {
+          "cols": 5,
+          "itemWPct": 16,
+          "itemHPct": 30
+        },
+        "random": {
+          "itemWPct": 15,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": []
+      }
+    },
+    {
+      "target": 0,
+      "question": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 0,
+          "wPct": 100,
+          "hPct": 100
+        },
+        "matrix": {
+          "cols": 5,
+          "itemWPct": 8,
+          "itemHPct": 30
+        },
+        "random": {
+          "itemWPct": 7.5,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 0,
+            "yPct": 12.081203007518795,
+            "wPct": 50,
+            "hPct": 75.83759398496241,
+            "image": "duong_E_vac.jpg",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": "sndq3_0_4.mp3",
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "fx": {}
+          },
+          {
+            "xPct": 50,
+            "yPct": 12.081203007518795,
+            "wPct": 50,
+            "hPct": 75.83759398496241,
+            "image": "duong_E_vac.jpg",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "fx": {}
+          }
+        ]
+      },
+      "answers": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 60,
+          "wPct": 100,
+          "hPct": 40
+        },
+        "matrix": {
+          "cols": 5,
+          "itemWPct": 16,
+          "itemHPct": 30
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 17,
+          "gapPct": 2.5
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 8.796992481203008,
+            "yPct": 72.84110275689223,
+            "wPct": 19.473684210526315,
+            "hPct": 10.586466165413535,
+            "image": "buc_E_vac_green.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": true,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "fx": {}
+          },
+          {
+            "xPct": 40.67669172932331,
+            "yPct": 73.09774436090225,
+            "wPct": 20,
+            "hPct": 12.575438596491228,
+            "image": "buc_E_vac_yellow.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "fx": {}
+          },
+          {
+            "xPct": 72.85714285714285,
+            "yPct": 73.09774436090225,
+            "wPct": 19.849624060150376,
+            "hPct": 12.447117794486214,
+            "image": "buc_E_vac_orange.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "fx": {}
+          }
+        ]
+      },
+      "collect": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 30,
+          "yPct": 2,
+          "wPct": 40,
+          "hPct": 36
+        },
+        "matrix": {
+          "cols": 5,
+          "itemWPct": 16,
+          "itemHPct": 30
+        },
+        "random": {
+          "itemWPct": 15,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": []
+      }
+    },
+    {
+      "target": 0,
+      "question": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 0,
+          "wPct": 100,
+          "hPct": 100
+        },
+        "matrix": {
+          "cols": 5,
+          "itemWPct": 8,
+          "itemHPct": 30
+        },
+        "random": {
+          "itemWPct": 7.5,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 0,
+            "yPct": 12.081203007518795,
+            "wPct": 50,
+            "hPct": 75.83759398496241,
+            "image": "duong_A_ho.jpg",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": "sndq4_0_5.mp3",
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "fx": {}
+          },
+          {
+            "xPct": 50,
+            "yPct": 12.081203007518795,
+            "wPct": 50,
+            "hPct": 75.83759398496241,
+            "image": "duong_A_ho.jpg",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "fx": {}
+          }
+        ]
+      },
+      "answers": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 60,
+          "wPct": 100,
+          "hPct": 40
+        },
+        "matrix": {
+          "cols": 5,
+          "itemWPct": 16,
+          "itemHPct": 30
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 17,
+          "gapPct": 2.5
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 7.368421052631578,
+            "yPct": 74.89423558897244,
+            "wPct": 15.563909774436091,
+            "hPct": 8.982456140350878,
+            "image": "buc_A_ho_green.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": true,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "fx": {}
+          },
+          {
+            "xPct": 29.097744360902254,
+            "yPct": 75.21503759398496,
+            "wPct": 15.939849624060152,
+            "hPct": 8.918295739348371,
+            "image": "buc_A_ho_yellow.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "fx": {}
+          },
+          {
+            "xPct": 53.383458646616546,
+            "yPct": 75.15087719298246,
+            "wPct": 15.86466165413534,
+            "hPct": 8.59749373433584,
+            "image": "buc_A_ho_purple.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "fx": {}
+          },
+          {
+            "xPct": 76.76691729323308,
+            "yPct": 75.15087719298246,
+            "wPct": 16.090225563909772,
+            "hPct": 9.11077694235589,
+            "image": "buc_A_ho_orange.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "fx": {}
+          }
+        ]
+      },
+      "collect": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 30,
+          "yPct": 2,
+          "wPct": 40,
+          "hPct": 36
+        },
+        "matrix": {
+          "cols": 5,
+          "itemWPct": 16,
+          "itemHPct": 30
+        },
+        "random": {
+          "itemWPct": 15,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": []
+      }
+    },
+    {
+      "target": 0,
+      "question": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 0,
+          "wPct": 100,
+          "hPct": 100
+        },
+        "matrix": {
+          "cols": 5,
+          "itemWPct": 8,
+          "itemHPct": 30
+        },
+        "random": {
+          "itemWPct": 7.5,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 0,
+            "yPct": 12.081203007518795,
+            "wPct": 50,
+            "hPct": 75.83759398496241,
+            "image": "duong_C_trai.jpg",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": "sndq5_0_6.mp3",
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "fx": {}
+          },
+          {
+            "xPct": 50,
+            "yPct": 12.081203007518795,
+            "wPct": 50,
+            "hPct": 75.83759398496241,
+            "image": "duong_C_trai.jpg",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "fx": {}
+          }
+        ]
+      },
+      "answers": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 60,
+          "wPct": 100,
+          "hPct": 40
+        },
+        "matrix": {
+          "cols": 5,
+          "itemWPct": 16,
+          "itemHPct": 30
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 17,
+          "gapPct": 2.5
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 5.263157894736842,
+            "yPct": 72.77694235588973,
+            "wPct": 18.947368421052634,
+            "hPct": 11.805513784461152,
+            "image": "buc_C_trai_orange.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": true,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "fx": {}
+          },
+          {
+            "xPct": 29.774436090225564,
+            "yPct": 72.77694235588973,
+            "wPct": 18.87218045112782,
+            "hPct": 11.677192982456141,
+            "image": "buc_C_trai_blue.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "fx": {}
+          },
+          {
+            "xPct": 53.23308270676692,
+            "yPct": 72.77694235588973,
+            "wPct": 18.345864661654137,
+            "hPct": 10.009022556390978,
+            "image": "buc_C_trai_green.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "fx": {}
+          },
+          {
+            "xPct": 74.9624060150376,
+            "yPct": 72.77694235588973,
+            "wPct": 18.571428571428573,
+            "hPct": 11.933834586466165,
+            "image": "buc_C_trai_yellow.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "fx": {}
+          }
+        ]
+      },
+      "collect": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 30,
+          "yPct": 2,
+          "wPct": 40,
+          "hPct": 36
+        },
+        "matrix": {
+          "cols": 5,
+          "itemWPct": 16,
+          "itemHPct": 30
+        },
+        "random": {
+          "itemWPct": 15,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": []
+      }
+    },
+    {
+      "target": 0,
+      "question": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 0,
+          "wPct": 100,
+          "hPct": 100
+        },
+        "matrix": {
+          "cols": 5,
+          "itemWPct": 8,
+          "itemHPct": 30
+        },
+        "random": {
+          "itemWPct": 7.5,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 0,
+            "yPct": 12.081203007518795,
+            "wPct": 50,
+            "hPct": 75.83759398496241,
+            "image": "duong_B_keo.jpg",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": "sndq6_0_7.mp3",
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "fx": {}
+          },
+          {
+            "xPct": 50,
+            "yPct": 12.081203007518795,
+            "wPct": 50,
+            "hPct": 75.83759398496241,
+            "image": "duong_B_keo.jpg",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "fx": {}
+          }
+        ]
+      },
+      "answers": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 60,
+          "wPct": 100,
+          "hPct": 40
+        },
+        "matrix": {
+          "cols": 5,
+          "itemWPct": 16,
+          "itemHPct": 30
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 17,
+          "gapPct": 2.5
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 5.338345864661654,
+            "yPct": 73.99598997493734,
+            "wPct": 17.142857142857142,
+            "hPct": 9.431578947368422,
+            "image": "buc_B_keo_green.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": true,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "fx": {}
+          },
+          {
+            "xPct": 28.87218045112782,
+            "yPct": 74.5734335839599,
+            "wPct": 17.218045112781954,
+            "hPct": 8.918295739348371,
+            "image": "buc_B_keo_blue.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "fx": {}
+          },
+          {
+            "xPct": 53.45864661654135,
+            "yPct": 74.18847117794488,
+            "wPct": 17.06766917293233,
+            "hPct": 9.431578947368422,
+            "image": "buc_B_keo_purple.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "fx": {}
+          },
+          {
+            "xPct": 77.89473684210526,
+            "yPct": 74.3809523809524,
+            "wPct": 17.218045112781954,
+            "hPct": 10.073182957393485,
+            "image": "buc_B_keo_orange.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "fx": {}
+          }
+        ]
+      },
+      "collect": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 30,
+          "yPct": 2,
+          "wPct": 40,
+          "hPct": 36
+        },
+        "matrix": {
+          "cols": 5,
+          "itemWPct": 16,
+          "itemHPct": 30
+        },
+        "random": {
+          "itemWPct": 15,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": []
+      }
+    }
+  ],
+  "imagePools": []
+}

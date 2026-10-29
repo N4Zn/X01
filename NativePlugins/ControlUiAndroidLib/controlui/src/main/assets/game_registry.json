@@ -89,6 +89,19 @@
     {"name": "NhoChuoiHinh2", "displayName": "Nhớ chuỗi hình", "group": "Thử nghiệm", "sceneName": "NhoChuoiHinh2", "category": 0},
     {"name": "HinhQuanhBe", "displayName": "Hình nào đây? ", "group": "Thử nghiệm", "sceneName": "HinhQuanhBe", "category": 0},
     {"name": "LatTheNhoGiong2", "displayName": "Lật thẻ giống nhau", "group": "Thử nghiệm", "sceneName": "LatTheNhoGiong2", "category": 0},
-    {"name": "BongBay", "displayName": "Bóng bay tách số", "group": "Cộng", "sceneName": "BongBay", "category": 0}
+    {"name": "BongBay", "displayName": "Bóng bay tách số", "group": "Cộng", "sceneName": "BongBay", "category": 0},
+    {"name": "BongBayTru10", "displayName": "Bóng bay phép trừ (phạm vi 10)", "group": "Trừ", "sceneName": "BongBayTru10", "category": 0},
+    {"name": "DoUocLe", "displayName": "Đo độ dài, dung tích bằng đơn vị ước lệ", "group": "Thử nghiệm", "sceneName": "DoUocLe", "category": 0},
+    {"name": "DungHaySai", "displayName": "Đúng hay Sai (cộng trong phạm vi 10)", "group": "Thử nghiệm", "sceneName": "DungHaySai", "category": 0},
+    {"name": "Ngandai", "displayName": "Đường về nhà bí ngô", "group": "Thử nghiệm", "sceneName": "Ngandai", "category": 0},
+    {"name": "SauCongNoiTiep", "displayName": "Sâu cộng nối tiếp", "group": "Cộng", "sceneName": "SauCongNoiTiep", "category": 0},
+    {"name": "SauCongTruNoiTiep", "displayName": "Sâu cộng trừ nối tiếp", "group": "Tổng hợp", "sceneName": "SauCongTruNoiTiep", "category": 0},
+    {"name": "SauTruNoiTiep", "displayName": "Sâu trừ nối tiếp", "group": "Trừ", "sceneName": "SauTruNoiTiep", "category": 0},
+    {"name": "CanThangBang", "displayName": "Cân thăng bằng", "group": "Thử nghiệm", "sceneName": "CanThangBang", "category": 0},
+    {"name": "DuongDuaOTo", "displayName": "Đường đua ô tô", "group": "Thử nghiệm", "sceneName": "DuongDuaOTo", "category": 0},
+    {"name": "GopLaiBangMay", "displayName": "Gộp lại bằng mấy?", "group": "Thử nghiệm", "sceneName": "GopLaiBangMay", "category": 0},
+    {"name": "LatTheAnhEm", "displayName": "Lật thẻ anh em", "group": "Cộng", "sceneName": "LatTheAnhEm", "category": 0},
+    {"name": "LatTheAnhEmBangNhau", "displayName": "Lật thẻ anh em (chấm bằng nhau)", "group": "Cộng", "sceneName": "LatTheAnhEmBangNhau", "category": 0},
+    {"name": "LatTheCongPhamVi10", "displayName": "Ghép phép cộng bằng hình (phạm vi 10)", "group": "Cộng", "sceneName": "LatTheCongPhamVi10", "category": 0}
   ]
 }

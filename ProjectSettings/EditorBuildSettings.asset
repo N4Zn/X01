@@ -224,5 +224,101 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Game/Scenes/_GenericGame/Games/BongBay.unity
     guid: 119a55daa8e91a84797a0667c2f5ac91
+  - enabled: 1
+    path: Assets/Game/Scenes/_GenericGame/Games/BongBayTru10.unity
+    guid: ff4570be099a90449a50e4bde2768e43
+  - enabled: 1
+    path: Assets/Game/Scenes/_GenericGame/Games/DoUocLe.unity
+    guid: dbf2475ba6a43fb4b9b2da2f4fdefc99
+  - enabled: 1
+    path: Assets/Game/Scenes/_GenericGame/Games/DungHaySai.unity
+    guid: a2b3889a90d0feb40b61613893432869
+  - enabled: 1
+    path: Assets/Game/Scenes/_GenericGame/Games/Ngandai.unity
+    guid: 62086e8594f1c9e4e8ff9c47ab7bac22
+  - enabled: 1
+    path: Assets/Game/Scenes/_GenericGame/Games/SauCongNoiTiep.unity
+    guid: 2a267160b27f45546abd91002906581d
+  - enabled: 1
+    path: Assets/Game/Scenes/_GenericGame/Games/SauCongTruNoiTiep.unity
+    guid: c7a7d4dd111d21443b9304c58368e07f
+  - enabled: 1
+    path: Assets/Game/Scenes/_GenericGame/Games/SauTruNoiTiep.unity
+    guid: 726141e29ebc18c4db7fa0ceb3e609d9
+  - enabled: 1
+    path: Assets/Game/Scenes/FloorStory/CanThangBang.unity
+    guid: 85cdf81b9f7480542a8b0517a0969dd4
+  - enabled: 1
+    path: Assets/Game/Scenes/FloorStory/DuongDuaOTo.unity
+    guid: 8a765cbf85b4d6342bf55c27ec433237
+  - enabled: 1
+    path: Assets/Game/Scenes/FloorStory/GopLaiBangMay.unity
+    guid: e630072e20cf12146aae29273826c2c0
+  - enabled: 1
+    path: Assets/Game/Scenes/FloorStory/LatTheAnhEm.unity
+    guid: e91c461c6a5c69b4280b02c94e049751
+  - enabled: 1
+    path: Assets/Game/Scenes/FloorStory/LatTheAnhEmBangNhau.unity
+    guid: 37988d7efef46a74b9d2b225715a9881
+  - enabled: 1
+    path: Assets/Game/Scenes/FloorStory/LatTheCongPhamVi10.unity
+    guid: 4b42498dff740f0449f4ec50189f27b2
+  - enabled: 1
+    path: Assets/Game/Scenes/FloorStory/MgbBeDenLop.unity
+    guid: d58b2ba633184da46a69dfd5c30c21fd
+  - enabled: 1
+    path: Assets/Game/Scenes/FloorStory/MgbBongNayCao.unity
+    guid: 1b29c2097cfe664468063e5980bf4e37
+  - enabled: 1
+    path: Assets/Game/Scenes/FloorStory/MgbHwAiAnGi.unity
+    guid: 70e5e6d67f7f7a849ae745ba018a0f45
+  - enabled: 1
+    path: Assets/Game/Scenes/FloorStory/MgbHwBeLamGi.unity
+    guid: 1087a22fdceb5494d9a0d2ca57ec4692
+  - enabled: 1
+    path: Assets/Game/Scenes/FloorStory/MgbHwBiNgoToNho.unity
+    guid: 84a5d6a58756050439b868d63017d8f2
+  - enabled: 1
+    path: Assets/Game/Scenes/FloorStory/MgbHwBuocChan.unity
+    guid: 7ed7292ae333fcb4f8f4518edd9dde11
+  - enabled: 1
+    path: Assets/Game/Scenes/FloorStory/MgbHwChoiDaiNgan.unity
+    guid: 4f96fdbcc8f458340a5f739e127f847b
+  - enabled: 1
+    path: Assets/Game/Scenes/FloorStory/MgbHwDemKeo.unity
+    guid: 99f5096deea629242a37cd4fcaa94006
+  - enabled: 1
+    path: Assets/Game/Scenes/FloorStory/MgbHwGhepCap.unity
+    guid: 0004192a0fb5c2a4eae6b7dfa6fc89b6
+  - enabled: 1
+    path: Assets/Game/Scenes/FloorStory/MgbHwGhepHinh.unity
+    guid: d49e7d626b1ab6a41aac8353173f936f
+  - enabled: 1
+    path: Assets/Game/Scenes/FloorStory/MgbHwMatBiNgo.unity
+    guid: b2a0176f6d6258d43a556d2d2b5d19cf
+  - enabled: 1
+    path: Assets/Game/Scenes/FloorStory/MgbHwMauSac.unity
+    guid: cdd941e4fc8252f43b23d91d8f3b723a
+  - enabled: 1
+    path: Assets/Game/Scenes/FloorStory/MgbHwNhanBiet.unity
+    guid: f6da1cf7a82c22f44931635ff10d1de7
+  - enabled: 1
+    path: Assets/Game/Scenes/FloorStory/MgbHwSanMaThuat.unity
+    guid: 8cdab1e7811cc4940b6dfb9eb1248c73
+  - enabled: 1
+    path: Assets/Game/Scenes/FloorStory/NauMonCongThuc.unity
+    guid: 6c94cd16300e61a4389edb1c1bcd2bdd
+  - enabled: 1
+    path: Assets/Game/Scenes/FloorStory/ThapSo.unity
+    guid: 1aeb22f9ac946464db7a4fc4ef5852c3
+  - enabled: 1
+    path: Assets/Game/Scenes/FloorStory/ThoOngTimNha.unity
+    guid: 67d3dec3ec63d1e409924e609444608b
+  - enabled: 1
+    path: Assets/Game/Scenes/FloorStory/XeBuytDonKhach.unity
+    guid: 12e71f0fcb8301e41a13fa7a6c3f7e89
+  - enabled: 1
+    path: Assets/Game/Scenes/FloorStory/XucXacTong.unity
+    guid: 00000000000000000000000000000000
   m_configObjects: {}
   m_UseUCBPForAssetBundles: 0

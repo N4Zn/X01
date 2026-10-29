@@ -1,0 +1,2079 @@
+{
+  "schemaVersion": 2,
+  "meta": {
+    "gameId": "DoUocLe",
+    "displayName": "DoUocLe",
+    "category": "Đo lường"
+  },
+  "settings": {
+    "playMode": "Combined",
+    "answerMode": "Single",
+    "scoringMode": "flat",
+    "flatPoints": 1,
+    "countdownMode": "nextInN",
+    "countdownSeconds": 3,
+    "hasTargetScore": false,
+    "targetScore": 10,
+    "wrongEndsRound": false,
+    "showCorrectWrongTint": true,
+    "questionAudioOnly": false,
+    "questionFontSize": 0,
+    "answerFontSize": 0,
+    "questionTextColor": "",
+    "answerTextColor": "",
+    "iconColumns": 2
+  },
+  "layout": {
+    "spawnFlow": {
+      "enabled": false,
+      "direction": "BottomToTop",
+      "itemWPct": 15,
+      "itemHPct": 15,
+      "speedPct": 25,
+      "spawnIntervalSec": 1,
+      "maxConcurrent": 4
+    },
+    "background": "bg_0.png",
+    "backgroundAudio": null,
+    "qFrame": null,
+    "slotFrames": [],
+    "layerOrder": [
+      "question",
+      "answers",
+      "collect",
+      "feedback"
+    ],
+    "decorations": [],
+    "questionSpace": "stage"
+  },
+  "effects": {
+    "onIdle": {
+      "effects": [
+        {
+          "type": "Breathing",
+          "effectParams": {
+            "duration": 0.6,
+            "scale": 1.08
+          }
+        }
+      ],
+      "sound": null,
+      "playSound": true,
+      "showIcon": true
+    },
+    "onCorrectTap": {
+      "effects": [
+        {
+          "type": "Punch",
+          "effectParams": {
+            "duration": 0.3,
+            "scale": 1.25
+          }
+        }
+      ],
+      "sound": null,
+      "playSound": true,
+      "showIcon": true
+    },
+    "onWrongTap": {
+      "effects": [
+        {
+          "type": "Shake",
+          "effectParams": {
+            "duration": 0.3,
+            "amplitudePct": 1.5,
+            "speed": 30
+          }
+        }
+      ],
+      "sound": null,
+      "playSound": true,
+      "showIcon": true
+    },
+    "onCorrectRemove": {
+      "effects": [
+        {
+          "type": "FlyOff",
+          "effectParams": {
+            "duration": 0.45,
+            "distancePct": 20,
+            "angleDeg": 90,
+            "scale": 0.4
+          }
+        }
+      ],
+      "sound": null,
+      "playSound": true,
+      "showIcon": false
+    }
+  },
+  "rounds": [
+    {
+      "target": 0,
+      "question": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 7.25,
+          "yPct": 4,
+          "wPct": 35.5,
+          "hPct": 46
+        },
+        "matrix": {
+          "cols": 5,
+          "itemWPct": 8,
+          "itemHPct": 16
+        },
+        "random": {
+          "itemWPct": 7.5,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": true,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 7.578230904539832,
+            "yPct": 7.378693919297549,
+            "wPct": 35.5,
+            "hPct": 46,
+            "image": "q0_0_1.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": "sndq0_0_38.mp3",
+            "correct": false,
+            "fx": {}
+          },
+          {
+            "xPct": 57.624181979086615,
+            "yPct": 7.563114459818118,
+            "wPct": 35.5,
+            "hPct": 46,
+            "image": "q0_0_1.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "fx": {}
+          }
+        ]
+      },
+      "answers": {
+        "arrangement": "matrix",
+        "area": {
+          "xPct": 3.5,
+          "yPct": 60,
+          "wPct": 93,
+          "hPct": 37
+        },
+        "matrix": {
+          "cols": 4,
+          "itemWPct": 20.5,
+          "itemHPct": 37
+        },
+        "random": {
+          "itemWPct": 15,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": true,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 3.75,
+            "yPct": 60,
+            "wPct": 20.5,
+            "hPct": 37,
+            "image": "a0_0_2.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "fx": {}
+          },
+          {
+            "xPct": 27.75,
+            "yPct": 60,
+            "wPct": 20.5,
+            "hPct": 37,
+            "image": "a0_1_3.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "fx": {}
+          },
+          {
+            "xPct": 51.75,
+            "yPct": 60,
+            "wPct": 20.5,
+            "hPct": 37,
+            "image": "a0_2_4.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": true,
+            "fx": {}
+          },
+          {
+            "xPct": 75.75,
+            "yPct": 60,
+            "wPct": 20.5,
+            "hPct": 37,
+            "image": "a0_3_5.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "fx": {}
+          }
+        ]
+      },
+      "collect": {
+        "arrangement": "matrix",
+        "area": {
+          "xPct": 5,
+          "yPct": 5,
+          "wPct": 40,
+          "hPct": 30
+        },
+        "matrix": {
+          "cols": 5,
+          "itemWPct": 16,
+          "itemHPct": 16
+        },
+        "random": {
+          "itemWPct": 15,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": true,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 5,
+            "yPct": 5,
+            "wPct": 16,
+            "hPct": 16,
+            "image": null,
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "fx": {}
+          },
+          {
+            "xPct": 11,
+            "yPct": 5,
+            "wPct": 16,
+            "hPct": 16,
+            "image": null,
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "fx": {}
+          },
+          {
+            "xPct": 17,
+            "yPct": 5,
+            "wPct": 16,
+            "hPct": 16,
+            "image": null,
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "fx": {}
+          },
+          {
+            "xPct": 23,
+            "yPct": 5,
+            "wPct": 16,
+            "hPct": 16,
+            "image": null,
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "fx": {}
+          },
+          {
+            "xPct": 29,
+            "yPct": 5,
+            "wPct": 16,
+            "hPct": 16,
+            "image": null,
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "fx": {}
+          }
+        ]
+      }
+    },
+    {
+      "target": 0,
+      "question": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 7.25,
+          "yPct": 4,
+          "wPct": 35.5,
+          "hPct": 46
+        },
+        "matrix": {
+          "cols": 5,
+          "itemWPct": 8,
+          "itemHPct": 16
+        },
+        "random": {
+          "itemWPct": 7.5,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": true,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 7.25,
+            "yPct": 4,
+            "wPct": 35.5,
+            "hPct": 46,
+            "image": "q1_0_6.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": "sndq1_0_40.mp3",
+            "correct": false,
+            "fx": {}
+          },
+          {
+            "xPct": 57.29595107454678,
+            "yPct": 4.7475350003386865,
+            "wPct": 35.5,
+            "hPct": 46,
+            "image": "q1_0_6.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "fx": {}
+          }
+        ]
+      },
+      "answers": {
+        "arrangement": "matrix",
+        "area": {
+          "xPct": 3.5,
+          "yPct": 60,
+          "wPct": 93,
+          "hPct": 37
+        },
+        "matrix": {
+          "cols": 4,
+          "itemWPct": 20.5,
+          "itemHPct": 37
+        },
+        "random": {
+          "itemWPct": 15,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": true,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 3.75,
+            "yPct": 60,
+            "wPct": 20.5,
+            "hPct": 37,
+            "image": "a1_0_7.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "fx": {}
+          },
+          {
+            "xPct": 27.75,
+            "yPct": 60,
+            "wPct": 20.5,
+            "hPct": 37,
+            "image": "a1_1_8.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": true,
+            "fx": {}
+          },
+          {
+            "xPct": 51.75,
+            "yPct": 60,
+            "wPct": 20.5,
+            "hPct": 37,
+            "image": "a1_2_9.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "fx": {}
+          },
+          {
+            "xPct": 75.75,
+            "yPct": 60,
+            "wPct": 20.5,
+            "hPct": 37,
+            "image": "a1_3_10.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "fx": {}
+          }
+        ]
+      },
+      "collect": {
+        "arrangement": "matrix",
+        "area": {
+          "xPct": 5,
+          "yPct": 5,
+          "wPct": 40,
+          "hPct": 30
+        },
+        "matrix": {
+          "cols": 5,
+          "itemWPct": 16,
+          "itemHPct": 16
+        },
+        "random": {
+          "itemWPct": 15,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": true,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 5,
+            "yPct": 5,
+            "wPct": 16,
+            "hPct": 16,
+            "image": null,
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "fx": {}
+          },
+          {
+            "xPct": 11,
+            "yPct": 5,
+            "wPct": 16,
+            "hPct": 16,
+            "image": null,
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "fx": {}
+          },
+          {
+            "xPct": 17,
+            "yPct": 5,
+            "wPct": 16,
+            "hPct": 16,
+            "image": null,
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "fx": {}
+          },
+          {
+            "xPct": 23,
+            "yPct": 5,
+            "wPct": 16,
+            "hPct": 16,
+            "image": null,
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "fx": {}
+          },
+          {
+            "xPct": 29,
+            "yPct": 5,
+            "wPct": 16,
+            "hPct": 16,
+            "image": null,
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "fx": {}
+          }
+        ]
+      }
+    },
+    {
+      "target": 0,
+      "question": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 7.25,
+          "yPct": 4,
+          "wPct": 35.5,
+          "hPct": 46
+        },
+        "matrix": {
+          "cols": 5,
+          "itemWPct": 8,
+          "itemHPct": 16
+        },
+        "random": {
+          "itemWPct": 7.5,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": true,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 7.25,
+            "yPct": 4,
+            "wPct": 35.5,
+            "hPct": 46,
+            "image": "q2_0_11.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "fx": {}
+          },
+          {
+            "xPct": 57.40535859364051,
+            "yPct": 5.310656620545647,
+            "wPct": 35.5,
+            "hPct": 46,
+            "image": "q2_0_11.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": "sndq2_1_41.mp3",
+            "correct": false,
+            "fx": {}
+          }
+        ]
+      },
+      "answers": {
+        "arrangement": "matrix",
+        "area": {
+          "xPct": 3.5,
+          "yPct": 60,
+          "wPct": 93,
+          "hPct": 37
+        },
+        "matrix": {
+          "cols": 4,
+          "itemWPct": 20.5,
+          "itemHPct": 37
+        },
+        "random": {
+          "itemWPct": 15,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": true,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 3.75,
+            "yPct": 60,
+            "wPct": 20.5,
+            "hPct": 37,
+            "image": "a2_0_12.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "fx": {}
+          },
+          {
+            "xPct": 27.75,
+            "yPct": 60,
+            "wPct": 20.5,
+            "hPct": 37,
+            "image": "a2_1_13.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": true,
+            "fx": {}
+          },
+          {
+            "xPct": 51.75,
+            "yPct": 60,
+            "wPct": 20.5,
+            "hPct": 37,
+            "image": "a2_2_14.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "fx": {}
+          },
+          {
+            "xPct": 75.75,
+            "yPct": 60,
+            "wPct": 20.5,
+            "hPct": 37,
+            "image": "a2_3_15.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "fx": {}
+          }
+        ]
+      },
+      "collect": {
+        "arrangement": "matrix",
+        "area": {
+          "xPct": 5,
+          "yPct": 5,
+          "wPct": 40,
+          "hPct": 30
+        },
+        "matrix": {
+          "cols": 5,
+          "itemWPct": 16,
+          "itemHPct": 16
+        },
+        "random": {
+          "itemWPct": 15,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": true,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 5,
+            "yPct": 5,
+            "wPct": 16,
+            "hPct": 16,
+            "image": null,
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "fx": {}
+          },
+          {
+            "xPct": 11,
+            "yPct": 5,
+            "wPct": 16,
+            "hPct": 16,
+            "image": null,
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "fx": {}
+          },
+          {
+            "xPct": 17,
+            "yPct": 5,
+            "wPct": 16,
+            "hPct": 16,
+            "image": null,
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "fx": {}
+          },
+          {
+            "xPct": 23,
+            "yPct": 5,
+            "wPct": 16,
+            "hPct": 16,
+            "image": null,
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "fx": {}
+          },
+          {
+            "xPct": 29,
+            "yPct": 5,
+            "wPct": 16,
+            "hPct": 16,
+            "image": null,
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "fx": {}
+          }
+        ]
+      }
+    },
+    {
+      "target": 0,
+      "question": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 7.25,
+          "yPct": 4,
+          "wPct": 35.5,
+          "hPct": 46
+        },
+        "matrix": {
+          "cols": 5,
+          "itemWPct": 8,
+          "itemHPct": 16
+        },
+        "random": {
+          "itemWPct": 7.5,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": true,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 7.25,
+            "yPct": 4,
+            "wPct": 35.5,
+            "hPct": 46,
+            "image": "q3_0_16.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": "sndq3_0_42.mp3",
+            "correct": false,
+            "fx": {}
+          },
+          {
+            "xPct": 58.93708890272864,
+            "yPct": 4.7475350003386865,
+            "wPct": 35.5,
+            "hPct": 46,
+            "image": "q3_0_16.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "fx": {}
+          }
+        ]
+      },
+      "answers": {
+        "arrangement": "matrix",
+        "area": {
+          "xPct": 26,
+          "yPct": 60,
+          "wPct": 48,
+          "hPct": 37
+        },
+        "matrix": {
+          "cols": 2,
+          "itemWPct": 20,
+          "itemHPct": 37
+        },
+        "random": {
+          "itemWPct": 15,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": true,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 26,
+            "yPct": 60,
+            "wPct": 20,
+            "hPct": 37,
+            "image": "a3_0_17.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "fx": {}
+          },
+          {
+            "xPct": 54,
+            "yPct": 60,
+            "wPct": 20,
+            "hPct": 37,
+            "image": "a3_1_18.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": true,
+            "fx": {}
+          }
+        ]
+      },
+      "collect": {
+        "arrangement": "matrix",
+        "area": {
+          "xPct": 5,
+          "yPct": 5,
+          "wPct": 40,
+          "hPct": 30
+        },
+        "matrix": {
+          "cols": 5,
+          "itemWPct": 16,
+          "itemHPct": 16
+        },
+        "random": {
+          "itemWPct": 15,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": true,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 5,
+            "yPct": 5,
+            "wPct": 16,
+            "hPct": 16,
+            "image": null,
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "fx": {}
+          },
+          {
+            "xPct": 11,
+            "yPct": 5,
+            "wPct": 16,
+            "hPct": 16,
+            "image": null,
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "fx": {}
+          },
+          {
+            "xPct": 17,
+            "yPct": 5,
+            "wPct": 16,
+            "hPct": 16,
+            "image": null,
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "fx": {}
+          },
+          {
+            "xPct": 23,
+            "yPct": 5,
+            "wPct": 16,
+            "hPct": 16,
+            "image": null,
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "fx": {}
+          },
+          {
+            "xPct": 29,
+            "yPct": 5,
+            "wPct": 16,
+            "hPct": 16,
+            "image": null,
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "fx": {}
+          }
+        ]
+      }
+    },
+    {
+      "target": 0,
+      "question": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 7.25,
+          "yPct": 4,
+          "wPct": 35.5,
+          "hPct": 46
+        },
+        "matrix": {
+          "cols": 5,
+          "itemWPct": 8,
+          "itemHPct": 16
+        },
+        "random": {
+          "itemWPct": 7.5,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": true,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 7.25,
+            "yPct": 4,
+            "wPct": 35.5,
+            "hPct": 46,
+            "image": "q4_0_19.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": "sndq4_0_43.mp3",
+            "correct": false,
+            "fx": {}
+          },
+          {
+            "xPct": 56.85831265091322,
+            "yPct": 5.873771080363765,
+            "wPct": 35.5,
+            "hPct": 46,
+            "image": "q4_0_19.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "fx": {}
+          }
+        ]
+      },
+      "answers": {
+        "arrangement": "matrix",
+        "area": {
+          "xPct": 26,
+          "yPct": 60,
+          "wPct": 48,
+          "hPct": 37
+        },
+        "matrix": {
+          "cols": 2,
+          "itemWPct": 20,
+          "itemHPct": 37
+        },
+        "random": {
+          "itemWPct": 15,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": true,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 26,
+            "yPct": 60,
+            "wPct": 20,
+            "hPct": 37,
+            "image": "a4_0_20.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "fx": {}
+          },
+          {
+            "xPct": 54,
+            "yPct": 60,
+            "wPct": 20,
+            "hPct": 37,
+            "image": "a4_1_21.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": true,
+            "fx": {}
+          }
+        ]
+      },
+      "collect": {
+        "arrangement": "matrix",
+        "area": {
+          "xPct": 5,
+          "yPct": 5,
+          "wPct": 40,
+          "hPct": 30
+        },
+        "matrix": {
+          "cols": 5,
+          "itemWPct": 16,
+          "itemHPct": 16
+        },
+        "random": {
+          "itemWPct": 15,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": true,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 5,
+            "yPct": 5,
+            "wPct": 16,
+            "hPct": 16,
+            "image": null,
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "fx": {}
+          },
+          {
+            "xPct": 11,
+            "yPct": 5,
+            "wPct": 16,
+            "hPct": 16,
+            "image": null,
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "fx": {}
+          },
+          {
+            "xPct": 17,
+            "yPct": 5,
+            "wPct": 16,
+            "hPct": 16,
+            "image": null,
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "fx": {}
+          },
+          {
+            "xPct": 23,
+            "yPct": 5,
+            "wPct": 16,
+            "hPct": 16,
+            "image": null,
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "fx": {}
+          },
+          {
+            "xPct": 29,
+            "yPct": 5,
+            "wPct": 16,
+            "hPct": 16,
+            "image": null,
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "fx": {}
+          }
+        ]
+      }
+    },
+    {
+      "target": 0,
+      "question": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 7.25,
+          "yPct": 4,
+          "wPct": 35.5,
+          "hPct": 46
+        },
+        "matrix": {
+          "cols": 5,
+          "itemWPct": 8,
+          "itemHPct": 16
+        },
+        "random": {
+          "itemWPct": 7.5,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": true,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 7.25,
+            "yPct": 4,
+            "wPct": 35.5,
+            "hPct": 46,
+            "image": "q5_0_22.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": "sndq5_0_44.mp3",
+            "correct": false,
+            "fx": {}
+          },
+          {
+            "xPct": 57.624173631827965,
+            "yPct": 5.498359053688739,
+            "wPct": 35.5,
+            "hPct": 46,
+            "image": "q5_0_22.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "fx": {}
+          }
+        ]
+      },
+      "answers": {
+        "arrangement": "matrix",
+        "area": {
+          "xPct": 3.5,
+          "yPct": 60,
+          "wPct": 93,
+          "hPct": 37
+        },
+        "matrix": {
+          "cols": 4,
+          "itemWPct": 20.5,
+          "itemHPct": 37
+        },
+        "random": {
+          "itemWPct": 15,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": true,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 3.75,
+            "yPct": 60,
+            "wPct": 20.5,
+            "hPct": 37,
+            "image": "a5_0_23.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "fx": {}
+          },
+          {
+            "xPct": 27.75,
+            "yPct": 60,
+            "wPct": 20.5,
+            "hPct": 37,
+            "image": "a5_1_24.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "fx": {}
+          },
+          {
+            "xPct": 51.75,
+            "yPct": 60,
+            "wPct": 20.5,
+            "hPct": 37,
+            "image": "a5_2_25.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": true,
+            "fx": {}
+          },
+          {
+            "xPct": 75.75,
+            "yPct": 60,
+            "wPct": 20.5,
+            "hPct": 37,
+            "image": "a5_3_26.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "fx": {}
+          }
+        ]
+      },
+      "collect": {
+        "arrangement": "matrix",
+        "area": {
+          "xPct": 5,
+          "yPct": 5,
+          "wPct": 40,
+          "hPct": 30
+        },
+        "matrix": {
+          "cols": 5,
+          "itemWPct": 16,
+          "itemHPct": 16
+        },
+        "random": {
+          "itemWPct": 15,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": true,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 5,
+            "yPct": 5,
+            "wPct": 16,
+            "hPct": 16,
+            "image": null,
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "fx": {}
+          },
+          {
+            "xPct": 11,
+            "yPct": 5,
+            "wPct": 16,
+            "hPct": 16,
+            "image": null,
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "fx": {}
+          },
+          {
+            "xPct": 17,
+            "yPct": 5,
+            "wPct": 16,
+            "hPct": 16,
+            "image": null,
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "fx": {}
+          },
+          {
+            "xPct": 23,
+            "yPct": 5,
+            "wPct": 16,
+            "hPct": 16,
+            "image": null,
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "fx": {}
+          },
+          {
+            "xPct": 29,
+            "yPct": 5,
+            "wPct": 16,
+            "hPct": 16,
+            "image": null,
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "fx": {}
+          }
+        ]
+      }
+    },
+    {
+      "target": 0,
+      "question": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 7.25,
+          "yPct": 4,
+          "wPct": 35.5,
+          "hPct": 46
+        },
+        "matrix": {
+          "cols": 5,
+          "itemWPct": 8,
+          "itemHPct": 16
+        },
+        "random": {
+          "itemWPct": 7.5,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": true,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 7.25,
+            "yPct": 4,
+            "wPct": 35.5,
+            "hPct": 46,
+            "image": "q6_0_27.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": "sndq6_0_45.mp3",
+            "correct": false,
+            "fx": {}
+          },
+          {
+            "xPct": 58.06182040272017,
+            "yPct": 4.5598325671955955,
+            "wPct": 35.5,
+            "hPct": 46,
+            "image": "q6_0_27.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "fx": {}
+          }
+        ]
+      },
+      "answers": {
+        "arrangement": "matrix",
+        "area": {
+          "xPct": 3.5,
+          "yPct": 60,
+          "wPct": 93,
+          "hPct": 37
+        },
+        "matrix": {
+          "cols": 4,
+          "itemWPct": 20.5,
+          "itemHPct": 37
+        },
+        "random": {
+          "itemWPct": 15,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": true,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 3.75,
+            "yPct": 60,
+            "wPct": 20.5,
+            "hPct": 37,
+            "image": "a6_0_28.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "fx": {}
+          },
+          {
+            "xPct": 27.75,
+            "yPct": 60,
+            "wPct": 20.5,
+            "hPct": 37,
+            "image": "a6_1_29.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": true,
+            "fx": {}
+          },
+          {
+            "xPct": 51.75,
+            "yPct": 60,
+            "wPct": 20.5,
+            "hPct": 37,
+            "image": "a6_2_30.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "fx": {}
+          },
+          {
+            "xPct": 75.75,
+            "yPct": 60,
+            "wPct": 20.5,
+            "hPct": 37,
+            "image": "a6_3_31.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "fx": {}
+          }
+        ]
+      },
+      "collect": {
+        "arrangement": "matrix",
+        "area": {
+          "xPct": 5,
+          "yPct": 5,
+          "wPct": 40,
+          "hPct": 30
+        },
+        "matrix": {
+          "cols": 5,
+          "itemWPct": 16,
+          "itemHPct": 16
+        },
+        "random": {
+          "itemWPct": 15,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": true,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 5,
+            "yPct": 5,
+            "wPct": 16,
+            "hPct": 16,
+            "image": null,
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "fx": {}
+          },
+          {
+            "xPct": 11,
+            "yPct": 5,
+            "wPct": 16,
+            "hPct": 16,
+            "image": null,
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "fx": {}
+          },
+          {
+            "xPct": 17,
+            "yPct": 5,
+            "wPct": 16,
+            "hPct": 16,
+            "image": null,
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "fx": {}
+          },
+          {
+            "xPct": 23,
+            "yPct": 5,
+            "wPct": 16,
+            "hPct": 16,
+            "image": null,
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "fx": {}
+          },
+          {
+            "xPct": 29,
+            "yPct": 5,
+            "wPct": 16,
+            "hPct": 16,
+            "image": null,
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "fx": {}
+          }
+        ]
+      }
+    },
+    {
+      "target": 0,
+      "question": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 7.25,
+          "yPct": 4,
+          "wPct": 35.5,
+          "hPct": 46
+        },
+        "matrix": {
+          "cols": 5,
+          "itemWPct": 8,
+          "itemHPct": 16
+        },
+        "random": {
+          "itemWPct": 7.5,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": true,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 7.25,
+            "yPct": 4,
+            "wPct": 35.5,
+            "hPct": 46,
+            "image": "q7_0_32.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": "sndq7_0_46.mp3",
+            "correct": false,
+            "fx": {}
+          },
+          {
+            "xPct": 59.04649642182237,
+            "yPct": 4.74754216072753,
+            "wPct": 35.5,
+            "hPct": 46,
+            "image": "q7_0_32.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "fx": {}
+          }
+        ]
+      },
+      "answers": {
+        "arrangement": "matrix",
+        "area": {
+          "xPct": 26,
+          "yPct": 60,
+          "wPct": 48,
+          "hPct": 37
+        },
+        "matrix": {
+          "cols": 2,
+          "itemWPct": 20,
+          "itemHPct": 37
+        },
+        "random": {
+          "itemWPct": 15,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": true,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 26,
+            "yPct": 60,
+            "wPct": 20,
+            "hPct": 37,
+            "image": "a7_0_33.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "fx": {}
+          },
+          {
+            "xPct": 54,
+            "yPct": 60,
+            "wPct": 20,
+            "hPct": 37,
+            "image": "a7_1_34.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": true,
+            "fx": {}
+          }
+        ]
+      },
+      "collect": {
+        "arrangement": "matrix",
+        "area": {
+          "xPct": 5,
+          "yPct": 5,
+          "wPct": 40,
+          "hPct": 30
+        },
+        "matrix": {
+          "cols": 5,
+          "itemWPct": 16,
+          "itemHPct": 16
+        },
+        "random": {
+          "itemWPct": 15,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": true,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 5,
+            "yPct": 5,
+            "wPct": 16,
+            "hPct": 16,
+            "image": null,
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "fx": {}
+          },
+          {
+            "xPct": 11,
+            "yPct": 5,
+            "wPct": 16,
+            "hPct": 16,
+            "image": null,
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "fx": {}
+          },
+          {
+            "xPct": 17,
+            "yPct": 5,
+            "wPct": 16,
+            "hPct": 16,
+            "image": null,
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "fx": {}
+          },
+          {
+            "xPct": 23,
+            "yPct": 5,
+            "wPct": 16,
+            "hPct": 16,
+            "image": null,
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "fx": {}
+          },
+          {
+            "xPct": 29,
+            "yPct": 5,
+            "wPct": 16,
+            "hPct": 16,
+            "image": null,
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "fx": {}
+          }
+        ]
+      }
+    },
+    {
+      "target": 0,
+      "question": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 7.25,
+          "yPct": 4,
+          "wPct": 35.5,
+          "hPct": 46
+        },
+        "matrix": {
+          "cols": 5,
+          "itemWPct": 8,
+          "itemHPct": 16
+        },
+        "random": {
+          "itemWPct": 7.5,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": true,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 7.25,
+            "yPct": 4,
+            "wPct": 35.5,
+            "hPct": 46,
+            "image": "q8_0_35.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": "sndq8_0_47.mp3",
+            "correct": false,
+            "fx": {}
+          },
+          {
+            "xPct": 58.93708890272864,
+            "yPct": 4.559846887973283,
+            "wPct": 35.5,
+            "hPct": 46,
+            "image": "q8_0_35.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "fx": {}
+          }
+        ]
+      },
+      "answers": {
+        "arrangement": "matrix",
+        "area": {
+          "xPct": 26,
+          "yPct": 60,
+          "wPct": 48,
+          "hPct": 37
+        },
+        "matrix": {
+          "cols": 2,
+          "itemWPct": 20,
+          "itemHPct": 37
+        },
+        "random": {
+          "itemWPct": 15,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": true,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 26,
+            "yPct": 60,
+            "wPct": 20,
+            "hPct": 37,
+            "image": "a8_0_36.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "fx": {}
+          },
+          {
+            "xPct": 54,
+            "yPct": 60,
+            "wPct": 20,
+            "hPct": 37,
+            "image": "a8_1_37.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": true,
+            "fx": {}
+          }
+        ]
+      },
+      "collect": {
+        "arrangement": "matrix",
+        "area": {
+          "xPct": 5,
+          "yPct": 5,
+          "wPct": 40,
+          "hPct": 30
+        },
+        "matrix": {
+          "cols": 5,
+          "itemWPct": 16,
+          "itemHPct": 16
+        },
+        "random": {
+          "itemWPct": 15,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": true,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 5,
+            "yPct": 5,
+            "wPct": 16,
+            "hPct": 16,
+            "image": null,
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "fx": {}
+          },
+          {
+            "xPct": 11,
+            "yPct": 5,
+            "wPct": 16,
+            "hPct": 16,
+            "image": null,
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "fx": {}
+          },
+          {
+            "xPct": 17,
+            "yPct": 5,
+            "wPct": 16,
+            "hPct": 16,
+            "image": null,
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "fx": {}
+          },
+          {
+            "xPct": 23,
+            "yPct": 5,
+            "wPct": 16,
+            "hPct": 16,
+            "image": null,
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "fx": {}
+          },
+          {
+            "xPct": 29,
+            "yPct": 5,
+            "wPct": 16,
+            "hPct": 16,
+            "image": null,
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "fx": {}
+          }
+        ]
+      }
+    }
+  ],
+  "imagePools": []
+}

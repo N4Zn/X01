@@ -222,6 +222,19 @@ public static class GameRegistry
         Set(0, 40, "HinhQuanhBe", "Hình nào đây? ", "HinhQuanhBe", Engine.MiniGameKit, group: "Thử nghiệm");
         Set(0, 41, "LatTheNhoGiong2", "Lật thẻ giống nhau", "LatTheNhoGiong2", Engine.MiniGameKit, group: "Thử nghiệm");
         Set(0, 50, "BongBay", "Bóng bay tách số", "BongBay", Engine.MiniGameKit, group: "Cộng");
+        Set(0, 51, "BongBayTru10", "Bóng bay phép trừ (phạm vi 10)", "BongBayTru10", Engine.MiniGameKit, group: "Trừ");
+        Set(0, 52, "DoUocLe", "Đo độ dài, dung tích bằng đơn vị ước lệ", "DoUocLe", Engine.MiniGameKit, group: "Thử nghiệm");
+        Set(0, 53, "DungHaySai", "Đúng hay Sai (cộng trong phạm vi 10)", "DungHaySai", Engine.MiniGameKit, group: "Thử nghiệm");
+        Set(0, 54, "Ngandai", "Đường về nhà bí ngô", "Ngandai", Engine.MiniGameKit, group: "Thử nghiệm");
+        Set(0, 55, "SauCongNoiTiep", "Sâu cộng nối tiếp", "SauCongNoiTiep", Engine.MiniGameKit, group: "Cộng");
+        Set(0, 56, "SauCongTruNoiTiep", "Sâu cộng trừ nối tiếp", "SauCongTruNoiTiep", Engine.MiniGameKit, group: "Tổng hợp");
+        Set(0, 57, "SauTruNoiTiep", "Sâu trừ nối tiếp", "SauTruNoiTiep", Engine.MiniGameKit, group: "Trừ");
+        Set(0, 58, "CanThangBang", "Cân thăng bằng", "CanThangBang", Engine.MiniGameKit, group: "Thử nghiệm");
+        Set(0, 59, "DuongDuaOTo", "Đường đua ô tô", "DuongDuaOTo", Engine.MiniGameKit, group: "Thử nghiệm");
+        Set(0, 60, "GopLaiBangMay", "Gộp lại bằng mấy?", "GopLaiBangMay", Engine.MiniGameKit, group: "Thử nghiệm");
+        Set(0, 61, "LatTheAnhEm", "Lật thẻ anh em", "LatTheAnhEm", Engine.MiniGameKit, group: "Cộng");
+        Set(0, 62, "LatTheAnhEmBangNhau", "Lật thẻ anh em (chấm bằng nhau)", "LatTheAnhEmBangNhau", Engine.MiniGameKit, group: "Cộng");
+        Set(0, 63, "LatTheCongPhamVi10", "Ghép phép cộng bằng hình (phạm vi 10)", "LatTheCongPhamVi10", Engine.MiniGameKit, group: "Cộng");
         // <GENERIC-GAMES>
     }
 
