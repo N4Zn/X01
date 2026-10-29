@@ -128,6 +128,17 @@ public sealed partial class FlowWorld
             string imgName = lk != null && lk.ContainsKey("image") ? FsExpr.Str(Ev(lk["image"], extra)) : (itm != null ? J.Str(itm, "image") : "");
             Sprite spr = imgName != "" ? StoryUI.Load(ImagePath(imgName)) : null;
             Image fill = spr != null ? StoryUI.Fill(parent.rt, "Fill", Color.white, spr) : StoryUI.Fill(parent.rt, "Fill", Hex(lk != null ? FsExpr.Str(Ev(J.Get(lk, "color"), extra)) : "#FFFFFF"));
+            if (spr != null && parent.rt == root && root.parent is RectTransform canvasRt)
+            {
+                // Ảnh nền cảnh phủ cả nửa màn hình KỂ CẢ dải phía trên (root chừa chỗ cho HUD và có RectMask2D nên ảnh trong root bị cắt):
+                // chuyển ra ngoài mask, cùng bề ngang với root nhưng cao 0..1, vẽ ngay dưới root.
+                string nm = "SceneBg_" + team;
+                var old = canvasRt.Find(nm); if (old != null) UnityEngine.Object.Destroy(old.gameObject);
+                var rt = fill.rectTransform; rt.SetParent(canvasRt, false); rt.name = nm;
+                rt.anchorMin = new Vector2(root.anchorMin.x, 0f); rt.anchorMax = new Vector2(root.anchorMax.x, 1f);
+                rt.offsetMin = rt.offsetMax = Vector2.zero;
+                rt.SetSiblingIndex(root.GetSiblingIndex());
+            }
             if (spr != null)
             {
                 fill.preserveAspect = false;
