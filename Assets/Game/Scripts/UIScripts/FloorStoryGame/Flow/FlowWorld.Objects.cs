@@ -138,6 +138,7 @@ public sealed partial class FlowWorld
                 rt.anchorMin = new Vector2(root.anchorMin.x, 0f); rt.anchorMax = new Vector2(root.anchorMax.x, 1f);
                 rt.offsetMin = rt.offsetMax = Vector2.zero;
                 rt.SetSiblingIndex(root.GetSiblingIndex());
+                var rootBg = root.Find("Bg"); if (rootBg != null) { var rbi = rootBg.GetComponent<Image>(); if (rbi != null) rbi.enabled = false; }   // màu nền theme trong root sẽ che ảnh nền (nằm dưới root)
             }
             if (spr != null)
             {
