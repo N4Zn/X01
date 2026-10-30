@@ -32,8 +32,9 @@ public sealed class SanKyDieuWorld : StoryWorld
     int _touches;
     bool _doneCalled;
     Action<bool, int[]> _done;
-    float _lastSfx;
+    float _lastSfx, _lastTap = -10f;
     const int TouchesPerRound = 6;
+    const float TapCooldown = 0.2f;   // LiDAR: 1 lần giữ chân = touch liên tục, mỗi touch kèm hiệu ứng → nhận 1 touch rồi nghỉ 0.2s mới nhận tiếp (mỗi vùng chơi = 1 world)
 
     protected override void Build()
     {
@@ -90,6 +91,8 @@ public sealed class SanKyDieuWorld : StoryWorld
     void OnTapAt(Vector2 local)
     {
         if (_theme == null) return;     // chưa bắt đầu lượt
+        if (Time.unscaledTime - _lastTap < TapCooldown) return;
+        _lastTap = Time.unscaledTime;
         var (sprite, color, size) = _theme.make(this);
         var img = StoryUI.Pic(root, "Spawn", sprite, color, local, Vector2.one * size);
         img.transform.SetSiblingIndex(root.childCount - 2);   // dưới chữ hướng dẫn

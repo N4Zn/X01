@@ -46,6 +46,7 @@ public sealed class VoBongBayWorld : StoryWorld
     int _round;
     bool _active;
     int _lastAnimal = -1;
+    float AnimalSize => U * 0.33f;   // hình con vật = bề ngang quả bóng (bóng vỡ ra đúng chỗ bóng, cùng cỡ)
 
     protected override void Build()
     {
@@ -76,7 +77,7 @@ public sealed class VoBongBayWorld : StoryWorld
         _prompt.text = $"Vỡ bóng màu {target.label.ToUpper()}!";
         ctx.Voice("mau_" + target.key);
 
-        float[] xs = { 0.20f, 0.50f, 0.80f };
+        float[] xs = { 0.17f, 0.50f, 0.83f };
         int mistakes = 0, firstWrong = -1;
         bool hint = false, answered = false;
         for (int i = 0; i < 3; i++)
@@ -84,10 +85,10 @@ public sealed class VoBongBayWorld : StoryWorld
             int idx = i;
             var def = picks[i];
             var spr = StoryUI.Load("Balloon/balloon_" + def.key);
-            float size = U * 0.30f;
+            float size = AnimalSize / 0.75f;   // cao = bề ngang / 0.75 (ảnh bóng tỉ lệ 3:4)
             var start = P(xs[i], -0.15f);
             var img = StoryUI.Pic(root, "Balloon_" + def.key, spr ?? ShapeSprites.Circle, spr != null ? Color.white : StoryUI.Hex(def.hex),
-                                  start, new Vector2(size * 0.75f, size), raycast: true);
+                                  start, new Vector2(AnimalSize, size), raycast: true);
             if (spr == null) img.preserveAspect = false;
             var b = new Balloon { rt = img.rectTransform, img = img, color = def, basePos = P(xs[i], 0.50f + (i == 1 ? 0.06f : 0f)) };
             _balloons.Add(b);
@@ -129,7 +130,7 @@ public sealed class VoBongBayWorld : StoryWorld
     IEnumerator Pop(Balloon b)
     {
         b.popped = true;
-        ctx.Sfx("pop");
+        ctx.Sfx("bong_no");   // tiếng bóng nổ của game Bóng bay cộng số (Resources/StorySfx/bong_no.mp3)
         var center = b.rt.anchoredPosition;
         Confetti(center, 8, sound: false);
         Run(StoryUI.ScaleTo(b.rt, 1.35f, 0.12f));
@@ -143,8 +144,8 @@ public sealed class VoBongBayWorld : StoryWorld
         var (file, vn) = Animals[ai];
         var spr = StoryUI.Load("GameImages/Animal/" + file);
         var animal = StoryUI.Pic(root, "Animal", spr ?? ShapeSprites.Circle, spr != null ? Color.white : StoryUI.Hex("#F6B26B"),
-                                 center, Vector2.one * U * 0.30f);
-        var name = StoryUI.Label(root, vn, 34, Color.white, center + new Vector2(0f, -U * 0.19f), new Vector2(U * 0.5f, U * 0.1f));
+                                 center, Vector2.one * AnimalSize);
+        var name = StoryUI.Label(root, vn, 34, Color.white, center + new Vector2(0f, -AnimalSize * 0.62f), new Vector2(U * 0.5f, U * 0.1f));
         _extras.Add(animal.gameObject);
         _extras.Add(name.gameObject);
         ctx.Voice("con_" + file);
