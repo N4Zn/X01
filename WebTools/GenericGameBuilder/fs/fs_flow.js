@@ -63,7 +63,7 @@ const MOD = {
     cards: { name:'Hàng thẻ', desc:'Hàng thẻ chạm được: hiện các vật của câu hỏi, hoặc các số đáp án.',
       p: { source:SEL('Nội dung','items',['items','options'],'items = các vật; options = các số (dùng với gen "Một số đếm")'), x:FL('Vị trí ngang (0 trái – 1 phải)',.5,.1,.9), y:FL('Vị trí dọc (0 dưới – 1 trên)',.46,.1,.9), sizeU:FL('Cỡ thẻ (theo cạnh nhỏ)',.32,.1,.4), tall:FL('Tỉ lệ cao/rộng',1.1,.8,1.3), fig:FL('Cỡ hình trong thẻ',.66,.4,.9), label:I('Chữ tên dưới hình (1/0)',0,0,1), bg:S('Màu thẻ','#FFFFFF','Để trống hoặc ghi none = không có nền thẻ (trong suốt)'), cardImg:IMG('Ảnh nền thẻ','Ảnh thay cho nền thẻ (vd ô gỗ); có ảnh thì bỏ qua Màu thẻ'), cardImgScale:FL('Tỉ lệ ảnh nền thẻ',1,.3,2,'1 = vừa khít thẻ; nhỏ hơn 1 thu nhỏ, lớn hơn 1 phóng to') } },
     strip: { name:'Dải hình (theo chuỗi)', desc:'Hàng ô hiện các hình của chuỗi theo thứ tự. Thường dùng với "Hiện n giây rồi úp".',
-      p: { y:FL('Vị trí dọc',.70,.1,.9), slotU:FL('Cỡ ô (đơn vị U, tối đa)',.2,.05,.3), plain:I('Chỉ hình, không ô nền (1/0)',0,0,1), slotImg:IMG('Ảnh nền ô','Ảnh thay cho ô nền trắng (vd ô gỗ)'), slotImgScale:FL('Tỉ lệ ảnh nền ô',1,.3,2,'1 = vừa khít ô; nhỏ hơn 1 thu nhỏ, lớn hơn 1 phóng to'), coverImg:IMG('Ảnh ô úp (?)','Ảnh hiện khi úp hình lại, thay cho dấu ?'), coverImgScale:FL('Tỉ lệ ảnh ô úp (?)',1,.3,2,'1 = vừa khít ô; nhỏ hơn 1 thu nhỏ, lớn hơn 1 phóng to') } },
+      p: { y:FL('Vị trí dọc',.70,.1,.9), slotU:FL('Cỡ ô (đơn vị U, tối đa)',.2,.05,.3), gapK:FL('Khoảng cách giữa các ô (× cỡ ô)',.1,0,1,'0.1 = sát nhau; tăng lên (0.3) để hiệu ứng phập phồng không đè lên ô bên cạnh (ô tự thu nhỏ cho vừa chiều ngang)'), plain:I('Chỉ hình, không ô nền (1/0)',0,0,1), slotImg:IMG('Ảnh nền ô','Ảnh thay cho ô nền trắng (vd ô gỗ)'), slotImgScale:FL('Tỉ lệ ảnh nền ô',1,.3,2,'1 = vừa khít ô; nhỏ hơn 1 thu nhỏ, lớn hơn 1 phóng to'), coverImg:IMG('Ảnh ô úp (?)','Ảnh hiện khi úp hình lại, thay cho dấu ?'), coverImgScale:FL('Tỉ lệ ảnh ô úp (?)',1,.3,2,'1 = vừa khít ô; nhỏ hơn 1 thu nhỏ, lớn hơn 1 phóng to') } },
     grid: { name:'Lưới thẻ', desc:'Lưới thẻ cho các cặp (có thể úp sẵn). Chạm để lật.', p: { covered:I('Úp sẵn (1/0)',1,0,1), cardScale:FL('Cỡ thẻ (nhân)',1,.5,1.6,'1 = vừa ô lưới; 1.2 = to hơn 20% (các thẻ sát nhau hơn)'), shape:SEL('Kiểu xếp','grid',['grid','u'],'grid = hàng lối đều; u = hàng trên đủ thẻ, các thẻ còn lại xếp dọc 2 bên (chừa trống giữa phía dưới)'), backImg:IMG('Ảnh mặt úp','Ảnh thay cho mặt úp xanh có dấu ? (vd ô "?" của Nhớ chuỗi hình)'), backImgScale:FL('Tỉ lệ ảnh mặt úp / khung vật',1,.3,2,'1 = vừa thẻ; áp dụng cho cả ảnh mặt úp và khung riêng của vật') } },
     seesaw: { name:'Bập bênh', desc:'Các vật đứng trên bập bênh; bên giá trị LỚN hơn chúi xuống. Chạm vào chính vật. 3 vật = 2 bập bênh nối nhau.', p: {} },
     stack: { name:'Đống khối 3D', desc:'Khối (hoặc vật) đẳng cự đúng số lượng của câu hỏi, không che nhau: cụm sát nhau ngẫu nhiên trong lưới 3×3, thi thoảng 1–3 khối ra ngoài; không chồng tầng. Số đếm hiện NGOÀI hình, có gạch chỉ vào khối.', p: { color:SEL('Màu khối','random',['random','#FF7043','#42A5F5','#66BB6A','#FFCA28','#AB47BC','#26C6DA']) } },
@@ -80,9 +80,9 @@ const MOD = {
     order: { name:'Chạm theo đúng thứ tự chuỗi', desc:'Chạm các vật theo thứ tự chuỗi. Mỗi bước đúng chạy on.step; xong chạy on.right. Nếu có view "Dải hình" thì ô tương ứng lật ra.',
       p: { hintAfter:I('Gợi ý sau (lần sai ở 1 bước)',2,1,5), finishSec:FL('Giây chờ trước câu sau',2.2,.5,4) } },
     pairs: { name:'Lật 2 thẻ ghép cặp', desc:'Chạm lật 2 thẻ: giống nhau thì ăn (+1 điểm ngay), khác nhau thì úp lại sau vài giây.',
-      p: { hideSec:FL('Giây hiện thẻ sai trước khi úp lại',1.5,.8,4), lockSec:FL('Sau khi úp lại, 2 thẻ đó bỏ qua chạm trong (giây)',1,0,3,'Tránh vừa úp xong lại nhận chạm (1 lần dẫm ra nhiều chạm) và lật lên ngay'), bonus:I('Thưởng khi xong bảng không nhầm (1/0)',1,0,1), finishSec:FL('Giây chờ trước bảng sau',2.2,.5,4) } },
+      p: { faceUp:I('Thẻ ngửa sẵn: chạm chọn 2 thẻ, không lật (1/0)',0,0,1,'Dùng với view "Lưới thẻ" covered=0: chọn 2 thẻ giống nhau thì ăn, khác thì bỏ chọn (không có lượt lật/úp)'), fireworks:I('Pháo hoa khi ghép đúng 1 cặp (1/0)',0,0,1), hideSec:FL('Giây hiện thẻ sai trước khi úp lại',1.5,.8,4), lockSec:FL('Sau khi úp lại, 2 thẻ đó bỏ qua chạm trong (giây)',1,0,3,'Tránh vừa úp xong lại nhận chạm (1 lần dẫm ra nhiều chạm) và lật lên ngay'), bonus:I('Thưởng khi xong bảng không nhầm (1/0)',1,0,1), finishSec:FL('Giây chờ trước bảng sau',2.2,.5,4) } },
     taps: { name:'Đếm lượt chạm', desc:'Mỗi lần chạm trên view "Nền chạm" chạy on.step; đủ số lần thì xong lượt (on.right). Không có đúng/sai.',
-      p: { seconds:FL('Hết lượt sau (giây)',20,0,300,'Mỗi chạm chạy on.step (chấp nhận nhiều chạm tại 1 điểm). LiDAR: KHÔNG tính theo số lần chạm; lượt hết khi hết giờ hoặc khi biểu thức endWhen đúng. 0 = không giới hạn giờ'), endWhen:S('Hết lượt khi (biểu thức, kiểm tra sau mỗi chạm)','','vd: $planted >= 6 (biến tăng bằng hành động inc trong on.step)'), count:I('(cũ) Số lần chạm — KHÔNG khuyến khích',0,0,30,'0 = không dùng. Chỉ để tương thích game cũ'), finishSec:FL('Giây chờ trước lượt sau',1,.2,4) } },
+      p: { tapGapSec:FL('Nghỉ sau mỗi chạm (giây)',.2,0,2,'Mỗi vùng chơi: nhận 1 chạm rồi nghỉ ngần này giây mới nhận chạm tiếp (LiDAR giữ chân = chạm liên tục, mỗi chạm kèm hiệu ứng → nặng máy). 0 = nhận mọi chạm'), seconds:FL('Hết lượt sau (giây)',20,0,300,'Mỗi chạm chạy on.step (chấp nhận nhiều chạm tại 1 điểm). LiDAR: KHÔNG tính theo số lần chạm; lượt hết khi hết giờ hoặc khi biểu thức endWhen đúng. 0 = không giới hạn giờ'), endWhen:S('Hết lượt khi (biểu thức, kiểm tra sau mỗi chạm)','','vd: $planted >= 6 (biến tăng bằng hành động inc trong on.step)'), count:I('(cũ) Số lần chạm — KHÔNG khuyến khích',0,0,30,'0 = không dùng. Chỉ để tương thích game cũ'), finishSec:FL('Giây chờ trước lượt sau',1,.2,4) } },
   },
   reveal: {
     p: { mode:SEL('Hiện','none',['none','sequential','all'],'none = hiện luôn; sequential = từng vật cách nhau; all = cùng lúc'), showSec:FL('Giây giữa 2 vật',.6,.2,3), hold:FL('Giữ thêm (giây)',1.2,0,6), holdPerItem:FL('Giữ thêm mỗi vật (giây)',.35,0,2),
@@ -359,7 +359,7 @@ const VIEW = {
     return V;
   },
   strip(w, spec, Q){
-    const P = k=> par('view', spec, k), len = Q.seq.length, slot = Math.min(w.U*P('slotU'), w.W*.92/len*.9), gap = slot*.1, rowW = len*slot + (len-1)*gap;
+    const P = k=> par('view', spec, k), len = Q.seq.length, gk = P('gapK'), slot = Math.min(w.U*P('slotU'), w.W*.92/len*.9, w.W*.92/(len + (len-1)*gk)), gap = slot*gk, rowW = len*slot + (len-1)*gap;
     const bg = [], face = [], qq = [], y = w.P(.5, P('y')).y, plain = !!P('plain'), su = P('slotImg') ? w.img(P('slotImg')) : null, cvu = P('coverImg') ? w.img(P('coverImg')) : null;
     for (let i=0;i<len;i++){
       const op = ovPos(w, spec, i), b = UI.pic(w.root, 'rrect', plain ? col(255,255,255,0) : col(255,255,255,.9), op ? op.x : -rowW/2 + slot/2 + i*(slot+gap), op ? op.y : y, slot, slot); b.sliced = true; b.preserveAspect = false; w.track(b); bg.push(b);
@@ -379,13 +379,17 @@ const VIEW = {
   grid(w, spec, Q){
     const P = k=> par('view', spec, k), total = Q.faces.length, pairs = Q.pairs, uShape = P('shape') === 'u' && total >= 4;
     // u: k thẻ mỗi bên (8 thẻ → hàng trên 4, mỗi bên 2), còn lại nằm hết ở hàng trên
-    const uk = uShape ? Math.max(1, Math.floor(total/4)) : 0, rows = uShape ? uk + 1 : (pairs <= 5 ? 2 : 3), cols = uShape ? total - 2*uk : Math.ceil(total/rows);
+    const arc4 = uShape && total === 4;   // 4 thẻ: 1 hàng hình cánh cung (2 thẻ giữa cao hơn 2 thẻ ngoài nửa cạnh thẻ)
+    const uk = uShape ? Math.max(1, Math.floor(total/4)) : 0, rows = arc4 ? 2 : uShape ? uk + 1 : (pairs <= 5 ? 2 : 3), cols = arc4 ? 4 : uShape ? total - 2*uk : Math.ceil(total/rows);
     const cellOf = i=> !uShape ? { r: Math.floor(i/cols), c: i % cols } : (i < cols ? { r: 0, c: i } : { r: 1 + Math.floor((i - cols)/2), c: (i - cols) % 2 ? cols - 1 : 0 });
-    const areaW = w.W*.94, areaH = w.H*.76, cs = Math.min(areaW/cols, areaH/rows)*.88*P('cardScale'), stepX = areaW/cols, stepY = areaH/rows, origin = w.P(.5,.47);
+    const areaW = w.W*.94, areaH = w.H*.76, stepX = areaW/cols, stepY = areaH/rows, origin = w.P(.5,.47);
+    let cs = Math.min(areaW/cols, areaH/rows)*.88*P('cardScale');
+    if (arc4) cs = Math.min(cs, stepX*.85);   // 4 thẻ trên 1 hàng: thẻ nhỏ hơn 1 chút, 2 thẻ giữa không đè nhau
+    const arcX = [-1.58, -.5, .5, 1.58];   // 2 thẻ ngoài (hàng thấp) giãn xa ra, tránh dẫm nhầm
     const covered = !!P('covered'), elems = [], bku = P('backImg') ? w.img(P('backImg')) : null;
     Q.faces.forEach((fi, i)=>{
       const { r, c } = cellOf(i);
-      const op = ovPos(w, spec, i), holder = UI.pic(w.root, null, col(255,255,255,0), op ? op.x : origin.x + (c-(cols-1)/2)*stepX, op ? op.y : origin.y + ((rows-1)/2 - r)*stepY, cs, cs, true); holder.preserveAspect = false; w.track(holder);
+      const op = ovPos(w, spec, i), holder = UI.pic(w.root, null, col(255,255,255,0), op ? op.x : origin.x + (arc4 ? arcX[i] : c-(cols-1)/2)*stepX, op ? op.y : origin.y + (arc4 ? (i === 1 || i === 2 ? .25 : -.25)*cs : ((rows-1)/2 - r)*stepY), cs, cs, true); holder.preserveAspect = false; w.track(holder);
       let back;
       if (bku){ back = UI.pic(holder, null, col(255,255,255,0), 0, 0, cs, cs); back.preserveAspect = false; const bi = UI.pic(back, { url: bku }, WHITE, 0, 0, cs*P('backImgScale'), cs*P('backImgScale')); bi.preserveAspect = false; }
       else { back = UI.pic(holder, 'rrect', hex('#26A69A'), 0, 0, cs, cs); back.sliced = true; back.preserveAspect = false; UI.label(back, '?', Math.round(cs*.6), WHITE, 0, 0, cs, cs); }
@@ -639,12 +643,20 @@ const JUDGE = {
     if (!grid) throw new Error('Cách chấm "ghép cặp" cần 1 view "Lưới thẻ".');
     let mistakes = 0, matched = 0, busy = false; const open = [];
     // Nguồn "cặp thẻ có tổng" (Q.sum) / "cặp thẻ bằng nhau" (Q.byValue): thẻ ngửa sẵn, chạm 2 thẻ có tổng value = Q.sum (hoặc 2 thẻ cùng value) thì ăn; sai thì 2 thẻ bỏ chọn (không lật). Chạm lại thẻ đã chọn: bỏ qua (1 lần dẫm = nhiều chạm). Chế độ chọn KHÔNG khoá cả bảng khi 1 cặp đang chạy hiệu ứng: chỉ 2 thẻ của cặp đó (`_pend`) bị bỏ qua, các thẻ khác chạm tiếp được.
-    const sumMode = Q.sum !== undefined, byValue = !!Q.byValue, selMode = sumMode || byValue, valOf = e=> +((Q.items[e.key] || {}).value) || 0;
-    const mark = (e, on)=>{ if (!e.front) return; if (e._c0 === undefined) e._c0 = e.front.color; e.front.color = on ? hex('#1E6FE8') : e._c0; if (on) w.run(tw.bounce(e.node, .12, .25)); };
+    const sumMode = Q.sum !== undefined, byValue = !!Q.byValue, selMode = sumMode || byValue || !!P('faceUp'), valOf = e=> +((Q.items[e.key] || {}).value) || 0;
+    const mark = (e, on)=>{
+      if (!e.front) return; if (e._c0 === undefined) e._c0 = e.front.color;
+      if (e._c0.a === 0){   // mặt thẻ trong suốt (vật có khung riêng): viền xanh dương đậm quanh khung, nằm dưới khung
+        if (!e._ring){ const r = UI.pic(e.node, 'rrect', hex('#1E6FE8'), 0, 0, e.node.w*1.3, e.node.h*1.3); r.sliced = true; r.preserveAspect = false; if (e.node.el && r.el) e.node.el.insertBefore(r.el, e.node.el.firstChild); e._ring = r; }
+        e._ring.active = on;
+      } else e.front.color = on ? hex('#1E6FE8') : e._c0;
+      if (on) w.run(tw.bounce(e.node, .12, .25));
+    };
     const resolve = function*(a, b){
       yield selMode ? .2 : .45; if (!w.active || w.stale(Q)) return;
       if (sumMode ? valOf(a) + valOf(b) === Q.sum : byValue ? valOf(a) === valOf(b) : a.key === b.key){
         a.matched = b.matched = true; matched++; w.right(); w.addPoint();
+        if (P('fireworks')) w.fireworks(5, 1.4);
         w.confetti(a.node.x, a.node.y, 6, false); w.confetti(b.node.x, b.node.y, 6, false);
         w.run(tw.bounce(a.node, .25, .4)); yield* tw.bounce(b.node, .25, .4);
         w.run(tw.scaleTo(a.node, 0, .25)); yield* tw.scaleTo(b.node, 0, .25);
@@ -691,8 +703,10 @@ const JUDGE = {
       if (done) return; done = true;
       yield* w.fire('right', cx, function*(){ w.right(); }); yield P('finishSec'); if (w.stale(Q)) return; yield* w.fire('end', cx); finish(true, [count]);
     };
+    let lastTap = -1e9;
     fl.onTap = function(p){
       if (!w.active || done || !w.isReady()) return;
+      const now = performance.now()/1000, gap = P('tapGapSec'); if (gap > 0 && now - lastTap < gap) return; lastTap = now;
       count++; const cx = { tap: p, step: count - 1 };
       w.run((function*(){
         yield* w.fire('step', cx);

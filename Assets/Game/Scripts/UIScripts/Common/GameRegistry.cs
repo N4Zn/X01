@@ -69,7 +69,7 @@ public static class GameRegistry
     // nữa sau này — chỉ cần tăng số này + thêm dòng CategoryNames + Set() tương ứng, không cần
     // sửa gì khác.
     public const int CATEGORY_COUNT   = 9;
-    public const int MAX_PER_CATEGORY = 64;
+    public const int MAX_PER_CATEGORY = 200;
 
     // ── Tên hiển thị cho từng tab category (= môn học) ────────────────────────
     public static readonly string[] CategoryNames =
@@ -235,6 +235,7 @@ public static class GameRegistry
         Set(0, 61, "LatTheAnhEm", "Lật thẻ anh em", "LatTheAnhEm", Engine.MiniGameKit, group: "Cộng");
         Set(0, 62, "LatTheAnhEmBangNhau", "Lật thẻ anh em (chấm bằng nhau)", "LatTheAnhEmBangNhau", Engine.MiniGameKit, group: "Cộng");
         Set(0, 63, "LatTheCongPhamVi10", "Ghép phép cộng bằng hình (phạm vi 10)", "LatTheCongPhamVi10", Engine.MiniGameKit, group: "Cộng");
+        Set(0, 64, "LatTheNhoGiong2De", "Lật thẻ giống nhau (dễ)", "LatTheNhoGiong2De", Engine.MiniGameKit, group: "Thử nghiệm");
         // <GENERIC-GAMES>
     }
 

@@ -199,13 +199,23 @@ public static class FlowJudges
         if (grid == null) throw new FormatException("Cách chấm \"ghép cặp\" cần 1 view \"Lưới thẻ\".");
         int mistakes = 0, matched = 0, pairs = (int)J.Num(q, "pairs"); bool busy = false; var open = new List<FsElem>();
         // Nguồn "cặp thẻ có tổng" (q.sum) / "cặp thẻ bằng nhau" (q.byValue): thẻ ngửa sẵn, chạm 2 thẻ có tổng value = sum (hoặc cùng value) thì ăn; sai thì bỏ chọn (không lật). Chạm lại thẻ đang chọn: bỏ qua. Khớp JS JUDGE.pairs.
-        bool sumMode = q.ContainsKey("sum"), byValue = q.ContainsKey("byValue"), selMode = sumMode || byValue; int sumTo = sumMode ? (int)J.Num(q, "sum") : 0; var qItems = J.Arr(J.Get(q, "items"));
+        bool sumMode = q.ContainsKey("sum"), byValue = q.ContainsKey("byValue"), selMode = sumMode || byValue || P(spec, "faceUp") != 0; int sumTo = sumMode ? (int)J.Num(q, "sum") : 0; var qItems = J.Arr(J.Get(q, "items"));
         int ValOf(FsElem e) => (int)Math.Round(J.Num(qItems[e.key], "value"));
-        var c0 = new Dictionary<FsElem, Color>(); var pend = new HashSet<FsElem>();   // chế độ chọn: chỉ 2 thẻ đang chạy hiệu ứng bị bỏ qua chạm, thẻ khác chạm tiếp được
+        var rings = new Dictionary<FsElem, UnityEngine.UI.Image>(); var c0 = new Dictionary<FsElem, Color>(); var pend = new HashSet<FsElem>();   // chế độ chọn: chỉ 2 thẻ đang chạy hiệu ứng bị bỏ qua chạm, thẻ khác chạm tiếp được
         void Mark(FsElem e, bool on)
         {
             if (e.front == null) return; if (!c0.ContainsKey(e)) c0[e] = e.front.Color;
-            e.front.Color = on ? StoryUI.Hex("#1E6FE8") : c0[e]; if (on) w.Go(StoryUI.Bounce(e.node.rt, 0.12f, 0.25f));
+            if (c0[e].a <= 0f)   // mặt thẻ trong suốt (vật có khung riêng): viền xanh dương đậm quanh khung, nằm dưới khung
+            {
+                if (!rings.TryGetValue(e, out var ring))
+                {
+                    ring = StoryUI.Pic(e.node.rt, "SelRing", ShapeSprites.RoundedRect, StoryUI.Hex("#1E6FE8"), Vector2.zero, new Vector2(e.node.W, e.node.H) * 1.3f);
+                    ring.type = UnityEngine.UI.Image.Type.Sliced; ring.preserveAspect = false; ring.raycastTarget = false; ring.transform.SetAsFirstSibling(); rings[e] = ring;
+                }
+                ring.gameObject.SetActive(on);
+            }
+            else e.front.Color = on ? StoryUI.Hex("#1E6FE8") : c0[e];
+            if (on) w.Go(StoryUI.Bounce(e.node.rt, 0.12f, 0.25f));
         }
         IEnumerator Resolve(FsElem a, FsElem b)
         {
@@ -214,6 +224,7 @@ public static class FlowJudges
             if (sumMode ? ValOf(a) + ValOf(b) == sumTo : byValue ? ValOf(a) == ValOf(b) : a.key == b.key)
             {
                 a.matched = b.matched = true; matched++; w.SfxRight(); w.Point();
+                if (P(spec, "fireworks") != 0) w.Fireworks(5, 1.4f);
                 w.Burst(new Vector2(a.node.X, a.node.Y), 6, false); w.Burst(new Vector2(b.node.X, b.node.Y), 6, false);
                 w.Go(StoryUI.Bounce(a.node.rt, 0.25f, 0.4f)); yield return StoryUI.Bounce(b.node.rt, 0.25f, 0.4f);
                 w.Go(StoryUI.ScaleTo(a.node.rt, 0f, 0.25f)); yield return StoryUI.ScaleTo(b.node.rt, 0f, 0.25f);
@@ -288,9 +299,11 @@ public static class FlowJudges
             string ew = FsMod.Str("judge", spec, "endWhen");
             if (!done && ((P(spec, "count") > 0 && count >= P(spec, "count")) || (ew != "" && w.Cond(ew, cx.ToScope())))) yield return EndRound(cx);
         }
+        float lastTap = -1e9f; float tapGap = (float)P(spec, "tapGapSec");   // nghỉ sau mỗi chạm (mỗi vùng chơi): LiDAR giữ chân = chạm liên tục
         fl.OnTap = p =>
         {
             if (!w.Active || done || !w.Ready) return;
+            float now = Time.realtimeSinceStartup; if (tapGap > 0f && now - lastTap < tapGap) return; lastTap = now;
             count++; var cx = new ActCtx { tap = p, step = count - 1 };
             w.Go(Step(cx));
         };

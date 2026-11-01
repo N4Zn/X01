@@ -89,6 +89,7 @@
     {"name": "NhoChuoiHinh2", "displayName": "Nhớ chuỗi hình", "group": "Thử nghiệm", "sceneName": "NhoChuoiHinh2", "category": 0},
     {"name": "HinhQuanhBe", "displayName": "Hình nào đây? ", "group": "Thử nghiệm", "sceneName": "HinhQuanhBe", "category": 0},
     {"name": "LatTheNhoGiong2", "displayName": "Lật thẻ giống nhau", "group": "Thử nghiệm", "sceneName": "LatTheNhoGiong2", "category": 0},
+    {"name": "LatTheNhoGiong2De", "displayName": "Lật thẻ giống nhau (dễ)", "group": "Thử nghiệm", "sceneName": "LatTheNhoGiong2De", "category": 0},
     {"name": "BongBay", "displayName": "Bóng bay tách số", "group": "Cộng", "sceneName": "BongBay", "category": 0},
     {"name": "BongBayTru10", "displayName": "Bóng bay phép trừ (phạm vi 10)", "group": "Trừ", "sceneName": "BongBayTru10", "category": 0},
     {"name": "DoUocLe", "displayName": "Đo độ dài, dung tích bằng đơn vị ước lệ", "group": "Thử nghiệm", "sceneName": "DoUocLe", "category": 0},

@@ -23,7 +23,8 @@
     "questionTextColor": "",
     "answerTextColor": "",
     "iconColumns": 2,
-    "sumTarget": 10
+    "sumTarget": 10,
+    "sumWrongEnds": true
   },
   "layout": {
     "spawnFlow": {
@@ -350,10 +351,10 @@
         "bgIcon": null,
         "slots": [
           {
-            "xPct": 0.790339966106295,
-            "yPct": 75.76530434870075,
-            "wPct": 20,
-            "hPct": 22,
+            "xPct": 2.6,
+            "yPct": 77.78,
+            "wPct": 16.4,
+            "hPct": 18.04,
             "image": "_shared/57132da63d80.png",
             "imagePool": null,
             "text": "5",
@@ -363,10 +364,10 @@
             "fx": {}
           },
           {
-            "xPct": 20.42525078697503,
-            "yPct": 75.76530434870075,
-            "wPct": 20,
-            "hPct": 22,
+            "xPct": 20.762,
+            "yPct": 67.999,
+            "wPct": 16.4,
+            "hPct": 18.04,
             "image": "_shared/97d0dd833bc9.png",
             "imagePool": null,
             "text": "4",
@@ -376,10 +377,10 @@
             "fx": {}
           },
           {
-            "xPct": 40.06016160784377,
-            "yPct": 75.76530434870075,
-            "wPct": 20,
-            "hPct": 22,
+            "xPct": 41.85,
+            "yPct": 64.58,
+            "wPct": 16.4,
+            "hPct": 18.04,
             "image": "_shared/d25a8eb6aa31.png",
             "imagePool": null,
             "text": "3",
@@ -389,10 +390,10 @@
             "fx": {}
           },
           {
-            "xPct": 59.6950724287125,
-            "yPct": 75.76530434870075,
-            "wPct": 20,
-            "hPct": 22,
+            "xPct": 62.938,
+            "yPct": 67.999,
+            "wPct": 16.4,
+            "hPct": 18.04,
             "image": "_shared/5f2e4c7ddb16.png",
             "imagePool": null,
             "text": "2",
@@ -402,10 +403,10 @@
             "fx": {}
           },
           {
-            "xPct": 79.32998324958125,
-            "yPct": 75.76530434870075,
-            "wPct": 20,
-            "hPct": 22,
+            "xPct": 81.1,
+            "yPct": 77.78,
+            "wPct": 16.4,
+            "hPct": 18.04,
             "image": "_shared/265d574df43f.png",
             "imagePool": null,
             "text": "1",
@@ -645,10 +646,10 @@
         "bgIcon": null,
         "slots": [
           {
-            "xPct": 0.622835778501605,
-            "yPct": 75.62244720584361,
-            "wPct": 20,
-            "hPct": 22,
+            "xPct": 2.6,
+            "yPct": 77.78,
+            "wPct": 16.4,
+            "hPct": 18.04,
             "image": "_shared/57132da63d80.png",
             "imagePool": null,
             "text": "5",
@@ -658,10 +659,10 @@
             "fx": {}
           },
           {
-            "xPct": 20.165659145839054,
-            "yPct": 75.62244720584361,
-            "wPct": 20,
-            "hPct": 22,
+            "xPct": 20.762,
+            "yPct": 67.999,
+            "wPct": 16.4,
+            "hPct": 18.04,
             "image": "_shared/97d0dd833bc9.png",
             "imagePool": null,
             "text": "4",
@@ -671,10 +672,10 @@
             "fx": {}
           },
           {
-            "xPct": 39.7084825131765,
-            "yPct": 75.62244720584361,
-            "wPct": 20,
-            "hPct": 22,
+            "xPct": 41.85,
+            "yPct": 64.58,
+            "wPct": 16.4,
+            "hPct": 18.04,
             "image": "_shared/d25a8eb6aa31.png",
             "imagePool": null,
             "text": "3",
@@ -684,10 +685,10 @@
             "fx": {}
           },
           {
-            "xPct": 59.25130588051395,
-            "yPct": 75.62244720584361,
-            "wPct": 20,
-            "hPct": 22,
+            "xPct": 62.938,
+            "yPct": 67.999,
+            "wPct": 16.4,
+            "hPct": 18.04,
             "image": "_shared/5f2e4c7ddb16.png",
             "imagePool": null,
             "text": "2",
@@ -697,10 +698,10 @@
             "fx": {}
           },
           {
-            "xPct": 78.7941292478514,
-            "yPct": 75.62244720584361,
-            "wPct": 20,
-            "hPct": 22,
+            "xPct": 81.1,
+            "yPct": 77.78,
+            "wPct": 16.4,
+            "hPct": 18.04,
             "image": "_shared/265d574df43f.png",
             "imagePool": null,
             "text": "1",
@@ -940,10 +941,10 @@
         "bgIcon": null,
         "slots": [
           {
-            "xPct": 2.2978776545485062,
-            "yPct": 76.19387577727218,
-            "wPct": 20,
-            "hPct": 22,
+            "xPct": 2.6,
+            "yPct": 77.78,
+            "wPct": 16.4,
+            "hPct": 18.04,
             "image": "_shared/57132da63d80.png",
             "imagePool": null,
             "text": "5",
@@ -953,10 +954,10 @@
             "fx": {}
           },
           {
-            "xPct": 21.715072881182437,
-            "yPct": 76.19387577727218,
-            "wPct": 20,
-            "hPct": 22,
+            "xPct": 20.762,
+            "yPct": 67.999,
+            "wPct": 16.4,
+            "hPct": 18.04,
             "image": "_shared/97d0dd833bc9.png",
             "imagePool": null,
             "text": "4",
@@ -966,10 +967,10 @@
             "fx": {}
           },
           {
-            "xPct": 41.132268107816365,
-            "yPct": 76.19387577727218,
-            "wPct": 20,
-            "hPct": 22,
+            "xPct": 41.85,
+            "yPct": 64.58,
+            "wPct": 16.4,
+            "hPct": 18.04,
             "image": "_shared/d25a8eb6aa31.png",
             "imagePool": null,
             "text": "3",
@@ -979,10 +980,10 @@
             "fx": {}
           },
           {
-            "xPct": 60.549463334450294,
-            "yPct": 76.19387577727218,
-            "wPct": 20,
-            "hPct": 22,
+            "xPct": 62.938,
+            "yPct": 67.999,
+            "wPct": 16.4,
+            "hPct": 18.04,
             "image": "_shared/5f2e4c7ddb16.png",
             "imagePool": null,
             "text": "2",
@@ -992,10 +993,10 @@
             "fx": {}
           },
           {
-            "xPct": 79.96665856108422,
-            "yPct": 76.19387577727218,
-            "wPct": 20,
-            "hPct": 22,
+            "xPct": 81.1,
+            "yPct": 77.78,
+            "wPct": 16.4,
+            "hPct": 18.04,
             "image": "_shared/265d574df43f.png",
             "imagePool": null,
             "text": "1",
@@ -1235,10 +1236,10 @@
         "bgIcon": null,
         "slots": [
           {
-            "xPct": 1.2928525289203652,
-            "yPct": 76.05101863441504,
-            "wPct": 20,
-            "hPct": 22,
+            "xPct": 2.6,
+            "yPct": 77.78,
+            "wPct": 16.4,
+            "hPct": 18.04,
             "image": "_shared/57132da63d80.png",
             "imagePool": null,
             "text": "5",
@@ -1248,10 +1249,10 @@
             "fx": {}
           },
           {
-            "xPct": 20.79379984935664,
-            "yPct": 76.05101863441504,
-            "wPct": 20,
-            "hPct": 22,
+            "xPct": 20.762,
+            "yPct": 67.999,
+            "wPct": 16.4,
+            "hPct": 18.04,
             "image": "_shared/97d0dd833bc9.png",
             "imagePool": null,
             "text": "4",
@@ -1261,10 +1262,10 @@
             "fx": {}
           },
           {
-            "xPct": 40.29474716979291,
-            "yPct": 76.05101863441504,
-            "wPct": 20,
-            "hPct": 22,
+            "xPct": 41.85,
+            "yPct": 64.58,
+            "wPct": 16.4,
+            "hPct": 18.04,
             "image": "_shared/d25a8eb6aa31.png",
             "imagePool": null,
             "text": "3",
@@ -1274,10 +1275,10 @@
             "fx": {}
           },
           {
-            "xPct": 59.79569449022919,
-            "yPct": 76.05101863441504,
-            "wPct": 20,
-            "hPct": 22,
+            "xPct": 62.938,
+            "yPct": 67.999,
+            "wPct": 16.4,
+            "hPct": 18.04,
             "image": "_shared/5f2e4c7ddb16.png",
             "imagePool": null,
             "text": "2",
@@ -1287,10 +1288,10 @@
             "fx": {}
           },
           {
-            "xPct": 79.29664181066546,
-            "yPct": 76.05101863441504,
-            "wPct": 20,
-            "hPct": 22,
+            "xPct": 81.1,
+            "yPct": 77.78,
+            "wPct": 16.4,
+            "hPct": 18.04,
             "image": "_shared/265d574df43f.png",
             "imagePool": null,
             "text": "1",
@@ -1530,10 +1531,10 @@
         "bgIcon": null,
         "slots": [
           {
-            "xPct": 1.4603567165250557,
-            "yPct": 75.62244720584361,
-            "wPct": 20,
-            "hPct": 22,
+            "xPct": 2.6,
+            "yPct": 77.78,
+            "wPct": 16.4,
+            "hPct": 18.04,
             "image": "_shared/57132da63d80.png",
             "imagePool": null,
             "text": "5",
@@ -1543,10 +1544,10 @@
             "fx": {}
           },
           {
-            "xPct": 20.877551943158988,
-            "yPct": 75.62244720584361,
-            "wPct": 20,
-            "hPct": 22,
+            "xPct": 20.762,
+            "yPct": 67.999,
+            "wPct": 16.4,
+            "hPct": 18.04,
             "image": "_shared/97d0dd833bc9.png",
             "imagePool": null,
             "text": "4",
@@ -1556,10 +1557,10 @@
             "fx": {}
           },
           {
-            "xPct": 40.29474716979292,
-            "yPct": 75.62244720584361,
-            "wPct": 20,
-            "hPct": 22,
+            "xPct": 41.85,
+            "yPct": 64.58,
+            "wPct": 16.4,
+            "hPct": 18.04,
             "image": "_shared/d25a8eb6aa31.png",
             "imagePool": null,
             "text": "3",
@@ -1569,10 +1570,10 @@
             "fx": {}
           },
           {
-            "xPct": 59.71194239642685,
-            "yPct": 75.62244720584361,
-            "wPct": 20,
-            "hPct": 22,
+            "xPct": 62.938,
+            "yPct": 67.999,
+            "wPct": 16.4,
+            "hPct": 18.04,
             "image": "_shared/5f2e4c7ddb16.png",
             "imagePool": null,
             "text": "2",
@@ -1582,10 +1583,10 @@
             "fx": {}
           },
           {
-            "xPct": 79.12913762306079,
-            "yPct": 75.62244720584361,
-            "wPct": 20,
-            "hPct": 22,
+            "xPct": 81.1,
+            "yPct": 77.78,
+            "wPct": 16.4,
+            "hPct": 18.04,
             "image": "_shared/265d574df43f.png",
             "imagePool": null,
             "text": "1",
@@ -1825,10 +1826,10 @@
         "bgIcon": null,
         "slots": [
           {
-            "xPct": 0.2878274032922248,
-            "yPct": 75.76530434870075,
-            "wPct": 20,
-            "hPct": 22,
+            "xPct": 2.6,
+            "yPct": 77.78,
+            "wPct": 16.4,
+            "hPct": 18.04,
             "image": "_shared/57132da63d80.png",
             "imagePool": null,
             "text": "5",
@@ -1838,10 +1839,10 @@
             "fx": {}
           },
           {
-            "xPct": 19.88086217725979,
-            "yPct": 75.76530434870075,
-            "wPct": 20,
-            "hPct": 22,
+            "xPct": 20.762,
+            "yPct": 67.999,
+            "wPct": 16.4,
+            "hPct": 18.04,
             "image": "_shared/97d0dd833bc9.png",
             "imagePool": null,
             "text": "4",
@@ -1851,10 +1852,10 @@
             "fx": {}
           },
           {
-            "xPct": 39.47389695122735,
-            "yPct": 75.76530434870075,
-            "wPct": 20,
-            "hPct": 22,
+            "xPct": 41.85,
+            "yPct": 64.58,
+            "wPct": 16.4,
+            "hPct": 18.04,
             "image": "_shared/d25a8eb6aa31.png",
             "imagePool": null,
             "text": "3",
@@ -1864,10 +1865,10 @@
             "fx": {}
           },
           {
-            "xPct": 59.06693172519492,
-            "yPct": 75.76530434870075,
-            "wPct": 20,
-            "hPct": 22,
+            "xPct": 62.938,
+            "yPct": 67.999,
+            "wPct": 16.4,
+            "hPct": 18.04,
             "image": "_shared/5f2e4c7ddb16.png",
             "imagePool": null,
             "text": "2",
@@ -1877,10 +1878,10 @@
             "fx": {}
           },
           {
-            "xPct": 78.65996649916248,
-            "yPct": 75.76530434870075,
-            "wPct": 20,
-            "hPct": 22,
+            "xPct": 81.1,
+            "yPct": 77.78,
+            "wPct": 16.4,
+            "hPct": 18.04,
             "image": "_shared/265d574df43f.png",
             "imagePool": null,
             "text": "1",
@@ -2120,10 +2121,10 @@
         "bgIcon": null,
         "slots": [
           {
-            "xPct": 0.7903399661062951,
-            "yPct": 75.62244720584361,
-            "wPct": 20,
-            "hPct": 22,
+            "xPct": 2.6,
+            "yPct": 77.78,
+            "wPct": 16.4,
+            "hPct": 18.04,
             "image": "_shared/57132da63d80.png",
             "imagePool": null,
             "text": "5",
@@ -2133,10 +2134,10 @@
             "fx": {}
           },
           {
-            "xPct": 19.998154958234363,
-            "yPct": 75.62244720584361,
-            "wPct": 20,
-            "hPct": 22,
+            "xPct": 20.762,
+            "yPct": 67.999,
+            "wPct": 16.4,
+            "hPct": 18.04,
             "image": "_shared/97d0dd833bc9.png",
             "imagePool": null,
             "text": "4",
@@ -2146,10 +2147,10 @@
             "fx": {}
           },
           {
-            "xPct": 39.20596995036243,
-            "yPct": 75.62244720584361,
-            "wPct": 20,
-            "hPct": 22,
+            "xPct": 41.85,
+            "yPct": 64.58,
+            "wPct": 16.4,
+            "hPct": 18.04,
             "image": "_shared/d25a8eb6aa31.png",
             "imagePool": null,
             "text": "3",
@@ -2159,10 +2160,10 @@
             "fx": {}
           },
           {
-            "xPct": 58.4137849424905,
-            "yPct": 75.62244720584361,
-            "wPct": 20,
-            "hPct": 22,
+            "xPct": 62.938,
+            "yPct": 67.999,
+            "wPct": 16.4,
+            "hPct": 18.04,
             "image": "_shared/5f2e4c7ddb16.png",
             "imagePool": null,
             "text": "2",
@@ -2172,10 +2173,10 @@
             "fx": {}
           },
           {
-            "xPct": 77.62159993461857,
-            "yPct": 75.62244720584361,
-            "wPct": 20,
-            "hPct": 22,
+            "xPct": 81.1,
+            "yPct": 77.78,
+            "wPct": 16.4,
+            "hPct": 18.04,
             "image": "_shared/265d574df43f.png",
             "imagePool": null,
             "text": "1",
@@ -2415,10 +2416,10 @@
         "bgIcon": null,
         "slots": [
           {
-            "xPct": 0.957844153710985,
-            "yPct": 75.47959006298647,
-            "wPct": 20,
-            "hPct": 22,
+            "xPct": 2.6,
+            "yPct": 77.78,
+            "wPct": 16.4,
+            "hPct": 18.04,
             "image": "_shared/57132da63d80.png",
             "imagePool": null,
             "text": "5",
@@ -2428,10 +2429,10 @@
             "fx": {}
           },
           {
-            "xPct": 20.500667521048427,
-            "yPct": 75.47959006298647,
-            "wPct": 20,
-            "hPct": 22,
+            "xPct": 20.762,
+            "yPct": 67.999,
+            "wPct": 16.4,
+            "hPct": 18.04,
             "image": "_shared/97d0dd833bc9.png",
             "imagePool": null,
             "text": "4",
@@ -2441,10 +2442,10 @@
             "fx": {}
           },
           {
-            "xPct": 40.043490888385875,
-            "yPct": 75.47959006298647,
-            "wPct": 20,
-            "hPct": 22,
+            "xPct": 41.85,
+            "yPct": 64.58,
+            "wPct": 16.4,
+            "hPct": 18.04,
             "image": "_shared/d25a8eb6aa31.png",
             "imagePool": null,
             "text": "3",
@@ -2454,10 +2455,10 @@
             "fx": {}
           },
           {
-            "xPct": 59.586314255723316,
-            "yPct": 75.47959006298647,
-            "wPct": 20,
-            "hPct": 22,
+            "xPct": 62.938,
+            "yPct": 67.999,
+            "wPct": 16.4,
+            "hPct": 18.04,
             "image": "_shared/5f2e4c7ddb16.png",
             "imagePool": null,
             "text": "2",
@@ -2467,10 +2468,10 @@
             "fx": {}
           },
           {
-            "xPct": 79.12913762306076,
-            "yPct": 75.47959006298647,
-            "wPct": 20,
-            "hPct": 22,
+            "xPct": 81.1,
+            "yPct": 77.78,
+            "wPct": 16.4,
+            "hPct": 18.04,
             "image": "_shared/265d574df43f.png",
             "imagePool": null,
             "text": "1",
@@ -2710,10 +2711,10 @@
         "bgIcon": null,
         "slots": [
           {
-            "xPct": 1.3261939678361472,
-            "yPct": 75.62244720584361,
-            "wPct": 20,
-            "hPct": 22,
+            "xPct": 2.6,
+            "yPct": 77.78,
+            "wPct": 16.4,
+            "hPct": 18.04,
             "image": "_shared/57132da63d80.png",
             "imagePool": null,
             "text": "5",
@@ -2723,10 +2724,10 @@
             "fx": {}
           },
           {
-            "xPct": 20.99464547587711,
-            "yPct": 75.62244720584361,
-            "wPct": 20,
-            "hPct": 22,
+            "xPct": 20.762,
+            "yPct": 67.999,
+            "wPct": 16.4,
+            "hPct": 18.04,
             "image": "_shared/97d0dd833bc9.png",
             "imagePool": null,
             "text": "4",
@@ -2736,10 +2737,10 @@
             "fx": {}
           },
           {
-            "xPct": 40.663096983918074,
-            "yPct": 75.62244720584361,
-            "wPct": 20,
-            "hPct": 22,
+            "xPct": 41.85,
+            "yPct": 64.58,
+            "wPct": 16.4,
+            "hPct": 18.04,
             "image": "_shared/d25a8eb6aa31.png",
             "imagePool": null,
             "text": "3",
@@ -2749,10 +2750,10 @@
             "fx": {}
           },
           {
-            "xPct": 60.33154849195904,
-            "yPct": 75.62244720584361,
-            "wPct": 20,
-            "hPct": 22,
+            "xPct": 62.938,
+            "yPct": 67.999,
+            "wPct": 16.4,
+            "hPct": 18.04,
             "image": "_shared/5f2e4c7ddb16.png",
             "imagePool": null,
             "text": "2",
@@ -2762,10 +2763,10 @@
             "fx": {}
           },
           {
-            "xPct": 80,
-            "yPct": 75.62244720584361,
-            "wPct": 20,
-            "hPct": 22,
+            "xPct": 81.1,
+            "yPct": 77.78,
+            "wPct": 16.4,
+            "hPct": 18.04,
             "image": "_shared/265d574df43f.png",
             "imagePool": null,
             "text": "1",
@@ -3005,10 +3006,10 @@
         "bgIcon": null,
         "slots": [
           {
-            "xPct": 0.28782740329222456,
-            "yPct": 75.9081614915579,
-            "wPct": 20,
-            "hPct": 22,
+            "xPct": 2.6,
+            "yPct": 77.78,
+            "wPct": 16.4,
+            "hPct": 18.04,
             "image": "_shared/57132da63d80.png",
             "imagePool": null,
             "text": "5",
@@ -3018,10 +3019,10 @@
             "fx": {}
           },
           {
-            "xPct": 19.7887747237285,
-            "yPct": 75.9081614915579,
-            "wPct": 20,
-            "hPct": 22,
+            "xPct": 20.762,
+            "yPct": 67.999,
+            "wPct": 16.4,
+            "hPct": 18.04,
             "image": "_shared/97d0dd833bc9.png",
             "imagePool": null,
             "text": "4",
@@ -3031,10 +3032,10 @@
             "fx": {}
           },
           {
-            "xPct": 39.289722044164776,
-            "yPct": 75.9081614915579,
-            "wPct": 20,
-            "hPct": 22,
+            "xPct": 41.85,
+            "yPct": 64.58,
+            "wPct": 16.4,
+            "hPct": 18.04,
             "image": "_shared/d25a8eb6aa31.png",
             "imagePool": null,
             "text": "3",
@@ -3044,10 +3045,10 @@
             "fx": {}
           },
           {
-            "xPct": 58.79066936460105,
-            "yPct": 75.9081614915579,
-            "wPct": 20,
-            "hPct": 22,
+            "xPct": 62.938,
+            "yPct": 67.999,
+            "wPct": 16.4,
+            "hPct": 18.04,
             "image": "_shared/5f2e4c7ddb16.png",
             "imagePool": null,
             "text": "2",
@@ -3057,10 +3058,10 @@
             "fx": {}
           },
           {
-            "xPct": 78.29161668503733,
-            "yPct": 75.9081614915579,
-            "wPct": 20,
-            "hPct": 22,
+            "xPct": 81.1,
+            "yPct": 77.78,
+            "wPct": 16.4,
+            "hPct": 18.04,
             "image": "_shared/265d574df43f.png",
             "imagePool": null,
             "text": "1",

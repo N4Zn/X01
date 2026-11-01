@@ -26,6 +26,19 @@ public static class NumberTextStyle
         return true;
     }
 
+    /// <summary>Số có kèm dấu phép tính / dấu hỏi ("+2", "-3", "5+3=", "?"): cũng được viền như số để chữ trong câu hỏi đậm đồng đều.</summary>
+    public static bool IsNumberLike(string s)
+    {
+        if (string.IsNullOrEmpty(s)) return false;
+        bool core = false;
+        foreach (char c in s)
+        {
+            if ((c >= '0' && c <= '9') || c == '?') core = true;
+            else if (c != '+' && c != '-' && c != '−' && c != '–' && c != '×' && c != '÷' && c != '=' && !char.IsWhiteSpace(c)) return false;
+        }
+        return core;
+    }
+
     /// <summary>Áp kiểu số cho Text (UGUI cũ): tự co giãn vừa khung, trắng, đậm, viền đen.</summary>
     public static void Apply(Text t)
     {
@@ -137,7 +150,7 @@ public static class NumberTextStyle
     {
         if (t == null) return;
         var o = t.GetComponent<Outline>();
-        if (!IsNumber(text)) { if (o != null) o.enabled = false; return; } // Text dùng lại cho chữ ở câu sau: tắt viền
+        if (!IsNumberLike(text)) { if (o != null) o.enabled = false; return; } // Text dùng lại cho chữ ở câu sau: tắt viền
         if (o == null) o = t.gameObject.AddComponent<Outline>();
         // Chữ do người soạn đặt màu TỐI (vd #2B1B17) + viền đen = 1 mảng đen nhoè như số bị đè nhiều lớp → viền TRẮNG cho chữ tối.
         o.effectColor = t.color.grayscale < 0.4f ? Color.white : OutlineColor;

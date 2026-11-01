@@ -156,6 +156,12 @@ P._moveObj = function*(node, to, sec){
   if (o){ o.x0 = to.x; o.y0 = to.y; o.moving = false; }
 };
 
+/** Pháo hoa (khớp Unity FlowWorld.Fireworks): nhiều quả nổ lần lượt ở nửa trên vùng chơi. */
+P.fireworks = function(n, sec){
+  const bursts = Math.max(1, n || 5), gap = (sec || 1.4)*.45/bursts;
+  this.run((function*(self){ for (let b = 0; b < bursts; b++){ const p = self.P(.5 + (Math.random()*.72 - .36), .5 + (Math.random()*.32 - .02)); self.confetti(p.x, p.y, 22, false, 1.4); yield gap; } })(this));
+};
+
 P.runActs = function*(list, cx){
   cx = cx || {};
   for (const a of (list || [])){
@@ -165,6 +171,7 @@ P.runActs = function*(list, cx){
       case 'std': if (a.ev === 'wrong') yield* this._stdWrong(cx); else yield* this._stdRight(cx); break;
       case 'say': this.say(X.template(a.text, (this._Q||{}).vars, this.scope(cx)), this.P(.5, nz('fy', .14)), hex(this.ev(a.color, cx) || '#FFFFFF'), nz('sec', 1.6)); break;
       case 'confetti': { const p = a.at ? this.pointOf(a.at, cx) : { x:0, y:0 }; this.confetti(p.x, p.y, nz('n', 12), a.sound !== 0, nz('size', 1)); break; }
+      case 'fireworks': this.fireworks(Math.round(nz('n', 5)), nz('sec', 1.4)); break;
       case 'bounce': this.nodesOf(a.on, cx).forEach(nd=> this.run(tw.bounce(nd, nz('amount', .25), nz('sec', .5)))); break;
       case 'shake': this.nodesOf(a.on, cx).forEach(nd=> this.run(tw.shake(nd, nz('sec', .35), nz('amp', 10)))); break;
       case 'pulse': this.nodesOf(a.on, cx).forEach(nd=> this.run(tw.pulse(nd, ()=> true, .12, 7))); break;

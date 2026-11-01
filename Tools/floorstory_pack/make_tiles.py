@@ -77,8 +77,15 @@ def LatTheNhoGiong2():
         if it: paste(c, img(g, fr), cx, cy, 108); paste(c, img(g, it), cx, cy, 66)
         else: paste(c, img(g, 'o_hoi.png'), cx, cy, 108)
     return c
+def LatTheNhoGiong2De():   # như LatTheNhoGiong2 nhưng thẻ ngửa sẵn hết + pháo hoa
+    c = bg_image('LatTheNhoGiong2', 'nen_go.png'); g = 'LatTheNhoGiong2'
+    spots = [(96, 76), (216, 76), (336, 76), (156, 196), (276, 196), (396, 196)]; kinds = ['it_sun.png', 'it_moon.png', 'it_star.png', 'it_star.png', 'it_sun.png', 'it_moon.png']
+    frames = ['khung_xanh_duong.png', 'khung_xanh_duong.png', 'khung_hong.png', 'khung_hong.png', 'khung_xanh_duong.png', 'khung_xanh_duong.png']
+    for (cx, cy), it, fr in zip(spots, kinds, frames):
+        shadow(c, cx, cy + 50, 96, 14); paste(c, img(g, fr), cx, cy, 108); paste(c, img(g, it), cx, cy, 66)
+    return c
 
-GAMES = {f.__name__: f for f in [NhanBietMau, BeKhoeManhRound, ConNaoNangHon, NhoChuoiHinh2, HinhQuanhBe, LatTheNhoGiong2]}
+GAMES = {f.__name__: f for f in [NhanBietMau, BeKhoeManhRound, ConNaoNangHon, NhoChuoiHinh2, HinhQuanhBe, LatTheNhoGiong2, LatTheNhoGiong2De]}
 # ── Game GenericGame / không có StoryData: ảnh lấy từ Resources/TestTongHop/images/GenericGames/<GameId>/ hoặc vẽ tay ──
 GG = os.path.join(root, 'Assets', 'Game', 'Resources', 'TestTongHop', 'images', 'GenericGames')
 def gimg(g, f): return Image.open(os.path.join(GG, g, f)).convert('RGBA')

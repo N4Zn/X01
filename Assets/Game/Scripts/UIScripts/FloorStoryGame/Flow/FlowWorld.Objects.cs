@@ -315,6 +315,20 @@ public sealed partial class FlowWorld
     }
 
     // ── hành động ──
+    /// <summary>Pháo hoa (action "fireworks"): dùng FireworksEffect của MiniGameKit, host = root của world; neo bằng 1 RectTransform tạm (bị huỷ khi xong).</summary>
+    public void Fireworks(int bursts, float sec)
+    {
+        var anchor = new GameObject("FireworksAnchor", typeof(RectTransform)).GetComponent<RectTransform>();
+        anchor.SetParent(root, false);
+        var p = new EffectParams { duration = sec, loops = bursts, pieces = 22f, spread = 0.2f };
+        Run(FireworksRoutine(anchor, p));
+    }
+    IEnumerator FireworksRoutine(RectTransform anchor, EffectParams p)
+    {
+        yield return new FireworksEffect().Play(anchor, p, ctx.runner);
+        if (anchor != null) UnityEngine.Object.Destroy(anchor.gameObject);
+    }
+
     public IEnumerator RunActs(List<object> list, ActCtx cx)
     {
         if (list == null) yield break;
@@ -335,6 +349,7 @@ public sealed partial class FlowWorld
                         Talk(FsExpr.Template(J.Str(a, "text"), J.Obj(Q, "vars"), Scope(sc)), P(0.5f, Nz("fy", 0.14f)), Hex(col), Nz("sec", 1.6f)); break;
                     }
                 case "confetti": { var p = a.ContainsKey("at") ? PointOf(a["at"], cx) : Vector2.zero; Burst(p, (int)Nz("n", 12), !(a.ContainsKey("sound") && J.Num(a, "sound") == 0), Nz("size", 1f)); break; }
+                case "fireworks": Fireworks((int)Nz("n", 5), Nz("sec", 1.4f)); break;
                 case "bounce": foreach (var nd in NodesOf(J.Get(a, "on"), cx)) Run(StoryUI.Bounce(nd.rt, Nz("amount", 0.25f), Nz("sec", 0.5f))); break;
                 case "shake": foreach (var nd in NodesOf(J.Get(a, "on"), cx)) Run(StoryUI.Shake(nd.rt, Nz("sec", 0.35f), Nz("amp", 10f))); break;
                 case "pulse": foreach (var nd in NodesOf(J.Get(a, "on"), cx)) Run(StoryUI.Pulse(nd.rt, () => true, 0.12f, 7f)); break;

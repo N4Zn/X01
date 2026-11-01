@@ -186,7 +186,7 @@ public static class FlowViews
         public StripView(FlowWorld w, object spec, Dictionary<string, object> q)
         {
             _w = w; var seq = J.Arr(J.Get(q, "seq")); var items = J.Arr(J.Get(q, "items")); int len = seq.Count; _plain = P(spec, "plain") != 0;
-            float slot = Mathf.Min(w.Unit * (float)P(spec, "slotU"), w.WorldW * 0.92f / len * 0.9f), gap = slot * 0.1f, rowW = len * slot + (len - 1) * gap, y = w.PP(0.5f, (float)P(spec, "y")).y;
+            float gk = (float)P(spec, "gapK"), slot = Mathf.Min(w.Unit * (float)P(spec, "slotU"), w.WorldW * 0.92f / len * 0.9f, w.WorldW * 0.92f / (len + (len - 1) * gk)), gap = slot * gk, rowW = len * slot + (len - 1) * gap, y = w.PP(0.5f, (float)P(spec, "y")).y;
             var slotSpr = w.ImageSprite(S(spec, "slotImg")); var coverSpr = w.ImageSprite(S(spec, "coverImg")); _hasSlotImg = slotSpr != null;
             for (int i = 0; i < len; i++)
             {
@@ -245,19 +245,23 @@ public static class FlowViews
     // ── grid ──
     public sealed class GridView : FsView
     {
+        static readonly float[] ArcX = { -1.58f, -0.5f, 0.5f, 1.58f };   // 4 thẻ cánh cung: 2 thẻ ngoài (hàng thấp) giãn xa ra, tránh dẫm nhầm
         readonly FlowWorld _w;
         public GridView(FlowWorld w, object spec, Dictionary<string, object> q)
         {
             _w = w; var faces = J.Arr(J.Get(q, "faces")); var items = J.Arr(J.Get(q, "items")); int total = faces.Count, pairs = (int)J.Num(q, "pairs");
             bool uShape = S(spec, "shape") == "u" && total >= 4;   // u: k thẻ mỗi bên (8 thẻ → hàng trên 4, mỗi bên 2), còn lại nằm hết ở hàng trên
+            bool arc4 = uShape && total == 4;   // 4 thẻ: 1 hàng xếp hình cánh cung (2 thẻ giữa cao hơn 2 thẻ ngoài nửa cạnh thẻ)
             int uk = uShape ? Mathf.Max(1, total / 4) : 0, rows = uShape ? uk + 1 : (pairs <= 5 ? 2 : 3), cols = uShape ? total - 2 * uk : Mathf.CeilToInt(total / (float)rows);
+            if (arc4) { cols = 4; rows = 2; }
             float areaW = w.WorldW * 0.94f, areaH = w.WorldH * 0.76f, cs = Mathf.Min(areaW / cols, areaH / rows) * 0.88f * (float)P(spec, "cardScale"), stepX = areaW / cols, stepY = areaH / rows; var origin = w.PP(0.5f, 0.47f);
+            if (arc4) cs = Mathf.Min(cs, stepX * 0.85f);   // 4 thẻ trên 1 hàng: thẻ nhỏ hơn 1 chút, 2 thẻ giữa không đè nhau
             bool covered = P(spec, "covered") != 0; var backSpr = w.ImageSprite(S(spec, "backImg")); float backScale = (float)P(spec, "backImgScale");
             for (int i = 0; i < total; i++)
             {
                 int fi = (int)FsExpr.ToNum(faces[i]), r = i / cols, c = i % cols;
                 if (uShape && i >= cols) { r = 1 + (i - cols) / 2; c = (i - cols) % 2 != 0 ? cols - 1 : 0; }
-                var holder = StoryUI.Pic(w.Root, "Card", null, new Color(1, 1, 1, 0), OvPos(w, spec, i) ?? (origin + new Vector2((c - (cols - 1) * 0.5f) * stepX, ((rows - 1) * 0.5f - r) * stepY)), Vector2.one * cs, raycast: true);
+                var holder = StoryUI.Pic(w.Root, "Card", null, new Color(1, 1, 1, 0), OvPos(w, spec, i) ?? (arc4 ? origin + new Vector2(ArcX[i] * stepX, (i == 1 || i == 2 ? 0.25f : -0.25f) * cs) : origin + new Vector2((c - (cols - 1) * 0.5f) * stepX, ((rows - 1) * 0.5f - r) * stepY)), Vector2.one * cs, raycast: true);
                 holder.preserveAspect = false; var hn = FsNode.Of(holder); w.Track(hn);
                 Image back;
                 if (backSpr != null)
