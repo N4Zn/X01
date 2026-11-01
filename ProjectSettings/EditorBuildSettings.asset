@@ -320,7 +320,7 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Game/Scenes/FloorStory/XucXacTong.unity
     guid: dc12579b8973dd0498d04f404d7a1697
-  - enabled: 0
+  - enabled: 1
     path: Assets/Game/Scenes/FloorStory/LatTheNhoGiong2De.unity
     guid: b93ff6ce35651aa47853f77ce6373477
   m_configObjects: {}
