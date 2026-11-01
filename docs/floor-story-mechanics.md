@@ -2,7 +2,7 @@
 
 > **TL;DR**: 1 game = kho vật + biến trạng thái + cảnh + 1..n `flow`; mỗi flow = **nguồn (gen) → hiển thị (views) → chấm (judge) → phản hồi (on.\*)**. Soạn + chơi thử trên web builder, xuất zip (`meta.kind = "fsdata"`), Unity import rồi chạy CÙNG dữ liệu. **Cả 16 game FloorStory đã có zip** (`WebTools/FloorStoryFlows/`).
 > **Đọc khi**: thêm/sửa mô-đun (cơ chế mới), sửa luật chơi, đồng bộ web ↔ Unity, thêm game mới.
-> **Cập nhật**: 2026-10-16 — builder cuối là **v4.19** (`game_builder_v4.19.html`; mọi bản cũ đã xoá, mục "Builder v4.1…" bên dưới là lịch sử các tính năng đã gộp). 2026-10-13 @ 63314531 (builder v4.1: sân khấu chia đôi + khối lệnh Hiệu ứng, round.sound, bỏ chữ lời hỏi, fallback tiếng/icon đúng của Unity) / 2026-10-10 — builder v4.0 (File menu, thư viện mẫu, chơi thử toàn màn hình, Cơ bản/Nâng cao, định dạng chữ, âm thanh bằng file); web builder chạy thử đủ 16 game; Unity C# đã viết + biên dịch + kiểm chứng logic nguồn khớp JS, **chưa chạy trong Unity Editor/K02**.
+> **Cập nhật**: 2026-11-01 @ 8b18216a (mục Lật thẻ dễ/pháo hoa/cung) — trước đó: 2026-10-16 — builder cuối là **v4.19** (`game_builder_v4.19.html`; mọi bản cũ đã xoá, mục "Builder v4.1…" bên dưới là lịch sử các tính năng đã gộp). 2026-10-13 @ 63314531 (builder v4.1: sân khấu chia đôi + khối lệnh Hiệu ứng, round.sound, bỏ chữ lời hỏi, fallback tiếng/icon đúng của Unity) / 2026-10-10 — builder v4.0 (File menu, thư viện mẫu, chơi thử toàn màn hình, Cơ bản/Nâng cao, định dạng chữ, âm thanh bằng file); web builder chạy thử đủ 16 game; Unity C# đã viết + biên dịch + kiểm chứng logic nguồn khớp JS, **chưa chạy trong Unity Editor/K02**.
 
 ## Luồng làm việc dài hạn
 1. **Thử logic bằng code** → chạy thử trong Unity (world code tay `FloorStoryGame/Worlds/*`).
@@ -140,3 +140,11 @@ Zip `LatTheAnhEmBangNhau`: thẻ ngửa, mỗi cặp = 2 thẻ KHÁC hình cùng
 - Web đã chạy thử: 120 câu hợp lệ; chơi các bảng đầu không bế tắc, chọn sai rồi đúng OK. C# biên dịch lại bằng Roslyn, chưa chạy Editor.
 - Giọng cần thu: `v_w_cungbang` "Tìm hai thẻ có số chấm bằng nhau".
 - Chế độ chọn (`sumpairs`/`eqpairs`) KHÔNG khoá cả bảng khi 1 cặp đang chạy hiệu ứng (ăn/sai): chỉ 2 thẻ của cặp đó bỏ qua chạm (`_pend` JS, `pend` C#), thẻ khác chạm chọn tiếp được; chờ chấm cặp 0,2s (cũ 0,45s). Đã test web: ăn cặp 1 rồi chạm cặp 2 sau 0,5s (hiệu ứng còn chạy) vẫn nhận.
+
+## Lật thẻ dễ, pháo hoa, viền chọn, bố cục cung (2026-11-01) — sửa engine JS + C#
+- Judge `pairs` thêm `faceUp` (thẻ ngửa sẵn, chỉ chọn cặp giống nhau) + `fireworks` (bắn pháo hoa mỗi cặp đúng); chế độ chọn (`selMode = sumMode||byValue||faceUp`) vẽ **viền xanh #1E6FE8** quanh thẻ đang chọn (`mark()`/`e._ring` JS ⇄ `Mark` + `rings` C#). Zip mới `LatTheNhoGiong2De` (clone dễ của `LatTheNhoGiong2`).
+- Hành động `fireworks` (`P.fireworks(n, sec)` ⇄ `FlowWorld.Fireworks`, nhiều quả ở nửa trên màn): tên gọi trong `ctx.runner`, không phải MonoBehaviour.
+- Judge `taps`: `tapGapSec` (mặc định 0,2) = nghỉ giữa 2 lần chạm (đo `performance.now()` / `Time.realtimeSinceStartup`) — áp cho SanKyDieu; view `strip` thêm `gapK` (giãn khoảng cách hình).
+- View `grid`: `shape:"u"` (hàng trên đủ thẻ, thẻ dư xếp 2 bên) và `shape:"arc4"` (4 thẻ: 2 trên cao, 2 dưới giãn rộng, `arcX=[-1.58,-.5,.5,1.58]`; cỡ thẻ ≤ stepX×0.85). Dùng cho LatTheAnhEm/BangNhau/LatTheNhoGiong2.
+- VoBongBay: bóng to theo hình con vật, tiếng nổ `bong_no` (`fs_sfx.js`). GOTCHA: game có `Resources/StoryData/<id>/game` thì chạy bằng DỮ LIỆU, sửa code-world vô tác dụng — phải sửa zip + engine.
+- `GameRegistry.MAX_PER_CATEGORY` = 200 (cũ 64: index ≥ 64 làm TẤT CẢ game văng về menu). Scene mới phải `enabled: 1` trong `ProjectSettings/EditorBuildSettings.asset` (importer có lúc để 0 → game không load).

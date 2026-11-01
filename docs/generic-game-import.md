@@ -2,7 +2,7 @@
 
 > **TL;DR**: Mỗi zip từ web builder = 1 scene riêng + prefab layout; tool Tools/GenericGame/Import Zip. game.json là bản cuối; importer chèn registry nhưng KHÔNG rebuild aar.
 > **Đọc khi**: import/update game GenericGame, sửa layer/icon/marker, GenericGameRegistryWriter.
-> **Cập nhật**: 2026-10-08 @ 94278ae9 (thêm mục ảnh dùng chung `_shared`)
+> **Cập nhật**: 2026-11-01 @ 8b18216a (mục Sâu/Tách số cung) — trước đó: 2026-10-08 @ 94278ae9 (thêm mục ảnh dùng chung `_shared`)
 
 ### Import zip → scene riêng cho từng game (2026-10-03)
 
@@ -23,3 +23,8 @@ Mỗi game `.zip` xuất từ web builder = 1 scene riêng chỉnh được tron
 - Runtime: `GenericGameController.ResolveFolder` — tên có `/` đọc thư mục đó, tên thường đọc thư mục riêng của game (game cũ không đổi). Định dạng zip/web không đổi; game có ảnh nhưng thiếu `game.json` (vd ThuNghiem1) bị bỏ qua. Chỉ ảnh, không gom âm thanh.
 - Gotcha FlyToStay: `onCorrectTap` của đáp án cuối phải chạy qua `PlayCorrectRemoveClone` (có `ApplyCollectSlot`); chạy thẳng `PlayActionFx` thì toạ độ đích = 0 → bay về góc trên-trái.
 
+
+### Sâu cộng/trừ + Tách số: bố cục cung, sai là hết round (2026-11-01)
+- 5 đáp án xếp **cung** (không còn chữ V): ô 1,5 thấp nhất; 2,4 cao hơn ~0,5 chiều cao ô; ô 3 cao hơn 2,4 ~0,25 ô; bước chênh ≤ 1 ô để không đè. Vị trí nằm ở `game.json` + `<id>_LayoutBase.prefab` (marker `GenericBakedRect` ghi đè vị trí lúc chạy) — sửa json mà không sửa Base prefab thì Unity vẫn dùng vị trí cũ; import lại zip thì Base được sinh lại, Variant giữ. Câu hỏi hạ thấp dưới HUD. `SauCong/Tru/CongTruNoiTiep` ở `Assets/Game/GenericGames/`, `TachSo2` sửa tay cả json + prefab.
+- `settings.sumWrongEnds` (Tách số): chọn sai HOẶC tổng chưa vượt đích nhưng không còn tổ hợp đáp án còn lại nào ra đúng đích (`AnswerValidator.CanStillReachSum`, subset-sum DP) → hết round tính sai.
+- `NumberTextStyle.IsNumberLike`: chữ số trong câu hỏi đều đậm + viền.

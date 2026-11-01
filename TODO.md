@@ -33,6 +33,9 @@
 - [ ] Panel live ControlActivity: bên trả lời SAI / không có điểm vẫn hiện tên (Combined: TestTongHop + Kit); bên đã nhận diện nhưng chưa có câu nào hiện 0đ·0c — (2026-10-05)
 
 ## 4 game cộng FloorStory (2026-10-29)
+- [ ] Unity: import lại 3 zip Sâu (`AndroidStudioProjects/_import_new`, Tools → GenericGame → Import Zip), reload prefab TachSo2, build aar controlui + APK; test: không văng menu, Sâu/Tách số cung + sai là hết round, tutorial AddNumber/SubNumber (say_1.mp3 mới), LatTheNhoGiong2De (pháo hoa + viền xanh), thẻ 4 ô hình cung — (2026-11-01)
+- [ ] AddNumber "1 + ? = 6 không có đáp án 5": generator chứng minh luôn có đáp án; cần user báo biến thể/level/ảnh chụp — (2026-11-01)
+- [ ] Chữ câu hỏi FloorStory bị RectMask2D cắt dấu sắc (chờ user cho làm); tuỳ chọn: LatTheCongPhamVi10 hình U, caption tutorial AddNumber — (2026-11-01)
 - [ ] Duyệt `CanThangBang`, `XeBuytDonKhach`, `NauMonCongThuc`, `XucXacTong` (web builder → Game mới); thu giọng (số 0–12 + 8 cụm, danh sách ở `docs/floor-story-mechanics.md` cuối file), import Unity, build aar (game mới cần registry) + APK, thử K02 — (2026-10-29)
 - [ ] 4 game từ SGK Toán 1 (`GopLaiBangMay`, `DuongDuaOTo`, `ThoOngTimNha`, `ThapSo`): duyệt, thu giọng thêm (xem cuối `docs/floor-story-mechanics.md`), import Unity + build aar — (2026-10-29)
 - [ ] Game SGK còn lại cần code engine+C#: hái bóng/hoa kết quả bằng 10 (judge nhiều đáp án đúng) — (2026-10-29)
