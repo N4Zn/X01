@@ -58,16 +58,8 @@ public class PlayerRecognitionService : Singleton<PlayerRecognitionService>
         return _owner[slot] ?? fallback;
     }
 
-    /// <summary>Tên mặc định khi không nhận ra ai ở slot (cùng quy ước với nhánh timeout).</summary>
-    string DefaultName(int slot)
-    {
-        var plugin = FaceRecognitionPlugin.Instance;
-        if (GameSessionManager.Instance != null && GameSessionManager.Instance.CurrentGameMode == GameMode.Team)
-            return slot == 0 ? "Blue_1" : "Red_1";
-        return slot == 0
-            ? (plugin != null ? plugin.GetDefaultNameLeft()  : "Player_1")
-            : (plugin != null ? plugin.GetDefaultNameRight() : "Player_2");
-    }
+    /// <summary>Tên mặc định khi không nhận ra ai ở slot (cùng quy ước với nhánh timeout): mọi chế độ đều Blue_1 / Red_1.</summary>
+    static string DefaultName(int slot) => slot == 0 ? "Blue_1" : "Red_1";
 
     void SetSessionName(int slot, string name)
     {
@@ -269,10 +261,8 @@ public class PlayerRecognitionService : Singleton<PlayerRecognitionService>
             bool pending = (slot == 0 || slot == 1) && _requested[slot];
             if (!pending && session != null && session.Players.Count > slot && !string.IsNullOrEmpty(session.Players[slot].PlayerName))
                 name = session.Players[slot].PlayerName;
-            else if (session != null && session.CurrentGameMode == GameMode.Team)
-                name = slot == 0 ? "Blue_1" : "Red_1";
             else
-                name = slot == 0 ? "Player_1" : "Player_2";
+                name = DefaultName(slot);
         }
 
         _logEntries.Add(new LogEntry
