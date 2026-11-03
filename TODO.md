@@ -206,3 +206,8 @@ Code đã sửa, aar `faceenroll`/`controlui`/`unityplugin` đã build — CHƯA
 - [ ] Kiểm camera có `httpPreview` kênh 102 không; không thì hạ độ phân giải kênh 102 trên web camera.
 - [ ] Thử 2 người thật đứng toàn thân: ngưỡng 6 tư thế (port từ HTML 4:3, khung giờ 16:9), tải khi LiDAR/game thật chạy chung, nhiệt sau ≥10 phút.
 - [ ] `rotate180: true` đã ghi vào `/sdcard/EduXplore/ipcamera.json` trên K02 (camera lắp ngược) — kiểm tra FR test + Quản lý lớp hiển thị đúng chiều.
+
+## Báo cáo / Drive (2026-11-03)
+- [ ] Deploy cổng xem (dự án B): dán `ReportGateway.gs`, scope `script.external_request`, Script properties `AGG_URL`/`AGG_KEY`, `authorize()`, New version; đổi `VIEW_TOKEN` yếu; test bộ chọn ngày — (2026-11-03)
+- [ ] Quyết: thêm roster CGD (`Tools/roster/cgd_roster.json`) vào `config.json` báo cáo + game nào tính điểm (`scored_games`: BongBay, SauCong…, DemQua, HinhQuanhBe…) — (2026-11-03)
+- [ ] Build APK có `Blue_1/Red_1` + `SheetsSyncManager` mới, compile Unity; nhúng link cổng vào Google Sites (chia sẻ email GV) — (2026-11-03)

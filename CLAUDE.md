@@ -135,3 +135,4 @@ Dự án web riêng, ghi chú đầy đủ tại `WebTools/GenericGameBuilder/CL
 - 2026-10-04: settings chuyển sang ControlActivity (JSON contract); wait-clear dùng chung; đóng băng 7 game; chuẩn hoá docs (tách CLAUDE.md), LFS, workflow agent (`AGENTS.md`, `handoff/`).
 - 2026-10-10: FloorStory "flow" — 16 game thành dữ liệu zip, web builder dựng/chơi thử/xuất, Unity có engine C# + importer (chưa chạy Editor); ADR 0007.
 - 2026-10-13: cơ chế chung của minigame gom về `MiniGameControllerBase` (Next in, chờ vùng sạch, dọn câu, đồng bộ 2 đội, âm lặp 4s); ADR 0008. Web builder bản cuối: v4.19 (`game_builder_v4.19.html`).
+- 2026-11-03: log K02 lên Drive theo FILE phiên (bỏ hàng đợi theo dòng) + báo cáo giáo viên qua Apps Script (aggregator + cổng xem riêng, chọn khoảng ngày); ADR 0009. Chưa ghi nhận lớp = Blue_1/Red_1.
