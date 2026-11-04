@@ -53,6 +53,7 @@
 - [ ] Khôi phục lại `ProjectSettings/EditorBuildSettings.asset` nếu scene lại bị bỏ tick — (2026-10-04)
 - [x] Tách `CLAUDE.md` 52KB → gốc 6.9KB + `docs/` + CLAUDE.md lồng (2026-10-04)
 - [x] ADR + `docs/contracts/` (2026-10-04)
+- [ ] Xoá bản copy cũ `Tools/ad_autoplayer/` (đã tách sang `D:\Y_projects\AdHelper`, đang được .git/info/exclude che) khi user đồng ý — (2026-11-04)
 - [ ] Pre-push build check local + Unity batch compile (CI nhẹ đã có: .github/workflows/check.yml; `Tools/check-docs.sh`; `Tools/build-aar.sh`)
 
 ## Calib / LiDAR (từ CLAUDE.md)

@@ -79,7 +79,7 @@ Deployment K02 song song luồng MenuScene: tablet xuất HDMI ra máy chiếu, 
 - **Settings** từ ControlActivity → Unity bằng JSON (`GameControlBridge.OnSettingsChanged` → `GameSettings.ApplyJson`; cold-boot qua Intent extra). Contract: `docs/control-activity.md`.
 - **LiDAR touch** trong process Unity (`LidarTouchBridge.cs` + `liblidar_unity.so`), bắn `PointerEventData`, không qua OS. Config calib nằm TRÊN THIẾT BỊ, không trong APK.
 - **Tên game**: `name` (định danh, đừng đổi) ≠ `displayName`; sửa registry ở CẢ `GameRegistry.cs` và `game_registry.json`.
-- **Launcher** (Home thật) và **FaceRecognition** là project Kotlin NGOÀI repo (`D:\X_projects\...`).
+- **Launcher** (Home thật) và **FaceRecognition** là project Kotlin NGOÀI repo (`D:\X_projects\...`); **AdHelper** (Python, tự xem QC/chơi màn El Dorado, không liên quan K02) ở `D:\Y_projects\AdHelper` — KHÔNG commit vào repo này.
 - **7 game đóng băng** (AddUp, NumberAddUp, PathFinder, TrainPath, Monopoly, RiverCross, Balloon): không đụng, xem `AGENTS.md` + `handoff/FROZEN.txt`.
 
 ## Đọc gì khi làm gì (đừng đọc hết)
