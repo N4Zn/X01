@@ -1,4 +1,6 @@
-# GenericGame Builder (bản cuối v4.19) — ghi chú dự án (schema v2.1)
+# GenericGame Builder (bản cuối v4.24 = bản máy v4.21 + Drive v4.20–v4.23, gộp 2026-11-05) — ghi chú dự án (schema v2.1)
+
+> Mọi chỗ ghi "v4.19" bên dưới nay áp dụng cho `game_builder_v4.24.html`. Drive v4.23 thêm sự kiện `on.intro` + đối tượng `in:` (con gắn cha) + `firstWins`; thẻ mở sẵn / round `sum`/`pair` dùng chung cơ chế chọn 2 thẻ (`selMode`) với `sumpairs`/`eqpairs`. Unity chưa có `intro`, `in`, `firstWins`, round `sum`/`pair`.
 
 Công cụ web soạn game cho runtime Unity `GenericGameController`. Trả lời user bằng tiếng Việt.
 

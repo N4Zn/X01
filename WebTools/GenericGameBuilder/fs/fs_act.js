@@ -1,7 +1,8 @@
 /* FloorStory — cảnh (scene objects có ràng buộc `bind`), biến trạng thái (vars) và danh sách hành động (actions).
    Bản C# tương ứng: FloorStoryGame/Flow/FsScene.cs + FsActions.cs (PHẢI khớp). Biểu thức: fs_expr.js.
 
-   Obj (đối tượng cảnh):  { id, role, look, x, y, dx, dy, w, h, fill, rot, alpha, scale, z:'back|front', show, anim, smooth, bind:{prop:expr}, repeat:{n,dx,dy}, forEachItem:{where} }
+   Obj (đối tượng cảnh):  { id, role, look, x, y, dx, dy, w, h, fill, rot, alpha, scale, z:'back|front', show, anim, smooth, bind:{prop:expr}, repeat:{n,dx,dy}, forEachItem:{where}, in:'id' }
+     in: gắn làm con của đối tượng có id đó (toạ độ = dx,dy tính từ tâm cha, đơn vị U) — cha Di chuyển / ẩn / hiện thì con đi theo.
      look: { shape,color } | { image } | { item:'id'|'=expr' } | { icon } | { text,fs,color } | { kind:'rrect',color } | { kind:'hand',len,thick,color }
      x,y: toạ độ 0..1 của world (gốc dưới-trái, như P()); w,h: theo đơn vị U (h mặc định = w); dx,dy: lệch (đơn vị U); số hoặc "=biểu thức".
      bind: mỗi frame tính lại, làm mượt (smooth giây): show x y w h scale rot alpha color(#hex) item text
@@ -52,6 +53,7 @@ P.drawLook = function(parent, look, x, y, w, h, extra){
 
 /** Tạo 1 đối tượng cảnh (đã bung repeat/forEachItem). */
 P.makeObj = function(spec, parent, store, extra){
+  if (spec.in != null && spec.in !== '' && !spec.rel){ const h = this.objById(String(this.ev(spec.in, extra))); if (h && h.node && !h.node.dead){ parent = h.node; spec = Object.assign({}, spec, { rel:true, _origin: spec._origin || spec }); } }
   const sc = ()=> Object.assign({}, extra||{}), ev = v=> this.ev(v, extra);
   const W = this.W, H = this.H, U = this.U;
   const fx = +ev(spec.x == null ? .5 : spec.x), fy = +ev(spec.y == null ? .5 : spec.y);

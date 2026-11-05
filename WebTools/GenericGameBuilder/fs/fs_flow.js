@@ -46,7 +46,7 @@ const MOD = {
            lenBy:SEL('Đếm theo','ok',['ok','task'],'ok = lượt đúng ngay lần đầu; task = mọi lượt'), distinct:I('Mọi hình trong chuỗi khác nhau (1/0)',0,0,1), noAdjacent:I('Không cho 2 hình giống nhau đứng liền nhau (1/0)',1,0,1) },
       vars:'{len} = độ dài chuỗi, {names} = tên các hình nối bằng ", rồi "' },
     pairs: { name:'Các cặp thẻ giống nhau', desc:'Bốc số cặp tăng dần (mỗi bảng +1 cặp); mỗi vật xuất hiện 2 lần, xáo trộn.', minItems: p=> Math.max(2, p.startPairs||2),
-      p: { startPairs:I('Số cặp bảng đầu',2,2,6), maxPairs:I('Số cặp tối đa',6,2,8) }, vars:'{pairs} = số cặp' },
+      p: { startPairs:I('Số cặp bảng đầu',2,2,6), maxPairs:I('Số cặp tối đa',6,2,8), sumMode:I('Chế độ TỔNG: chọn 2 thẻ cộng lại bằng số cho trước (1/0)',0,0,1,'Dùng cột "Giá trị" của vật. Mỗi bảng ra 1 tổng ngẫu nhiên, số cặp theo 2 ô trên'), sumMin:I('Tổng nhỏ nhất (chế độ tổng)',3,2,30), sumMax:I('Tổng lớn nhất (chế độ tổng)',10,2,30) }, vars:'{pairs} = số cặp, {sum} = tổng cần tìm' },
     sumpairs: { name:'Các cặp thẻ có tổng bằng số cho trước', desc:'Chọn 1 tổng (minSum..maxSum); bày 2×số cặp thẻ ngửa (giá trị 0..maxDot lấy từ cột "Giá trị" của kho), luôn ghép đủ cặp có tổng đó. Dùng với view "Lưới thẻ" (covered=0) + chấm "ghép cặp".', minItems:()=> 2,
       p: { startPairs:I('Số cặp bảng đầu',2,2,6), maxPairs:I('Số cặp tối đa',4,2,8), growEvery:I('Thêm 1 cặp sau mỗi (câu)',3,1,10), minSum:I('Tổng nhỏ nhất',3,1,12), maxSum:I('Tổng lớn nhất',10,1,12), maxDot:I('Giá trị thẻ lớn nhất',6,1,9) },
       vars:'{pairs} = số cặp, {sum} = tổng cần' },
@@ -80,7 +80,7 @@ const MOD = {
     order: { name:'Chạm theo đúng thứ tự chuỗi', desc:'Chạm các vật theo thứ tự chuỗi. Mỗi bước đúng chạy on.step; xong chạy on.right. Nếu có view "Dải hình" thì ô tương ứng lật ra.',
       p: { hintAfter:I('Gợi ý sau (lần sai ở 1 bước)',2,1,5), finishSec:FL('Giây chờ trước câu sau',2.2,.5,4) } },
     pairs: { name:'Lật 2 thẻ ghép cặp', desc:'Chạm lật 2 thẻ: giống nhau thì ăn (+1 điểm ngay), khác nhau thì úp lại sau vài giây.',
-      p: { faceUp:I('Thẻ ngửa sẵn: chạm chọn 2 thẻ, không lật (1/0)',0,0,1,'Dùng với view "Lưới thẻ" covered=0: chọn 2 thẻ giống nhau thì ăn, khác thì bỏ chọn (không có lượt lật/úp)'), fireworks:I('Pháo hoa khi ghép đúng 1 cặp (1/0)',0,0,1), hideSec:FL('Giây hiện thẻ sai trước khi úp lại',1.5,.8,4), lockSec:FL('Sau khi úp lại, 2 thẻ đó bỏ qua chạm trong (giây)',1,0,3,'Tránh vừa úp xong lại nhận chạm (1 lần dẫm ra nhiều chạm) và lật lên ngay'), bonus:I('Thưởng khi xong bảng không nhầm (1/0)',1,0,1), finishSec:FL('Giây chờ trước bảng sau',2.2,.5,4) } },
+      p: { faceUp:I('Thẻ ngửa sẵn: chạm chọn 2 thẻ, không lật (1/0)',0,0,1,'Dùng với view "Lưới thẻ" covered=0: chọn 2 thẻ giống nhau thì ăn, khác thì bỏ chọn (không có lượt lật/úp)'), fireworks:I('Pháo hoa khi ghép đúng 1 cặp (1/0)',0,0,1), hideSec:FL('Giây hiện thẻ sai trước khi úp lại',1.5,.8,4), lockSec:FL('Sau khi úp lại, 2 thẻ đó bỏ qua chạm trong (giây)',1,0,3,'Tránh vừa úp xong lại nhận chạm (1 lần dẫm ra nhiều chạm) và lật lên ngay'), bonus:I('Thưởng khi xong bảng không nhầm (1/0)',1,0,1), firstWins:I('Chỉ cần ghép đúng 1 cặp là qua bảng (1/0)',0,0,1), finishSec:FL('Giây chờ trước bảng sau',2.2,.5,4) } },
     taps: { name:'Đếm lượt chạm', desc:'Mỗi lần chạm trên view "Nền chạm" chạy on.step; đủ số lần thì xong lượt (on.right). Không có đúng/sai.',
       p: { tapGapSec:FL('Nghỉ sau mỗi chạm (giây)',.2,0,2,'Mỗi vùng chơi: nhận 1 chạm rồi nghỉ ngần này giây mới nhận chạm tiếp (LiDAR giữ chân = chạm liên tục, mỗi chạm kèm hiệu ứng → nặng máy). 0 = nhận mọi chạm'), seconds:FL('Hết lượt sau (giây)',20,0,300,'Mỗi chạm chạy on.step (chấp nhận nhiều chạm tại 1 điểm). LiDAR: KHÔNG tính theo số lần chạm; lượt hết khi hết giờ hoặc khi biểu thức endWhen đúng. 0 = không giới hạn giờ'), endWhen:S('Hết lượt khi (biểu thức, kiểm tra sau mỗi chạm)','','vd: $planted >= 6 (biến tăng bằng hành động inc trong on.step)'), count:I('(cũ) Số lần chạm — KHÔNG khuyến khích',0,0,30,'0 = không dùng. Chỉ để tương thích game cũ'), finishSec:FL('Giây chờ trước lượt sau',1,.2,4) } },
   },
@@ -185,6 +185,22 @@ const GEN = {
   },
   pairs(w, spec){
     const P = k=> par('gen', spec, k);
+    if (P('sumMode')){
+      const r = w.sync ? w.nextTaskRng() : w.rng, byVal = {};
+      w.items.forEach(it=>{ if (it.value !== undefined && it.value !== null && it.value !== '' && isFinite(+it.value) && !byVal[+it.value]) byVal[+it.value] = it; });
+      const vals = Object.keys(byVal).map(Number).sort((a,b)=> a-b), lo = Math.min(P('sumMin'), P('sumMax')), hi = Math.max(P('sumMin'), P('sumMax'));
+      const couplesOf = s=> vals.filter(a=> a <= s - a && byVal[s - a] !== undefined);
+      let sums = []; for (let s=lo; s<=hi; s++) if (couplesOf(s).length) sums.push(s);
+      if (sums.length > 1 && w._lastSum !== undefined) sums = sums.filter(s=> s !== w._lastSum);
+      if (sums.length){
+        const S = sums[r.int(sums.length)]; w._lastSum = S;
+        const n = Math.max(2, Math.min(P('maxPairs'), P('startPairs') + (w.taskNo-1))), cp = w.shuffle(couplesOf(S), r).slice(), chosen = cp.slice(0, n);
+        while (chosen.length < n) chosen.push(cp[r.int(cp.length)]);
+        const items = []; chosen.forEach(a=>{ items.push(byVal[a], byVal[S - a]); });
+        const faces = items.map((_, i)=> i); w.shuffle(faces, r);
+        return { items, faces, pairs:n, sum:S, group:false, vars:{ pairs:n, sum:S }, id:'PAIRS_SUM' + S + '_' + n, desc:'Tìm 2 thẻ có tổng bằng ' + S, answers:[faces.join(',')] };
+      }
+    }
     const pairs = Math.max(2, Math.min(P('maxPairs'), P('startPairs') + (w.taskNo-1), w.items.length));
     const all = w.items.map((_,i)=> i); w.shuffle(all);
     const faces = []; for (let i=0;i<pairs;i++) faces.push(i, i); w.shuffle(faces);
@@ -266,6 +282,12 @@ const ROUND = {
   },
   pairs(w, spec, r){
     const its = itemsOfRound(w, r, 'items'); if (!its || its.length < 2) return null;
+    // v4.20: round có "sum" (số) → ghép 2 thẻ bất kỳ có value cộng lại = sum; vật nào cũng có "pair" → ghép 2 thẻ cùng mã pair. Mỗi thẻ xuất hiện 1 lần.
+    const hasSum = r.sum !== undefined && r.sum !== null && r.sum !== '' && isFinite(+r.sum), group = !hasSum && its.every(i=> i.pair !== undefined && i.pair !== '');
+    if (hasSum || group){
+      const n = its.length, faces = its.map((_, i)=> i); w.shuffle(faces); const pairs = Math.floor(n / 2), sum = hasSum ? +r.sum : null;
+      return { items: its, faces, pairs, sum, group, vars:{ pairs, sum: hasSum ? sum : '' }, id:'PAIRS_' + (hasSum ? 'SUM' + sum : 'GRP') + '_' + n, desc: hasSum ? 'Tìm 2 thẻ có tổng bằng ' + sum : 'Ghép thẻ cùng cặp', answers:[faces.join(',')] };
+    }
     const pairs = its.length, faces = []; for (let i=0;i<pairs;i++) faces.push(i, i); w.shuffle(faces);
     return { items: its, faces, pairs, vars:{ pairs }, id:'PAIRS_' + pairs, desc:'Lật thẻ giống nhau: ' + pairs + ' cặp', answers:[faces.join(',')] };
   },
@@ -399,7 +421,7 @@ const VIEW = {
       back.active = covered; front.active = !covered;
       elems.push({ node: holder, key: fi, kind:'flip', back, front, faceUp: !covered, matched:false, name: w.nameOf(Q.items[fi]) });
     });
-    return { elems, ready: true,
+    return { elems, ready: true, open: !covered,
       parts: elems.map(e=> ({ show(){ e.back.active = false; e.front.active = true; e.faceUp = true; }, cover(){ e.back.active = true; e.front.active = false; e.faceUp = false; }, hide(){ e.node.active = false; } })),
       hideAll(){ elems.forEach(e=>{ e.back.active = true; e.front.active = false; e.faceUp = false; }); },
       setActive(){}, *intro(){ elems.forEach(e=> w.run(tw.popIn(e.node, .25))); },
@@ -641,9 +663,9 @@ const JUDGE = {
   pairs(w, spec, Q, V, finish){
     const P = k=> par('judge', spec, k), T = w.flow.text || {}, grid = V.find(v=> v.flip);
     if (!grid) throw new Error('Cách chấm "ghép cặp" cần 1 view "Lưới thẻ".');
-    let mistakes = 0, matched = 0, busy = false; const open = [];
+    let mistakes = 0, matched = 0, busy = false; const open = [], openMode = !!grid.open;
     // Nguồn "cặp thẻ có tổng" (Q.sum) / "cặp thẻ bằng nhau" (Q.byValue): thẻ ngửa sẵn, chạm 2 thẻ có tổng value = Q.sum (hoặc 2 thẻ cùng value) thì ăn; sai thì 2 thẻ bỏ chọn (không lật). Chạm lại thẻ đã chọn: bỏ qua (1 lần dẫm = nhiều chạm). Chế độ chọn KHÔNG khoá cả bảng khi 1 cặp đang chạy hiệu ứng: chỉ 2 thẻ của cặp đó (`_pend`) bị bỏ qua, các thẻ khác chạm tiếp được.
-    const sumMode = Q.sum !== undefined, byValue = !!Q.byValue, selMode = sumMode || byValue || !!P('faceUp'), valOf = e=> +((Q.items[e.key] || {}).value) || 0;
+    const sumMode = Q.sum != null, byValue = !!Q.byValue, groupMode = !!Q.group, selMode = sumMode || byValue || groupMode || openMode || !!P('faceUp'), grp = e=> (Q.items[e.key] || {}).pair, valOf = e=> +((Q.items[e.key] || {}).value) || 0;
     const mark = (e, on)=>{
       if (!e.front) return; if (e._c0 === undefined) e._c0 = e.front.color;
       if (e._c0.a === 0){   // mặt thẻ trong suốt (vật có khung riêng): viền xanh dương đậm quanh khung, nằm dưới khung
@@ -654,7 +676,8 @@ const JUDGE = {
     };
     const resolve = function*(a, b){
       yield selMode ? .2 : .45; if (!w.active || w.stale(Q)) return;
-      if (sumMode ? valOf(a) + valOf(b) === Q.sum : byValue ? valOf(a) === valOf(b) : a.key === b.key){
+      if (sumMode ? valOf(a) + valOf(b) === Q.sum : byValue ? valOf(a) === valOf(b) : groupMode ? (a !== b && String(grp(a)) === String(grp(b))) : a.key === b.key){
+        if (selMode){ mark(a, false); mark(b, false); }
         a.matched = b.matched = true; matched++; w.right(); w.addPoint();
         if (P('fireworks')) w.fireworks(5, 1.4);
         w.confetti(a.node.x, a.node.y, 6, false); w.confetti(b.node.x, b.node.y, 6, false);
@@ -662,7 +685,7 @@ const JUDGE = {
         w.run(tw.scaleTo(a.node, 0, .25)); yield* tw.scaleTo(b.node, 0, .25);
         if (!a.node.dead) a.node.active = false; if (!b.node.dead) b.node.active = false;
         busy = false;
-        if (matched >= Q.pairs){
+        if (matched >= Q.pairs || P('firstWins')){
           const perfect = mistakes === 0;
           w.confetti(0, 0, 16); w.say(X.template(perfect ? T.say : (T.sayOk || T.say), Q.vars, w.scope()), w.P(.5,.5), hex('#1B5E20'), 1.8);
           yield P('finishSec'); finish(!!P('bonus') && perfect, [mistakes]);
@@ -674,7 +697,7 @@ const JUDGE = {
         mark(a, false); mark(b, false); a._pend = b._pend = false;
         a._lockT = b._lockT = performance.now() / 1000 + P('lockSec');
       } else {
-        mistakes++; w.sfx('plop'); yield* tw.shake(b.node, .3, 8);
+        mistakes++; w.sfx('plop'); w.run(tw.shake(a.node, .3, 8)); yield* tw.shake(b.node, .3, 8);
         yield Math.max(0, P('hideSec') - .75);
         if (!w.active || w.stale(Q)) return;
         w.run(grid.flip(a, false)); yield* grid.flip(b, false); busy = false;
@@ -789,6 +812,14 @@ class FlowWorld extends World {
     if (this.editMode){   // trình soạn web: hiện ngay trạng thái cuối của mọi view, không chờ dòng thời gian
       V.forEach((v,i)=>{ if (((specs[i].reveal || {}).mode || 'none') !== 'none') v.parts.forEach(p=> p.show()); else this.run(v.intro()); });
       this._ready = true; return;
+    }
+    const intro = (f.on || {}).intro;
+    if (intro && intro.length){   // kịch bản mở đầu: ẩn đáp án, chạy hết hành động (có chờ thời gian), rồi mới hiện đáp án + lời hỏi "ready"
+      V.forEach(v=> v.elems.forEach(e=> e.node.active = false));
+      yield* this.runActs(intro, {});
+      if (gen !== this.gen) return;
+      V.forEach(v=> v.elems.forEach(e=>{ e.node.active = true; this.run(tw.popIn(e.node, .3)); }));
+      if (T.ready){ this.prompt.text = X.template(T.ready, Q.vars, this.scope()); this.playPrompt(Q); }
     }
     const revs = V.map((v,i)=> ({ v, r: specs[i].reveal || {} })).filter(o=> (o.r.mode || 'none') !== 'none');
     const defer = V.filter((v,i)=> specs[i].appear === 'afterReveal' && revs.length);
