@@ -103,6 +103,9 @@
     {"name": "GopLaiBangMay", "displayName": "Gộp lại bằng mấy?", "group": "Thử nghiệm", "sceneName": "GopLaiBangMay", "category": 0},
     {"name": "LatTheAnhEm", "displayName": "Lật thẻ anh em", "group": "Cộng", "sceneName": "LatTheAnhEm", "category": 0},
     {"name": "LatTheAnhEmBangNhau", "displayName": "Lật thẻ anh em (chấm bằng nhau)", "group": "Cộng", "sceneName": "LatTheAnhEmBangNhau", "category": 0},
-    {"name": "LatTheCongPhamVi10", "displayName": "Ghép phép cộng bằng hình (phạm vi 10)", "group": "Cộng", "sceneName": "LatTheCongPhamVi10", "category": 0}
+    {"name": "LatTheCongPhamVi10", "displayName": "Ghép phép cộng bằng hình (phạm vi 10)", "group": "Cộng", "sceneName": "LatTheCongPhamVi10", "category": 0},
+    {"name": "GhepBongConVat", "displayName": "Ghép bóng con vật", "group": "Thử nghiệm", "sceneName": "GhepBongConVat", "category": 0},
+    {"name": "BeThayTheNao", "displayName": "Bé thấy thế nào?", "group": "Thử nghiệm", "sceneName": "BeThayTheNao", "category": 0},
+    {"name": "ChoThuAn", "displayName": "Cho thú ăn đúng món", "group": "Thử nghiệm", "sceneName": "ChoThuAn", "category": 0}
   ]
 }
