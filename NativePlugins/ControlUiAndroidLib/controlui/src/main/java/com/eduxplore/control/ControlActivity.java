@@ -147,11 +147,6 @@ public class ControlActivity extends Activity {
     /** Thời lượng ván cho màn Tổng kết: từ lúc bấm Start đến lúc kết thúc, trừ thời gian Pause. 0 = chưa có. */
     private long gameStartMs = 0, gameEndMs = 0, pausedAtMs = 0, pausedAccumMs = 0;
     private boolean unityStarted = false;
-    // Logo màn hình phụ (máy chiếu) lúc chưa chọn/chạy game — dùng Presentation (Dialog cho
-    // 1 Display cụ thể), KHÔNG phải 1 Activity riêng: nhẹ hơn nhiều (không tốn task/back-stack/
-    // khai báo manifest), API chính chủ Android dành đúng cho việc hiển thị nội dung phụ trên
-    // display thứ 2 từ trong app đang chạy. Đóng lại đúng lúc Start lần đầu để Unity chiếm chỗ.
-    private Presentation logoPresentation;
 
     // Report trực tiếp từ Unity (GameControlBridge.PushReport) — dùng cho panel_live.
     private volatile String liveLeftName = "—", liveRightName = "—", liveLeftScore = "0", liveRightScore = "0", liveTime = "—";
@@ -242,46 +237,12 @@ public class ControlActivity extends Activity {
 
         buildReportTabs();
         renderAll(); // lớp/điểm nạp ở luồng nền trong onResume() rồi vẽ lại
-        showLogoOnSecondaryDisplay();
+        // KHÔNG claim display phụ ở đây (từng hiện logo bằng Presentation): lúc chọn lớp/game máy chiếu phải
+        // MIRROR tablet — tầng HAL HDMI tự clone khi chưa app nào chiếm display 1 (docs/k02-device.md).
 
         startService(new Intent(this, TaskRemovedWatcherService.class));
         // WatchdogService — tắt theo yêu cầu user lúc test, xem CLAUDE.md Track A.
         // startService(new Intent(this, WatchdogService.class));
-    }
-
-    /** Hiện logo EduXplore full-screen trên display phụ (máy chiếu) ngay lúc mở app, trước khi
-     *  cô giáo chọn/chạy mini game nào — thay vì màn đen. Đóng lại đúng lúc Start lần đầu (xem
-     *  onStartClicked) để Unity chiếm màn hình đó. Không có display phụ → bỏ qua, không lỗi. */
-    private void showLogoOnSecondaryDisplay() {
-        Display secondary = findSecondaryDisplay();
-        if (secondary == null) return;
-        try {
-            ImageView iv = new ImageView(this);
-            // logo_eduxplore_splash (KHÔNG phải logo_eduxplore) — đổi tên có chủ đích: trước đó
-            // trùng tên với FaceEnrollAndroidLib's logo_eduxplore.png (bản NỀN TRONG SUỐT, dùng
-            // cho mục đích khác trong module đó), 2 module cùng khai báo 1 resource name → lúc
-            // Unity gộp hết các Android library module vào 1 app cuối cùng, symbol
-            // R.drawable.logo_eduxplore bị TRÙNG, module nào merge sau thắng — hoá ra không phải
-            // bản navy của ControlUiAndroidLib, mà là bản trong suốt của FaceEnrollAndroidLib,
-            // khiến sửa file bao nhiêu lần cũng không thấy hiệu lực trên máy thật (đã xác nhận
-            // qua test K02: sửa file/xoá alpha ở ĐÂY không đổi gì cả, vì app đang render file
-            // KHÁC). Đổi tên để không còn đụng độ resource với module khác nữa.
-            iv.setImageResource(R.drawable.logo_eduxplore_splash);
-            iv.setScaleType(ImageView.ScaleType.CENTER_CROP);
-            iv.setLayoutParams(new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
-            logoPresentation = new Presentation(this, secondary);
-            logoPresentation.setContentView(iv);
-            logoPresentation.show();
-        } catch (Exception e) {
-            Log.e(TAG, "showLogoOnSecondaryDisplay lỗi: " + e.getMessage(), e);
-            logoPresentation = null;
-        }
-    }
-
-    private void dismissLogoPresentation() {
-        if (logoPresentation == null) return;
-        try { logoPresentation.dismiss(); } catch (Exception ignored) { }
-        logoPresentation = null;
     }
 
     // ── Đọc game_registry.json (categoryNames + games[{name,sceneName,category}]) ──────────
@@ -1342,7 +1303,7 @@ public class ControlActivity extends Activity {
         gameStartMs = sessionId; gameEndMs = 0; pausedAtMs = 0; pausedAccumMs = 0;
 
         if (!unityStarted) {
-            dismissLogoPresentation(); // nhường display phụ lại cho Unity
+            // Từ đây mới "tách màn": Unity chiếm display phụ (trước đó máy chiếu mirror tablet, lidar tắt).
             Intent intent = new Intent();
             intent.setClassName(getPackageName(), UNITY_PLAYER_ACTIVITY_CLASS);
             intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
@@ -1636,7 +1597,6 @@ public class ControlActivity extends Activity {
         if (on == liveCalibOn) return;
         if (on && "playing".equals(scene)) return; // đang chơi thì không bật (tab Cài đặt cũng ẩn lúc chơi)
         if (on && !unityStarted) {
-            dismissLogoPresentation(); // nhường display phụ lại cho Unity
             Intent intent = new Intent();
             intent.setClassName(getPackageName(), UNITY_PLAYER_ACTIVITY_CLASS);
             intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
@@ -2058,7 +2018,6 @@ public class ControlActivity extends Activity {
     @Override
     protected void onDestroy() {
         if (sInstance == this) sInstance = null;
-        dismissLogoPresentation();
         super.onDestroy();
     }
 }
