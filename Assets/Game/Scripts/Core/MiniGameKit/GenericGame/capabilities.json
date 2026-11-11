@@ -16,6 +16,7 @@
 
   "_note_orderedSequence": "OrderedSequence: slot đáp án đánh dấu ĐÚNG (correct=true) phải được chạm ĐÚNG THEO THỨ TỰ xuất hiện trong mảng round.answers.slots[] — web tool cho bấm ↑/↓ để đổi thứ tự (chỉ đổi NỘI DUNG giữa các slot, giữ nguyên vị trí; không có field 'order' riêng). Chạm sai thứ tự (kể cả chạm 1 đáp án đúng nhưng chưa tới lượt) = WrongFinal ngay, không có retry (trừ khi wrongEndsRound=false).",
 
+  "_note_announceAudio": "layout.announceAudio (tên file trong assets/) = âm thông báo chung (cơ chế Counting): có đội đang hiện câu hỏi thì phát trọn, nghỉ ≥ GameSettings.QuestionAudioRepeat giây, phát lại; cả 2 đội hết câu thì không phát. Flow/FloorStory dùng fsData.sounds.announce.",
   "_note_backgroundAudio": "layout.backgroundAudio (tên file trong assets/) = nhạc nền lặp lại suốt game, thay thế MusicManager.PlayGameplayMusic() mặc định — null/rỗng thì giữ nguyên nhạc mặc định.",
 
   "questionDisplay": [

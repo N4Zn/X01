@@ -113,6 +113,12 @@ public sealed partial class FlowWorld
     // ── đối tượng cảnh ──
     public FsObj MakeObj(Dictionary<string, object> spec, FsNode parent, List<FsObj> store, Dictionary<string, object> extra)
     {
+        // `in`: gắn làm con của đối tượng có id đó (toạ độ = dx,dy tính từ tâm cha) — cha Di chuyển / ẩn / hiện thì con đi theo. Khớp JS makeObj.
+        if (spec.TryGetValue("in", out var inRaw) && inRaw != null && !(inRaw is string inS0 && inS0 == "") && J.Num(spec, "rel") == 0)
+        {
+            var host = ObjById(FsExpr.Str(Ev(inRaw, extra)));
+            if (host != null && host.node != null && !host.node.Dead) { parent = host.node; spec = new Dictionary<string, object>(spec) { ["rel"] = 1.0 }; }
+        }
         double N(string k, double d) => spec.ContainsKey(k) && spec[k] != null ? FsExpr.ToNum(Ev(spec[k], extra)) : d;
         double fx = N("x", 0.5), fy = N("y", 0.5);
         float w = (float)N("w", 0.2) * U, h = spec.ContainsKey("h") ? (float)N("h", 0.2) * U : w;
@@ -234,7 +240,7 @@ public sealed partial class FlowWorld
             if (an != null && o.animOn && !o.moving)
             {
                 float amp = (float)(J.Num(an, "amp") != 0 ? J.Num(an, "amp") : 0.012) * U, speed = (float)(J.Num(an, "speed") != 0 ? J.Num(an, "speed") : 3);
-                float s = Mathf.Sin(time * speed + o.t0);
+                float s = Mathf.Sin(time * speed + (an.ContainsKey("phase") ? (float)J.Num(an, "phase") : o.t0));   // anim.phase (rad) = pha cố định: nhiều vật bồng bềnh ĂN KHỚP nhau
                 if (J.Str(an, "type") == "pulse") nd.Scale = 1f + (float)(J.Num(an, "amp") != 0 ? J.Num(an, "amp") : 0.06) * (0.5f + 0.5f * s);
                 else nd.Y = o.y0 + s * amp;
             }

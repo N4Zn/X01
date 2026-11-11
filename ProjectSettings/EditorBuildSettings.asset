@@ -323,5 +323,23 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Game/Scenes/FloorStory/LatTheNhoGiong2De.unity
     guid: b93ff6ce35651aa47853f77ce6373477
+  - enabled: 1
+    path: Assets/Game/Scenes/FloorStory/GhepBongConVat.unity
+    guid: 09e4617f761e8154ab8a53574b4fd579
+  - enabled: 1
+    path: Assets/Game/Scenes/FloorStory/BeThayTheNao.unity
+    guid: eab2be294dde8144aa6e99da09782f67
+  - enabled: 1
+    path: Assets/Game/Scenes/FloorStory/ChoThuAn.unity
+    guid: 5ec284454225b984eaaf06bd7be553e2
+  - enabled: 1
+    path: Assets/Game/Scenes/_GenericGame/Games/SoSanhDienSo.unity
+    guid: 127fa1099d536714982fef0f3cd8d500
+  - enabled: 1
+    path: Assets/Game/Scenes/_GenericGame/Games/SoSanhDienDau.unity
+    guid: cec61771ce9afc745a374faf90f90870
+  - enabled: 1
+    path: Assets/Game/Scenes/_GenericGame/Games/SoSanhDienDauDe.unity
+    guid: cf37a00ee40788445b44a1e82b79521e
   m_configObjects: {}
   m_UseUCBPForAssetBundles: 0

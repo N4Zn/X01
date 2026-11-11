@@ -255,6 +255,15 @@ public sealed partial class FlowWorld : StoryWorld, IFlowCore
         var m = Src(ref _musicSrc); m.clip = clip; m.loop = true; m.volume = 0.5f; m.Play();
     }
 
+    /// <summary>Âm thông báo CHUNG cả game (sounds.announce): cơ chế Counting: có đội đang hiện câu hỏi (AnnounceSide) → phát trọn → nghỉ ≥ N giây (GameSettings.QuestionAudioRepeat) → phát lại; chỉ đội trái tạo (như nhạc nền). Khớp Game._startAnnounce (web).</summary>
+    void StartAnnounce()
+    {
+        var clip = LoadClip(GameSound("announce")); if (clip == null) return;
+        ctx.announce = GameAnnounceAudio.Begin(root.gameObject, clip);
+    }
+    /// <summary>Báo cho âm thông báo: đội này đang có / hết câu hỏi (phát khi có bên có câu, nghỉ ≥ N giây giữa 2 lần — khớp JS _announceSide).</summary>
+    void AnnounceSide(bool on) { if (ctx.announce != null) ctx.announce.SetSide(team == Team.Left ? 0 : 1, on); }
+
     // ── dựng thế giới ──
     protected override void Build()
     {
@@ -267,7 +276,7 @@ public sealed partial class FlowWorld : StoryWorld, IFlowCore
         MakeObjs(scene.FindAll(o => J.Str(o, "z") != "front"), FsNode.Of(root), Objs, null);
         MakeObjs(scene.FindAll(o => J.Str(o, "z") == "front"), FsNode.Of(root), Objs, null);
         _prompt = StoryUI.Label(root, "", 40, Color.white, P(0.5f, 0.92f), new Vector2(W * 0.94f, H * 0.13f), TextAnchor.MiddleCenter, true, "prompt");
-        if (team == Team.Left) StartMusic();
+        if (team == Team.Left) { StartMusic(); StartAnnounce(); }
         ctx.Run(TickLoop());
     }
 
@@ -299,7 +308,7 @@ public sealed partial class FlowWorld : StoryWorld, IFlowCore
 
     void ClearTask()
     {
-        GenId++; Active = false;
+        GenId++; Active = false; AnnounceSide(false);
         foreach (var n in _tracked) n?.Destroy();
         _tracked.Clear(); _readyCbs.Clear();
         foreach (var o in TaskObjs) o.node?.Destroy();
@@ -364,7 +373,8 @@ public sealed partial class FlowWorld : StoryWorld, IFlowCore
         foreach (var v in views) { foreach (var e in v.Elems) { e.view = v; Elems.Add(e); } }
         if (on != null && J.List(on, "setup") != null) ExecNow(J.List(on, "setup"));
         var q0 = Q;
-        Action<bool, int[]> finish = (ok, ans) => { if (ok) Ok++; done(ok, ans); };
+        AnnounceSide(true);   // câu hỏi đã hiện → âm thông báo được phép phát
+        Action<bool, int[]> finish = (ok, ans) => { AnnounceSide(false); if (ok) Ok++; done(ok, ans); };
         FlowJudges.Attach(this, J.Obj(Flow, "judge"), Q, views, finish);
         Run(Present(Flow, views, q0, gen, T));
     }
@@ -372,6 +382,15 @@ public sealed partial class FlowWorld : StoryWorld, IFlowCore
     IEnumerator Present(Dictionary<string, object> f, List<FsView> V, Dictionary<string, object> q, int gen, Dictionary<string, object> T)
     {
         var specs = J.List(f, "views") ?? new List<object>();
+        var introActs = J.List(J.Obj(f, "on"), "intro");
+        if (introActs != null && introActs.Count > 0)   // kịch bản mở đầu: ẩn đáp án, chạy hết hành động (có chờ thời gian), rồi mới hiện đáp án + lời hỏi "ready" (khớp JS _present)
+        {
+            foreach (var v in V) foreach (var e in v.Elems) e.node.Active = false;
+            yield return RunActs(introActs, new ActCtx());
+            if (gen != GenId) yield break;
+            foreach (var v in V) foreach (var e in v.Elems) { e.node.Active = true; Run(StoryUI.PopIn(e.node.rt, 0.3f)); }
+            if (J.Str(T, "ready") != "") { _prompt.text = FsExpr.Template(J.Str(T, "ready"), J.Obj(q, "vars"), Scope()); PlayTargetItem(); }
+        }
         var revs = new List<(FsView v, Dictionary<string, object> r)>();
         for (int i = 0; i < V.Count; i++)
         {

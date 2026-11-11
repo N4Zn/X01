@@ -113,6 +113,20 @@ public static class FlowGens
             case "pairs":
             {
                 var its = ItemsOf("items"); if (its == null || its.Count < 2) return null;
+                // v4.20: round có "sum" (số) → ghép 2 thẻ bất kỳ có value cộng lại = sum; mọi vật có "pair" → ghép 2 thẻ cùng mã pair. Mỗi thẻ xuất hiện 1 lần (khớp JS ROUND.pairs).
+                var rawSum = J.Get(r, "sum"); double sumV = 0;
+                bool hasSum = rawSum != null && (rawSum is double dsum ? !double.IsInfinity(sumV = dsum) : rawSum is string ssum && ssum != "" && double.TryParse(ssum, System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out sumV) && !double.IsInfinity(sumV));
+                bool group = !hasSum && its.TrueForAll(i => { var pv = J.Get(i, "pair"); return pv != null && FsExpr.Str(pv) != ""; });
+                if (hasSum || group)
+                {
+                    int n = its.Count; var fcs = new List<int>(); for (int i = 0; i < n; i++) fcs.Add(i);
+                    w.ShuffleList(fcs);
+                    var fcL = new List<object>(); foreach (var f in fcs) fcL.Add((double)f);
+                    var vs = new Dictionary<string, object> { { "pairs", (double)(n / 2) }, { "sum", hasSum ? (object)sumV : "" } };
+                    var qg = Base(its, 0, vs, "PAIRS_" + (hasSum ? "SUM" + FsExpr.NumToString(sumV) : "GRP") + "_" + n, hasSum ? "Tìm 2 thẻ có tổng bằng " + FsExpr.NumToString(sumV) : "Ghép thẻ cùng cặp", new List<object> { string.Join(",", fcs) });
+                    qg["faces"] = fcL; qg["pairs"] = (double)(n / 2); qg["group"] = group; if (hasSum) qg["sum"] = sumV;
+                    return qg;
+                }
                 int pairs = its.Count; var faces = new List<int>(); for (int i = 0; i < pairs; i++) { faces.Add(i); faces.Add(i); }
                 w.ShuffleList(faces);
                 var facesL = new List<object>(); foreach (var f in faces) facesL.Add((double)f);
@@ -339,6 +353,30 @@ public static class FlowGens
 
     static Dictionary<string, object> Pairs(IFlowCore w, object spec)
     {
+        if (P(spec, "sumMode") != 0)   // chế độ TỔNG (khớp JS GEN.pairs): mỗi bảng 1 tổng ngẫu nhiên trong sumMin..sumMax, thẻ ngửa theo cột "Giá trị"
+        {
+            var r = w.Sync ? w.NextFsRng() : w.Rng; var byVal = new Dictionary<int, object>();
+            foreach (var it in w.Items) { var raw = J.Get(it, "value"); if (raw == null || FsExpr.Str(raw) == "") continue; double d = FsExpr.ToNum(raw); if (double.IsNaN(d) || double.IsInfinity(d)) continue; int v = (int)d; if (v == d && !byVal.ContainsKey(v)) byVal[v] = it; }
+            var vals = new List<int>(byVal.Keys); vals.Sort();
+            int lo = (int)Math.Min(P(spec, "sumMin"), P(spec, "sumMax")), hi = (int)Math.Max(P(spec, "sumMin"), P(spec, "sumMax"));
+            List<int> CouplesOf(int s) { var l = new List<int>(); foreach (var a in vals) if (a <= s - a && byVal.ContainsKey(s - a)) l.Add(a); return l; }
+            var sums = new List<int>(); for (int s = lo; s <= hi; s++) if (CouplesOf(s).Count > 0) sums.Add(s);
+            string lastKey = w.LastTarget ?? "";
+            if (sums.Count > 1 && lastKey.StartsWith("sum:")) sums.RemoveAll(s => "sum:" + s == lastKey);
+            if (sums.Count > 0)
+            {
+                int S = sums[r.Int(sums.Count)]; w.LastTarget = "sum:" + S;
+                int n = (int)Math.Max(2, Math.Min(P(spec, "maxPairs"), P(spec, "startPairs") + (w.TaskNo - 1)));
+                var cp = CouplesOf(S); w.ShuffleList(cp, r); var chosen = cp.GetRange(0, Math.Min(n, cp.Count));
+                while (chosen.Count < n) chosen.Add(cp[r.Int(cp.Count)]);
+                var its = new List<object>(); foreach (var a in chosen) { its.Add(byVal[a]); its.Add(byVal[S - a]); }
+                var fc = new List<int>(); for (int i = 0; i < its.Count; i++) fc.Add(i);
+                w.ShuffleList(fc, r);
+                var fcL = new List<object>(); foreach (var f in fc) fcL.Add((double)f);
+                var qs = Base(its, 0, new Dictionary<string, object> { { "pairs", (double)n }, { "sum", (double)S } }, "PAIRS_SUM" + S + "_" + n, "Tìm 2 thẻ có tổng bằng " + S, new List<object> { string.Join(",", fc) });
+                qs["faces"] = fcL; qs["pairs"] = (double)n; qs["sum"] = (double)S; qs["group"] = false; return qs;
+            }
+        }
         int pairs = (int)Math.Max(2, Math.Min(Math.Min(P(spec, "maxPairs"), P(spec, "startPairs") + (w.TaskNo - 1)), w.Items.Count));
         var all = new List<int>(); for (int i = 0; i < w.Items.Count; i++) all.Add(i);
         w.ShuffleList(all);

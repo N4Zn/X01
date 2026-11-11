@@ -67,15 +67,27 @@ public class TutorialPlayer : MonoBehaviour
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
     static void Boot()
     {
-        SceneManager.sceneLoaded += (s, m) => { if (m == LoadSceneMode.Single) Launch(); };
-        Launch();
+        SceneManager.sceneLoaded += (s, m) => { if (m == LoadSceneMode.Single) Launch(s.name); };
+        Launch(SceneManager.GetActiveScene().name);
     }
 
-    static void Launch()
+    /// <summary>Scene KHÔNG phải màn chơi: SelectedGameName vẫn còn tên game vừa chơi nên không được phát tutorial ở đây
+    /// (lỗi cũ: chơi xong sang ScoreScene thì tutorial bật lại đè lên bảng điểm).</summary>
+    static bool IsNonGameScene(string sceneName) =>
+        sceneName == "ScoreScene" || sceneName == "MenuScene" || sceneName == "StartScene";
+
+    static bool _suppressNext;
+    /// <summary>Gọi ngay trước khi nạp lại CHÍNH game vừa chơi (nút "Chơi lại" ở ScoreScene): lần nạp scene kế tiếp bỏ qua tutorial
+    /// vì cô/bé vừa xem rồi. Chọn game từ máy điều khiển (OnLoadGameRequested) không đi qua đây nên vẫn phát tutorial.</summary>
+    public static void SuppressNextLaunch() { _suppressNext = true; }
+
+    static void Launch(string sceneName)
     {
 #if UNITY_EDITOR
         if (UnityEditor.EditorPrefs.GetBool(SkipPrefKey, false)) return;
 #endif
+        if (IsNonGameScene(sceneName)) { _suppressNext = false; return; }
+        if (_suppressNext) { _suppressNext = false; return; }
         if (Current != null) Current.Finish();
         var p = new GameObject("TutorialPlayer").AddComponent<TutorialPlayer>();
         p.StartCoroutine(p.WaitThenPlay());

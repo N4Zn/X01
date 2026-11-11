@@ -147,6 +147,30 @@ public class GameHUD : MonoBehaviour
     {
         if (_backgroundImage == null || sprite == null) return;
         _backgroundImage.sprite = sprite;
+        ClaimBackground();
+    }
+
+    /// <summary>
+    /// Sau khi đổi ảnh nền: kéo kín canvas (không phóng to/lệch) và tắt các Image "Background" riêng của scene
+    /// (anh em cùng canvas) — nếu không chúng nằm đè lên nền HUD nên ảnh mới bị che.
+    /// </summary>
+    void ClaimBackground()
+    {
+        var rt = _backgroundImage.rectTransform;
+        rt.anchorMin = Vector2.zero; rt.anchorMax = Vector2.one;
+        rt.offsetMin = rt.offsetMax = Vector2.zero;
+        rt.localScale = Vector3.one;
+        _backgroundImage.type = Image.Type.Simple;
+        _backgroundImage.preserveAspect = false;
+
+        var parent = rt.parent;
+        if (parent == null) return;
+        foreach (Transform sib in parent)
+        {
+            if (sib == rt || sib.name != "Background") continue;
+            var img = sib.GetComponent<Image>();
+            if (img != null) img.enabled = false;
+        }
     }
 
     /// <summary>
@@ -161,6 +185,7 @@ public class GameHUD : MonoBehaviour
             new Rect(0f, 0f, texture.width, texture.height),
             new Vector2(0.5f, 0.5f),
             100f, 0, SpriteMeshType.FullRect);
+        ClaimBackground();
     }
 
     /// <summary>

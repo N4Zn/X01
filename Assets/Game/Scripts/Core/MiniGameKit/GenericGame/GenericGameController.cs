@@ -166,6 +166,7 @@ public class GenericGameController : MiniGameControllerBase
         // override ở dưới) đã tự gọi MusicManager.PlayGameplayMusic(); gọi sau để THAY THẾ nhạc nền
         // mặc định đó bằng nhạc riêng của game này nếu có cấu hình.
         BuildBackgroundAudio();
+        BuildAnnounceAudio();
 
         // ScoreManager chỉ được tạo BÊN TRONG base.Start() (InitScoring()) — phải wiring binding
         // điểm số cho decoration SAU khi gọi base.Start(), không thể làm trong BuildDecorations().
@@ -596,6 +597,8 @@ public class GenericGameController : MiniGameControllerBase
         public Text text;
         public CanvasGroup group;      // mờ dần khi hideOnCorrect
         public Coroutine reveal;
+        public int showAtStep;         // >0: chỉ hiện ở bước N (OrderedSequence); 0 = luôn hiện
+        public bool hasContent;        // slot có nội dung (đã bật ở ShowQuestionSlots)
         public readonly List<Coroutine> idle = new List<Coroutine>();
     }
     readonly Dictionary<Team, List<QuestionSlotUi>> _qUis = new Dictionary<Team, List<QuestionSlotUi>>
@@ -705,10 +708,26 @@ public class GenericGameController : MiniGameControllerBase
         if (ui.root != null) ui.root.localScale = Vector3.one;
     }
 
+    // Bước hiện tại (số đáp án đúng đã chọn, từ 0) của round đang chơi, mỗi đội — dùng cho slot câu hỏi có showAtStep.
+    readonly Dictionary<Team, int> _qStep = new Dictionary<Team, int> { { Team.Left, 0 }, { Team.Right, 0 } };
+
+    /// <summary>Slot câu hỏi showAtStep=N chỉ hiện khi đang ở bước N (đếm từ 1) của chế độ Theo đúng thứ tự, ẩn ở bước khác (khớp web applyStepVisibility).
+    /// Combined (câu hỏi chung): theo bước của đội đi trước.</summary>
+    void ApplyQuestionStep(Team team)
+    {
+        int step = SharedQuestion ? Mathf.Max(_qStep[Team.Left], _qStep[Team.Right]) : _qStep[team];
+        foreach (var ui in _qUis[SharedQuestion ? Team.Left : team])
+        {
+            if (ui.showAtStep <= 0 || !ui.hasContent || ui.root == null) continue;
+            ui.root.gameObject.SetActive(ui.showAtStep == step + 1);
+        }
+    }
+
     void HideQuestionSlots(Team team)
     {
         foreach (var ui in _qUis[team])
         {
+            ui.showAtStep = 0; ui.hasContent = false;
             StopQuestionSlotIdle(ui);
             if (ui.reveal != null) { StopCoroutine(ui.reveal); ui.reveal = null; }
             if (ui.group != null) ui.group.alpha = 1f;
@@ -784,6 +803,7 @@ public class GenericGameController : MiniGameControllerBase
     void ShowQuestionSlots(Team team, QuestionData q)
     {
         HideQuestionSlots(team);
+        _qStep[team] = 0;
         if (q == null || _package.settings.questionAudioOnly || !_rounds.TryGetValue(q.id, out var rr)) return;
         var g = rr.spec.question;
         var list = _qUis[team];
@@ -811,6 +831,8 @@ public class GenericGameController : MiniGameControllerBase
 
             ApplyRectPct(ui.root, pos[i]);
             ui.root.gameObject.SetActive(true);
+            ui.hasContent = true;
+            ui.showAtStep = s.showAtStep;
             var rect = ui.root.rect;
 
             var bgSprite = hasBg ? AssetOverrideLoader.GetSprite(ResolveImagePath(imgFile)) : null;
@@ -880,6 +902,7 @@ public class GenericGameController : MiniGameControllerBase
                 if (cor != null) ui.idle.Add(cor);
             }
         }
+        ApplyQuestionStep(team); // slot showAtStep: chỉ hiện slot của bước 1 lúc mở câu
     }
 
     // ── Âm thanh câu hỏi: base lo vòng lặp (phát → nghỉ 4s → lặp, xem MiniGameControllerBase); đây chỉ phát 1 lần các slot câu hỏi có âm ──
@@ -993,6 +1016,27 @@ public class GenericGameController : MiniGameControllerBase
         var clip = AssetOverrideLoader.GetClip(ResolveAudioPath(_package.layout.backgroundAudio));
         if (clip != null) MusicManager.Instance?.PlayCustomBgm(clip, "generic_" + _gameId);
     }
+
+    /// <summary>Âm thông báo CHUNG cả game (layout.announceAudio): cơ chế Counting: có đội đang hiện câu hỏi (AnnounceSide) → phát trọn → nghỉ ≥ GameSettings.QuestionAudioRepeat giây → phát lại. Gọi lại thì reset.</summary>
+    void BuildAnnounceAudio()
+    {
+        if (string.IsNullOrEmpty(_package.layout.announceAudio)) return;
+        var clip = AssetOverrideLoader.GetClip(ResolveAudioPath(_package.layout.announceAudio));
+        if (clip != null) _announce = GameAnnounceAudio.Begin(gameObject, clip);
+    }
+
+    GameAnnounceAudio _announce;
+    /// <summary>Báo âm thông báo: bên này đang có / hết câu hỏi (cơ chế như SharedPromptAudio của Counting: phát khi có bên có câu, nghỉ ≥ N giây giữa 2 lần).</summary>
+    void AnnounceSide(Team team, bool on) { if (_announce != null) _announce.SetSide(team == Team.Left ? 0 : 1, on); }
+    void AnnounceBoth(bool on) { AnnounceSide(Team.Left, on); AnnounceSide(Team.Right, on); }
+
+    protected override void StateMachineEnter_Feedback(Enum prev, Dictionary<string, object> opts)
+    {
+        AnnounceBoth(false);
+        base.StateMachineEnter_Feedback(prev, opts);
+    }
+
+    protected override void CleanupIndependentDisplay(Team team) { AnnounceSide(team, false); }
 
     /// <summary>Item (nhân vật/đồ vật trang trí cho cả game) — hiệu ứng chờ chạy ngay (Breathing mặc định), phản hồi theo sự kiện qua FireItems,
     /// bắt chạm CHỈ khi có fx.onClick (raycastTarget). FlyOff/FlyTo/FlyToStay bị bỏ qua có chủ đích ở item (bay đi mất thì hết còn gì để trang trí).</summary>
@@ -1228,6 +1272,22 @@ public class GenericGameController : MiniGameControllerBase
     {
         ApplyLayer(leftCorrectIcon, "feedback"); ApplyLayer(leftWrongIcon, "feedback");
         ApplyLayer(rightCorrectIcon, "feedback"); ApplyLayer(rightWrongIcon, "feedback");
+
+        // settings.feedbackIconRect: đặt lại vị trí icon (icon nằm ở canvas toàn màn hình → quy đổi từ toạ độ theo nửa màn hình)
+        var r = _package?.settings?.feedbackIconRect;
+        if (r == null || r.wPct <= 0f || r.hPct <= 0f) return;
+        PlaceFeedbackIcon(leftCorrectIcon, r, 0f); PlaceFeedbackIcon(leftWrongIcon, r, 0f);
+        PlaceFeedbackIcon(rightCorrectIcon, r, 50f); PlaceFeedbackIcon(rightWrongIcon, r, 50f);
+    }
+
+    static void PlaceFeedbackIcon(GameObject go, RectPct r, float xOffsetPct)
+    {
+        if (go == null) return;
+        var rt = (RectTransform)go.transform;
+        rt.anchorMin = new Vector2((xOffsetPct + r.xPct * 0.5f) / 100f, 1f - (r.yPct + r.hPct) / 100f);
+        rt.anchorMax = new Vector2((xOffsetPct + (r.xPct + r.wPct) * 0.5f) / 100f, 1f - r.yPct / 100f);
+        rt.offsetMin = Vector2.zero;
+        rt.offsetMax = Vector2.zero;
     }
 
     ButtonItem CreateSlot(RectTransform parent, RectPct pct, int index)
@@ -1268,6 +1328,7 @@ public class GenericGameController : MiniGameControllerBase
 
     protected override void OnQuestionShown(QuestionData q)
     {
+        AnnounceBoth(true);
         RevealDecorations();
         SetDecorationsActive(Team.Left, true);
         SetDecorationsActive(Team.Right, true);
@@ -1299,6 +1360,7 @@ public class GenericGameController : MiniGameControllerBase
 
     protected override void SetupIndependentDisplay(Team team, QuestionData q, Action<bool, Team, int[]> onDone)
     {
+        AnnounceSide(team, true);
         RevealDecorations();
         SetDecorationsActive(team, true);
         StopIdleEffects(team);
@@ -1404,6 +1466,7 @@ public class GenericGameController : MiniGameControllerBase
     /// Câu hỏi, item, icon ✔/✖ giữ nguyên tới khi cả 2 đội xong (base class ẩn icon ở NextRoundAfterDelay).</summary>
     protected override void OnTeamTurnDone(Team team, bool correct)
     {
+        AnnounceSide(team, false);
         StartCoroutine(HideTeamAnswersAfterDelay(team, correct ? feedbackDelayCorrect : feedbackDelayWrong));
     }
 
@@ -1425,6 +1488,7 @@ public class GenericGameController : MiniGameControllerBase
 
     protected override void OnBeforeStartCountdown()
     {
+        AnnounceBoth(false);
         HideQuestionAndAnswers(Team.Left);
         HideQuestionAndAnswers(Team.Right);
     }
@@ -1540,6 +1604,13 @@ public class GenericGameController : MiniGameControllerBase
             HandleSumTapped(team, btn, rt, result);
             if (!_package.settings.showCorrectWrongTint) StartCoroutine(SuppressTintNextFrame(team));
             return;
+        }
+
+        // OrderedSequence: mỗi đáp án đúng (kể cả cuối) sang bước kế → slot câu hỏi showAtStep nhảy theo (vd ô vàng đánh dấu câu đang hỏi).
+        if (_package.settings.answerMode == "OrderedSequence" && (result == ClickResult.CorrectPartial || result == ClickResult.CorrectFinal))
+        {
+            _qStep[team]++;
+            ApplyQuestionStep(team);
         }
 
         switch (result)
@@ -1974,6 +2045,7 @@ public class GenericGameController : MiniGameControllerBase
         StartGame();
         // StartGame() vừa bật lại nhạc nền mặc định (giống lúc Start) → bật lại nhạc riêng của game nếu có.
         BuildBackgroundAudio();
+        BuildAnnounceAudio();
     }
 
     /// <summary>Chọn round làm mẫu + 2 thẻ cộng vừa đủ mục tiêu (cả 2 nhỏ hơn mục tiêu, khác giá trị — để thấy rõ phép CỘNG;

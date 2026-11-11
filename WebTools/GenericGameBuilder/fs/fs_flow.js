@@ -61,7 +61,7 @@ const MOD = {
   },
   view: {
     cards: { name:'Hàng thẻ', desc:'Hàng thẻ chạm được: hiện các vật của câu hỏi, hoặc các số đáp án.',
-      p: { source:SEL('Nội dung','items',['items','options'],'items = các vật; options = các số (dùng với gen "Một số đếm")'), x:FL('Vị trí ngang (0 trái – 1 phải)',.5,.1,.9), y:FL('Vị trí dọc (0 dưới – 1 trên)',.46,.1,.9), sizeU:FL('Cỡ thẻ (theo cạnh nhỏ)',.32,.1,.4), tall:FL('Tỉ lệ cao/rộng',1.1,.8,1.3), fig:FL('Cỡ hình trong thẻ',.66,.4,.9), label:I('Chữ tên dưới hình (1/0)',0,0,1), bg:S('Màu thẻ','#FFFFFF','Để trống hoặc ghi none = không có nền thẻ (trong suốt)'), cardImg:IMG('Ảnh nền thẻ','Ảnh thay cho nền thẻ (vd ô gỗ); có ảnh thì bỏ qua Màu thẻ'), cardImgScale:FL('Tỉ lệ ảnh nền thẻ',1,.3,2,'1 = vừa khít thẻ; nhỏ hơn 1 thu nhỏ, lớn hơn 1 phóng to') } },
+      p: { source:SEL('Nội dung','items',['items','options'],'items = các vật; options = các số (dùng với gen "Một số đếm")'), x:FL('Vị trí ngang (0 trái – 1 phải)',.5,.1,.9), y:FL('Vị trí dọc (0 dưới – 1 trên)',.46,.1,.9), sizeU:FL('Cỡ thẻ (theo cạnh nhỏ)',.32,.1,.4), tall:FL('Tỉ lệ cao/rộng',1.1,.8,1.3), gap:FL('Giãn khoảng cách giữa thẻ (nhân)',1,.8,2.5), animSpeed:FL('Tốc độ hoạt hình thẻ (0 = mặc định theo loại)',0,0,6), fig:FL('Cỡ hình trong thẻ',.66,.4,.9), label:I('Chữ tên dưới hình (1/0)',0,0,1), anim:SEL('Hoạt hình','none',['none','bob','float','pulse'],'float = bồng bềnh chậm; bob = nhấp nhô nhanh hơn; pulse = phập phồng'), bg:S('Màu thẻ','#FFFFFF','Để trống hoặc ghi none = không có nền thẻ (trong suốt)'), cardImg:IMG('Ảnh nền thẻ','Ảnh thay cho nền thẻ (vd ô gỗ); có ảnh thì bỏ qua Màu thẻ'), cardImgScale:FL('Tỉ lệ ảnh nền thẻ',1,.3,2,'1 = vừa khít thẻ; nhỏ hơn 1 thu nhỏ, lớn hơn 1 phóng to') } },
     strip: { name:'Dải hình (theo chuỗi)', desc:'Hàng ô hiện các hình của chuỗi theo thứ tự. Thường dùng với "Hiện n giây rồi úp".',
       p: { y:FL('Vị trí dọc',.70,.1,.9), slotU:FL('Cỡ ô (đơn vị U, tối đa)',.2,.05,.3), gapK:FL('Khoảng cách giữa các ô (× cỡ ô)',.1,0,1,'0.1 = sát nhau; tăng lên (0.3) để hiệu ứng phập phồng không đè lên ô bên cạnh (ô tự thu nhỏ cho vừa chiều ngang)'), plain:I('Chỉ hình, không ô nền (1/0)',0,0,1), slotImg:IMG('Ảnh nền ô','Ảnh thay cho ô nền trắng (vd ô gỗ)'), slotImgScale:FL('Tỉ lệ ảnh nền ô',1,.3,2,'1 = vừa khít ô; nhỏ hơn 1 thu nhỏ, lớn hơn 1 phóng to'), coverImg:IMG('Ảnh ô úp (?)','Ảnh hiện khi úp hình lại, thay cho dấu ?'), coverImgScale:FL('Tỉ lệ ảnh ô úp (?)',1,.3,2,'1 = vừa khít ô; nhỏ hơn 1 thu nhỏ, lớn hơn 1 phóng to') } },
     grid: { name:'Lưới thẻ', desc:'Lưới thẻ cho các cặp (có thể úp sẵn). Chạm để lật.', p: { covered:I('Úp sẵn (1/0)',1,0,1), cardScale:FL('Cỡ thẻ (nhân)',1,.5,1.6,'1 = vừa ô lưới; 1.2 = to hơn 20% (các thẻ sát nhau hơn)'), shape:SEL('Kiểu xếp','grid',['grid','u'],'grid = hàng lối đều; u = hàng trên đủ thẻ, các thẻ còn lại xếp dọc 2 bên (chừa trống giữa phía dưới)'), backImg:IMG('Ảnh mặt úp','Ảnh thay cho mặt úp xanh có dấu ? (vd ô "?" của Nhớ chuỗi hình)'), backImgScale:FL('Tỉ lệ ảnh mặt úp / khung vật',1,.3,2,'1 = vừa thẻ; áp dụng cho cả ảnh mặt úp và khung riêng của vật') } },
@@ -327,7 +327,10 @@ const PRESET_TPL = {
 const VIEW = {
   cards(w, spec, Q){
     const P = k=> par('view', spec, k), isNum = P('source') === 'options', list = isNum ? Q.options : Q.items, n = list.length;
-    const spacing = n <= 3 ? .31 : n === 4 ? .24 : .72/(n-1), cs = Math.min(w.U*P('sizeU'), w.W*spacing*.93), tall = P('tall');
+    const base = n <= 3 ? .31 : n === 4 ? .24 : .72/(n-1);
+    // gap = giãn khoảng cách (nhân); kẹp để thẻ ngoài cùng không tràn khỏi màn (chừa lề .03W) và không bao giờ hẹp hơn mặc định
+    const spacing = n > 1 ? Math.max(base, Math.min(base*P('gap'), (.94 - w.U*P('sizeU')/w.W)/(n-1))) : base;
+    const cs = Math.min(w.U*P('sizeU'), w.W*spacing*.93), tall = P('tall');
     const elems = [];
     list.forEach((it, i)=>{
       const pos = ovPos(w, spec, i) || w.P(P('x') + (i - (n-1)/2)*spacing, P('y'));
@@ -342,6 +345,7 @@ const VIEW = {
         if (P('label')) UI.label(card, w.nameOf(it), 22, hex('#3A2A12'), 0, -cs*tall*.38, cs*.96, cs*tall*.26, false, 'card');
       }
       w.track(card);
+      if (P('anim') !== 'none') w.taskObjs.push({ node: card, spec:{ anim:{ type: P('anim') === 'pulse' ? 'pulse' : 'bob', amp: P('anim') === 'float' ? .02 : P('anim') === 'pulse' ? .05 : .012, speed: P('animSpeed') > 0 ? P('animSpeed') : P('anim') === 'bob' ? 3 : 1.6 } }, extra:{}, cur:{}, animOn:true, x0: card.x, y0: card.y, t0: w.rng.next()*6.28 });   // như view props
       elems.push({ node: card, key: i, kind:'card', name: isNum ? String(it) : w.nameOf(it), fig, item: isNum ? null : it, itemId: isNum ? '' : it.id });
     });
     return { elems, parts: [], ready: true, hideAll(){}, cover(){}, hide(){},

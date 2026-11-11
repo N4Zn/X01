@@ -4,7 +4,7 @@ using UnityEngine.EventSystems;
 using UnityEngine.UI;
 using TMPro;
 
-public class ButtonItem : MonoBehaviour, IPointerClickHandler
+public class ButtonItem : MonoBehaviour, IPointerClickHandler, ICanvasRaycastFilter
 {
     [Header("Media slots")]
     [SerializeField] GameObject      textSlot;
@@ -25,6 +25,27 @@ public class ButtonItem : MonoBehaviour, IPointerClickHandler
     [SerializeField] Color colorLocked   = new Color(0.7f, 0.7f, 0.7f);
 
     public int AnswerIndex { get; private set; }
+
+    // ── Vùng chạm ──────────────────────────────────────────────────────────────────
+    // Vùng raycast = cả rect của nút (kể cả viền trong suốt/góc ô tròn). Các ô đáp án kề nhau hay chồng mép
+    // (layout cung/ma trận) → dẫm ô 3 lại trúng ô 2 (LidarTouchBridge lấy RaycastResults[0] rồi bubble lên).
+    // Thu mỗi cạnh 8% (hình tròn: chỉ nhận trong elip) để vùng chạm ≈ phần nhìn thấy, không tràn sang ô kề.
+    const float GenericHitInset = 0.08f;
+    float _hitInset;
+
+    public bool IsRaycastLocationValid(Vector2 sp, Camera eventCamera)
+    {
+        if (_hitInset <= 0f || bgImage == null) return true;
+        var rt = (RectTransform)bgImage.transform;
+        if (!RectTransformUtility.ScreenPointToLocalPointInRectangle(rt, sp, eventCamera, out var lp)) return true;
+        var r = rt.rect;
+        if (r.width <= 0f || r.height <= 0f) return true;
+        float nx = (lp.x - r.center.x) / (r.width * 0.5f);   // -1..1
+        float ny = (lp.y - r.center.y) / (r.height * 0.5f);
+        float k = 1f - 2f * _hitInset;                        // phần nhận chạm (0.84)
+        if (_circleShape) return nx * nx + ny * ny <= k * k;
+        return Mathf.Abs(nx) <= k && Mathf.Abs(ny) <= k;
+    }
 
     /// <summary>Sprite đang hiện trên item (AnswerMediaType.Image) — null nếu đang hiện dạng chữ/
     /// icon-compose, hoặc chưa load được sprite. Dùng cho hiệu ứng phụ cần LẤY LẠI đúng ảnh đang
@@ -124,6 +145,7 @@ public class ButtonItem : MonoBehaviour, IPointerClickHandler
     {
         if (bgImage == null) return;
         CaptureBase();
+        _hitInset = GenericHitInset; // chỉ GenericGame gọi ApplyShape → chỉ GenericGame bị thu vùng chạm (game cũ/đóng băng giữ nguyên)
         // GenericGame v2 đổi hình dạng THEO ROUND (mỗi round có thể khác) — nên "rectangle" phải TRẢ nền về sprite gốc
         // (trước đây no-op vì hình dạng chỉ đặt 1 lần cho cả game).
         _circleShape = shape == "circle";

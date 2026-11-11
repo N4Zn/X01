@@ -199,7 +199,9 @@ public static class FlowJudges
         if (grid == null) throw new FormatException("Cách chấm \"ghép cặp\" cần 1 view \"Lưới thẻ\".");
         int mistakes = 0, matched = 0, pairs = (int)J.Num(q, "pairs"); bool busy = false; var open = new List<FsElem>();
         // Nguồn "cặp thẻ có tổng" (q.sum) / "cặp thẻ bằng nhau" (q.byValue): thẻ ngửa sẵn, chạm 2 thẻ có tổng value = sum (hoặc cùng value) thì ăn; sai thì bỏ chọn (không lật). Chạm lại thẻ đang chọn: bỏ qua. Khớp JS JUDGE.pairs.
-        bool sumMode = q.ContainsKey("sum"), byValue = q.ContainsKey("byValue"), selMode = sumMode || byValue || P(spec, "faceUp") != 0; int sumTo = sumMode ? (int)J.Num(q, "sum") : 0; var qItems = J.Arr(J.Get(q, "items"));
+        bool openMode = grid.Open, sumMode = J.Get(q, "sum") != null, byValue = q.ContainsKey("byValue"), groupMode = J.Num(q, "group") != 0;
+        bool selMode = sumMode || byValue || groupMode || openMode || P(spec, "faceUp") != 0; double sumTo = sumMode ? J.Num(q, "sum") : 0; var qItems = J.Arr(J.Get(q, "items"));
+        string Grp(FsElem e) => J.Str(qItems[e.key], "pair");
         int ValOf(FsElem e) => (int)Math.Round(J.Num(qItems[e.key], "value"));
         var rings = new Dictionary<FsElem, UnityEngine.UI.Image>(); var c0 = new Dictionary<FsElem, Color>(); var pend = new HashSet<FsElem>();   // chế độ chọn: chỉ 2 thẻ đang chạy hiệu ứng bị bỏ qua chạm, thẻ khác chạm tiếp được
         void Mark(FsElem e, bool on)
@@ -221,8 +223,9 @@ public static class FlowJudges
         {
             yield return new WaitForSeconds(selMode ? 0.2f : 0.45f);
             if (!w.Active || w.Stale(q)) yield break;
-            if (sumMode ? ValOf(a) + ValOf(b) == sumTo : byValue ? ValOf(a) == ValOf(b) : a.key == b.key)
+            if (sumMode ? ValOf(a) + ValOf(b) == sumTo : byValue ? ValOf(a) == ValOf(b) : groupMode ? (a != b && Grp(a) == Grp(b)) : a.key == b.key)
             {
+                if (selMode) { Mark(a, false); Mark(b, false); }
                 a.matched = b.matched = true; matched++; w.SfxRight(); w.Point();
                 if (P(spec, "fireworks") != 0) w.Fireworks(5, 1.4f);
                 w.Burst(new Vector2(a.node.X, a.node.Y), 6, false); w.Burst(new Vector2(b.node.X, b.node.Y), 6, false);
@@ -230,7 +233,7 @@ public static class FlowJudges
                 w.Go(StoryUI.ScaleTo(a.node.rt, 0f, 0.25f)); yield return StoryUI.ScaleTo(b.node.rt, 0f, 0.25f);
                 if (!a.node.Dead) a.node.Active = false; if (!b.node.Dead) b.node.Active = false;
                 busy = false;
-                if (matched >= pairs)
+                if (matched >= pairs || P(spec, "firstWins") != 0)
                 {
                     bool perfect = mistakes == 0;
                     w.Burst(Vector2.zero, 16);
@@ -250,7 +253,7 @@ public static class FlowJudges
             }
             else
             {
-                mistakes++; w.Sfx("plop"); yield return StoryUI.Shake(b.node.rt, 0.3f, 8f);
+                mistakes++; w.Sfx("plop"); w.Go(StoryUI.Shake(a.node.rt, 0.3f, 8f)); yield return StoryUI.Shake(b.node.rt, 0.3f, 8f);
                 yield return new WaitForSeconds(Mathf.Max(0f, (float)P(spec, "hideSec") - 0.75f));
                 if (!w.Active || w.Stale(q)) yield break;
                 w.Go(grid.Flip(a, false)); yield return grid.Flip(b, false); busy = false;

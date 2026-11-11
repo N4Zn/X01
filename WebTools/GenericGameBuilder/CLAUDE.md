@@ -1,6 +1,6 @@
 # GenericGame Builder (bản cuối v4.24 = bản máy v4.21 + Drive v4.20–v4.23, gộp 2026-11-05) — ghi chú dự án (schema v2.1)
 
-> Mọi chỗ ghi "v4.19" bên dưới nay áp dụng cho `game_builder_v4.24.html`. Drive v4.23 thêm sự kiện `on.intro` + đối tượng `in:` (con gắn cha) + `firstWins`; thẻ mở sẵn / round `sum`/`pair` dùng chung cơ chế chọn 2 thẻ (`selMode`) với `sumpairs`/`eqpairs`. Unity chưa có `intro`, `in`, `firstWins`, round `sum`/`pair`.
+> Mọi chỗ ghi "v4.19" bên dưới nay áp dụng cho `game_builder_v4.24.html`. Drive v4.23 thêm sự kiện `on.intro` + đối tượng `in:` (con gắn cha) + `firstWins`; thẻ mở sẵn / round `sum`/`pair` dùng chung cơ chế chọn 2 thẻ (`selMode`) với `sumpairs`/`eqpairs`. Bản C# (`FloorStoryGame/Flow/*.cs`) đã port đủ (2026-11-05: `FlowWorld.Present` intro, `MakeObj` `in`, `FlowGens.Pairs`/`FromRound` sum+group, `GridView.Open`, `FlowJudges.Pairs` firstWins/openMode/groupMode); mới compile-check Roslyn, chưa chạy Editor.
 
 Công cụ web soạn game cho runtime Unity `GenericGameController`. Trả lời user bằng tiếng Việt.
 
@@ -55,6 +55,9 @@ Công cụ web soạn game cho runtime Unity `GenericGameController`. Trả lờ
 ## Chế độ gói FloorStory (2026-10-10)
 - Zip có `meta.kind="floorstory"` + `meta.floorStory.images[]` (`{key,label,group,file,default}`) → body có class `fs-mode`: ẩn `main`/Chơi thử/Lưu thành, hiện `#fsPanel` (thẻ ảnh: Thay ảnh, kéo-thả, ↺ Gốc, Đặt lại tất cả). Code: khối "Gói FloorStory" trước `importGamePackage` (`fsPack/fsReplace/renderFsPanel/updateFsMode`). Thay ảnh = `fileToAsset(file,'fs')` rồi gán `img.file`; `file===default` = chưa thay.
 - Xuất dùng `doExport` bình thường (meta giữ nguyên). Round/layout rỗng mặc định — Unity bỏ qua. Tạo gói: `Tools/floorstory_pack/make_packs.py`; import: Unity `FloorStoryPackImporter`. Chi tiết `docs/floor-story-game.md`.
+
+## Âm thông báo chung (2026-11-05)
+- Cơ chế CHUNG cho flow + GenericGame: `fsData.sounds.announce` / `layout.announceAudio` (builder: tab Hiệu ứng → Âm thanh chung "Âm thông báo (lặp)" / ô "📢 Tải âm thông báo"). Cơ chế y hệt Counting (`SharedPromptAudio`): có ≥1 đội đang hiện câu hỏi → phát trọn → nghỉ ≥ N giây → phát lại; cả 2 đội xong/chờ đếm ngược thì không phát, có đội vào câu mới + đã nghỉ đủ mới phát (Unity `SetSide`, web `_announceSide`/`ptAnnSide`); N = `GameSettings.QuestionAudioRepeat` (web: `opts.audioRepeat`, mặc định 4). Web `Game._startAnnounce` + `startPtAnnounce`; Unity `GameAnnounceAudio` (Core/MiniGameKit), `FlowWorld.StartAnnounce`, `GenericGameController.BuildAnnounceAudio`. Compile-check Roslyn OK, chưa chạy Editor.
 
 ## Wait-to-do (làm sau, chưa ưu tiên)
 - [ ] **Safari: chưa chơi thử (Play/preview) được** — builder chạy trên trình duyệt Safari không vào được chế độ chơi thử. Chưa điều tra nguyên nhân (nghi: autoplay audio bị chặn, `requestAnimationFrame`/API chưa hỗ trợ, hoặc cú pháp JS/CSS Safari không nhận). Khi làm: test trên Safari thật (macOS/iOS), mở Web Inspector xem lỗi Console. Hiện dùng Chrome/Edge.

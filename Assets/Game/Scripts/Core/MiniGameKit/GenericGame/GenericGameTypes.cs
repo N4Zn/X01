@@ -68,6 +68,9 @@ public class GenericGameSettings
     public string answerTextColor = "";
     /// <summary>Số cột icon trong 1 slot (câu hỏi lẫn đáp án) — mặc định 2.</summary>
     public int iconColumns = 2;
+    /// <summary>Vị trí icon ✔/✖ (đúng/sai) trong MỖI NỬA màn hình, % theo nửa đó, gốc trên-trái (như slot). Thiếu/wPct hoặc hPct = 0 (mặc định) = vị trí mặc
+    /// định của scene (giữa nửa màn hình, ~y 40–70%) — thường che câu hỏi; game có nhân vật/khung câu hỏi ở giữa nên đẩy lên (vd che mặt con cú). Nửa phải KHÔNG lật.</summary>
+    public RectPct feedbackIconRect;
     /// <summary>false (mặc định, hành vi gốc) = mỗi round xáo ngẫu nhiên đáp án nào nằm ô nào. true = KHÔNG xáo: đáp án i hiện đúng ô i như người soạn
     /// đặt trong round (chung cho mọi round). Chỉ đổi thứ tự gán đáp án↔ô; kiểu bố trí "random" vẫn chọn vị trí ô ngẫu nhiên theo ý người soạn.</summary>
     public bool keepAnswerOrder = false;
@@ -157,6 +160,8 @@ public class GenericGameLayout
     public string[] slotFrames;
     public string background;
     public string backgroundAudio;
+    /// <summary>Âm thông báo CHUNG cả game (không theo round): phát trọn → nghỉ GameSettings.QuestionAudioRepeat giây → phát lại. null/rỗng = không có.</summary>
+    public string announceAudio;
     /// <summary>Thứ tự vẽ DƯỚI→TRÊN (nền luôn dưới cùng, không nằm trong mảng): "question" | "answers" | "collect" (đáp án bay sau khi chọn) |
     /// "feedback" (icon ✔/✖) | "deco:&lt;id&gt;" (từng item). Thiếu/rỗng → mặc định question &lt; item &lt; answers &lt; collect &lt; feedback.
     /// Khoá còn thiếu được bổ sung giống web (GenericGameController.NormalizeLayerKeys).</summary>
@@ -275,6 +280,9 @@ public class SlotSpec
     public bool hideOnCorrect;
     /// <summary>CHỈ slot CÂU HỎI: true = vẽ PHÍA SAU các slot câu hỏi khác của cùng round (cùng layer "question").</summary>
     public bool sendToBack;
+    /// <summary>CHỈ slot CÂU HỎI, chế độ OrderedSequence: N>0 = slot chỉ hiện ở bước N (đếm từ 1: 1 = chưa chọn đáp án nào, 2 = đã chọn 1…); 0 = luôn hiện.
+    /// Vd ô vàng đánh dấu câu đang hỏi — đặt 1 ô ở mỗi dấu ? với bước 1, 2, 3.</summary>
+    public int showAtStep;
     public SlotFx fx;
 }
 

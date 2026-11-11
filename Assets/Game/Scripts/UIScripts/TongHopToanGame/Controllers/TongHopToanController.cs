@@ -426,6 +426,44 @@ public class TongHopToanController : MiniGameControllerBase
         }
     }
 
+    // ── Giọng đọc đề theo round (đếm / cộng trừ) ─────────────────────────────
+    // Dùng cơ chế chung của Base (phát → nghỉ QuestionAudioRepeat giây → lặp tới khi cả 2 đội xong). Nhận biết số có vòng lặp riêng
+    // (đọc số) nên ở đây trả 0; Điền dấu chưa có giọng đọc đề.
+    //   Đếm (dễ/thường) → "Có bao nhiêu con vật trong hình?"  = Resources/TongHop/Counting/Counting.mp3 (của game Counting)
+    //   Cộng / Trừ      → "Tìm đáp án cho ô dấu hỏi."         = say_1.mp3 của tutorial game cộng/trừ (mọi AddNumber*/SubNumber* dùng chung 1 file)
+    const string CountPromptPath = "TongHop/Counting/Counting";
+    const string EquationPromptPath = "Tutorials/AddNumberDigit/say_1";
+
+    AudioClip PromptClipFor(Kind kind) => kind switch
+    {
+        Kind.CountEasy or Kind.Count => Resources.Load<AudioClip>(CountPromptPath),
+        Kind.Add or Kind.Sub         => Resources.Load<AudioClip>(EquationPromptPath),
+        _                            => null,
+    };
+
+    protected override float PlayQuestionAudioOnce(QuestionData q)
+    {
+        var clip = PromptClipFor(_currentKind);
+        if (clip == null || audioSource == null) return 0f;
+        MusicManager.Instance?.SetMusicVolumeMultiplier(0.3f);
+        audioSource.PlayOneShot(clip);
+        StartCoroutine(RestoreMusicAfter(clip.length));
+        return clip.length;
+    }
+
+    IEnumerator RestoreMusicAfter(float seconds)
+    {
+        yield return new WaitForSeconds(seconds);
+        if (!_audioLoopOn) MusicManager.Instance?.SetMusicVolumeMultiplier(1f);
+    }
+
+    protected override void OnQuestionAudioStopped()
+    {
+        if (_currentKind == Kind.Recognize) return;   // vòng lặp đọc số tự quản
+        if (audioSource != null) audioSource.Stop();
+        MusicManager.Instance?.SetMusicVolumeMultiplier(1f);
+    }
+
     // ── Kết quả / chuyển câu ─────────────────────────────────────────────────
 
     // Cả 2 đội xong lượt → thôi đọc lại số; câu hỏi giữ nguyên trên màn trong lúc feedback.

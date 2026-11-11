@@ -270,6 +270,7 @@ public abstract class MiniGameControllerBase : MonoBehaviour
             hud.Initialize(ScoreManager, leftName, rightName, totalRounds > 0 ? totalRounds : HudMaxScoreFallback);
             // Có Resources/Background/<tên game> thì dùng làm nền; không có thì giữ nền của scene.
             var bgEntry = GameSessionManager.Instance != null ? GameSessionManager.Instance.SelectedEntry : default;
+            if (bgEntry.IsEmpty) bgEntry = GameRegistry.FindByName(sceneNameForRegistry); // chạy thẳng scene trong Editor: tra registry theo tên
             hud.ApplyGameBackground(bgEntry.name, bgEntry.backgroundSprite);
             if (_useTimer) { /* timer text driven by Update() below */ }
             else hud.HideTimer();

@@ -68,6 +68,7 @@ public class AddNumberGameController : MonoBehaviour
         if (string.IsNullOrEmpty(gameName)) gameName = editorGameName; // chạy thẳng scene trong Editor (không qua máy điều khiển)
         TutorialPlayer.EditorGameId = gameName;
 #endif
+        SceneBackground.Apply(gameName); // nền theo bg trong GameRegistry
         int maxSum = gameName.Contains("5") ? 5 : 10;
         bool digitMode = gameName.Contains("Digit");
         bool easy = gameName.EndsWith("Easy"); // bản (Dễ): chỉ ẩn ô c

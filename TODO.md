@@ -141,7 +141,9 @@ Code đã sửa, aar `faceenroll`/`controlui`/`unityplugin` đã build — CHƯA
 - [ ] Tối ưu âm thanh (user sẽ làm): hiện web chỉ phát file đã thêm bằng `Audio`; chưa có giọng đọc tự động — (2026-10-10)
 
 ## FloorStory flow — zip game (2026-10-10) — Unity chưa chạy, mới compile-check Roslyn + test parity logic
+- [ ] Test Unity các tính năng port 2026-11-05 (builder v4.24): `on.intro`, đối tượng `in:`, `firstWins`, thẻ mở sẵn (`covered=0`), round `sum`/`pair`, GEN pairs `sumMode` — game mẫu: ChoThuAn, ChoThuAnDungMon, DuaBeVeNha, GhepBongConVat, XeChoKhach — (2026-11-05)
 - [ ] Mở Unity compile `FloorStoryGame/Flow/*.cs`; **Tools → FloorStoryGame → Import Pack Zips** thư mục `WebTools/FloorStoryFlows/`; mở `Assets/Game/Scenes/FloorStory/<id>.unity` Play từng game, so với web (hiển thị/hoạt hình C# chưa ai nhìn) — (2026-10-10)
+- [ ] Test Unity + web **âm thông báo chung** (2026-11-05): thêm `sounds.announce` (flow) / `layout.announceAudio` (GenericGame) → chỉ phát khi có đội đang hiện câu hỏi (như Counting): phát trọn, nghỉ ≥ `QuestionAudioRepeat` (4s), phát lại; cả 2 đội xong/chờ "Next in" thì im; nhạc nền hạ lúc đọc. Code: `GameAnnounceAudio`, `FlowWorld.StartAnnounce`, `GenericGameController.BuildAnnounceAudio`.
 - [ ] `NhanBietMau`: đã đăng ký tay (GameRegistry.cs `Set(0,36…)` + game_registry.json + FloorStorySceneBuilder.Games, 2026-10-13; `MAX_PER_CATEGORY` 36→48 vì Toán đầy). Còn: Tools → FloorStoryGame → Import Pack Zip `NhanBietMau.zip` (tạo scene + StoryData), build lại aar (`sh Tools/build-aar.sh controlui`), test K02 — (2026-10-10)
 - [ ] Unity: chạy lại Import Pack Zips (17 zip) + Build All Scene (scene cần 4 icon ✔/✖); kiểm tra tiếng/icon đúng mặc định, `round.sound`, đổi hình trứng — (2026-10-13)
 - [ ] Bi (viết tay): 9 vật chưa có ảnh (tivi, dienthoai, chaynhay, ruatay, lauao, anluon, aoam, coiao, ankem); `BeKhoeManhRound` đang `enabled:0` trong EditorBuildSettings — (2026-10-13)

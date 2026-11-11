@@ -118,7 +118,7 @@ P.updateObjs = function(list, dt, time){
     }
     const an = sp.anim;
     if (an && o.animOn && !o.moving){
-      const amp = (+an.amp || .012)*U, sp2 = +an.speed || 3, s = Math.sin(time*sp2 + o.t0);
+      const amp = (+an.amp || .012)*U, sp2 = +an.speed || 3, s = Math.sin(time*sp2 + (an.phase != null ? +an.phase : o.t0));   // anim.phase (rad) = pha cố định: nhiều vật bồng bềnh ĂN KHỚP nhau
       if (an.type === 'pulse') nd.scale = 1 + (+an.amp || .06)*(.5+.5*s); else nd.y = o.y0 + s*amp;
     }
   });

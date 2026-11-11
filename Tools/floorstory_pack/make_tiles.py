@@ -208,6 +208,37 @@ def LatTheCongPhamVi10():
     return c
 GAMES.update({f.__name__: f for f in [SauCongNoiTiep, SauTruNoiTiep, SauCongTruNoiTiep, BongBayTru10, DoUocLe, DungHaySai, Ngandai, CanThangBang, DuongDuaOTo, GopLaiBangMay, LatTheAnhEm, LatTheAnhEmBangNhau, LatTheCongPhamVi10]})
 
+def GhepBongConVat():
+    g = 'GhepBongConVat'; c = cover(sdimg(g, 'nen_dong_co.png'), W * S, H * S)
+    ov = Image.new('RGBA', c.size, (0, 0, 0, 0)); ImageDraw.Draw(ov).ellipse([(240 - 78) * S, (96 - 78) * S, (240 + 78) * S, (96 + 78) * S], fill=(255, 255, 255, 150)); c.alpha_composite(ov)
+    paste(c, sdimg(g, 'b_voi.png'), 240, 96, 130)
+    for i, f in enumerate(['a_su_tu.png', 'a_voi.png', 'a_meo.png']):
+        cx = 120 + i * 120; card(c, cx, 234, 74); paste(c, sdimg(g, f), cx, 234, 56)
+    return c
+def BeThayTheNao():
+    g = 'BeThayTheNao'; c = cover(sdimg(g, 'nen_be_thay_the_nao.png'), W * S, H * S)
+    card(c, 240, 112, 150, border=(30, 30, 30, 255)); paste(c, sdimg(g, 't1.png'), 240, 112, 136)
+    for i, f in enumerate(['m_vui.png', 'm_buon.png', 'm_gian.png']):
+        cx = 150 + i * 90; card(c, cx, 238, 66); paste(c, sdimg(g, f), cx, 238, 50)
+    return c
+def ChoThuAn():
+    g = 'ChoThuAn'; c = cover(sdimg(g, 'sc_2.png'), W * S, H * S)
+    for cx, a, f in [(110, 'it_15.png', 'it_24.png'), (240, 'it_14.png', 'it_25.png'), (370, 'it_6.png', 'it_27.png')]:
+        shadow(c, cx, 214, 90, 12); paste(c, sdimg(g, a), cx, 150, 104); card(c, cx + 30, 232, 50); paste(c, sdimg(g, f), cx + 30, 232, 38)
+    return c
+GAMES.update({f.__name__: f for f in [GhepBongConVat, BeThayTheNao, ChoThuAn]})
+
+def _soSanhDien(g, text, btn):
+    c = cover(gimg(g, 'nen_dong_co.jpg'), W * S, H * S)
+    paste(c, gimg(g, 'cu_meo_bang.png'), 240, 118, 230); label(c, 240, 136, text, 26, fill=(60, 40, 30), stroke=(255, 255, 255), sw=2)
+    for i, (f, t) in enumerate(zip(['nut_do.png', 'nut_cam.png', 'nut_tim.png'], btn)):
+        cx = 120 + i * 120; paste(c, gimg(g, f), cx, 232, 84); label(c, cx, 232, t, 30)
+    return c
+def SoSanhDienDau(): return _soSanhDien('SoSanhDienDau', '9 − 3  ?  3 + 3', ['>', '<', '='])
+def SoSanhDienDauDe(): return _soSanhDien('SoSanhDienDauDe', '9 − 1  ?  8', ['>', '<', '='])
+def SoSanhDienSo(): return _soSanhDien('SoSanhDienSo', '5 +  ?  >  3 + 6', ['3', '4', '5'])
+GAMES.update({f.__name__: f for f in [SoSanhDienDau, SoSanhDienDauDe, SoSanhDienSo]})
+
 if __name__ == '__main__':
     for gid in (sys.argv[1:] or GAMES):
         im = GAMES[gid]().convert('RGB').resize((W, H), Image.LANCZOS)

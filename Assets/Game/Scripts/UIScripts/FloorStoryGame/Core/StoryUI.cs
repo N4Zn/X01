@@ -425,6 +425,8 @@ public sealed class StoryContext
     public Action<Team> hideIcon;
     /// <summary>Chế độ chung: có đội chạm vật → controller dừng âm câu hỏi đang phát (do đội trái phát) trước khi phát tiếng của vật.</summary>
     public Action stopPromptVoice;
+    /// <summary>Âm thông báo chung (sounds.announce) do đội trái tạo; 2 world gọi SetSide(đội, có câu hỏi?) — như SharedPromptAudio của Counting. null = game không có.</summary>
+    public GameAnnounceAudio announce;
 
     public Coroutine Run(IEnumerator e) => runner != null ? runner.StartCoroutine(e) : null;
 

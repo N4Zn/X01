@@ -44,7 +44,9 @@ public static class FlowViews
         {
             _w = w; bool isNum = S(spec, "source") == "options";
             var list = isNum ? J.Arr(J.Get(q, "options")) : J.Arr(J.Get(q, "items")); int n = list.Count;
-            float spacing = n <= 3 ? 0.31f : n == 4 ? 0.24f : 0.72f / (n - 1), U = w.Unit;
+            float U = w.Unit, baseSp = n <= 3 ? 0.31f : n == 4 ? 0.24f : 0.72f / (n - 1);
+            // gap = giãn khoảng cách (nhân); kẹp để thẻ ngoài cùng không tràn khỏi màn (lề .03W), không hẹp hơn mặc định (khớp fs_flow.js)
+            float spacing = n > 1 ? Mathf.Max(baseSp, Mathf.Min(baseSp * (float)P(spec, "gap"), (0.94f - U * (float)P(spec, "sizeU") / w.WorldW) / (n - 1))) : baseSp;
             float cs = Mathf.Min(U * (float)P(spec, "sizeU"), w.WorldW * spacing * 0.93f), tall = (float)P(spec, "tall");
             for (int i = 0; i < n; i++)
             {
@@ -67,6 +69,10 @@ public static class FlowViews
                     if (lbl) StoryUI.Label(card.rt, w.NameOf(it), 22, StoryUI.Hex("#3A2A12"), new Vector2(0, -cs * tall * 0.38f), new Vector2(cs * 0.96f, cs * tall * 0.26f), TextAnchor.MiddleCenter, false, "card");
                 }
                 var node = FsNode.Of(card.rt); w.Track(node);
+                string cAn = S(spec, "anim");   // như view props: float = bồng bềnh chậm, bob = nhấp nhô, pulse = phập phồng
+                if (cAn != "none")
+                    w.TaskObjs.Add(new FsObj { spec = new Dictionary<string, object> { { "anim", new Dictionary<string, object> { { "type", cAn == "pulse" ? "pulse" : "bob" }, { "amp", cAn == "float" ? 0.02 : cAn == "pulse" ? 0.05 : 0.012 }, { "speed", (float)P(spec, "animSpeed") > 0 ? (double)P(spec, "animSpeed") : cAn == "bob" ? 3.0 : 1.6 } } } },
+                                               extra = new Dictionary<string, object>(), node = node, x0 = node.X, y0 = node.Y, t0 = (float)(w.Rng.Next() * 6.28) });
                 Elems.Add(new FsElem { node = node, key = i, kind = "card", name = isNum ? FsExpr.Str(list[i]) : w.NameOf(it), fig = fig, item = it as Dictionary<string, object>, itemId = isNum ? "" : J.Str(it, "id") });
             }
         }
@@ -247,6 +253,8 @@ public static class FlowViews
     {
         static readonly float[] ArcX = { -1.58f, -0.5f, 0.5f, 1.58f };   // 4 thẻ cánh cung: 2 thẻ ngoài (hàng thấp) giãn xa ra, tránh dẫm nhầm
         readonly FlowWorld _w;
+        /// <summary>Thẻ ngửa sẵn (covered=0): judge "ghép cặp" chuyển sang chế độ chọn 2 thẻ thay vì lật.</summary>
+        public bool Open;
         public GridView(FlowWorld w, object spec, Dictionary<string, object> q)
         {
             _w = w; var faces = J.Arr(J.Get(q, "faces")); var items = J.Arr(J.Get(q, "items")); int total = faces.Count, pairs = (int)J.Num(q, "pairs");
@@ -256,7 +264,7 @@ public static class FlowViews
             if (arc4) { cols = 4; rows = 2; }
             float areaW = w.WorldW * 0.94f, areaH = w.WorldH * 0.76f, cs = Mathf.Min(areaW / cols, areaH / rows) * 0.88f * (float)P(spec, "cardScale"), stepX = areaW / cols, stepY = areaH / rows; var origin = w.PP(0.5f, 0.47f);
             if (arc4) cs = Mathf.Min(cs, stepX * 0.85f);   // 4 thẻ trên 1 hàng: thẻ nhỏ hơn 1 chút, 2 thẻ giữa không đè nhau
-            bool covered = P(spec, "covered") != 0; var backSpr = w.ImageSprite(S(spec, "backImg")); float backScale = (float)P(spec, "backImgScale");
+            bool covered = P(spec, "covered") != 0; Open = !covered; var backSpr = w.ImageSprite(S(spec, "backImg")); float backScale = (float)P(spec, "backImgScale");
             for (int i = 0; i < total; i++)
             {
                 int fi = (int)FsExpr.ToNum(faces[i]), r = i / cols, c = i % cols;

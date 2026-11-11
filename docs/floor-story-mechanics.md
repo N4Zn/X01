@@ -26,7 +26,7 @@
   "items": [ { "id":"sun", "label":"Mặt trời", "image":"it_0.png", "icon":"sun", "shape":"circle", "color":"#FFD23F",
                "value": 1, "tags": { "kind":"x", "period": 0 } } ],       // diện mạo: image > icon > shape+color; tags/value tự do
   "fonts": { "prompt": Style, "say": Style, "card": Style, "text": Style },  // định dạng chữ theo vai trò (tuỳ chọn)
-  "sounds": { "right": "snd_1.wav", "wrong": "...", "music": "..." },         // CHUNG cả game; file trong assets/ (tuỳ chọn); item.sound = tiếng của vật; flows[].sounds = {prompt,right,wrong} riêng từng dạng câu hỏi (ưu tiên hơn)
+  "sounds": { "right": "snd_1.wav", "wrong": "...", "music": "...", "announce": "..." },         // CHUNG cả game; file trong assets/ (tuỳ chọn); `announce` = âm thông báo chung kiểu Counting (có đội đang hiện câu hỏi → phát trọn → nghỉ ≥ N giây từ cài đặt, mặc định 4 → phát lại; cả 2 đội xong/chờ đếm ngược thì không phát); item.sound = tiếng của vật; flows[].sounds = {prompt,right,wrong} riêng từng dạng câu hỏi (ưu tiên hơn)
   "vars": { "period": 0 },                                                 // trạng thái giữ qua lượt
   "scene": [ Obj ],                                                        // đối tượng cảnh persistent
   "flowPick": "alternate",                                                 // alternate | random (khi có nhiều flows)
@@ -37,7 +37,7 @@
 
 **Style** (chữ): `{ scale (cỡ ×, 1 = mặc định), color "#hex", bold, italic, outline ("none" | "#hex"), outlineW (px), shadow }`; thiếu trường = mặc định. `prompt` = câu hỏi, `say` = lời khen/nhắc, `card` = chữ trên thẻ/tên vật, `text` = chữ trong cảnh (`look.style` ghi đè từng chữ).
 
-**Obj** (cảnh): `{ id, role, look, x, y, dx, dy, w, h, fill, rot, alpha, scale, z:"back|front", show, anim:{type:bob|pulse,amp,speed}, smooth, bind:{prop:biểu-thức}, repeat:{n,dx,dy}, forEachItem:{where} }`.
+**Obj** (cảnh): `{ id, role, look, x, y, dx, dy, w, h, fill, rot, alpha, scale, z:"back|front", show, anim:{type:bob|pulse,amp,speed,phase?}, smooth, bind:{prop:biểu-thức}, repeat:{n,dx,dy}, forEachItem:{where} }`.
 `look`: `{shape,color}` | `{image}` | `{item:"id"|"=biểu thức"}` | `{icon}` | `{text,fs,color,outline}` | `{kind:"rrect"}` | `{kind:"hand",len,thick,color}`. x,y ∈ 0..1 của world (gốc dưới-trái); w,h theo đơn vị U (cạnh nhỏ của world, 500px); số hoặc `"=biểu thức"`. `bind` (KHÔNG cần dấu `=`): `show x y w h scale rot alpha color item text`, mỗi frame, làm mượt `smooth` giây. `role:"actor"` = nhân vật mà hành động `@actor` trỏ tới.
 
 **Biểu thức** (`fs_expr.js` / `FsExpr.cs`, kết quả khớp từng ký tự): số, `'chuỗi'`, `$biến`, đường dẫn (`item.tags.kind`, `q.gap`, `q.subject.id`, `tapped.key`), toán tử `! - * / % + - < <= > >= == != && || ?:`, hàm `min max abs floor ceil round sqrt sin cos rand() randi(a,b) pick(i,a,b,..) has(csv,x) len at list shuf str num upper lower cap var(tên) item(id) label(id) tag(id,k) randItem(tag,giá_trị)`. Biến tự có: `$_task` (số lượt), `$_ok` (số lượt đúng ngay lần đầu), `wr`/`hr` (W/U, H/U). Tham số hành động/đối tượng: chuỗi bắt đầu bằng `=` là biểu thức. Mẫu câu: `{tên}` biến của Q (`{LABEL}` = in hoa), `{{biểu thức}}`.

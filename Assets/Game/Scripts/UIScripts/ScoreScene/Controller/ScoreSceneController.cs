@@ -198,7 +198,10 @@ public class ScoreSceneController : MonoBehaviour
         Debug.Log("NDL: ScoreScene - OnClickReplay");
         string lastGame = GameSessionManager.Instance.LastPlayedGame;
         if (!string.IsNullOrEmpty(lastGame))
+        {
+            TutorialPlayer.SuppressNextLaunch(); // chơi lại = đã xem tutorial rồi, vào thẳng game
             SceneManager.LoadScene(lastGame);
+        }
         else
             SceneManager.LoadScene("MenuScene");
     }

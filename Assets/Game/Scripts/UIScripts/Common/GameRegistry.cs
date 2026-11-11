@@ -88,6 +88,21 @@ public static class GameRegistry
     // ── Bảng game ────────────────────────────────────────────────────────────
     public static readonly GameEntry[,] Games;
 
+    /// <summary>Tra entry theo tên game (default = IsEmpty nếu không có). Dùng khi chạy thẳng scene trong Editor (chưa có SelectedEntry).</summary>
+    public static GameEntry FindByName(string name)
+    {
+        if (!string.IsNullOrEmpty(name))
+            for (int c = 0; c < CATEGORY_COUNT; c++)
+                for (int i = 0; i < MAX_PER_CATEGORY; i++)
+                    if (Games[c, i].name == name) return Games[c, i];
+        // Không có tên khớp: thử theo tên scene (vd "TongHopToanGame" → entry TongHopToan); scene dùng chung nhiều game thì lấy entry đầu tiên.
+        if (!string.IsNullOrEmpty(name))
+            for (int c = 0; c < CATEGORY_COUNT; c++)
+                for (int i = 0; i < MAX_PER_CATEGORY; i++)
+                    if (Games[c, i].sceneName == name) return Games[c, i];
+        return default;
+    }
+
     static GameRegistry()
     {
         Games = new GameEntry[CATEGORY_COUNT, MAX_PER_CATEGORY];
@@ -96,27 +111,30 @@ public static class GameRegistry
         // group gom game theo chủ đề — control panel hiện dạng tiêu đề collapse/expand được
         // (xem ControlActivity.java). "Hình học" chưa có game nào, sẽ thêm sau (chỉ cần Set()
         // game mới với group:"Hình học", tự động xuất hiện thành 1 mục mới, không cần sửa UI).
-        Set(0, 0, "Counting5",  "Đếm số (dễ)",         "TestTongHopGame", Engine.TongHopGame, group: "Đếm");
-        Set(0, 1, "Counting",   "Đếm số",               "TestTongHopGame", Engine.TongHopGame, group: "Đếm");
+        // THỬ background (bg = đường dẫn Resources, không đuôi file): đổi chuỗi bg để thử ảnh khác, "" = nền mặc định của prefab.
+        // Ảnh sẵn trong Resources/Background: Counting_Rainbow (cầu vồng, từ BeThayTheNao), Counting_Nen1..8 (từ LatTheCongPhamVi10:
+        // 1 xanh trời · 2 vàng · 3 hồng · 4 biển · 5 hồng nhạt · 6 tím nhạt · 7 quà · 8 vũ trụ), Counting_Home (HomeBackground), Carrot_BG (vườn, ảnh dọc).
+        Set(0, 0, "Counting5",  "Đếm số (dễ)",         "TestTongHopGame", Engine.TongHopGame, bg: "Background/Counting_DongCo", group: "Đếm");
+        Set(0, 1, "Counting",   "Đếm số",               "TestTongHopGame", Engine.TongHopGame, bg: "Background/Counting_DongCo", group: "Đếm");
         // Mỗi game cộng/trừ có 2 mức: gốc = (Khó) (level tăng dần: ẩn c → b → a → nhiều ô) và bản clone đuôi "Easy" = (Dễ)
         // (khoá level 1: chỉ ẩn ô c). Cùng scene, controller đọc đuôi "Easy" của tên game; `name` đừng đổi.
-        Set(0, 2, "AddNumber5", "Cộng trong phạm vi 5 (Khó)",   "AddNumberGame",   Engine.MathGame,    group: "Cộng");
-        Set(0, 3, "AddNumber",  "Cộng trong phạm vi 10 (Khó)",  "AddNumberGame",   Engine.MathGame,    group: "Cộng");
-        Set(0, 17, "SubNumber5", "Trừ trong phạm vi 5 (Khó)",   "SubNumberGame",   Engine.MathGame,    group: "Trừ");
-        Set(0, 18, "SubNumber",  "Trừ trong phạm vi 10 (Khó)",  "SubNumberGame",   Engine.MathGame,    group: "Trừ");
-        Set(0, 42, "AddNumber5Easy", "Cộng trong phạm vi 5 (Dễ)",   "AddNumberGame", Engine.MathGame, group: "Cộng");
-        Set(0, 43, "AddNumberEasy",  "Cộng trong phạm vi 10 (Dễ)",  "AddNumberGame", Engine.MathGame, group: "Cộng");
-        Set(0, 44, "SubNumber5Easy", "Trừ trong phạm vi 5 (Dễ)",    "SubNumberGame", Engine.MathGame, group: "Trừ");
-        Set(0, 45, "SubNumberEasy",  "Trừ trong phạm vi 10 (Dễ)",   "SubNumberGame", Engine.MathGame, group: "Trừ");
+        Set(0, 2, "AddNumber5", "Cộng trong phạm vi 5 (Khó)",   "AddNumberGame",   Engine.MathGame,    bg: "Background/Counting_DongCo", group: "Cộng");
+        Set(0, 3, "AddNumber",  "Cộng trong phạm vi 10 (Khó)",  "AddNumberGame",   Engine.MathGame,    bg: "Background/Counting_DongCo", group: "Cộng");
+        Set(0, 17, "SubNumber5", "Trừ trong phạm vi 5 (Khó)",   "SubNumberGame",   Engine.MathGame,    bg: "Background/Counting_DongCo", group: "Trừ");
+        Set(0, 18, "SubNumber",  "Trừ trong phạm vi 10 (Khó)",  "SubNumberGame",   Engine.MathGame,    bg: "Background/Counting_DongCo", group: "Trừ");
+        Set(0, 42, "AddNumber5Easy", "Cộng trong phạm vi 5 (Dễ)",   "AddNumberGame", Engine.MathGame, bg: "Background/Counting_DongCo", group: "Cộng");
+        Set(0, 43, "AddNumberEasy",  "Cộng trong phạm vi 10 (Dễ)",  "AddNumberGame", Engine.MathGame, bg: "Background/Counting_DongCo", group: "Cộng");
+        Set(0, 44, "SubNumber5Easy", "Trừ trong phạm vi 5 (Dễ)",    "SubNumberGame", Engine.MathGame, bg: "Background/Counting_DongCo", group: "Trừ");
+        Set(0, 45, "SubNumberEasy",  "Trừ trong phạm vi 10 (Dễ)",   "SubNumberGame", Engine.MathGame, bg: "Background/Counting_DongCo", group: "Trừ");
         // Biến thể hiện CHỮ SỐ thay cho hình (controller đọc "Digit" trong tên game) — cùng scene với bản hình.
-        Set(0, 19, "AddNumber5Digit", "Cộng trong phạm vi 5\n(chữ số) (Khó)",  "AddNumberGame", Engine.MathGame, group: "Cộng");
-        Set(0, 20, "AddNumberDigit",  "Cộng trong phạm vi 10\n(chữ số) (Khó)", "AddNumberGame", Engine.MathGame, group: "Cộng");
-        Set(0, 21, "SubNumber5Digit", "Trừ trong phạm vi 5\n(chữ số) (Khó)",   "SubNumberGame", Engine.MathGame, group: "Trừ");
-        Set(0, 22, "SubNumberDigit",  "Trừ trong phạm vi 10\n(chữ số) (Khó)",  "SubNumberGame", Engine.MathGame, group: "Trừ");
-        Set(0, 46, "AddNumber5DigitEasy", "Cộng trong phạm vi 5\n(chữ số) (Dễ)",  "AddNumberGame", Engine.MathGame, group: "Cộng");
-        Set(0, 47, "AddNumberDigitEasy",  "Cộng trong phạm vi 10\n(chữ số) (Dễ)", "AddNumberGame", Engine.MathGame, group: "Cộng");
-        Set(0, 48, "SubNumber5DigitEasy", "Trừ trong phạm vi 5\n(chữ số) (Dễ)",   "SubNumberGame", Engine.MathGame, group: "Trừ");
-        Set(0, 49, "SubNumberDigitEasy",  "Trừ trong phạm vi 10\n(chữ số) (Dễ)",  "SubNumberGame", Engine.MathGame, group: "Trừ");
+        Set(0, 19, "AddNumber5Digit", "Cộng trong phạm vi 5\n(chữ số) (Khó)",  "AddNumberGame", Engine.MathGame, bg: "Background/Counting_DongCo", group: "Cộng");
+        Set(0, 20, "AddNumberDigit",  "Cộng trong phạm vi 10\n(chữ số) (Khó)", "AddNumberGame", Engine.MathGame, bg: "Background/Counting_DongCo", group: "Cộng");
+        Set(0, 21, "SubNumber5Digit", "Trừ trong phạm vi 5\n(chữ số) (Khó)",   "SubNumberGame", Engine.MathGame, bg: "Background/Counting_DongCo", group: "Trừ");
+        Set(0, 22, "SubNumberDigit",  "Trừ trong phạm vi 10\n(chữ số) (Khó)",  "SubNumberGame", Engine.MathGame, bg: "Background/Counting_DongCo", group: "Trừ");
+        Set(0, 46, "AddNumber5DigitEasy", "Cộng trong phạm vi 5\n(chữ số) (Dễ)",  "AddNumberGame", Engine.MathGame, bg: "Background/Counting_DongCo", group: "Cộng");
+        Set(0, 47, "AddNumberDigitEasy",  "Cộng trong phạm vi 10\n(chữ số) (Dễ)", "AddNumberGame", Engine.MathGame, bg: "Background/Counting_DongCo", group: "Cộng");
+        Set(0, 48, "SubNumber5DigitEasy", "Trừ trong phạm vi 5\n(chữ số) (Dễ)",   "SubNumberGame", Engine.MathGame, bg: "Background/Counting_DongCo", group: "Trừ");
+        Set(0, 49, "SubNumberDigitEasy",  "Trừ trong phạm vi 10\n(chữ số) (Dễ)",  "SubNumberGame", Engine.MathGame, bg: "Background/Counting_DongCo", group: "Trừ");
         Set(0, 4, "SoDem",      "Số đếm",               "SoDemGame",       Engine.ListenGame,  group: "Đếm");
         // DISABLED 2026-10-04 (chưa mở lại, đừng đụng): Set(0, 5, "SoDem2",     "Số đếm - Bóng bay",    "BalloonGame",     Engine.BalloonGame, group: "Đếm");
         Set(0, 6, "Numbers",    "Nhận biết số",         "NumbersGame",     Engine.ListenGame);
@@ -176,8 +194,8 @@ public static class GameRegistry
         // ── Category 8: Khác (giải trí / chưa rõ mục tiêu giáo dục / công cụ test) ──
         // TongHop, TestTongHop: bộ câu hỏi CSV "tổng hợp" nhiều chủ đề — chưa thuộc hẳn 1 môn.
         // FRTest: màn test nhận diện khuôn mặt (công cụ debug), không phải nội dung học.
-        Set(8, 0, "TongHop",     "Tổng hợp",              "TestTongHopGame", Engine.TongHopGame);
-        Set(8, 1, "TestTongHop", "Tổng hợp (thử nghiệm)", "TestTongHopGame", Engine.TongHopGame);
+        Set(8, 0, "TongHop",     "Tổng hợp",              "TestTongHopGame", Engine.TongHopGame, bg: "Background/Counting_DongCo");
+        Set(8, 1, "TestTongHop", "Tổng hợp (thử nghiệm)", "TestTongHopGame", Engine.TongHopGame, bg: "Background/Counting_DongCo");
         Set(8, 2, "FRTest",      "Test nhận diện mặt",    "FRTestGame",      Engine.MiniGameKit);
         Set(8, 3, "PoseTest",    "Test khung xương",      "PoseTestGame",    Engine.MiniGameKit);
 
@@ -195,7 +213,7 @@ public static class GameRegistry
         Set(0, 18, "SoSanhSo2DauChuSo", "So sánh số (>, <, =)\n(chữ số)", "SoSanhSo2DauChuSo", Engine.MiniGameKit, group: "So sánh");
 
 
-        Set(0, 23, "TongHopToan", "Tổng hợp Toán", "TongHopToanGame", Engine.MiniGameKit, group: "Ôn tập chung");
+        Set(0, 23, "TongHopToan", "Tổng hợp Toán", "TongHopToanGame", Engine.MiniGameKit, bg: "Background/Counting_DongCo", group: "Ôn tập chung");
 
         // ── FloorStory: mỗi game 1 scene riêng (Tools → FloorStoryGame → Build ALL Scenes), chung FloorStoryController. Tạm xếp hết vào Toán › "Thử nghiệm" ──
         Set(0, 5, "NgayCuaBe", "Một ngày của Bé", "NgayCuaBe", Engine.MiniGameKit, group: "Thử nghiệm");
@@ -236,6 +254,12 @@ public static class GameRegistry
         Set(0, 62, "LatTheAnhEmBangNhau", "Lật thẻ anh em (chấm bằng nhau)", "LatTheAnhEmBangNhau", Engine.MiniGameKit, group: "Cộng");
         Set(0, 63, "LatTheCongPhamVi10", "Ghép phép cộng bằng hình (phạm vi 10)", "LatTheCongPhamVi10", Engine.MiniGameKit, group: "Cộng");
         Set(0, 64, "LatTheNhoGiong2De", "Lật thẻ giống nhau (dễ)", "LatTheNhoGiong2De", Engine.MiniGameKit, group: "Thử nghiệm");
+        Set(0, 65, "GhepBongConVat", "Ghép bóng con vật", "GhepBongConVat", Engine.MiniGameKit, group: "Thử nghiệm");
+        Set(0, 66, "BeThayTheNao", "Bé thấy thế nào?", "BeThayTheNao", Engine.MiniGameKit, group: "Thử nghiệm");
+        Set(0, 67, "ChoThuAn", "Cho thú ăn đúng món", "ChoThuAn", Engine.MiniGameKit, group: "Thử nghiệm");
+        Set(0, 68, "SoSanhDienSo", "So sánh 2 phép tính\n(Điền số)", "SoSanhDienSo", Engine.MiniGameKit, group: "So sánh");
+        Set(0, 69, "SoSanhDienDau", "So sánh 2 phép tính\n(Điền dấu)", "SoSanhDienDau", Engine.MiniGameKit, group: "So sánh");
+        Set(0, 70, "SoSanhDienDauDe", "So sánh phép tính với số", "SoSanhDienDauDe", Engine.MiniGameKit, group: "So sánh");
         // <GENERIC-GAMES>
     }
 

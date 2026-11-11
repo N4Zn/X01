@@ -1,0 +1,4120 @@
+{
+  "schemaVersion": 2,
+  "meta": {
+    "gameId": "SoSanhDienDauDe",
+    "displayName": "SoSanhDienDauDe",
+    "category": "So sánh"
+  },
+  "settings": {
+    "playMode": "Independent",
+    "answerMode": "Single",
+    "scoringMode": "flat",
+    "flatPoints": 1,
+    "countdownMode": "nextInN",
+    "countdownSeconds": 3,
+    "hasTargetScore": false,
+    "targetScore": 10,
+    "wrongEndsRound": true,
+    "waitBothTeams": false,
+    "showCorrectWrongTint": false,
+    "questionAudioOnly": false,
+    "questionFontSize": 72,
+    "answerFontSize": 80,
+    "questionTextColor": "#2B1B17",
+    "answerTextColor": "#FFFFFF",
+    "iconColumns": 2,
+    "feedbackIconRect": { "xPct": 35, "yPct": 12, "wPct": 30, "hPct": 40 },
+    "keepAnswerOrder": true,
+    "mirrorAnswers": false
+  },
+  "layout": {
+    "spawnFlow": {
+      "enabled": false,
+      "direction": "BottomToTop",
+      "itemWPct": 15,
+      "itemHPct": 15,
+      "speedPct": 25,
+      "spawnIntervalSec": 1,
+      "maxConcurrent": 4
+    },
+    "background": "nen_dong_co.jpg",
+    "backgroundAudio": null,
+    "qFrame": null,
+    "slotFrames": [],
+    "layerOrder": [
+      "question",
+      "answers",
+      "collect",
+      "feedback"
+    ],
+    "decorations": [],
+    "questionSpace": "stage"
+  },
+  "effects": {
+    "onIdle": {
+      "effects": [
+        {
+          "type": "Breathing",
+          "effectParams": {
+            "duration": 0.9,
+            "scale": 1.04
+          }
+        }
+      ],
+      "sound": null,
+      "playSound": true,
+      "showIcon": true
+    },
+    "onCorrectTap": {
+      "effects": [
+        {
+          "type": "Punch",
+          "effectParams": {
+            "duration": 0.4,
+            "scale": 1.15
+          }
+        }
+      ],
+      "sound": null,
+      "playSound": true,
+      "showIcon": true
+    },
+    "onWrongTap": {
+      "effects": [
+        {
+          "type": "Shake",
+          "effectParams": {
+            "duration": 0.5,
+            "amplitudePct": 4,
+            "speed": 40
+          }
+        }
+      ],
+      "sound": null,
+      "playSound": true,
+      "showIcon": true
+    },
+    "onCorrectRemove": {
+      "effects": [
+        {
+          "type": "FlyToStay",
+          "effectParams": {
+            "duration": 0.4,
+            "stayFor": 0
+          }
+        }
+      ],
+      "sound": null,
+      "playSound": true,
+      "showIcon": false
+    }
+  },
+  "rounds": [
+    {
+      "target": 0,
+      "question": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 0,
+          "wPct": 100,
+          "hPct": 100
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 7.031,
+            "yPct": 14.333,
+            "wPct": 85.938,
+            "hPct": 68.833,
+            "image": "cu_meo_bang.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "fx": {}
+          },
+          {
+            "xPct": 14.484,
+            "yPct": 43.667,
+            "wPct": 35.531,
+            "hPct": 29.333,
+            "image": null,
+            "imagePool": null,
+            "text": "9 − 1",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "fx": {}
+          },
+          {
+            "xPct": 53.922,
+            "yPct": 50.999,
+            "wPct": 17.188,
+            "hPct": 14.667,
+            "image": "o_hoi.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "fx": {
+              "onIdle": {
+                "effects": [
+                  {
+                    "type": "Breathing",
+                    "effectParams": {
+                      "duration": 0.8,
+                      "scale": 1.1
+                    }
+                  }
+                ],
+                "sound": null,
+                "playSound": true,
+                "showIcon": true
+              }
+            }
+          },
+          {
+            "xPct": 75.016,
+            "yPct": 43.667,
+            "wPct": 10.5,
+            "hPct": 29.333,
+            "image": null,
+            "imagePool": null,
+            "text": "8",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "fx": {}
+          }
+        ]
+      },
+      "answers": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 0,
+          "wPct": 100,
+          "hPct": 100
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 7.812,
+            "yPct": 75.333,
+            "wPct": 25,
+            "hPct": 24.167,
+            "image": "nut_do.png",
+            "imagePool": null,
+            "text": ">",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "fx": {
+              "onIdle": {
+                "effects": [
+                  {
+                    "type": "Breathing",
+                    "effectParams": {
+                      "duration": 1.4,
+                      "scale": 1.06
+                    }
+                  }
+                ],
+                "sound": null,
+                "playSound": true,
+                "showIcon": true
+              }
+            }
+          },
+          {
+            "xPct": 37.5,
+            "yPct": 75.333,
+            "wPct": 25,
+            "hPct": 24.167,
+            "image": "nut_cam.png",
+            "imagePool": null,
+            "text": "<",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "fx": {
+              "onIdle": {
+                "effects": [
+                  {
+                    "type": "Breathing",
+                    "effectParams": {
+                      "duration": 1.4,
+                      "scale": 1.06
+                    }
+                  }
+                ],
+                "sound": null,
+                "playSound": true,
+                "showIcon": true
+              }
+            }
+          },
+          {
+            "xPct": 67.188,
+            "yPct": 75.333,
+            "wPct": 25,
+            "hPct": 24.167,
+            "image": "nut_tim.png",
+            "imagePool": null,
+            "text": "=",
+            "icon": null,
+            "sound": null,
+            "correct": true,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "fx": {
+              "onIdle": {
+                "effects": [
+                  {
+                    "type": "Breathing",
+                    "effectParams": {
+                      "duration": 1.4,
+                      "scale": 1.06
+                    }
+                  }
+                ],
+                "sound": null,
+                "playSound": true,
+                "showIcon": true
+              }
+            }
+          }
+        ]
+      },
+      "collect": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 0,
+          "wPct": 100,
+          "hPct": 100
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 53.922,
+            "yPct": 50.999,
+            "wPct": 17.188,
+            "hPct": 14.667,
+            "image": null,
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "fx": {}
+          }
+        ]
+      }
+    },
+    {
+      "target": 0,
+      "question": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 0,
+          "wPct": 100,
+          "hPct": 100
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 7.031,
+            "yPct": 13.167,
+            "wPct": 85.938,
+            "hPct": 71.333,
+            "image": "tho_bang.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "fx": {}
+          },
+          {
+            "xPct": 14.484,
+            "yPct": 43.667,
+            "wPct": 10.5,
+            "hPct": 29.333,
+            "image": null,
+            "imagePool": null,
+            "text": "3",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "fx": {}
+          },
+          {
+            "xPct": 28.891,
+            "yPct": 50.999,
+            "wPct": 17.188,
+            "hPct": 14.667,
+            "image": "o_hoi.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "fx": {
+              "onIdle": {
+                "effects": [
+                  {
+                    "type": "Breathing",
+                    "effectParams": {
+                      "duration": 0.8,
+                      "scale": 1.1
+                    }
+                  }
+                ],
+                "sound": null,
+                "playSound": true,
+                "showIcon": true
+              }
+            }
+          },
+          {
+            "xPct": 49.984,
+            "yPct": 43.667,
+            "wPct": 35.531,
+            "hPct": 29.333,
+            "image": null,
+            "imagePool": null,
+            "text": "9 − 3",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "fx": {}
+          }
+        ]
+      },
+      "answers": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 0,
+          "wPct": 100,
+          "hPct": 100
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 7.812,
+            "yPct": 75.333,
+            "wPct": 25,
+            "hPct": 24.167,
+            "image": "nut_xanh.png",
+            "imagePool": null,
+            "text": ">",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "fx": {
+              "onIdle": {
+                "effects": [
+                  {
+                    "type": "Breathing",
+                    "effectParams": {
+                      "duration": 1.4,
+                      "scale": 1.06
+                    }
+                  }
+                ],
+                "sound": null,
+                "playSound": true,
+                "showIcon": true
+              }
+            }
+          },
+          {
+            "xPct": 37.5,
+            "yPct": 75.333,
+            "wPct": 25,
+            "hPct": 24.167,
+            "image": "nut_tim.png",
+            "imagePool": null,
+            "text": "<",
+            "icon": null,
+            "sound": null,
+            "correct": true,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "fx": {
+              "onIdle": {
+                "effects": [
+                  {
+                    "type": "Breathing",
+                    "effectParams": {
+                      "duration": 1.4,
+                      "scale": 1.06
+                    }
+                  }
+                ],
+                "sound": null,
+                "playSound": true,
+                "showIcon": true
+              }
+            }
+          },
+          {
+            "xPct": 67.188,
+            "yPct": 75.333,
+            "wPct": 25,
+            "hPct": 24.167,
+            "image": "nut_cam.png",
+            "imagePool": null,
+            "text": "=",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "fx": {
+              "onIdle": {
+                "effects": [
+                  {
+                    "type": "Breathing",
+                    "effectParams": {
+                      "duration": 1.4,
+                      "scale": 1.06
+                    }
+                  }
+                ],
+                "sound": null,
+                "playSound": true,
+                "showIcon": true
+              }
+            }
+          }
+        ]
+      },
+      "collect": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 0,
+          "wPct": 100,
+          "hPct": 100
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 28.891,
+            "yPct": 50.999,
+            "wPct": 17.188,
+            "hPct": 14.667,
+            "image": null,
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "fx": {}
+          }
+        ]
+      }
+    },
+    {
+      "target": 0,
+      "question": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 0,
+          "wPct": 100,
+          "hPct": 100
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 7.031,
+            "yPct": 14.333,
+            "wPct": 85.938,
+            "hPct": 68.833,
+            "image": "cu_meo_bang.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "fx": {}
+          },
+          {
+            "xPct": 14.484,
+            "yPct": 43.667,
+            "wPct": 35.531,
+            "hPct": 29.333,
+            "image": null,
+            "imagePool": null,
+            "text": "6 + 1",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "fx": {}
+          },
+          {
+            "xPct": 53.922,
+            "yPct": 50.999,
+            "wPct": 17.188,
+            "hPct": 14.667,
+            "image": "o_hoi.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "fx": {
+              "onIdle": {
+                "effects": [
+                  {
+                    "type": "Breathing",
+                    "effectParams": {
+                      "duration": 0.8,
+                      "scale": 1.1
+                    }
+                  }
+                ],
+                "sound": null,
+                "playSound": true,
+                "showIcon": true
+              }
+            }
+          },
+          {
+            "xPct": 75.016,
+            "yPct": 43.667,
+            "wPct": 10.5,
+            "hPct": 29.333,
+            "image": null,
+            "imagePool": null,
+            "text": "5",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "fx": {}
+          }
+        ]
+      },
+      "answers": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 0,
+          "wPct": 100,
+          "hPct": 100
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 7.812,
+            "yPct": 75.333,
+            "wPct": 25,
+            "hPct": 24.167,
+            "image": "nut_do.png",
+            "imagePool": null,
+            "text": ">",
+            "icon": null,
+            "sound": null,
+            "correct": true,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "fx": {
+              "onIdle": {
+                "effects": [
+                  {
+                    "type": "Breathing",
+                    "effectParams": {
+                      "duration": 1.4,
+                      "scale": 1.06
+                    }
+                  }
+                ],
+                "sound": null,
+                "playSound": true,
+                "showIcon": true
+              }
+            }
+          },
+          {
+            "xPct": 37.5,
+            "yPct": 75.333,
+            "wPct": 25,
+            "hPct": 24.167,
+            "image": "nut_cam.png",
+            "imagePool": null,
+            "text": "<",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "fx": {
+              "onIdle": {
+                "effects": [
+                  {
+                    "type": "Breathing",
+                    "effectParams": {
+                      "duration": 1.4,
+                      "scale": 1.06
+                    }
+                  }
+                ],
+                "sound": null,
+                "playSound": true,
+                "showIcon": true
+              }
+            }
+          },
+          {
+            "xPct": 67.188,
+            "yPct": 75.333,
+            "wPct": 25,
+            "hPct": 24.167,
+            "image": "nut_tim.png",
+            "imagePool": null,
+            "text": "=",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "fx": {
+              "onIdle": {
+                "effects": [
+                  {
+                    "type": "Breathing",
+                    "effectParams": {
+                      "duration": 1.4,
+                      "scale": 1.06
+                    }
+                  }
+                ],
+                "sound": null,
+                "playSound": true,
+                "showIcon": true
+              }
+            }
+          }
+        ]
+      },
+      "collect": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 0,
+          "wPct": 100,
+          "hPct": 100
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 53.922,
+            "yPct": 50.999,
+            "wPct": 17.188,
+            "hPct": 14.667,
+            "image": null,
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "fx": {}
+          }
+        ]
+      }
+    },
+    {
+      "target": 0,
+      "question": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 0,
+          "wPct": 100,
+          "hPct": 100
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 7.031,
+            "yPct": 13.167,
+            "wPct": 85.938,
+            "hPct": 71.333,
+            "image": "tho_bang.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "fx": {}
+          },
+          {
+            "xPct": 14.484,
+            "yPct": 43.667,
+            "wPct": 10.5,
+            "hPct": 29.333,
+            "image": null,
+            "imagePool": null,
+            "text": "6",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "fx": {}
+          },
+          {
+            "xPct": 28.891,
+            "yPct": 50.999,
+            "wPct": 17.188,
+            "hPct": 14.667,
+            "image": "o_hoi.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "fx": {
+              "onIdle": {
+                "effects": [
+                  {
+                    "type": "Breathing",
+                    "effectParams": {
+                      "duration": 0.8,
+                      "scale": 1.1
+                    }
+                  }
+                ],
+                "sound": null,
+                "playSound": true,
+                "showIcon": true
+              }
+            }
+          },
+          {
+            "xPct": 49.984,
+            "yPct": 43.667,
+            "wPct": 35.531,
+            "hPct": 29.333,
+            "image": null,
+            "imagePool": null,
+            "text": "1 + 2",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "fx": {}
+          }
+        ]
+      },
+      "answers": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 0,
+          "wPct": 100,
+          "hPct": 100
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 7.812,
+            "yPct": 75.333,
+            "wPct": 25,
+            "hPct": 24.167,
+            "image": "nut_xanh.png",
+            "imagePool": null,
+            "text": ">",
+            "icon": null,
+            "sound": null,
+            "correct": true,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "fx": {
+              "onIdle": {
+                "effects": [
+                  {
+                    "type": "Breathing",
+                    "effectParams": {
+                      "duration": 1.4,
+                      "scale": 1.06
+                    }
+                  }
+                ],
+                "sound": null,
+                "playSound": true,
+                "showIcon": true
+              }
+            }
+          },
+          {
+            "xPct": 37.5,
+            "yPct": 75.333,
+            "wPct": 25,
+            "hPct": 24.167,
+            "image": "nut_tim.png",
+            "imagePool": null,
+            "text": "<",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "fx": {
+              "onIdle": {
+                "effects": [
+                  {
+                    "type": "Breathing",
+                    "effectParams": {
+                      "duration": 1.4,
+                      "scale": 1.06
+                    }
+                  }
+                ],
+                "sound": null,
+                "playSound": true,
+                "showIcon": true
+              }
+            }
+          },
+          {
+            "xPct": 67.188,
+            "yPct": 75.333,
+            "wPct": 25,
+            "hPct": 24.167,
+            "image": "nut_cam.png",
+            "imagePool": null,
+            "text": "=",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "fx": {
+              "onIdle": {
+                "effects": [
+                  {
+                    "type": "Breathing",
+                    "effectParams": {
+                      "duration": 1.4,
+                      "scale": 1.06
+                    }
+                  }
+                ],
+                "sound": null,
+                "playSound": true,
+                "showIcon": true
+              }
+            }
+          }
+        ]
+      },
+      "collect": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 0,
+          "wPct": 100,
+          "hPct": 100
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 28.891,
+            "yPct": 50.999,
+            "wPct": 17.188,
+            "hPct": 14.667,
+            "image": null,
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "fx": {}
+          }
+        ]
+      }
+    },
+    {
+      "target": 0,
+      "question": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 0,
+          "wPct": 100,
+          "hPct": 100
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 7.031,
+            "yPct": 14.333,
+            "wPct": 85.938,
+            "hPct": 68.833,
+            "image": "cu_meo_bang.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "fx": {}
+          },
+          {
+            "xPct": 10.406,
+            "yPct": 43.667,
+            "wPct": 35.531,
+            "hPct": 29.333,
+            "image": null,
+            "imagePool": null,
+            "text": "8 + 2",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "fx": {}
+          },
+          {
+            "xPct": 49.844,
+            "yPct": 50.999,
+            "wPct": 17.188,
+            "hPct": 14.667,
+            "image": "o_hoi.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "fx": {
+              "onIdle": {
+                "effects": [
+                  {
+                    "type": "Breathing",
+                    "effectParams": {
+                      "duration": 0.8,
+                      "scale": 1.1
+                    }
+                  }
+                ],
+                "sound": null,
+                "playSound": true,
+                "showIcon": true
+              }
+            }
+          },
+          {
+            "xPct": 70.938,
+            "yPct": 43.667,
+            "wPct": 18.656,
+            "hPct": 29.333,
+            "image": null,
+            "imagePool": null,
+            "text": "10",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "fx": {}
+          }
+        ]
+      },
+      "answers": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 0,
+          "wPct": 100,
+          "hPct": 100
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 7.812,
+            "yPct": 75.333,
+            "wPct": 25,
+            "hPct": 24.167,
+            "image": "nut_do.png",
+            "imagePool": null,
+            "text": ">",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "fx": {
+              "onIdle": {
+                "effects": [
+                  {
+                    "type": "Breathing",
+                    "effectParams": {
+                      "duration": 1.4,
+                      "scale": 1.06
+                    }
+                  }
+                ],
+                "sound": null,
+                "playSound": true,
+                "showIcon": true
+              }
+            }
+          },
+          {
+            "xPct": 37.5,
+            "yPct": 75.333,
+            "wPct": 25,
+            "hPct": 24.167,
+            "image": "nut_cam.png",
+            "imagePool": null,
+            "text": "<",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "fx": {
+              "onIdle": {
+                "effects": [
+                  {
+                    "type": "Breathing",
+                    "effectParams": {
+                      "duration": 1.4,
+                      "scale": 1.06
+                    }
+                  }
+                ],
+                "sound": null,
+                "playSound": true,
+                "showIcon": true
+              }
+            }
+          },
+          {
+            "xPct": 67.188,
+            "yPct": 75.333,
+            "wPct": 25,
+            "hPct": 24.167,
+            "image": "nut_tim.png",
+            "imagePool": null,
+            "text": "=",
+            "icon": null,
+            "sound": null,
+            "correct": true,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "fx": {
+              "onIdle": {
+                "effects": [
+                  {
+                    "type": "Breathing",
+                    "effectParams": {
+                      "duration": 1.4,
+                      "scale": 1.06
+                    }
+                  }
+                ],
+                "sound": null,
+                "playSound": true,
+                "showIcon": true
+              }
+            }
+          }
+        ]
+      },
+      "collect": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 0,
+          "wPct": 100,
+          "hPct": 100
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 49.844,
+            "yPct": 50.999,
+            "wPct": 17.188,
+            "hPct": 14.667,
+            "image": null,
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "fx": {}
+          }
+        ]
+      }
+    },
+    {
+      "target": 0,
+      "question": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 0,
+          "wPct": 100,
+          "hPct": 100
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 7.031,
+            "yPct": 13.167,
+            "wPct": 85.938,
+            "hPct": 71.333,
+            "image": "tho_bang.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "fx": {}
+          },
+          {
+            "xPct": 14.484,
+            "yPct": 43.667,
+            "wPct": 10.5,
+            "hPct": 29.333,
+            "image": null,
+            "imagePool": null,
+            "text": "1",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "fx": {}
+          },
+          {
+            "xPct": 28.891,
+            "yPct": 50.999,
+            "wPct": 17.188,
+            "hPct": 14.667,
+            "image": "o_hoi.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "fx": {
+              "onIdle": {
+                "effects": [
+                  {
+                    "type": "Breathing",
+                    "effectParams": {
+                      "duration": 0.8,
+                      "scale": 1.1
+                    }
+                  }
+                ],
+                "sound": null,
+                "playSound": true,
+                "showIcon": true
+              }
+            }
+          },
+          {
+            "xPct": 49.984,
+            "yPct": 43.667,
+            "wPct": 35.531,
+            "hPct": 29.333,
+            "image": null,
+            "imagePool": null,
+            "text": "8 − 6",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "fx": {}
+          }
+        ]
+      },
+      "answers": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 0,
+          "wPct": 100,
+          "hPct": 100
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 7.812,
+            "yPct": 75.333,
+            "wPct": 25,
+            "hPct": 24.167,
+            "image": "nut_xanh.png",
+            "imagePool": null,
+            "text": ">",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "fx": {
+              "onIdle": {
+                "effects": [
+                  {
+                    "type": "Breathing",
+                    "effectParams": {
+                      "duration": 1.4,
+                      "scale": 1.06
+                    }
+                  }
+                ],
+                "sound": null,
+                "playSound": true,
+                "showIcon": true
+              }
+            }
+          },
+          {
+            "xPct": 37.5,
+            "yPct": 75.333,
+            "wPct": 25,
+            "hPct": 24.167,
+            "image": "nut_tim.png",
+            "imagePool": null,
+            "text": "<",
+            "icon": null,
+            "sound": null,
+            "correct": true,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "fx": {
+              "onIdle": {
+                "effects": [
+                  {
+                    "type": "Breathing",
+                    "effectParams": {
+                      "duration": 1.4,
+                      "scale": 1.06
+                    }
+                  }
+                ],
+                "sound": null,
+                "playSound": true,
+                "showIcon": true
+              }
+            }
+          },
+          {
+            "xPct": 67.188,
+            "yPct": 75.333,
+            "wPct": 25,
+            "hPct": 24.167,
+            "image": "nut_cam.png",
+            "imagePool": null,
+            "text": "=",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "fx": {
+              "onIdle": {
+                "effects": [
+                  {
+                    "type": "Breathing",
+                    "effectParams": {
+                      "duration": 1.4,
+                      "scale": 1.06
+                    }
+                  }
+                ],
+                "sound": null,
+                "playSound": true,
+                "showIcon": true
+              }
+            }
+          }
+        ]
+      },
+      "collect": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 0,
+          "wPct": 100,
+          "hPct": 100
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 28.891,
+            "yPct": 50.999,
+            "wPct": 17.188,
+            "hPct": 14.667,
+            "image": null,
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "fx": {}
+          }
+        ]
+      }
+    },
+    {
+      "target": 0,
+      "question": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 0,
+          "wPct": 100,
+          "hPct": 100
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 7.031,
+            "yPct": 14.333,
+            "wPct": 85.938,
+            "hPct": 68.833,
+            "image": "cu_meo_bang.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "fx": {}
+          },
+          {
+            "xPct": 14.484,
+            "yPct": 43.667,
+            "wPct": 35.531,
+            "hPct": 29.333,
+            "image": null,
+            "imagePool": null,
+            "text": "2 + 6",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "fx": {}
+          },
+          {
+            "xPct": 53.922,
+            "yPct": 50.999,
+            "wPct": 17.188,
+            "hPct": 14.667,
+            "image": "o_hoi.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "fx": {
+              "onIdle": {
+                "effects": [
+                  {
+                    "type": "Breathing",
+                    "effectParams": {
+                      "duration": 0.8,
+                      "scale": 1.1
+                    }
+                  }
+                ],
+                "sound": null,
+                "playSound": true,
+                "showIcon": true
+              }
+            }
+          },
+          {
+            "xPct": 75.016,
+            "yPct": 43.667,
+            "wPct": 10.5,
+            "hPct": 29.333,
+            "image": null,
+            "imagePool": null,
+            "text": "8",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "fx": {}
+          }
+        ]
+      },
+      "answers": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 0,
+          "wPct": 100,
+          "hPct": 100
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 7.812,
+            "yPct": 75.333,
+            "wPct": 25,
+            "hPct": 24.167,
+            "image": "nut_do.png",
+            "imagePool": null,
+            "text": ">",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "fx": {
+              "onIdle": {
+                "effects": [
+                  {
+                    "type": "Breathing",
+                    "effectParams": {
+                      "duration": 1.4,
+                      "scale": 1.06
+                    }
+                  }
+                ],
+                "sound": null,
+                "playSound": true,
+                "showIcon": true
+              }
+            }
+          },
+          {
+            "xPct": 37.5,
+            "yPct": 75.333,
+            "wPct": 25,
+            "hPct": 24.167,
+            "image": "nut_cam.png",
+            "imagePool": null,
+            "text": "<",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "fx": {
+              "onIdle": {
+                "effects": [
+                  {
+                    "type": "Breathing",
+                    "effectParams": {
+                      "duration": 1.4,
+                      "scale": 1.06
+                    }
+                  }
+                ],
+                "sound": null,
+                "playSound": true,
+                "showIcon": true
+              }
+            }
+          },
+          {
+            "xPct": 67.188,
+            "yPct": 75.333,
+            "wPct": 25,
+            "hPct": 24.167,
+            "image": "nut_tim.png",
+            "imagePool": null,
+            "text": "=",
+            "icon": null,
+            "sound": null,
+            "correct": true,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "fx": {
+              "onIdle": {
+                "effects": [
+                  {
+                    "type": "Breathing",
+                    "effectParams": {
+                      "duration": 1.4,
+                      "scale": 1.06
+                    }
+                  }
+                ],
+                "sound": null,
+                "playSound": true,
+                "showIcon": true
+              }
+            }
+          }
+        ]
+      },
+      "collect": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 0,
+          "wPct": 100,
+          "hPct": 100
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 53.922,
+            "yPct": 50.999,
+            "wPct": 17.188,
+            "hPct": 14.667,
+            "image": null,
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "fx": {}
+          }
+        ]
+      }
+    },
+    {
+      "target": 0,
+      "question": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 0,
+          "wPct": 100,
+          "hPct": 100
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 7.031,
+            "yPct": 13.167,
+            "wPct": 85.938,
+            "hPct": 71.333,
+            "image": "tho_bang.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "fx": {}
+          },
+          {
+            "xPct": 14.484,
+            "yPct": 43.667,
+            "wPct": 10.5,
+            "hPct": 29.333,
+            "image": null,
+            "imagePool": null,
+            "text": "6",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "fx": {}
+          },
+          {
+            "xPct": 28.891,
+            "yPct": 50.999,
+            "wPct": 17.188,
+            "hPct": 14.667,
+            "image": "o_hoi.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "fx": {
+              "onIdle": {
+                "effects": [
+                  {
+                    "type": "Breathing",
+                    "effectParams": {
+                      "duration": 0.8,
+                      "scale": 1.1
+                    }
+                  }
+                ],
+                "sound": null,
+                "playSound": true,
+                "showIcon": true
+              }
+            }
+          },
+          {
+            "xPct": 49.984,
+            "yPct": 43.667,
+            "wPct": 35.531,
+            "hPct": 29.333,
+            "image": null,
+            "imagePool": null,
+            "text": "1 + 5",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "fx": {}
+          }
+        ]
+      },
+      "answers": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 0,
+          "wPct": 100,
+          "hPct": 100
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 7.812,
+            "yPct": 75.333,
+            "wPct": 25,
+            "hPct": 24.167,
+            "image": "nut_xanh.png",
+            "imagePool": null,
+            "text": ">",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "fx": {
+              "onIdle": {
+                "effects": [
+                  {
+                    "type": "Breathing",
+                    "effectParams": {
+                      "duration": 1.4,
+                      "scale": 1.06
+                    }
+                  }
+                ],
+                "sound": null,
+                "playSound": true,
+                "showIcon": true
+              }
+            }
+          },
+          {
+            "xPct": 37.5,
+            "yPct": 75.333,
+            "wPct": 25,
+            "hPct": 24.167,
+            "image": "nut_tim.png",
+            "imagePool": null,
+            "text": "<",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "fx": {
+              "onIdle": {
+                "effects": [
+                  {
+                    "type": "Breathing",
+                    "effectParams": {
+                      "duration": 1.4,
+                      "scale": 1.06
+                    }
+                  }
+                ],
+                "sound": null,
+                "playSound": true,
+                "showIcon": true
+              }
+            }
+          },
+          {
+            "xPct": 67.188,
+            "yPct": 75.333,
+            "wPct": 25,
+            "hPct": 24.167,
+            "image": "nut_cam.png",
+            "imagePool": null,
+            "text": "=",
+            "icon": null,
+            "sound": null,
+            "correct": true,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "fx": {
+              "onIdle": {
+                "effects": [
+                  {
+                    "type": "Breathing",
+                    "effectParams": {
+                      "duration": 1.4,
+                      "scale": 1.06
+                    }
+                  }
+                ],
+                "sound": null,
+                "playSound": true,
+                "showIcon": true
+              }
+            }
+          }
+        ]
+      },
+      "collect": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 0,
+          "wPct": 100,
+          "hPct": 100
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 28.891,
+            "yPct": 50.999,
+            "wPct": 17.188,
+            "hPct": 14.667,
+            "image": null,
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "fx": {}
+          }
+        ]
+      }
+    },
+    {
+      "target": 0,
+      "question": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 0,
+          "wPct": 100,
+          "hPct": 100
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 7.031,
+            "yPct": 14.333,
+            "wPct": 85.938,
+            "hPct": 68.833,
+            "image": "cu_meo_bang.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "fx": {}
+          },
+          {
+            "xPct": 14.484,
+            "yPct": 43.667,
+            "wPct": 35.531,
+            "hPct": 29.333,
+            "image": null,
+            "imagePool": null,
+            "text": "6 − 2",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "fx": {}
+          },
+          {
+            "xPct": 53.922,
+            "yPct": 50.999,
+            "wPct": 17.188,
+            "hPct": 14.667,
+            "image": "o_hoi.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "fx": {
+              "onIdle": {
+                "effects": [
+                  {
+                    "type": "Breathing",
+                    "effectParams": {
+                      "duration": 0.8,
+                      "scale": 1.1
+                    }
+                  }
+                ],
+                "sound": null,
+                "playSound": true,
+                "showIcon": true
+              }
+            }
+          },
+          {
+            "xPct": 75.016,
+            "yPct": 43.667,
+            "wPct": 10.5,
+            "hPct": 29.333,
+            "image": null,
+            "imagePool": null,
+            "text": "2",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "fx": {}
+          }
+        ]
+      },
+      "answers": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 0,
+          "wPct": 100,
+          "hPct": 100
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 7.812,
+            "yPct": 75.333,
+            "wPct": 25,
+            "hPct": 24.167,
+            "image": "nut_do.png",
+            "imagePool": null,
+            "text": ">",
+            "icon": null,
+            "sound": null,
+            "correct": true,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "fx": {
+              "onIdle": {
+                "effects": [
+                  {
+                    "type": "Breathing",
+                    "effectParams": {
+                      "duration": 1.4,
+                      "scale": 1.06
+                    }
+                  }
+                ],
+                "sound": null,
+                "playSound": true,
+                "showIcon": true
+              }
+            }
+          },
+          {
+            "xPct": 37.5,
+            "yPct": 75.333,
+            "wPct": 25,
+            "hPct": 24.167,
+            "image": "nut_cam.png",
+            "imagePool": null,
+            "text": "<",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "fx": {
+              "onIdle": {
+                "effects": [
+                  {
+                    "type": "Breathing",
+                    "effectParams": {
+                      "duration": 1.4,
+                      "scale": 1.06
+                    }
+                  }
+                ],
+                "sound": null,
+                "playSound": true,
+                "showIcon": true
+              }
+            }
+          },
+          {
+            "xPct": 67.188,
+            "yPct": 75.333,
+            "wPct": 25,
+            "hPct": 24.167,
+            "image": "nut_tim.png",
+            "imagePool": null,
+            "text": "=",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "fx": {
+              "onIdle": {
+                "effects": [
+                  {
+                    "type": "Breathing",
+                    "effectParams": {
+                      "duration": 1.4,
+                      "scale": 1.06
+                    }
+                  }
+                ],
+                "sound": null,
+                "playSound": true,
+                "showIcon": true
+              }
+            }
+          }
+        ]
+      },
+      "collect": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 0,
+          "wPct": 100,
+          "hPct": 100
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 53.922,
+            "yPct": 50.999,
+            "wPct": 17.188,
+            "hPct": 14.667,
+            "image": null,
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "fx": {}
+          }
+        ]
+      }
+    },
+    {
+      "target": 0,
+      "question": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 0,
+          "wPct": 100,
+          "hPct": 100
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 7.031,
+            "yPct": 13.167,
+            "wPct": 85.938,
+            "hPct": 71.333,
+            "image": "tho_bang.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "fx": {}
+          },
+          {
+            "xPct": 14.484,
+            "yPct": 43.667,
+            "wPct": 10.5,
+            "hPct": 29.333,
+            "image": null,
+            "imagePool": null,
+            "text": "7",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "fx": {}
+          },
+          {
+            "xPct": 28.891,
+            "yPct": 50.999,
+            "wPct": 17.188,
+            "hPct": 14.667,
+            "image": "o_hoi.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "fx": {
+              "onIdle": {
+                "effects": [
+                  {
+                    "type": "Breathing",
+                    "effectParams": {
+                      "duration": 0.8,
+                      "scale": 1.1
+                    }
+                  }
+                ],
+                "sound": null,
+                "playSound": true,
+                "showIcon": true
+              }
+            }
+          },
+          {
+            "xPct": 49.984,
+            "yPct": 43.667,
+            "wPct": 35.531,
+            "hPct": 29.333,
+            "image": null,
+            "imagePool": null,
+            "text": "5 + 2",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "fx": {}
+          }
+        ]
+      },
+      "answers": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 0,
+          "wPct": 100,
+          "hPct": 100
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 7.812,
+            "yPct": 75.333,
+            "wPct": 25,
+            "hPct": 24.167,
+            "image": "nut_xanh.png",
+            "imagePool": null,
+            "text": ">",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "fx": {
+              "onIdle": {
+                "effects": [
+                  {
+                    "type": "Breathing",
+                    "effectParams": {
+                      "duration": 1.4,
+                      "scale": 1.06
+                    }
+                  }
+                ],
+                "sound": null,
+                "playSound": true,
+                "showIcon": true
+              }
+            }
+          },
+          {
+            "xPct": 37.5,
+            "yPct": 75.333,
+            "wPct": 25,
+            "hPct": 24.167,
+            "image": "nut_tim.png",
+            "imagePool": null,
+            "text": "<",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "fx": {
+              "onIdle": {
+                "effects": [
+                  {
+                    "type": "Breathing",
+                    "effectParams": {
+                      "duration": 1.4,
+                      "scale": 1.06
+                    }
+                  }
+                ],
+                "sound": null,
+                "playSound": true,
+                "showIcon": true
+              }
+            }
+          },
+          {
+            "xPct": 67.188,
+            "yPct": 75.333,
+            "wPct": 25,
+            "hPct": 24.167,
+            "image": "nut_cam.png",
+            "imagePool": null,
+            "text": "=",
+            "icon": null,
+            "sound": null,
+            "correct": true,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "fx": {
+              "onIdle": {
+                "effects": [
+                  {
+                    "type": "Breathing",
+                    "effectParams": {
+                      "duration": 1.4,
+                      "scale": 1.06
+                    }
+                  }
+                ],
+                "sound": null,
+                "playSound": true,
+                "showIcon": true
+              }
+            }
+          }
+        ]
+      },
+      "collect": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 0,
+          "wPct": 100,
+          "hPct": 100
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 28.891,
+            "yPct": 50.999,
+            "wPct": 17.188,
+            "hPct": 14.667,
+            "image": null,
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "fx": {}
+          }
+        ]
+      }
+    },
+    {
+      "target": 0,
+      "question": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 0,
+          "wPct": 100,
+          "hPct": 100
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 7.031,
+            "yPct": 14.333,
+            "wPct": 85.938,
+            "hPct": 68.833,
+            "image": "cu_meo_bang.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "fx": {}
+          },
+          {
+            "xPct": 14.484,
+            "yPct": 43.667,
+            "wPct": 35.531,
+            "hPct": 29.333,
+            "image": null,
+            "imagePool": null,
+            "text": "3 + 6",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "fx": {}
+          },
+          {
+            "xPct": 53.922,
+            "yPct": 50.999,
+            "wPct": 17.188,
+            "hPct": 14.667,
+            "image": "o_hoi.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "fx": {
+              "onIdle": {
+                "effects": [
+                  {
+                    "type": "Breathing",
+                    "effectParams": {
+                      "duration": 0.8,
+                      "scale": 1.1
+                    }
+                  }
+                ],
+                "sound": null,
+                "playSound": true,
+                "showIcon": true
+              }
+            }
+          },
+          {
+            "xPct": 75.016,
+            "yPct": 43.667,
+            "wPct": 10.5,
+            "hPct": 29.333,
+            "image": null,
+            "imagePool": null,
+            "text": "7",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "fx": {}
+          }
+        ]
+      },
+      "answers": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 0,
+          "wPct": 100,
+          "hPct": 100
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 7.812,
+            "yPct": 75.333,
+            "wPct": 25,
+            "hPct": 24.167,
+            "image": "nut_do.png",
+            "imagePool": null,
+            "text": ">",
+            "icon": null,
+            "sound": null,
+            "correct": true,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "fx": {
+              "onIdle": {
+                "effects": [
+                  {
+                    "type": "Breathing",
+                    "effectParams": {
+                      "duration": 1.4,
+                      "scale": 1.06
+                    }
+                  }
+                ],
+                "sound": null,
+                "playSound": true,
+                "showIcon": true
+              }
+            }
+          },
+          {
+            "xPct": 37.5,
+            "yPct": 75.333,
+            "wPct": 25,
+            "hPct": 24.167,
+            "image": "nut_cam.png",
+            "imagePool": null,
+            "text": "<",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "fx": {
+              "onIdle": {
+                "effects": [
+                  {
+                    "type": "Breathing",
+                    "effectParams": {
+                      "duration": 1.4,
+                      "scale": 1.06
+                    }
+                  }
+                ],
+                "sound": null,
+                "playSound": true,
+                "showIcon": true
+              }
+            }
+          },
+          {
+            "xPct": 67.188,
+            "yPct": 75.333,
+            "wPct": 25,
+            "hPct": 24.167,
+            "image": "nut_tim.png",
+            "imagePool": null,
+            "text": "=",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "fx": {
+              "onIdle": {
+                "effects": [
+                  {
+                    "type": "Breathing",
+                    "effectParams": {
+                      "duration": 1.4,
+                      "scale": 1.06
+                    }
+                  }
+                ],
+                "sound": null,
+                "playSound": true,
+                "showIcon": true
+              }
+            }
+          }
+        ]
+      },
+      "collect": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 0,
+          "wPct": 100,
+          "hPct": 100
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 53.922,
+            "yPct": 50.999,
+            "wPct": 17.188,
+            "hPct": 14.667,
+            "image": null,
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "fx": {}
+          }
+        ]
+      }
+    },
+    {
+      "target": 0,
+      "question": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 0,
+          "wPct": 100,
+          "hPct": 100
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 7.031,
+            "yPct": 13.167,
+            "wPct": 85.938,
+            "hPct": 71.333,
+            "image": "tho_bang.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "fx": {}
+          },
+          {
+            "xPct": 14.484,
+            "yPct": 43.667,
+            "wPct": 10.5,
+            "hPct": 29.333,
+            "image": null,
+            "imagePool": null,
+            "text": "1",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "fx": {}
+          },
+          {
+            "xPct": 28.891,
+            "yPct": 50.999,
+            "wPct": 17.188,
+            "hPct": 14.667,
+            "image": "o_hoi.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "fx": {
+              "onIdle": {
+                "effects": [
+                  {
+                    "type": "Breathing",
+                    "effectParams": {
+                      "duration": 0.8,
+                      "scale": 1.1
+                    }
+                  }
+                ],
+                "sound": null,
+                "playSound": true,
+                "showIcon": true
+              }
+            }
+          },
+          {
+            "xPct": 49.984,
+            "yPct": 43.667,
+            "wPct": 35.531,
+            "hPct": 29.333,
+            "image": null,
+            "imagePool": null,
+            "text": "1 + 2",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "fx": {}
+          }
+        ]
+      },
+      "answers": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 0,
+          "wPct": 100,
+          "hPct": 100
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 7.812,
+            "yPct": 75.333,
+            "wPct": 25,
+            "hPct": 24.167,
+            "image": "nut_xanh.png",
+            "imagePool": null,
+            "text": ">",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "fx": {
+              "onIdle": {
+                "effects": [
+                  {
+                    "type": "Breathing",
+                    "effectParams": {
+                      "duration": 1.4,
+                      "scale": 1.06
+                    }
+                  }
+                ],
+                "sound": null,
+                "playSound": true,
+                "showIcon": true
+              }
+            }
+          },
+          {
+            "xPct": 37.5,
+            "yPct": 75.333,
+            "wPct": 25,
+            "hPct": 24.167,
+            "image": "nut_tim.png",
+            "imagePool": null,
+            "text": "<",
+            "icon": null,
+            "sound": null,
+            "correct": true,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "fx": {
+              "onIdle": {
+                "effects": [
+                  {
+                    "type": "Breathing",
+                    "effectParams": {
+                      "duration": 1.4,
+                      "scale": 1.06
+                    }
+                  }
+                ],
+                "sound": null,
+                "playSound": true,
+                "showIcon": true
+              }
+            }
+          },
+          {
+            "xPct": 67.188,
+            "yPct": 75.333,
+            "wPct": 25,
+            "hPct": 24.167,
+            "image": "nut_cam.png",
+            "imagePool": null,
+            "text": "=",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "fx": {
+              "onIdle": {
+                "effects": [
+                  {
+                    "type": "Breathing",
+                    "effectParams": {
+                      "duration": 1.4,
+                      "scale": 1.06
+                    }
+                  }
+                ],
+                "sound": null,
+                "playSound": true,
+                "showIcon": true
+              }
+            }
+          }
+        ]
+      },
+      "collect": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 0,
+          "wPct": 100,
+          "hPct": 100
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 28.891,
+            "yPct": 50.999,
+            "wPct": 17.188,
+            "hPct": 14.667,
+            "image": null,
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "fx": {}
+          }
+        ]
+      }
+    },
+    {
+      "target": 0,
+      "question": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 0,
+          "wPct": 100,
+          "hPct": 100
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 7.031,
+            "yPct": 14.333,
+            "wPct": 85.938,
+            "hPct": 68.833,
+            "image": "cu_meo_bang.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "fx": {}
+          },
+          {
+            "xPct": 14.484,
+            "yPct": 43.667,
+            "wPct": 35.531,
+            "hPct": 29.333,
+            "image": null,
+            "imagePool": null,
+            "text": "7 − 5",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "fx": {}
+          },
+          {
+            "xPct": 53.922,
+            "yPct": 50.999,
+            "wPct": 17.188,
+            "hPct": 14.667,
+            "image": "o_hoi.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "fx": {
+              "onIdle": {
+                "effects": [
+                  {
+                    "type": "Breathing",
+                    "effectParams": {
+                      "duration": 0.8,
+                      "scale": 1.1
+                    }
+                  }
+                ],
+                "sound": null,
+                "playSound": true,
+                "showIcon": true
+              }
+            }
+          },
+          {
+            "xPct": 75.016,
+            "yPct": 43.667,
+            "wPct": 10.5,
+            "hPct": 29.333,
+            "image": null,
+            "imagePool": null,
+            "text": "3",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "fx": {}
+          }
+        ]
+      },
+      "answers": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 0,
+          "wPct": 100,
+          "hPct": 100
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 7.812,
+            "yPct": 75.333,
+            "wPct": 25,
+            "hPct": 24.167,
+            "image": "nut_do.png",
+            "imagePool": null,
+            "text": ">",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "fx": {
+              "onIdle": {
+                "effects": [
+                  {
+                    "type": "Breathing",
+                    "effectParams": {
+                      "duration": 1.4,
+                      "scale": 1.06
+                    }
+                  }
+                ],
+                "sound": null,
+                "playSound": true,
+                "showIcon": true
+              }
+            }
+          },
+          {
+            "xPct": 37.5,
+            "yPct": 75.333,
+            "wPct": 25,
+            "hPct": 24.167,
+            "image": "nut_cam.png",
+            "imagePool": null,
+            "text": "<",
+            "icon": null,
+            "sound": null,
+            "correct": true,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "fx": {
+              "onIdle": {
+                "effects": [
+                  {
+                    "type": "Breathing",
+                    "effectParams": {
+                      "duration": 1.4,
+                      "scale": 1.06
+                    }
+                  }
+                ],
+                "sound": null,
+                "playSound": true,
+                "showIcon": true
+              }
+            }
+          },
+          {
+            "xPct": 67.188,
+            "yPct": 75.333,
+            "wPct": 25,
+            "hPct": 24.167,
+            "image": "nut_tim.png",
+            "imagePool": null,
+            "text": "=",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "fx": {
+              "onIdle": {
+                "effects": [
+                  {
+                    "type": "Breathing",
+                    "effectParams": {
+                      "duration": 1.4,
+                      "scale": 1.06
+                    }
+                  }
+                ],
+                "sound": null,
+                "playSound": true,
+                "showIcon": true
+              }
+            }
+          }
+        ]
+      },
+      "collect": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 0,
+          "wPct": 100,
+          "hPct": 100
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 53.922,
+            "yPct": 50.999,
+            "wPct": 17.188,
+            "hPct": 14.667,
+            "image": null,
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "fx": {}
+          }
+        ]
+      }
+    },
+    {
+      "target": 0,
+      "question": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 0,
+          "wPct": 100,
+          "hPct": 100
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 7.031,
+            "yPct": 13.167,
+            "wPct": 85.938,
+            "hPct": 71.333,
+            "image": "tho_bang.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "fx": {}
+          },
+          {
+            "xPct": 14.484,
+            "yPct": 43.667,
+            "wPct": 10.5,
+            "hPct": 29.333,
+            "image": null,
+            "imagePool": null,
+            "text": "7",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "fx": {}
+          },
+          {
+            "xPct": 28.891,
+            "yPct": 50.999,
+            "wPct": 17.188,
+            "hPct": 14.667,
+            "image": "o_hoi.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "fx": {
+              "onIdle": {
+                "effects": [
+                  {
+                    "type": "Breathing",
+                    "effectParams": {
+                      "duration": 0.8,
+                      "scale": 1.1
+                    }
+                  }
+                ],
+                "sound": null,
+                "playSound": true,
+                "showIcon": true
+              }
+            }
+          },
+          {
+            "xPct": 49.984,
+            "yPct": 43.667,
+            "wPct": 35.531,
+            "hPct": 29.333,
+            "image": null,
+            "imagePool": null,
+            "text": "8 − 3",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "fx": {}
+          }
+        ]
+      },
+      "answers": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 0,
+          "wPct": 100,
+          "hPct": 100
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 7.812,
+            "yPct": 75.333,
+            "wPct": 25,
+            "hPct": 24.167,
+            "image": "nut_xanh.png",
+            "imagePool": null,
+            "text": ">",
+            "icon": null,
+            "sound": null,
+            "correct": true,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "fx": {
+              "onIdle": {
+                "effects": [
+                  {
+                    "type": "Breathing",
+                    "effectParams": {
+                      "duration": 1.4,
+                      "scale": 1.06
+                    }
+                  }
+                ],
+                "sound": null,
+                "playSound": true,
+                "showIcon": true
+              }
+            }
+          },
+          {
+            "xPct": 37.5,
+            "yPct": 75.333,
+            "wPct": 25,
+            "hPct": 24.167,
+            "image": "nut_tim.png",
+            "imagePool": null,
+            "text": "<",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "fx": {
+              "onIdle": {
+                "effects": [
+                  {
+                    "type": "Breathing",
+                    "effectParams": {
+                      "duration": 1.4,
+                      "scale": 1.06
+                    }
+                  }
+                ],
+                "sound": null,
+                "playSound": true,
+                "showIcon": true
+              }
+            }
+          },
+          {
+            "xPct": 67.188,
+            "yPct": 75.333,
+            "wPct": 25,
+            "hPct": 24.167,
+            "image": "nut_cam.png",
+            "imagePool": null,
+            "text": "=",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "fx": {
+              "onIdle": {
+                "effects": [
+                  {
+                    "type": "Breathing",
+                    "effectParams": {
+                      "duration": 1.4,
+                      "scale": 1.06
+                    }
+                  }
+                ],
+                "sound": null,
+                "playSound": true,
+                "showIcon": true
+              }
+            }
+          }
+        ]
+      },
+      "collect": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 0,
+          "wPct": 100,
+          "hPct": 100
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 28.891,
+            "yPct": 50.999,
+            "wPct": 17.188,
+            "hPct": 14.667,
+            "image": null,
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "fx": {}
+          }
+        ]
+      }
+    },
+    {
+      "target": 0,
+      "question": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 0,
+          "wPct": 100,
+          "hPct": 100
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 7.031,
+            "yPct": 14.333,
+            "wPct": 85.938,
+            "hPct": 68.833,
+            "image": "cu_meo_bang.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "fx": {}
+          },
+          {
+            "xPct": 14.484,
+            "yPct": 43.667,
+            "wPct": 35.531,
+            "hPct": 29.333,
+            "image": null,
+            "imagePool": null,
+            "text": "9 − 2",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "fx": {}
+          },
+          {
+            "xPct": 53.922,
+            "yPct": 50.999,
+            "wPct": 17.188,
+            "hPct": 14.667,
+            "image": "o_hoi.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "fx": {
+              "onIdle": {
+                "effects": [
+                  {
+                    "type": "Breathing",
+                    "effectParams": {
+                      "duration": 0.8,
+                      "scale": 1.1
+                    }
+                  }
+                ],
+                "sound": null,
+                "playSound": true,
+                "showIcon": true
+              }
+            }
+          },
+          {
+            "xPct": 75.016,
+            "yPct": 43.667,
+            "wPct": 10.5,
+            "hPct": 29.333,
+            "image": null,
+            "imagePool": null,
+            "text": "9",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "fx": {}
+          }
+        ]
+      },
+      "answers": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 0,
+          "wPct": 100,
+          "hPct": 100
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 7.812,
+            "yPct": 75.333,
+            "wPct": 25,
+            "hPct": 24.167,
+            "image": "nut_do.png",
+            "imagePool": null,
+            "text": ">",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "fx": {
+              "onIdle": {
+                "effects": [
+                  {
+                    "type": "Breathing",
+                    "effectParams": {
+                      "duration": 1.4,
+                      "scale": 1.06
+                    }
+                  }
+                ],
+                "sound": null,
+                "playSound": true,
+                "showIcon": true
+              }
+            }
+          },
+          {
+            "xPct": 37.5,
+            "yPct": 75.333,
+            "wPct": 25,
+            "hPct": 24.167,
+            "image": "nut_cam.png",
+            "imagePool": null,
+            "text": "<",
+            "icon": null,
+            "sound": null,
+            "correct": true,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "fx": {
+              "onIdle": {
+                "effects": [
+                  {
+                    "type": "Breathing",
+                    "effectParams": {
+                      "duration": 1.4,
+                      "scale": 1.06
+                    }
+                  }
+                ],
+                "sound": null,
+                "playSound": true,
+                "showIcon": true
+              }
+            }
+          },
+          {
+            "xPct": 67.188,
+            "yPct": 75.333,
+            "wPct": 25,
+            "hPct": 24.167,
+            "image": "nut_tim.png",
+            "imagePool": null,
+            "text": "=",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "fx": {
+              "onIdle": {
+                "effects": [
+                  {
+                    "type": "Breathing",
+                    "effectParams": {
+                      "duration": 1.4,
+                      "scale": 1.06
+                    }
+                  }
+                ],
+                "sound": null,
+                "playSound": true,
+                "showIcon": true
+              }
+            }
+          }
+        ]
+      },
+      "collect": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 0,
+          "wPct": 100,
+          "hPct": 100
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 53.922,
+            "yPct": 50.999,
+            "wPct": 17.188,
+            "hPct": 14.667,
+            "image": null,
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "fx": {}
+          }
+        ]
+      }
+    }
+  ],
+  "imagePools": []
+}

@@ -129,6 +129,7 @@ lúc nạp (`GenericGameMigration.FromV1`, cùng quy tắc với `migrateV1` tro
   để bé kịp nhìn tranh hoàn chỉnh (xấp xỉ web: 700ms + 1800ms). Unity: `RevealQuestionOnCorrect`/`FadeQuestionSlot`.
 - **`sendToBack`** (chỉ slot CÂU HỎI, mặc định `false`): vẽ PHÍA SAU các slot câu hỏi khác cùng round (cùng layer "question"; đổi sibling index,
   `OrderQuestionSlots`). Thường đi cùng `hideOnCorrect` của slot khác. Web builder có nút 👻 (hideOnCorrect), ⬇ (sendToBack), ⧉ (khớp vị trí/kích thước slot 1 — chỉ web).
+- **`showAtStep`** (chỉ slot CÂU HỎI, `answerMode=OrderedSequence`, mặc định `0`): N>0 = slot chỉ hiện ở bước N (đếm từ 1: 1 = chưa chọn gì, 2 = đã chọn đúng 1 đáp án…), 0 = luôn hiện. Mỗi đáp án đúng (kể cả cuối) sang bước kế; mở câu mới reset về bước 1. Combined (câu hỏi chung) theo đội đi trước. Dùng làm ô highlight "câu đang hỏi" (Sâu cộng nối tiếp: 1 ô vàng ở mỗi dấu ?, bước 1/2/3). Unity: `ApplyQuestionStep` + `_qStep`; web: `applyStepVisibility`.
 - **`correct`** (chỉ đáp án): đáp án đúng. Với `OrderedSequence`, thứ tự chạm = thứ tự các slot `correct:true` trong mảng `slots[]`
   (web tool cho ↑/↓ đổi thứ tự — chỉ đổi NỘI DUNG giữa các slot, giữ nguyên vị trí). `SumToTarget` bỏ qua `correct`.
 - **`sound`**: slot đáp án = phát khi chạm vào slot (cộng với âm thanh của hiệu ứng trúng/sai). Slot câu hỏi = **âm thanh câu hỏi** — xem mục riêng.
@@ -307,6 +308,7 @@ Nội dung slot (ảnh nền/icon/chữ/hình dạng) áp qua `OnItemSpawned` �
   ...,
   "background": "bg.png",   // 1 ảnh nền chung, phủ kín mỗi nửa màn hình, nằm dưới cùng — null = không có
   "backgroundAudio": "bgmusic.mp3", // nhạc nền lặp lại suốt game, thay nhạc nền mặc định của Kit — null = dùng nhạc mặc định
+  "announceAudio": "thongbao.mp3",  // âm thông báo CHUNG cả game: cơ chế Counting: có đội đang hiện câu hỏi → phát trọn → nghỉ ≥ GameSettings.QuestionAudioRepeat giây (mặc định 4) → phát lại; cả 2 đội hết câu thì không phát — null = không có
   "decorations": [
     {
       "id": "deco1", "image": "rabbit.png", "mirrorImage": true,  // true (mặc định) = ảnh tự lật ngang ở nửa phải, text KHÔNG bao giờ lật
@@ -458,6 +460,7 @@ Những giới hạn trên đều có thể gỡ dần sau — mỗi lần gỡ 
 - **`rounds[].collect.mirror`** (mặc định true): vùng "Đã chọn" (FlyToStay / thanh nhiên liệu) — false = nửa phải dùng NGUYÊN toạ độ nửa trái, không lật ngang. Unity: `CollectFlipsFor(team)` dùng ở `UnionSlots`/`SpawnLitCells`.
 - **Ảnh nền slot mặc định STRETCH** (kéo kín ô, không giữ tỉ lệ).
 - **`settings.iconColumns`** (mặc định 2): số cột lưới icon trong 1 slot (`ButtonItem.ArrangeIconGrid`, `QuestionSlotUi.grid`).
+- **`settings.feedbackIconRect`** `{xPct,yPct,wPct,hPct}` (tuỳ chọn): vị trí icon ✔/✖ trong MỖI NỬA màn hình (% theo nửa, gốc trên-trái, nửa phải không lật). Thiếu/`wPct`/`hPct`=0 → vị trí mặc định của scene (giữa nửa màn hình, hay che câu hỏi). Vd SoSanhDien*: `{35,12,30,40}` = che mặt con cú. Icon `preserveAspect` nên thành hình tròn giữa rect. Unity: `GenericGameController.ApplyFeedbackLayers`/`PlaceFeedbackIcon`. Web builder chưa có ô nhập (sửa tay trong JSON; xuất lại zip từ web có thể làm mất trường này nếu web không giữ settings lạ).
 - **Vùng thu thập theo round**: `rounds[].collect` (nhóm slot, chỉ cần toạ độ + `arrangement` manual/matrix + `autoStretch`/`fillByValue`/`fillReverse`) thay cho `layout.collect*` cấp game (file cũ tự chép vào mọi round). Web: tab "📥 Đã chọn" trên canvas.
 - Web chơi thử: ẩn ô tổng điểm giữa màn hình (Unity chưa đổi HUD của Kit).
 - **`settings.sumWrongEnds`** (web v4.18, mặc định false; chỉ `answerMode="SumToTarget"`): true = chọn vượt mục tiêu, hoặc không còn tập đáp án chưa chọn nào cộng vừa phần thiếu (kể cả hết đáp án), là SAI và QUA ROUND luôn — không có vạch chạm-thanh-để-chọn-lại, không hiện gợi ý "Chạm thanh…", bất chấp `wrongEndsRound`. Unity: `AnswerValidator.CanStillReachSum` (trả `WrongFinal` sớm), `GenericGameController.SumWrongEnds`.

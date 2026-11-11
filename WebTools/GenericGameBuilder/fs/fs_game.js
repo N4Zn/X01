@@ -132,7 +132,7 @@ class Game {
     this._fit = ()=>{ const r = wrap.getBoundingClientRect(); const k = Math.min(r.width/1024, r.height/540) || 1; stage.style.transform = `scale(${k})`; stage.style.left = Math.max(0,(r.width-1024*k)/2) + 'px'; stage.style.top = Math.max(0,(r.height-540*k)/2) + 'px'; };
     this._fit(); window.addEventListener('resize', this._fit);
     if (window.ResizeObserver){ this._ro = new ResizeObserver(this._fit); this._ro.observe(wrap); }
-    this._last = performance.now(); this._startMusic();
+    this._last = performance.now(); this._startMusic(); this._startAnnounce();
     this._timer = setInterval(()=> this._tick(), 16);
     this.worlds.forEach((w,i)=> this.run(this._teamLoop(i)));
   }
@@ -157,10 +157,10 @@ class Game {
       const taskIdx = this.begun[i]++;
       let done = false;
       const info = {};
-      const begin = ()=> world.beginTask(info, (correct, ans)=>{
-        if (done) return; done = true; this.finished[i]++; this.hideIcon(i);
+      const begin = ()=>{ this._announceSide(i, true); world.beginTask(info, (correct, ans)=>{
+        if (done) return; done = true; this._announceSide(i, false); this.finished[i]++; this.hideIcon(i);
         if (correct) this.addPoint(i);
-      });
+      }); };
       if (!world.sync || this.finished[other] >= taskIdx) begin();
       else { world.setWaiting(true); while (this.finished[other] < taskIdx && !this.stopped) yield null; world.setWaiting(false); begin(); }
       while (!done && !this.stopped) yield null;
@@ -233,9 +233,33 @@ class Game {
     this.run((function*(){
       while (stillOpen()){
         if (!(yield* self.seqVoice(name, stillOpen))) break;   // không có âm (hoặc tắt tiếng) → không lặp; _stopped: bị ngắt vì có chạm vật
-        for (let t = 0; t < 4 && stillOpen(); t += T.dt){ if (self.itemBusy()) t = 0; yield null; }   // nghỉ 4s chỉ đếm khi không có tiếng vật
+        for (let t = 0; t < self.restSec() && stillOpen(); t += T.dt){ if (self.itemBusy()) t = 0; yield null; }   // nghỉ (mặc định 4s) chỉ đếm khi không có tiếng vật
       }
       pl.open = false;
+    })());
+  }
+  /** Nghỉ giữa 2 lần phát âm lặp (giây) — khớp GameSettings.QuestionAudioRepeat (Unity, ControlActivity "Nghỉ giữa 2 lần đọc câu hỏi"). Mặc định 4; host đặt opts.audioRepeat để đổi. */
+  restSec(){ const n = Number(this.opts.audioRepeat); return isFinite(n) && n >= 0 ? n : 4; }
+  /** ÂM THÔNG BÁO CHUNG (data.sounds.announce) — cơ chế y hệt SharedPromptAudio của Counting (Unity) / FlowWorld.AnnounceSide:
+   *  có ít nhất 1 đội đang hiện câu hỏi (_announceActive) → phát TRỌN file (nhạc nền hạ nhỏ) → nghỉ ≥ restSec() → phát lại;
+   *  cả 2 đội đều hết câu (icon đúng/sai, đếm "Next in"...) thì KHÔNG phát; có đội vào câu mới VÀ đã nghỉ đủ → phát. */
+  _announceSide(i, on){ if (this._announceActive) this._announceActive[i] = !!on; }
+  _startAnnounce(){
+    this._announceActive = [false, false];
+    const nm = (this.data.sounds || {}).announce; if (!nm || this.opts.mute || !this.opts.audioUrl) return;
+    const self = this, act = this._announceActive;
+    this.run((function*(){
+      while (!self.stopped){
+        while (!(act[0] || act[1]) && !self.stopped) yield null;   // chờ có đội hiện câu hỏi
+        if (self.stopped) break;
+        const a = self.playSound(nm, 'announce'); if (!a) break;
+        self._announce = a;
+        let ended = false; a.addEventListener('ended', ()=> ended = true); a.addEventListener('error', ()=> ended = true);
+        if (self._music) self._music.volume = .1;
+        while (!ended && !a._blocked && !self.stopped) yield null;   // đọc trọn, round đổi không cắt
+        if (self._music) self._music.volume = .5;
+        for (let t = 0; t < self.restSec() && !self.stopped; t += T.dt) yield null;   // nghỉ tối thiểu (bị chặn tự phát cũng nghỉ rồi thử lại)
+      }
     })());
   }
   _startMusic(){
@@ -247,7 +271,7 @@ class Game {
   stop(){
     this.stopped = true; clearInterval(this._timer); window.removeEventListener('resize', this._fit);
     if (this._ro) this._ro.disconnect();
-    try{ if (this._voice) this._voice.pause(); if (this._music) this._music.pause(); }catch(e){}
+    try{ if (this._voice) this._voice.pause(); if (this._music) this._music.pause(); if (this._announce) this._announce.pause(); }catch(e){}
     this.tasks.length = 0;
     if (this.wrap.parentNode) this.wrap.parentNode.removeChild(this.wrap);
   }
