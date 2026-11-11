@@ -1297,12 +1297,20 @@ public class ControlActivity extends Activity {
     }
 
     private void onStartClicked() {
+        startGame(false);
+    }
+
+    /** Bắt đầu 1 ván. fromUnity=true: ván do CHÍNH Unity mở (nút "Chơi lại" trên ScoreScene ở máy chiếu) — chỉ đồng bộ
+     *  giao diện tablet sang màn đang chơi, KHÔNG gửi lệnh nạp game (Unity đã tự nạp). */
+    private void startGame(boolean fromUnity) {
         if (selectedScene == null) return;
         sessionId = System.currentTimeMillis(); // mỗi lần Start = 1 ván mới trong lịch sử
         liveCalibOn = false; // vào game thì Unity tự thoát calib trực tiếp (OnLoadGameRequested)
         gameStartMs = sessionId; gameEndMs = 0; pausedAtMs = 0; pausedAccumMs = 0;
 
-        if (!unityStarted) {
+        if (fromUnity) {
+            // Unity đã sống và đang nạp lại game: không startUnityOnSecondary, không OnLoadGameRequested.
+        } else if (!unityStarted) {
             // Từ đây mới "tách màn": Unity chiếm display phụ (trước đó máy chiếu mirror tablet, lidar tắt).
             Intent intent = new Intent();
             intent.setClassName(getPackageName(), UNITY_PLAYER_ACTIVITY_CLASS);
@@ -2005,6 +2013,23 @@ public class ControlActivity extends Activity {
             if (activity.tutorialRunning == running) return; // Unity đẩy lại định kỳ: không vẽ lại thanh nút nếu không đổi
             activity.tutorialRunning = running;
             if ("playing".equals(activity.scene)) activity.renderBottomBar();
+        });
+    }
+
+    /** Gọi từ Unity (GameControlBridge.PushGameReplayed) khi người chơi bấm "Chơi lại" trên ScoreScene ở máy chiếu:
+     *  Unity đã tự nạp lại game → tablet chuyển sang màn đang chơi (báo cáo live, nút VÀO CHƠI nếu đang tutorial,
+     *  TẠM DỪNG / DỪNG HẲN) như khi bấm CHƠI LẠI / BẮT ĐẦU trên tablet. scene/game = game vừa chơi (Unity biết chắc;
+     *  tablet có thể đã bấm CHỌN GAME KHÁC nên selected* rỗng). */
+    public static void OnGameReplayed(String scene, String game) {
+        ControlActivity activity = sInstance;
+        if (activity == null) return;
+        activity.runOnUiThread(() -> {
+            if (scene != null && !scene.isEmpty()) activity.selectedScene = scene;
+            if (game != null && !game.isEmpty()) activity.selectedGameName = game;
+            if (activity.selectedScene == null) return;
+            // Unity đẩy 1 lần lúc nạp scene; đang "playing" mà nhận lại (vd game tự nạp lại) cũng coi là ván mới.
+            Log.i(TAG, "OnGameReplayed: scene=" + activity.selectedScene + " game=" + activity.selectedGameName);
+            activity.startGame(true);
         });
     }
 
