@@ -106,6 +106,9 @@
     {"name": "LatTheCongPhamVi10", "displayName": "Ghép phép cộng bằng hình (phạm vi 10)", "group": "Cộng", "sceneName": "LatTheCongPhamVi10", "category": 0},
     {"name": "GhepBongConVat", "displayName": "Ghép bóng con vật", "group": "Thử nghiệm", "sceneName": "GhepBongConVat", "category": 0},
     {"name": "BeThayTheNao", "displayName": "Bé thấy thế nào?", "group": "Thử nghiệm", "sceneName": "BeThayTheNao", "category": 0},
-    {"name": "ChoThuAn", "displayName": "Cho thú ăn đúng món", "group": "Thử nghiệm", "sceneName": "ChoThuAn", "category": 0}
+    {"name": "ChoThuAn", "displayName": "Cho thú ăn đúng món", "group": "Thử nghiệm", "sceneName": "ChoThuAn", "category": 0},
+    {"name": "SoSanhDienSo", "displayName": "So sánh 2 phép tính\n(Điền số)", "group": "So sánh", "sceneName": "SoSanhDienSo", "category": 0},
+    {"name": "SoSanhDienDau", "displayName": "So sánh 2 phép tính\n(Điền dấu)", "group": "So sánh", "sceneName": "SoSanhDienDau", "category": 0},
+    {"name": "SoSanhDienDauDe", "displayName": "So sánh phép tính với số", "group": "So sánh", "sceneName": "SoSanhDienDauDe", "category": 0}
   ]
 }
