@@ -1274,13 +1274,14 @@ public class GenericGameController : MiniGameControllerBase
         ApplyLayer(rightCorrectIcon, "feedback"); ApplyLayer(rightWrongIcon, "feedback");
 
         // settings.feedbackIconRect: đặt lại vị trí icon (icon nằm ở canvas toàn màn hình → quy đổi từ toạ độ theo nửa màn hình)
-        var r = _package?.settings?.feedbackIconRect;
-        if (r == null || r.wPct <= 0f || r.hPct <= 0f) return;
+        if (_package?.settings == null) return;
+        RectPct r = _package.settings.feedbackIconRect; // struct: thiếu trong JSON = toàn 0
+        if (r.wPct <= 0f || r.hPct <= 0f) return;
         PlaceFeedbackIcon(leftCorrectIcon, r, 0f); PlaceFeedbackIcon(leftWrongIcon, r, 0f);
         PlaceFeedbackIcon(rightCorrectIcon, r, 50f); PlaceFeedbackIcon(rightWrongIcon, r, 50f);
     }
 
-    static void PlaceFeedbackIcon(GameObject go, RectPct r, float xOffsetPct)
+    static void PlaceFeedbackIcon(GameObject go, in RectPct r, float xOffsetPct)
     {
         if (go == null) return;
         var rt = (RectTransform)go.transform;

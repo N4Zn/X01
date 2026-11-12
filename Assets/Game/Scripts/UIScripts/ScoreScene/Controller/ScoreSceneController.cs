@@ -200,6 +200,8 @@ public class ScoreSceneController : MonoBehaviour
         if (!string.IsNullOrEmpty(lastGame))
         {
             TutorialPlayer.SuppressNextLaunch(); // chơi lại = đã xem tutorial rồi, vào thẳng game
+            // Tablet (ControlActivity) đang ở màn "ended" (CHƠI LẠI / CHỌN GAME KHÁC / TỔNG KẾT) → báo để nó chuyển sang màn đang chơi.
+            GameControlBridge.Instance?.PushGameReplayed(lastGame, GameSessionManager.Instance.SelectedGameName);
             SceneManager.LoadScene(lastGame);
         }
         else

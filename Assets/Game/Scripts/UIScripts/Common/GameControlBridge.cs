@@ -334,6 +334,25 @@ public class GameControlBridge : Singleton<GameControlBridge>
 #endif
     }
 
+    /// <summary>Báo ControlActivity: người chơi vừa bấm "Chơi lại" trên ScoreScene (máy chiếu) và Unity đã tự nạp lại game
+    /// → tablet chuyển sang màn đang chơi (live + VÀO CHƠI nếu có tutorial + TẠM DỪNG/DỪNG HẲN). Gọi từ ScoreSceneController.</summary>
+    public void PushGameReplayed(string sceneName, string gameName)
+    {
+#if UNITY_ANDROID && !UNITY_EDITOR
+        try
+        {
+            using (var controlActivityClass = new AndroidJavaClass(ControlActivityClass))
+            {
+                controlActivityClass.CallStatic("OnGameReplayed", sceneName ?? "", gameName ?? "");
+            }
+        }
+        catch (System.Exception e)
+        {
+            Debug.LogWarning($"[GameControlBridge] PushGameReplayed lỗi (ControlActivity có thể chưa chạy/khác display): {e.Message}");
+        }
+#endif
+    }
+
     /// <summary>Báo ControlActivity màn hướng dẫn đang lặp (true) / đã xong (false) — để đổi nút dưới cùng thành
     /// "VÀO CHƠI" trong lúc hướng dẫn chạy. Gọi từ GenericSumTutorial.</summary>
     public static void PushTutorialRunning(bool running)
