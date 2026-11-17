@@ -214,3 +214,9 @@ Code đã sửa, aar `faceenroll`/`controlui`/`unityplugin` đã build — CHƯA
 - [ ] Deploy cổng xem (dự án B): dán `ReportGateway.gs`, scope `script.external_request`, Script properties `AGG_URL`/`AGG_KEY`, `authorize()`, New version; đổi `VIEW_TOKEN` yếu; test bộ chọn ngày — (2026-11-03)
 - [ ] Quyết: thêm roster CGD (`Tools/roster/cgd_roster.json`) vào `config.json` báo cáo + game nào tính điểm (`scored_games`: BongBay, SauCong…, DemQua, HinhQuanhBe…) — (2026-11-03)
 - [ ] Build APK có `Blue_1/Red_1` + `SheetsSyncManager` mới, compile Unity; nhúng link cổng vào Google Sites (chia sẻ email GV) — (2026-11-03)
+
+## Nền ảnh theo registry + giọng đọc đề Tổng hợp Toán (2026-11-17) — chưa test Unity sau lần sửa cuối
+- [ ] Play `TongHopToanGame`, AddNumber*/SubNumber* trong Editor: nền `Counting_DongCo` hiện đúng, không méo/bị che (ảnh vuông kéo giãn trên màn ngang — nếu méo thì đổi ảnh ngang hoặc không kéo giãn) — (2026-11-17)
+- [ ] Chốt nền rồi xoá ảnh thử `Counting_Home`, `Counting_Rainbow`, `Counting_Nen1..8` trong `Assets/Resources/Background/` — (2026-11-17)
+- [ ] Nghe thử TongHopToan: round Đếm đọc "có bao nhiêu con vật", round Cộng/Trừ đọc "tìm số điền vào dấu hỏi", lặp sau `QuestionAudioRepeat`, tắt khi trả lời — (2026-11-17)
+- [ ] Quyết định có áp nền chung cho Fruit/Animal/WaterAnimal/Things/SaveEnvironment (cùng scene `TestTongHopGame`) hay không — (2026-11-17)
