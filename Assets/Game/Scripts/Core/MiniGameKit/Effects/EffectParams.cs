@@ -13,6 +13,8 @@ public enum EffectType
     Breathing,  // phóng to-nhỏ lặp lại liên tục — hiệu ứng chờ/mời gọi trước khi chạm
     Burst,      // nổ tung: ô biến mất, chớp sáng + mảnh màu văng ra (web v4.19) — bóng bay vỡ
     Fireworks,  // pháo hoa: nhiều quả nhiều màu nổ ở nửa trên vùng chứa, KHÔNG động tới target — gắn vào onCorrectTap của đáp án cuối
+    Hammer,     // búa vung từ trên-phải đập xuống tâm ô, burst=1 → ô nổ tung đúng lúc búa chạm (web v4.25)
+    Glow,       // sáng lên TẠI CHỖ: bản sao phồng nhẹ, ở lại tới hết round; tuỳ chọn quầng/vòng đỏ/dấu tích/chấm thu thập (web v4.26+)
 }
 
 /// <summary>Bộ tham số dùng chung cho mọi effect — field nào effect không dùng thì bỏ qua.
@@ -43,6 +45,16 @@ public struct EffectParams
     /// <summary>Burst: số mảnh văng ra và độ văng xa (× cỡ ô). Fireworks: số hạt mỗi quả (pieces), bán kính quả pháo (spread, × cạnh nhỏ của vùng chứa), số quả = loops.</summary>
     public float pieces;
     public float spread;
+    /// <summary>Hammer: cỡ búa (× cạnh nhỏ ô); burst &gt;= 0.5 = ô nổ tung khi búa chạm; flip &gt;= 0.5 = vung từ bên trái (tự bật cho nửa PHẢI — MirrorForTeam).</summary>
+    public float size;
+    public float burst;
+    public float flip;
+    /// <summary>Glow (cờ 0/1, &gt;= 0.5 = bật): dot = thắp 1 ô "Đã chọn" kế tiếp; glow = quầng sáng vàng; tick = dấu tích xanh trên vật; ring = vòng đỏ khoanh quanh vật.
+    /// Web luôn xuất đủ các tham số nên không cần mặc định ở đây (JsonUtility thiếu = 0 = tắt).</summary>
+    public float dot;
+    public float glow;
+    public float tick;
+    public float ring;
 
     public static EffectParams Default(EffectType type)
     {
@@ -57,6 +69,8 @@ public struct EffectParams
             case EffectType.Breathing: return new EffectParams { duration = 0.6f, scale = 1.08f, loops = -1 };
             case EffectType.Burst:     return new EffectParams { duration = 0.55f, pieces = 14f, spread = 0.9f };
             case EffectType.Fireworks: return new EffectParams { duration = 1.4f, pieces = 22f, spread = 0.2f, loops = 5 };
+            case EffectType.Hammer:    return new EffectParams { duration = 0.55f, size = 1.1f, burst = 1f };
+            case EffectType.Glow:      return new EffectParams { duration = 0.35f, dot = 1f, tick = 1f };
             default:                   return new EffectParams { duration = 0f };
         }
     }

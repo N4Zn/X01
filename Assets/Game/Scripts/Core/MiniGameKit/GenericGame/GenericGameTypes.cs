@@ -82,6 +82,13 @@ public class GenericGameSettings
     public bool partialPoints = false;
     /// <summary>Điểm thưởng thêm khi trả lời đúng TOÀN BỘ round (đáp án cuối đúng), chỉ có tác dụng khi partialPoints = true. 0 = không thưởng.</summary>
     public int completeBonus = 0;
+    /// <summary>(web v4.30) true = icon ✔/✖ hiện TẠI CHỖ vừa chạm (tâm ô đáp án) thay vì ở vị trí cố định/feedbackIconRect. false (mặc định) = như cũ.</summary>
+    public bool iconAtTap = false;
+    /// <summary>(web v4.28) true = đáp án ĐÚNG thứ k (theo thứ tự trong round.answers) bay vào ô "Đã chọn" thứ k, thay vì ô kế tiếp theo thứ tự chạm.
+    /// Chỉ ảnh hưởng FlyToStay/Glow khi có vùng thu thập. false (mặc định) = ô kế tiếp theo thứ tự chạm.</summary>
+    public bool collectByAnswer = false;
+    /// <summary>(web v4.28) true = KHÔNG xáo thứ tự round: chơi lần lượt round 1, 2, 3… rồi lặp lại đúng thứ tự đó. false (mặc định) = xáo ngẫu nhiên.</summary>
+    public bool keepRoundOrder = false;
 }
 
 /// <summary>Toạ độ/kích thước tính theo % — dùng CHUNG cho cả 2 nửa màn hình (bên phải tự mirror
@@ -113,7 +120,9 @@ public class RandomAreaSpec
 public class SpawnFlowSpec
 {
     public bool enabled;
-    public string direction = "BottomToTop"; // "BottomToTop" | "TopToBottom" | "LeftToRight" | "RightToLeft"
+    public string direction = "BottomToTop"; // "BottomToTop" | "TopToBottom" | "LeftToRight" | "RightToLeft" | "PopUp" (trồi từ ô trả lời, như đập chuột)
+    /// <summary>Chỉ direction="PopUp": số giây đáp án đứng yên sau khi trồi hẳn lên rồi mới thụt xuống (tối thiểu 0.3).</summary>
+    public float stayTimeSec = 2f;
     public float itemWPct = 15f;
     public float itemHPct = 15f;
     /// <summary>% chiều di chuyển (theo trục chính của direction) mà item đi được MỖI GIÂY — vd
@@ -283,6 +292,8 @@ public class SlotSpec
     /// <summary>CHỈ slot CÂU HỎI, chế độ OrderedSequence: N>0 = slot chỉ hiện ở bước N (đếm từ 1: 1 = chưa chọn đáp án nào, 2 = đã chọn 1…); 0 = luôn hiện.
     /// Vd ô vàng đánh dấu câu đang hỏi — đặt 1 ô ở mỗi dấu ? với bước 1, 2, 3.</summary>
     public int showAtStep;
+    /// <summary>(web v4.32) CHỈ slot CÂU HỎI: true = lúc mở câu, pháo hoa bắn lên nổ to tại tâm slot rồi slot mới "bung" ra (các slot khác không bị chặn).</summary>
+    public bool introFirework;
     public SlotFx fx;
 }
 

@@ -19,6 +19,8 @@ public static class EffectLibrary
             case EffectType.Breathing: return new BreathingEffect();
             case EffectType.Burst:     return new BurstEffect();
             case EffectType.Fireworks: return new FireworksEffect();
+            case EffectType.Hammer:    return new HammerEffect();
+            case EffectType.Glow:      return new GlowEffect();
             default:                   return null;
         }
     }

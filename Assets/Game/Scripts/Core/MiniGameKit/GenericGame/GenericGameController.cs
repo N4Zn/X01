@@ -228,7 +228,7 @@ public class GenericGameController : MiniGameControllerBase
         var rounds = _package.rounds;
         for (int i = 0; i < rounds.Length; i++)
             _pool.Add(BuildQuestion(rounds[i], i));
-        Shuffle(_pool);
+        if (!_package.settings.keepRoundOrder) Shuffle(_pool);
     }
 
     QuestionData BuildQuestion(RoundSpecV2 r, int idx)
@@ -380,7 +380,7 @@ public class GenericGameController : MiniGameControllerBase
     protected override QuestionData PullNextQuestion()
     {
         if (_pool.Count == 0) return null;
-        if (_poolCursor >= _pool.Count) { Shuffle(_pool); _poolCursor = 0; }
+        if (_poolCursor >= _pool.Count) { if (!_package.settings.keepRoundOrder) Shuffle(_pool); _poolCursor = 0; }
         return _pool[_poolCursor++];
     }
 
@@ -394,6 +394,7 @@ public class GenericGameController : MiniGameControllerBase
     {
         LoadSlotFrameSprites();
         BuildQuestionFrameSprite();
+        HammerEffect.Configure(() => AssetOverrideLoader.GetSprite(ResolveImagePath("bua.png"))); // ảnh búa riêng của game (nếu có), không thì búa vẽ sẵn
         if (UsesSpawnFlow)
         {
             BuildSpawnFlowUi();
@@ -431,7 +432,8 @@ public class GenericGameController : MiniGameControllerBase
         var sf = _package.layout.spawnFlow;
         var area = new RectPct { xPct = 5f, yPct = 50f, wPct = 90f, hPct = 45f };
         spawnFlowDisplay.Configure(sf.direction, sf.itemWPct, sf.itemHPct, sf.speedPct,
-            sf.spawnIntervalSec, sf.maxConcurrent, area, MirrorRect(area));
+            sf.spawnIntervalSec, sf.maxConcurrent, area, MirrorRect(area), sf.stayTimeSec);
+        spawnFlowDisplay.PopUpRetry = sf.direction == "PopUp" && !_package.settings.wrongEndsRound;
         // Layer "answers" gắn 1 LẦN lên SpawnFlowRoot (có RectMask2D cắt ở rìa nửa màn hình — xem SpawnFlowDisplay.ClipToHalf),
         // KHÔNG gắn Canvas overrideSorting lên từng item: Canvas lồng của item sẽ cắt đứt RectMask2D của cha → item không bị cắt.
         ApplyLayer(spawnFlowDisplay.SpawnParent(Team.Left)?.gameObject, "answers");
@@ -476,6 +478,8 @@ public class GenericGameController : MiniGameControllerBase
         if (UsesSpawnFlow)
         {
             spawnFlowDisplay.SetArea(team, team == Team.Left || !_package.settings.mirrorAnswers ? g.area : MirrorRect(g.area));
+            // "Trồi từ ô": đáp án trồi tại chính các ô của nhóm đáp án (bên phải mirror như ô thường).
+            if (_package.layout.spawnFlow.direction == "PopUp") spawnFlowDisplay.SetPopUpSlots(team, ComputePositions(g, team, answers: true));
             return;
         }
         var items = team == Team.Left ? _leftSlotItems : _rightSlotItems;
@@ -731,8 +735,21 @@ public class GenericGameController : MiniGameControllerBase
             StopQuestionSlotIdle(ui);
             if (ui.reveal != null) { StopCoroutine(ui.reveal); ui.reveal = null; }
             if (ui.group != null) ui.group.alpha = 1f;
-            if (ui.root != null) ui.root.gameObject.SetActive(false);
+            if (ui.root != null) { ui.root.localScale = Vector3.one; ui.root.gameObject.SetActive(false); }
         }
+        CancelIntroFireworks(team);
+    }
+
+    // ── Pháo nổ đầu lượt (slot.introFirework) ──
+    readonly Dictionary<Team, Coroutine> _introCor = new Dictionary<Team, Coroutine>();
+    readonly Dictionary<Team, GameObject> _introLayer = new Dictionary<Team, GameObject>();
+
+    void CancelIntroFireworks(Team team)
+    {
+        if (_introCor.TryGetValue(team, out var c) && c != null) StopCoroutine(c);
+        _introCor.Remove(team);
+        if (_introLayer.TryGetValue(team, out var l) && l != null) Destroy(l);
+        _introLayer.Remove(team);
     }
 
     bool HasHideOnCorrectQuestion()
@@ -818,6 +835,9 @@ public class GenericGameController : MiniGameControllerBase
             var qc = byZ[k].root.GetComponent<Canvas>();
             if (qc != null) qc.sortingOrder = LayerOrderOf("question") + Mathf.Min(k, 98);
         }
+        var introRoots = new List<RectTransform>();
+        var introGroups = new List<CanvasGroup>();
+        RectTransform ui0Host = list.Count > 0 && list[0].root != null ? list[0].root.parent as RectTransform : null;
         for (int i = 0; i < list.Count && i < g.slots.Length; i++)
         {
             var ui = list[i];
@@ -901,8 +921,19 @@ public class GenericGameController : MiniGameControllerBase
                 var cor = EffectLibrary.Play(this, ui.root, type, MirrorForTeam(spec.effectParams, team, type));
                 if (cor != null) ui.idle.Add(cor);
             }
+
+            if (s.introFirework)
+            {
+                IntroFireworks.Hide(ui.root, ui.group);
+                introRoots.Add(ui.root); introGroups.Add(ui.group);
+            }
         }
         ApplyQuestionStep(team); // slot showAtStep: chỉ hiện slot của bước 1 lúc mở câu
+        if (introRoots.Count > 0 && ui0Host != null)
+        {
+            _introCor[team] = StartCoroutine(IntroFireworks.Run(ui0Host, introRoots, introGroups, LayerOrderOf("collect") + 1,
+                layer => _introLayer[team] = layer));
+        }
     }
 
     // ── Âm thanh câu hỏi: base lo vòng lặp (phát → nghỉ 4s → lặp, xem MiniGameControllerBase); đây chỉ phát 1 lần các slot câu hỏi có âm ──
@@ -1723,7 +1754,7 @@ public class GenericGameController : MiniGameControllerBase
             else if (correct) MusicManager.Instance?.PlayCorrectSfx();
             else MusicManager.Instance?.PlayWrongSfx();
         }
-        if (fx.showIcon) ShowFeedbackIcon(team, correct);
+        if (fx.showIcon) ShowFeedbackIconAt(team, correct, TapPointOf(rt));
         foreach (var spec in fx.effects)
         {
             var type = ParseType(spec.type);
@@ -1802,7 +1833,7 @@ public class GenericGameController : MiniGameControllerBase
     /// dần theo _collectCounters, clamp ở ô cuối nếu vượt quá (người soạn tự đảm bảo không xảy ra
     /// ở chế độ tĩnh; chế độ autoStretch luôn khớp đúng số lượng nên không bao giờ clamp). Mảng rỗng
     /// (chưa cấu hình) → trả nguyên `p` (fallback dùng targetXPct/Y tĩnh đã mirror sẵn, giống FlyTo).</summary>
-    EffectParams ApplyCollectSlot(EffectParams p, Team team, int span, out int first, out int last)
+    EffectParams ApplyCollectSlot(EffectParams p, Team team, int span, out int first, out int last, int byAnswerRank = -1)
     {
         first = last = -1;
         var slots = _effectiveCollectSlots.TryGetValue(team, out var s) ? s : null;
@@ -1811,6 +1842,8 @@ public class GenericGameController : MiniGameControllerBase
         // tới đúng KHUNG BAO của cả nhóm ô đó; hết ô thì dừng ở ô cuối (không báo lỗi).
         span = Mathf.Max(1, span);
         first = Mathf.Min(_collectCounters[team], slots.Length - 1);
+        // settings.collectByAnswer: đáp án đúng thứ k (theo thứ tự trong round) → ô "Đã chọn" thứ k, bất kể thứ tự chạm.
+        if (byAnswerRank >= 0) first = Mathf.Min(byAnswerRank, slots.Length - 1);
         last = Mathf.Min(first + span - 1, slots.Length - 1);
         _collectCounters[team] += span;
         var slot = UnionSlots(team, slots, first, last);
@@ -1819,6 +1852,22 @@ public class GenericGameController : MiniGameControllerBase
         p.targetWPct = slot.wPct;
         p.targetHPct = slot.hPct;
         return p;
+    }
+
+    /// <summary>settings.collectByAnswer: thứ hạng (từ 0) của đáp án btn trong các đáp án ĐÚNG của round (theo thứ tự slot đáp án); -1 nếu tắt/không tra được.</summary>
+    int CollectRankOf(Team team, ButtonItem btn)
+    {
+        if (btn == null || !_package.settings.collectByAnswer) return -1;
+        if (!_teamQuestion.TryGetValue(team, out var q) || q == null || !_rounds.TryGetValue(q.id, out var rr)) return -1;
+        var slots = rr.spec.answers.slots;
+        int rank = 0;
+        for (int i = 0; i < slots.Length; i++)
+        {
+            if (!slots[i].correct) continue;
+            if (i == btn.AnswerIndex) return rank;
+            rank++;
+        }
+        return -1;
     }
 
     /// <summary>Khung bao (đã mirror cho bên phải) của các ô slots[first..last].</summary>
@@ -1849,9 +1898,10 @@ public class GenericGameController : MiniGameControllerBase
         // Icon ✔ phải chờ hiệu ứng (vd FlyToStay bay vào giỏ) chạy XONG mới hiện — hiện ngay lập tức
         // trước đây che mất hiệu ứng bay, trông sai thứ tự "báo đúng" so với "vừa bay xong". Không
         // có effect nào thì hiện ngay (giữ nguyên hành vi cũ).
+        var tapPt = TapPointOf(rt); // chụp NGAY (clone/bản gốc có thể bị ẩn/huỷ trước khi icon hiện)
         if (fx.effects.Length == 0)
         {
-            if (fx.showIcon) ShowFeedbackIcon(team, true);
+            if (fx.showIcon) ShowFeedbackIconAt(team, true, tapPt);
             return;
         }
 
@@ -1883,18 +1933,18 @@ public class GenericGameController : MiniGameControllerBase
         }
         if (realTypes.Count == 0)
         {
-            if (fx.showIcon) ShowFeedbackIcon(team, true);
+            if (fx.showIcon) ShowFeedbackIconAt(team, true, tapPt);
             Destroy(clone);
             return;
         }
-        if (fx.showIcon) StartCoroutine(ShowFeedbackIconAfterDelay(team, maxDur));
+        if (fx.showIcon) StartCoroutine(ShowFeedbackIconAfterDelay(team, maxDur, tapPt));
 
         // FlyToStay = item Ở LẠI VĨNH VIỄN (tới khi round mới reset — xem ResetCollectSlots) — KHÔNG
         // tự Destroy khi effect xong, kể cả khi đi kèm effect khác trong CÙNG chỗ cắm.
         // "Lấp theo giá trị" (SumToTarget/collectFillByValue): thẻ đáp án bay tới rồi BIẾN MẤT (không
         // đọng lại), thay bằng N ô SÁNG LÊN — nên không giữ clone.
         bool fillByValue = FillByValueFor(_teamQuestion.TryGetValue(team, out var fq) ? fq : null);
-        bool keepsClone = realTypes.Contains(EffectType.FlyToStay) && !fillByValue;
+        bool keepsClone = (realTypes.Contains(EffectType.FlyToStay) && !fillByValue) || realTypes.Contains(EffectType.Glow);
         if (keepsClone) _collectClones[team].Add(clone);
 
         int span = fillByValue ? FillSpanOf(team, btn) : 1;
@@ -1907,14 +1957,79 @@ public class GenericGameController : MiniGameControllerBase
             var p = MirrorForTeam(spec.effectParams, team, type);
             if (type == EffectType.FlyToStay)
             {
-                p = ApplyCollectSlot(p, team, span, out int f, out int l);                if (litFirst < 0) { litFirst = f; litLast = l; }
+                p = ApplyCollectSlot(p, team, span, out int f, out int l, CollectRankOf(team, btn));
+                if (litFirst < 0) { litFirst = f; litLast = l; }
             }
             EffectLibrary.Play(this, cloneRt, type, p, () => { if (!keepsClone && --remaining <= 0) Destroy(clone); });
+            if (type == EffectType.Glow && p.dot >= 0.5f && !fillByValue)
+                SpawnCollectDot(team, (RectTransform)rt.parent, CollectRankOf(team, btn), (p.duration > 0 ? p.duration : 0.35f) + 0.15f);
             // "Ở lại (giây)" > 0: bay tới xong đứng yên ngần ấy giây rồi mờ đi và biến mất (0 = ở lại tới round mới như cũ).
             if (type == EffectType.FlyToStay && p.stayFor > 0f && !fillByValue)
                 StartCoroutine(FadeAndDestroyAfter(clone, (p.duration > 0 ? p.duration : 0.45f) + p.stayFor));
         }
         if (fillByValue && litFirst >= 0) SpawnLitCells(team, (RectTransform)rt.parent, litFirst, litLast, maxDur * 0.65f);
+    }
+
+    /// <summary>Glow có dot: thắp ô "Đã chọn" kế tiếp (đếm chung với FlyToStay; collectByAnswer → theo thứ hạng đáp án) bằng chấm xanh ✔ —
+    /// hoặc, nếu ô đó có `image` riêng, hiện ảnh ấy phủ kín ô. Không có vùng thu thập thì thôi. Giữ tới hết round (cùng _collectClones).</summary>
+    void SpawnCollectDot(Team team, RectTransform parent, int rank, float fadeIn)
+    {
+        if (!_effectiveCollectSlots.TryGetValue(team, out var slots) || slots == null || slots.Length == 0 || parent == null) return;
+        ApplyCollectSlot(default, team, 1, out int k, out _, rank);
+        if (k < 0) return;
+        var sl = CollectFlipsFor(team) ? MirrorRect(slots[k]) : slots[k];
+        var q = _teamQuestion.TryGetValue(team, out var tq) ? tq : null;
+        var g = CollectOf(q);
+        string imgFile = g != null && !g.autoStretch && g.slots != null && k < g.slots.Length ? g.slots[k].image : null;
+        Sprite imgSprite = string.IsNullOrEmpty(imgFile) ? null : AssetOverrideLoader.GetSprite(ResolveImagePath(imgFile));
+
+        var go = new GameObject("CollectDot" + (k + 1), typeof(RectTransform), typeof(CanvasGroup));
+        var rt = (RectTransform)go.transform;
+        rt.SetParent(parent, false);
+        ApplyLayer(go, "collect", 1);
+        ApplyRectPct(rt, sl);
+        var cg = go.GetComponent<CanvasGroup>();
+        cg.alpha = 0f; cg.blocksRaycasts = false; cg.interactable = false;
+        if (imgSprite != null)
+        {
+            var im = go.AddComponent<Image>();
+            im.sprite = imgSprite; im.raycastTarget = false;
+        }
+        else
+        {
+            float d = Mathf.Min(parent.rect.width * sl.wPct / 100f, parent.rect.height * sl.hPct / 100f);
+            var dotGo = new GameObject("Dot", typeof(RectTransform), typeof(Image));
+            var drt = (RectTransform)dotGo.transform;
+            drt.SetParent(rt, false);
+            drt.anchorMin = drt.anchorMax = new Vector2(0.5f, 0.5f);
+            drt.sizeDelta = new Vector2(d, d);
+            drt.anchoredPosition = Vector2.zero;
+            var dimg = dotGo.GetComponent<Image>();
+            dimg.sprite = RuntimeShapeSprites.GetCircle();
+            dimg.color = Color.white;                                   // viền trắng
+            dimg.raycastTarget = false;
+            float b = Mathf.Max(2f, d * 0.06f);
+            var fillGo = new GameObject("Fill", typeof(RectTransform), typeof(Image));
+            var frt = (RectTransform)fillGo.transform;
+            frt.SetParent(drt, false);
+            frt.anchorMin = Vector2.zero; frt.anchorMax = Vector2.one;
+            frt.offsetMin = new Vector2(b, b); frt.offsetMax = new Vector2(-b, -b);
+            var fimg = fillGo.GetComponent<Image>();
+            fimg.sprite = RuntimeShapeSprites.GetCircle();
+            fimg.color = new Color32(0x2e, 0xc0, 0x4f, 255);
+            fimg.raycastTarget = false;
+            var chkGo = new GameObject("Check", typeof(RectTransform), typeof(Image));
+            var crt = (RectTransform)chkGo.transform;
+            crt.SetParent(frt, false);
+            crt.anchorMin = new Vector2(0.15f, 0.15f); crt.anchorMax = new Vector2(0.85f, 0.85f);
+            crt.offsetMin = crt.offsetMax = Vector2.zero;
+            var cimg = chkGo.GetComponent<Image>();
+            cimg.sprite = RuntimeShapeSprites.GetCheck();
+            cimg.color = Color.white;
+            cimg.raycastTarget = false;
+        }
+        _collectClones[team].Add(go);
+        StartCoroutine(FadeInAfter(cg, 0f, fadeIn));
     }
 
     /// <summary>Chờ `delay` giây rồi mờ dần (0.25s) và huỷ `go` — dùng cho FlyToStay có stayFor. go đã bị huỷ trước đó (round mới dọn giỏ) thì thôi.</summary>
@@ -1934,17 +2049,55 @@ public class GenericGameController : MiniGameControllerBase
         if (go != null) Destroy(go);
     }
 
-    IEnumerator ShowFeedbackIconAfterDelay(Team team, float delay)
+    IEnumerator ShowFeedbackIconAfterDelay(Team team, float delay, TapPoint? at = null)
     {
         yield return new WaitForSeconds(delay);
-        ShowFeedbackIcon(team, true);
+        ShowFeedbackIconAt(team, true, at);
+    }
+
+    /// <summary>Tâm + bề rộng (toạ độ thế giới = pixel với canvas Overlay) của ô vừa chạm — dùng cho settings.iconAtTap.</summary>
+    struct TapPoint { public Vector3 center; public float width; }
+
+    static TapPoint? TapPointOf(RectTransform rt)
+    {
+        if (rt == null) return null;
+        var c = new Vector3[4];
+        rt.GetWorldCorners(c);
+        float w = Mathf.Abs(c[2].x - c[0].x);
+        if (w <= 0.01f) return null;
+        return new TapPoint { center = (c[0] + c[2]) * 0.5f, width = w };
+    }
+
+    /// <summary>ShowFeedbackIcon, nhưng khi settings.iconAtTap = true thì đặt icon ✔/✖ tại TÂM ô vừa chạm (cỡ ~60% bề rộng ô, tối thiểu 48px)
+    /// — khớp web showFeedbackIcon(at). Icon nằm trong canvas toàn màn hình nên quy đổi từ toạ độ thế giới sang local của cha icon.</summary>
+    void ShowFeedbackIconAt(Team team, bool correct, TapPoint? at)
+    {
+        if (at.HasValue && _package?.settings != null && _package.settings.iconAtTap)
+            PlaceIconAtTap(team == Team.Left ? leftCorrectIcon : rightCorrectIcon, at.Value);
+        if (at.HasValue && _package?.settings != null && _package.settings.iconAtTap)
+            PlaceIconAtTap(team == Team.Left ? leftWrongIcon : rightWrongIcon, at.Value);
+        ShowFeedbackIcon(team, correct);
+    }
+
+    static void PlaceIconAtTap(GameObject icon, TapPoint at)
+    {
+        if (icon == null) return;
+        var rt = (RectTransform)icon.transform;
+        var parent = rt.parent as RectTransform;
+        if (parent == null) return;
+        Vector2 local = parent.InverseTransformPoint(at.center);
+        float scale = Mathf.Max(0.0001f, parent.lossyScale.x);
+        float size = Mathf.Max(48f, at.width * 0.6f) / scale;
+        rt.anchorMin = rt.anchorMax = rt.pivot = new Vector2(0.5f, 0.5f);
+        rt.sizeDelta = new Vector2(size, size);
+        rt.anchoredPosition = local - parent.rect.center;
     }
 
     static EffectType ParseType(string s) => Enum.TryParse<EffectType>(s, out var t) ? t : EffectType.None;
 
     /// <summary>true nếu ActionFx có ít nhất 1 effect khác "None" — dùng để quyết định có cần
     /// nhân bản/ẩn đáp án cuối hay không (xem HandleAnswerTapped's CorrectFinal case).</summary>
-    static bool HasFlyToStay(ActionFx fx) => fx != null && fx.effects != null && Array.Exists(fx.effects, s => ParseType(s.type) == EffectType.FlyToStay);
+    static bool HasFlyToStay(ActionFx fx) => fx != null && fx.effects != null && Array.Exists(fx.effects, s => ParseType(s.type) == EffectType.FlyToStay || ParseType(s.type) == EffectType.Glow); // Glow cũng là "thu thập": chạy trên bản sao, bản gốc ẩn (web v4.29)
 
     static bool HasRealEffects(ActionFx fx) => fx != null && fx.effects != null && Array.Exists(fx.effects, s => ParseType(s.type) != EffectType.None);
 
@@ -1954,6 +2107,7 @@ public class GenericGameController : MiniGameControllerBase
     static EffectParams MirrorForTeam(EffectParams p, Team team, EffectType type)
     {
         if (team != Team.Right) return p;
+        if (type == EffectType.Hammer) p.flip = 1f;   // nửa phải: búa vung từ bên trái
         // FlyToStay: chỉ mirror targetXPct ở đây khi CHƯA cấu hình collectSlots (fallback 1 điểm
         // tĩnh, giống FlyTo) — có collectSlots thì ApplyCollectSlot() tự mirror NGUYÊN Ô qua
         // MirrorRect() rồi, gọi mirror thêm ở đây sẽ bị lệch (gọi SAU, không ảnh hưởng kết quả

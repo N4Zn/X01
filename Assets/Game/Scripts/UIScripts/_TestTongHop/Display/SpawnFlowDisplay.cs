@@ -47,10 +47,28 @@ public class SpawnFlowDisplay : MonoBehaviour, IAnswerDisplay
     int _maxConcurrent = 4;
     RectPct _areaLeft, _areaRight;
 
+    // ── "Trồi từ ô" (direction == "PopUp", web v4.24): đáp án trồi lên tại các ô đáp án còn trống (hang), đứng `stayTimeSec` rồi thụt xuống.
+    // Bỏ lỡ = không phạt. Vị trí các ô do GenericGameController cấp mỗi round qua SetPopUpSlots (đã mirror cho bên phải).
+    const float PopRise = 0.25f, PopGap = 0.6f;
+    float _stayTime = 2f;
+    bool _popUp;
+    RectPct[] _popLeft, _popRight;
+    float[] _freeLeft, _freeRight; // Time.time mà ô i được trồi lại
+    /// <summary>true = "Chạm sai kết thúc round" TẮT + PopUp: đáp án sai thụt xuống rồi chơi tiếp, giữ nguyên điểm/đáp án đã chọn (validator không reset, item khác không bị dọn).</summary>
+    public bool PopUpRetry { get; set; }
+
+    public void SetPopUpSlots(Team team, RectPct[] slots)
+    {
+        if (team == Team.Left) { _popLeft = slots; _freeLeft = new float[slots?.Length ?? 0]; }
+        else { _popRight = slots; _freeRight = new float[slots?.Length ?? 0]; }
+    }
+
     public void Configure(string direction, float itemWPct, float itemHPct, float speedPct,
-        float spawnIntervalSec, int maxConcurrent, RectPct areaLeft, RectPct areaRight)
+        float spawnIntervalSec, int maxConcurrent, RectPct areaLeft, RectPct areaRight, float stayTimeSec = 2f)
     {
         _direction = direction;
+        _popUp = direction == "PopUp";
+        _stayTime = Mathf.Max(0.3f, stayTimeSec);
         _itemWPct = Mathf.Max(2f, itemWPct);
         _itemHPct = Mathf.Max(2f, itemHPct);
         _speedPct = Mathf.Max(1f, speedPct);
@@ -96,6 +114,19 @@ public class SpawnFlowDisplay : MonoBehaviour, IAnswerDisplay
         public ButtonItem Item;
         public Coroutine Move;
         public bool Frozen; // đã chạm trúng, dừng di chuyển, chờ HidePlayerAnswers() dọn
+        // PopUp: item nằm trong khung cắt `Holder` (RectMask2D) tại ô `Slot`; Down = còn gần như chìm trong hang → chưa chạm được.
+        public GameObject Holder;
+        public int Slot = -1, Index;
+        public RectPct Rect;
+        public bool Down;
+    }
+
+    void Kill(LiveItem l)
+    {
+        if (l == null) return;
+        if (l.Move != null) StopCoroutine(l.Move);
+        if (l.Holder != null) Destroy(l.Holder);
+        if (l.Item != null) Destroy(l.Item.gameObject);
     }
     // answerIndex -> item đang sống (đang bay HOẶC đã đóng băng do vừa chạm) — tối đa 1 bản/answerIndex
     // tại 1 thời điểm, khớp bất biến của ButtonDisplay (GetActiveButtonByAnswerIndex không mơ hồ).
@@ -171,11 +202,7 @@ public class SpawnFlowDisplay : MonoBehaviour, IAnswerDisplay
     void ClearActive(Team team)
     {
         var dict = team == Team.Left ? _leftActive : _rightActive;
-        foreach (var kv in dict)
-        {
-            if (kv.Value.Move != null) StopCoroutine(kv.Value.Move);
-            if (kv.Value.Item != null) Destroy(kv.Value.Item.gameObject);
-        }
+        foreach (var kv in dict) Kill(kv.Value);
         dict.Clear();
     }
 
@@ -220,6 +247,7 @@ public class SpawnFlowDisplay : MonoBehaviour, IAnswerDisplay
 
         var parent = team == Team.Left ? leftSpawnParent : rightSpawnParent;
         if (parent == null || itemPrefab == null) return;
+        if (_popUp) { SpawnPopUp(team, q, idx, parent); return; }
 
         var area = team == Team.Left ? _areaLeft : _areaRight;
         // Không còn làn nào trống (mọi vị trí đều đè/sát item đang trôi) → bỏ lượt spawn này, lượt sau thử lại.
@@ -261,6 +289,108 @@ public class SpawnFlowDisplay : MonoBehaviour, IAnswerDisplay
         }
         if (candidates.Count == 0) return -1;
         return candidates[UnityEngine.Random.Range(0, candidates.Count)];
+    }
+
+    // ─── Trồi từ ô (PopUp) ─────────────────────────────────────────────────────
+
+    void SpawnPopUp(Team team, QuestionData q, int idx, RectTransform parent)
+    {
+        var slots = team == Team.Left ? _popLeft : _popRight;
+        var freeAt = team == Team.Left ? _freeLeft : _freeRight;
+        if (slots == null || slots.Length == 0 || freeAt == null) return;
+        var active = team == Team.Left ? _leftActive : _rightActive;
+        var used = new HashSet<int>();
+        foreach (var l in active.Values) if (l.Slot >= 0) used.Add(l.Slot);
+        var free = new List<int>();
+        for (int i = 0; i < slots.Length; i++)
+            if (!used.Contains(i) && freeAt[i] <= Time.time) free.Add(i);
+        if (free.Count == 0) return;
+        int si = free[UnityEngine.Random.Range(0, free.Count)];
+
+        var live = new LiveItem { Slot = si, Index = idx, Rect = slots[si], Down = true };
+        var go = Instantiate(itemPrefab.gameObject, parent);
+        live.Item = go.GetComponent<ButtonItem>();
+        live.Item.Setup(q.answers[idx], q.answerMediaType, idx, OnItemClicked, team);
+        go.SetActive(true);
+        Mask(team, live);                       // đặt vào khung cắt tại ô; rect đúng TRƯỚC OnItemSpawned (dựng lưới icon theo rect)
+        OnItemSpawned?.Invoke(team, live.Item, idx);
+
+        freeAt[si] = Time.time + PopRise * 2f + _stayTime + PopGap;
+        live.Move = StartCoroutine(PopUpRoutine(team, live));
+        active[idx] = live;
+    }
+
+    /// <summary>Đưa item vào khung cắt (RectMask2D) đúng rect ô `live.Rect`: item lấp đầy khung, trượt xuống dưới = chìm trong hang.</summary>
+    void Mask(Team team, LiveItem live)
+    {
+        var parent = SpawnParent(team);
+        var holder = new GameObject("PopHole", typeof(RectTransform), typeof(UnityEngine.UI.RectMask2D));
+        var hrt = (RectTransform)holder.transform;
+        hrt.SetParent(parent, false);
+        ApplyRectPct(hrt, live.Rect.xPct, live.Rect.yPct, live.Rect.wPct, live.Rect.hPct);
+        var rt = (RectTransform)live.Item.transform;
+        rt.SetParent(hrt, false);
+        rt.anchorMin = Vector2.zero; rt.anchorMax = Vector2.one;
+        rt.offsetMin = rt.offsetMax = Vector2.zero;
+        rt.localScale = Vector3.one; rt.localRotation = Quaternion.identity;
+        live.Holder = holder;
+    }
+
+    /// <summary>Gỡ khung cắt: item về lại SpawnParent, hiện đủ tại ô (khi bị chạm — để hiệu ứng đúng/sai chạy trọn, không bị cắt).</summary>
+    void Unmask(Team team, LiveItem live)
+    {
+        if (live == null || live.Holder == null || live.Item == null) return;
+        var rt = (RectTransform)live.Item.transform;
+        rt.SetParent(SpawnParent(team), false);
+        ApplyRectPct(rt, live.Rect.xPct, live.Rect.yPct, live.Rect.wPct, live.Rect.hPct);
+        Destroy(live.Holder);
+        live.Holder = null;
+    }
+
+    IEnumerator PopUpRoutine(Team team, LiveItem live)
+    {
+        var active = team == Team.Left ? _leftActive : _rightActive;
+        float total = PopRise * 2f + _stayTime;
+        float t = 0f;
+        var rt = (RectTransform)live.Item.transform;
+        var hrt = (RectTransform)live.Holder.transform;
+        while (true)
+        {
+            if (live.Item == null || live.Frozen) yield break;   // bị dọn / vừa chạm trúng (đã gỡ khung, để hiệu ứng chạy)
+            t += Time.deltaTime;
+            if (t >= total) break;
+            float k = t < PopRise ? t / PopRise
+                    : t < PopRise + _stayTime ? 1f
+                    : 1f - (t - PopRise - _stayTime) / PopRise;
+            k = Mathf.Clamp01(k);
+            float e = 1f - (1f - k) * (1f - k);
+            rt.anchoredPosition = new Vector2(0f, -(1f - e) * hrt.rect.height);
+            live.Down = e < 0.35f;
+            yield return null;
+        }
+        // Thụt hẳn mà không chạm — không phạt; gỡ khỏi active để đáp án này trồi lại được.
+        if (active.TryGetValue(live.Index, out var cur) && cur == live) active.Remove(live.Index);
+        Kill(live);
+    }
+
+    /// <summary>PopUp + thử lại: item sai (đã chạm, đang nằm ngoài khung) thụt xuống hang trong PopRise giây rồi bị dọn.</summary>
+    IEnumerator SinkAndKill(Team team, LiveItem live)
+    {
+        var active = team == Team.Left ? _leftActive : _rightActive;
+        if (live.Item == null) yield break;
+        var rt = (RectTransform)live.Item.transform;
+        rt.anchoredPosition = Vector2.zero;
+        Mask(team, live);
+        var hrt = (RectTransform)live.Holder.transform;
+        for (float t = 0f; t < PopRise; t += Time.deltaTime)
+        {
+            if (live.Item == null) yield break;
+            float k = t / PopRise;
+            rt.anchoredPosition = new Vector2(0f, -k * k * hrt.rect.height);
+            yield return null;
+        }
+        if (active.TryGetValue(live.Index, out var cur) && cur == live) active.Remove(live.Index);
+        Kill(live);
     }
 
     // ─── Di chuyển + despawn ───────────────────────────────────────────────────
@@ -395,11 +525,13 @@ public class SpawnFlowDisplay : MonoBehaviour, IAnswerDisplay
         var active = isLeft ? _leftActive : _rightActive;
         var retired = isLeft ? _leftRetired : _rightRetired;
 
+        active.TryGetValue(answerIndex, out var live);
+        if (live != null && live.Down) return; // PopUp: còn gần như chìm trong hang → chưa chạm được
+
         var result = validator.RegisterClick(answerIndex);
         GameLogger.Current?.LogClick(team, answerIndex, result);
         onAnswerTapped?.Invoke(team, answerIndex, result);
-
-        active.TryGetValue(answerIndex, out var live);
+        if (live != null && live.Holder != null) Unmask(team, live); // PopUp: hiện đủ để hiệu ứng chạy không bị cắt
 
         switch (result)
         {
@@ -410,7 +542,8 @@ public class SpawnFlowDisplay : MonoBehaviour, IAnswerDisplay
                 // Dọn SẠCH mọi item KHÁC còn bay của bên này (không phải cái vừa chạm) — lượt của
                 // bên này đã kết thúc, item vừa chạm (đóng băng) được giữ lại để hiện hiệu ứng sai,
                 // chỉ thật sự mất khi HidePlayerAnswers() được gọi (lúc "Next in Ns").
-                ClearOthersExcept(team, answerIndex);
+                // PopUp + thử lại: giữ các item khác (chúng tự thụt xuống khi hết giờ đứng).
+                if (!(_popUp && PopUpRetry)) ClearOthersExcept(team, answerIndex);
                 if (_isIndependent)
                 {
                     (isLeft ? _leftOnDoneInd : _rightOnDoneInd)?.Invoke(false, team, new[] { answerIndex }); // đáp án ĐÃ CHỌN
@@ -469,8 +602,7 @@ public class SpawnFlowDisplay : MonoBehaviour, IAnswerDisplay
         foreach (var kv in dict)
         {
             if (kv.Key == exceptIndex) continue;
-            if (kv.Value.Move != null) StopCoroutine(kv.Value.Move);
-            if (kv.Value.Item != null) Destroy(kv.Value.Item.gameObject);
+            Kill(kv.Value);
             toRemove.Add(kv.Key);
         }
         foreach (var k in toRemove) dict.Remove(k);
@@ -500,6 +632,17 @@ public class SpawnFlowDisplay : MonoBehaviour, IAnswerDisplay
         var q = QuestionFor(team);
         if (q == null) return;
         bool isLeft = team == Team.Left;
+        if (_popUp && PopUpRetry)
+        {
+            // Trồi từ ô + chơi tiếp: đáp án sai thụt xuống hang, giữ validator (điểm/đáp án đã chọn) và các item còn lại.
+            var act = isLeft ? _leftActive : _rightActive;
+            foreach (var l in new List<LiveItem>(act.Values))
+                if (l.Frozen && l.Holder == null) StartCoroutine(SinkAndKill(team, l));
+            if (isLeft) { _leftFinalised = false; _leftAnsweredWrong = false; }
+            else { _rightFinalised = false; _rightAnsweredWrong = false; }
+            StartSide(team);
+            return;
+        }
         ClearActive(team);
         if (isLeft) { _leftFinalised = false; _leftAnsweredWrong = false; _leftValidator = new AnswerValidator(q); }
         else { _rightFinalised = false; _rightAnsweredWrong = false; _rightValidator = new AnswerValidator(q); }
