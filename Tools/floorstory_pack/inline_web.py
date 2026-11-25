@@ -6,7 +6,7 @@ import glob, json, os, sys, zipfile
 here = os.path.dirname(os.path.abspath(__file__))
 web = os.path.join(here, '..', '..', 'WebTools', 'GenericGameBuilder')
 flows = os.path.join(here, '..', '..', 'WebTools', 'FloorStoryFlows')
-html = os.path.join(web, sys.argv[1] if len(sys.argv) > 1 else 'game_builder_v4.24.html')
+html = os.path.join(web, sys.argv[1] if len(sys.argv) > 1 else 'game_builder_v4.33.html')
 order = ['fs_sfx.js', 'fs_core.js', 'fs_expr.js', 'fs_game.js', 'fs_act.js', 'fs_flow.js', 'fs_edit.js']
 s = open(html, encoding='utf-8').read()
 a, b = '<!--FS-JS-BEGIN-->', '<!--FS-JS-END-->'

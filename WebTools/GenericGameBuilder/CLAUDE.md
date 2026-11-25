@@ -1,6 +1,7 @@
-# GenericGame Builder (bản cuối v4.24 = bản máy v4.21 + Drive v4.20–v4.23, gộp 2026-11-05) — ghi chú dự án (schema v2.1)
+# GenericGame Builder (bản cuối v4.33 = repo v4.24 (bản máy v4.21 + Drive v4.20–v4.23) + Drive v4.32, gộp 3 chiều 2026-11-25) — ghi chú dự án (schema v2.1)
 
-> Mọi chỗ ghi "v4.19" bên dưới nay áp dụng cho `game_builder_v4.24.html`. Drive v4.23 thêm sự kiện `on.intro` + đối tượng `in:` (con gắn cha) + `firstWins`; thẻ mở sẵn / round `sum`/`pair` dùng chung cơ chế chọn 2 thẻ (`selMode`) với `sumpairs`/`eqpairs`. Bản C# (`FloorStoryGame/Flow/*.cs`) đã port đủ (2026-11-05: `FlowWorld.Present` intro, `MakeObj` `in`, `FlowGens.Pairs`/`FromRound` sum+group, `GridView.Open`, `FlowJudges.Pairs` firstWins/openMode/groupMode); mới compile-check Roslyn, chưa chạy Editor.
+> v4.33 = v4.24 + các tính năng Drive v4.24–v4.32 (Trồi từ ô, Búa, Sáng lên tại chỗ, dấu ✔/✖ tại chỗ chạm, Mảnh về đúng chỗ, Giữ thứ tự round, Pháo nổ đầu lượt) — đều CHỈ builder web, Unity/C# chưa có. File Drive `game_builder_v4.32.html` là bản trước khi gộp.
+> Mọi chỗ ghi "v4.19" bên dưới nay áp dụng cho `game_builder_v4.33.html`. Drive v4.23 thêm sự kiện `on.intro` + đối tượng `in:` (con gắn cha) + `firstWins`; thẻ mở sẵn / round `sum`/`pair` dùng chung cơ chế chọn 2 thẻ (`selMode`) với `sumpairs`/`eqpairs`. Bản C# (`FloorStoryGame/Flow/*.cs`) đã port đủ (2026-11-05: `FlowWorld.Present` intro, `MakeObj` `in`, `FlowGens.Pairs`/`FromRound` sum+group, `GridView.Open`, `FlowJudges.Pairs` firstWins/openMode/groupMode); mới compile-check Roslyn, chưa chạy Editor.
 
 Công cụ web soạn game cho runtime Unity `GenericGameController`. Trả lời user bằng tiếng Việt.
 

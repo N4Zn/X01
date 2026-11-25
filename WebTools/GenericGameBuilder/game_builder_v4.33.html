@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>EduXplore Game Builder v4.24</title>
+<title>EduXplore Game Builder v4.33</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -526,7 +526,7 @@ body.rt-fx #decoHost:not(:has(.deco-card.sel)) .sec{display:none;}
     <nav id="ribTabs" role="tablist" aria-label="Thanh công cụ"></nav>
     <span class="spacer"></span>
     <input id="gameDisplayName" placeholder="Tên hiển thị game…">
-    <span class="ver" title="Phiên bản Game Builder — v4.10: thêm tuỳ chọn &quot;Phát tiếng của vật khi chạm SAI&quot; (tab Luật chơi); v4.11: chuỗi hình không có 2 hình giống nhau đứng liền nhau; v4.12: thẻ không còn bị to ra sau khi chạm; v4.13: Lưới thẻ có ảnh mặt úp, vật có khung riêng thì bỏ thẻ trắng; v4.14: chạm sai liên tục không làm vật trôi khỏi chỗ; v4.15: dải hình — hình lật ra cùng cỡ ô ?, chọn đúng thì sáng lên; v4.16: Lưới thẻ có kiểu xếp chữ U (hàng trên + 2 bên); v4.17: Cài đặt chung thêm &quot;Giữ nguyên thứ tự đáp án (không xáo)&quot; và &quot;Đáp án nửa phải lật đối xứng&quot; (bỏ tick = 2 bên giống nhau); chế độ Tự đặt từng ô có ô nhập Rộng/Cao % của ô đang chọn + &quot;Áp cho tất cả ô&quot;; v4.24: ô câu hỏi có &quot;Bước&quot; (chế độ Theo đúng thứ tự) — chỉ hiện ở bước N, dùng làm highlight ô đang hỏi"; v4.18: Cộng dồn tới mục tiêu có tuỳ chọn &quot;Vượt mục tiêu là sai, qua round&quot; (bỏ chạm thanh để chọn lại); không còn cách nào đủ mục tiêu cũng tính sai ngay; v4.19: thêm hiệu ứng &quot;Nổ tung&quot; (vỡ thành mảnh màu + chớp sáng, chỉ có ở builder, Unity chưa có); v4.20: Lưới thẻ mở sẵn (không úp) chạm để chọn 2 thẻ; câu hỏi dạng &quot;tìm 2 thẻ có tổng bằng N&quot; (round có sum) và ghép 2 thẻ khác nhau cùng mã pair (chỉ builder web, Unity chưa có); v4.21: nguồn &quot;Các cặp thẻ&quot; có chế độ tổng tự động (tôn trọng số cặp tối đa); v4.22: thẻ mở sẵn chạm 1 lần không hiệu ứng, tuỳ chọn &quot;đúng 1 cặp là qua bảng&quot;; v4.23: sự kiện &quot;Mở đầu&quot; (on.intro: chạy hết kịch bản có thời gian rồi mới hiện đáp án) + đối tượng gắn vào đối tượng khác (in: id — đi theo khi Di chuyển); Unity cần thêm 2 phần này; v4.24: gộp bản máy (v4.21: nguồn cặp thẻ tổng/bằng nhau, tiếng đọc nối tiếp, pháo hoa, LiDAR chạm đầu khoá ô…) với bản Drive v4.20–v4.23 — thẻ mở sẵn dùng chung cơ chế chọn 2 thẻ, round có sum/pair ghép tay vẫn chạy">v4.24</span>
+    <span class="ver" title="Phiên bản Game Builder — v4.10: thêm tuỳ chọn &quot;Phát tiếng của vật khi chạm SAI&quot; (tab Luật chơi); v4.11: chuỗi hình không có 2 hình giống nhau đứng liền nhau; v4.12: thẻ không còn bị to ra sau khi chạm; v4.13: Lưới thẻ có ảnh mặt úp, vật có khung riêng thì bỏ thẻ trắng; v4.14: chạm sai liên tục không làm vật trôi khỏi chỗ; v4.15: dải hình — hình lật ra cùng cỡ ô ?, chọn đúng thì sáng lên; v4.16: Lưới thẻ có kiểu xếp chữ U (hàng trên + 2 bên); v4.17: Cài đặt chung thêm &quot;Giữ nguyên thứ tự đáp án (không xáo)&quot; và &quot;Đáp án nửa phải lật đối xứng&quot; (bỏ tick = 2 bên giống nhau); chế độ Tự đặt từng ô có ô nhập Rộng/Cao % của ô đang chọn + &quot;Áp cho tất cả ô&quot;"; v4.18: Cộng dồn tới mục tiêu có tuỳ chọn &quot;Vượt mục tiêu là sai, qua round&quot; (bỏ chạm thanh để chọn lại); không còn cách nào đủ mục tiêu cũng tính sai ngay; v4.19: thêm hiệu ứng &quot;Nổ tung&quot; (vỡ thành mảnh màu + chớp sáng, chỉ có ở builder, Unity chưa có); v4.20: Lưới thẻ mở sẵn (không úp) chạm để chọn 2 thẻ; câu hỏi dạng &quot;tìm 2 thẻ có tổng bằng N&quot; (round có sum) và ghép 2 thẻ khác nhau cùng mã pair (chỉ builder web, Unity chưa có); v4.21: nguồn &quot;Các cặp thẻ&quot; có chế độ tổng tự động (tôn trọng số cặp tối đa); v4.22: thẻ mở sẵn chạm 1 lần không hiệu ứng, tuỳ chọn &quot;đúng 1 cặp là qua bảng&quot;; v4.23: ô câu hỏi có tuỳ chọn &quot;Chỉ hiện ở bước N&quot; (chế độ Theo đúng thứ tự) — vd ô vàng đánh dấu câu đang hỏi, trả lời đúng thì nhảy sang ô kế (chỉ builder web, Unity chưa có); v4.24: Spawn kiểu &quot;Trồi từ ô&quot; (chuột trồi từ hang tại các ô trả lời) — chỉ builder web, Unity chưa có; v4.25: hiệu ứng &quot;Búa đập xuống&quot; (búa vung đập vào ô, tuỳ chọn nổ tung khi đập trúng; ảnh búa = asset bua.png nếu có, không thì búa vẽ sẵn) — chỉ builder web, Unity chưa có; v4.26: hiệu ứng &quot;Sáng lên tại chỗ&quot; (vật đúng phát sáng vàng tại chỗ, chấm trong vùng thu thập sáng kèm ✔) — chỉ builder web, Unity chưa có; v4.27: &quot;Sáng lên tại chỗ&quot; mặc định hiện dấu tích xanh trên vật, không có quầng sáng; v4.28: &quot;Mảnh bay về đúng chỗ của nó&quot; (Chọn nhiều đáp án + Bay tới &amp; Ở lại: đáp án đúng thứ k bay vào ô Đã chọn thứ k, chọn trước sau tuỳ ý) và &quot;Giữ thứ tự round&quot; (không xáo, chơi round 1→hết) — chỉ builder web, Unity chưa có; v4.29: hiệu ứng Glow (Sáng lên tại chỗ) chạy cả cho đáp án đúng CUỐI CÙNG của round (trước đây đáp án cuối không hiện dấu tích); dấu tích trong vùng thu thập đổi sang màu xanh lá; v4.30: tuỳ chọn &quot;Dấu ✔/✖ hiện ngay chỗ chạm&quot; (Cài đặt chung, chỉ builder web, Unity chưa có); v4.31: &quot;Sáng lên tại chỗ&quot; thêm tuỳ chọn khoanh tròn đỏ quanh vật; ô thu thập có ảnh riêng thì khi đúng hiện ảnh đó (vd hình viền liền + tích) — chỉ builder web, Unity chưa có; v4.32 (chỉ builder): ô câu hỏi có nút 🎆 Pháo nổ đầu lượt; v4.33: gộp bản repo (v4.24 repo = bản máy v4.21 + Drive v4.20–v4.23: nguồn cặp thẻ tổng/bằng nhau, tiếng đọc nối tiếp, Pháo hoa, LiDAR chạm đầu khoá ô, sự kiện Mở đầu on.intro + đối tượng in:) với Drive v4.32 (Búa, Sáng lên tại chỗ, Dấu ✔/✖ tại chỗ chạm, Pháo nổ đầu lượt…)">v4.33</span>
     <input type="file" id="openGameInput" accept=".zip" style="display:none">
     <button class="btn" id="btnOpenBig" title="Mở game đã xuất (.zip)">📂 Mở game</button>
     <button class="btn" id="btnExportBig" title="Xuất gói game (.zip) cho Unity">⬆ Xuất game</button>
@@ -585,7 +585,10 @@ body.rt-fx #decoHost:not(:has(.deco-card.sel)) .sec{display:none;}
         <div class="srow"><label class="chk"><input type="checkbox" id="hasTargetScore"> Hiện điểm mục tiêu</label><input type="number" id="targetScore" min="0" value="10" style="width:56px; display:none"></div>
         <div class="srow"><label class="chk"><input type="checkbox" id="showTint" checked> Tô xanh/đỏ khi đúng/sai</label></div>
         <div class="srow"><label class="chk" title="Đáp án i luôn nằm đúng ô i như bạn đặt trong từng round, không bị xáo ngẫu nhiên mỗi lượt. (Kiểu sắp xếp Random vùng vẫn chọn vị trí ô ngẫu nhiên.)"><input type="checkbox" id="keepAnswerOrder"> Giữ nguyên thứ tự đáp án (không xáo)</label></div>
+        <div class="srow"><label class="chk" title="v4.30 (chỉ builder web, Unity chưa có): dấu ✔/✖ hiện ngay trên ô vừa chạm thay vì ở giữa nửa sân — hợp game đập chuột."><input type="checkbox" id="iconAtTap"> Dấu ✔/✖ hiện ngay chỗ chạm</label></div>
         <div class="srow"><label class="chk" title="Chỉ cho kiểu &quot;Cộng dồn tới mục tiêu&quot;. Tick = chọn vượt mục tiêu (hoặc hết đáp án mà chưa đủ) là SAI và qua round luôn. Bỏ tick = khoá lại, chạm thanh để chọn lại (như TachSo2)."><input type="checkbox" id="sumWrongEnds"> Cộng dồn: vượt mục tiêu là sai, qua round</label></div>
+        <div class="srow"><label class="chk" title="v4.28, chỉ builder: dùng với Bay tới &amp; Ở lại. Đáp án ĐÚNG thứ k (theo thứ tự trong danh sách đáp án) luôn bay vào ô Đã chọn thứ k, dù bé chọn trước hay sau — vd ghép mảnh vào đúng chỗ trong hốc."><input type="checkbox" id="collectByAnswer"> Mảnh bay về đúng chỗ của nó (không theo thứ tự chạm)</label></div>
+        <div class="srow"><label class="chk" title="v4.28, chỉ builder: chơi round theo đúng thứ tự trong danh sách (round 1 → hết rồi lặp lại), không xáo — dùng cho game tăng dần độ khó."><input type="checkbox" id="keepRoundOrder"> Giữ thứ tự round (không xáo, dễ → khó)</label></div>
         <div class="srow"><label class="chk" title="Bỏ tick = vị trí/vùng các ô đáp án của 2 đội GIỐNG HỆT nhau (không lật đối xứng nửa phải). Câu hỏi và vùng thu thập vẫn có tuỳ chọn riêng."><input type="checkbox" id="mirrorAnswers" checked> Đáp án nửa phải lật đối xứng</label></div>
         <div class="srow"><label class="chk" title="Tick = mỗi đáp án đúng +1 điểm NGAY khi chạm (kể cả khi round sau đó kết thúc vì chạm sai); đáp án cuối +1 và cộng thêm điểm thưởng bên cạnh khi đúng TRỌN round. Bỏ qua kiểu tính điểm ở trên (trừ Cộng dồn tới mục tiêu)."><input type="checkbox" id="partialPoints"> Tính điểm từng đáp án đúng</label><input type="number" id="completeBonus" min="0" max="50" value="0" style="width:52px" title="Điểm thưởng thêm khi đúng trọn round (chỉ khi tick bên trái)"></div>
         </div>
@@ -717,12 +720,15 @@ body.rt-fx #decoHost:not(:has(.deco-card.sel)) .sec{display:none;}
             <button data-v="TopToBottom">⬇ Trên xuống</button>
             <button data-v="LeftToRight">➡ Trái→Phải</button>
             <button data-v="RightToLeft">⬅ Phải→Trái</button>
+            <button data-v="PopUp" title="Đáp án trồi lên tại các ô trả lời (hang), đứng một lúc rồi thụt xuống — kiểu đập chuột. Chỉ builder web, Unity chưa có.">🕳 Trồi từ ô</button>
           </div>
           <label style="margin:0">Rộng ô%</label><input type="number" id="spawnItemW" min="2" max="100" value="15" style="width:52px">
           <label style="margin:0" id="spawnItemHLabel">Cao ô%</label><input type="number" id="spawnItemH" min="2" max="100" value="15" style="width:52px">
           <label style="margin:0">Tốc độ %/s</label><input type="number" id="spawnSpeed" min="1" max="100" value="25" style="width:52px">
           <label style="margin:0">Nhịp spawn (s)</label><input type="number" id="spawnInterval" min="0.2" max="10" step="0.1" value="1" style="width:56px">
           <label style="margin:0">Tối đa cùng lúc</label><input type="number" id="spawnMaxConcurrent" min="1" max="12" value="4" style="width:52px">
+          <label style="margin:0">Đứng (s)</label><input type="number" id="spawnStay" min="0.3" max="20" step="0.1" value="2" style="width:56px" title="Kiểu Trồi từ ô: thời gian đáp án đứng trên mặt hang trước khi thụt xuống">
+          <div class="hint" style="width:100%">🕳 Trồi từ ô (v4.24, chỉ builder): mỗi ô trả lời = 1 hang (đặt ô bằng chế độ Tự đặt, chuyển sang Spawn sau). Đáp án trồi lên ở hang trống ngẫu nhiên, đứng "Đứng (s)" rồi thụt xuống; Tốc độ/Rộng/Cao ô bỏ qua (dùng đúng kích thước ô). Chạm sai khi "Chạm sai = hết round" TẮT: khoá đội 0.7s rồi chơi tiếp.</div>
           <div class="hint" style="width:100%">Đáp án tự xuất hiện định kỳ, trôi theo hướng đã chọn qua "vùng trả lời" (kéo khung cam trên canvas) rồi biến mất nếu không chạm trúng — KHÔNG trừ điểm khi bỏ lỡ, chỉ mất lượt xem đáp án đó. Xem thử chuyển động thật ở "▶ Chơi thử".</div>
         </div>
         <div class="canvas-toolbar" id="qMirrorBar" style="display:none"><label style="margin:0; display:flex; align-items:center; gap:4px"><input type="checkbox" id="qMirror"> Nửa phải lật đối xứng (bỏ chọn để giữ nguyên chiều: câu hỏi đọc trái→phải, vùng đã chọn…)</label></div>
@@ -3078,6 +3084,18 @@ const CAPS = {
       {name:"pieces",label:"Hạt mỗi quả",type:"float",def:22,min:6,max:40,step:1},
       {name:"spread",label:"Cỡ quả pháo (× cạnh nhỏ vùng)",type:"float",def:0.2,min:0.08,max:0.5,step:0.02},
     ]},
+    { id:"Hammer", label:"Búa đập xuống (v4.25, chỉ builder)", params:[
+      {name:"duration",label:"Thời gian",type:"float",def:0.55,min:0.2,max:2,step:0.05},
+      {name:"size",label:"Cỡ búa (× cỡ ô)",type:"float",def:1.1,min:0.4,max:3,step:0.1},
+      {name:"burst",label:"Nổ tung khi đập (1=có, 0=không)",type:"float",def:1,min:0,max:1,step:1},
+    ]},
+    { id:"Glow", label:"Sáng lên tại chỗ (v4.26, chỉ builder)", params:[
+      {name:"duration",label:"Thời gian sáng lên",type:"float",def:0.35,min:0.1,max:2,step:0.05},
+      {name:"dot",label:"Thắp chấm trong vùng thu thập (1=có, 0=không)",type:"float",def:1,min:0,max:1,step:1},
+      {name:"glow",label:"Quầng sáng quanh vật (1=có, 0=không)",type:"float",def:0,min:0,max:1,step:1},
+      {name:"tick",label:"Dấu tích trên vật (1=có, 0=không)",type:"float",def:1,min:0,max:1,step:1},
+      {name:"ring",label:"Khoanh tròn đỏ quanh vật (1=có, 0=không)",type:"float",def:0,min:0,max:1,step:1},
+    ]},
     { id:"FadeOut", label:"Mờ dần biến mất", params:[
       {name:"duration",label:"Thời gian",type:"float",def:0.25,min:0.1,max:2,step:0.05},
     ]},
@@ -3127,7 +3145,7 @@ function newActionFx(){ return {effects:[], sound:null, playSound:true, showIcon
 const DEFAULT_QAREA = {xPct:8, yPct:8, wPct:84, hPct:40};
 const DEFAULT_AAREA = {xPct:5, yPct:50, wPct:90, hPct:45};
 function newSlot(rect){
-  return Object.assign({ xPct:10, yPct:10, wPct:20, hPct:25, image:null, imagePool:null, text:'', icon:null, sound:null, correct:false, hideOnCorrect:false, sendToBack:false, showAtStep:0, fx:{} }, rect||{});
+  return Object.assign({ xPct:10, yPct:10, wPct:20, hPct:25, image:null, imagePool:null, text:'', icon:null, sound:null, correct:false, hideOnCorrect:false, sendToBack:false, showAtStep:0, introFirework:false, fx:{} }, rect||{});
 }
 function newGroup(kind){
   return {
@@ -3184,7 +3202,7 @@ let game = {
   meta: { gameId:"ThuNghiem1", displayName:"Thử nghiệm 1", category:"Đếm" },
   settings: { playMode:"Independent", answerMode:"Single", scoringMode:"perCorrectCount", flatPoints:1, countdownMode:"nextInN", countdownSeconds:3, hasTargetScore:false, targetScore:10, wrongEndsRound:true, waitBothTeams:false, showCorrectWrongTint:true, questionAudioOnly:false, questionFontSize:50, answerFontSize:50, questionTextColor:"", answerTextColor:"", iconColumns:2, keepAnswerOrder:false, mirrorAnswers:true },
   layout: {
-    spawnFlow: { enabled:false, direction:"BottomToTop", itemWPct:15, itemHPct:15, speedPct:25, spawnIntervalSec:1, maxConcurrent:4 },
+    spawnFlow: { enabled:false, direction:"BottomToTop", itemWPct:15, itemHPct:15, speedPct:25, spawnIntervalSec:1, maxConcurrent:4, stayTimeSec:2 },
     background: null,     // tên file trong assets/ (vd "bg.png"), null = không có nền
     backgroundAudio: null, // tên file nhạc nền lặp lại trong assets/, null = dùng nhạc mặc định của Kit
     qFrame: null,          // ảnh khung (9-slice) đặt dưới chữ câu hỏi, null = không có khung
@@ -3445,9 +3463,13 @@ function initSettingsPanel(){
   const keepOrdEl = document.getElementById('keepAnswerOrder');
   keepOrdEl.checked = !!game.settings.keepAnswerOrder;
   keepOrdEl.addEventListener('change', ()=> game.settings.keepAnswerOrder = keepOrdEl.checked);
+  const iconAtEl = document.getElementById('iconAtTap');
+  iconAtEl.checked = !!game.settings.iconAtTap;
+  iconAtEl.addEventListener('change', ()=> game.settings.iconAtTap = iconAtEl.checked);
   const sumWrEl = document.getElementById('sumWrongEnds');
   sumWrEl.checked = !!game.settings.sumWrongEnds;
   sumWrEl.addEventListener('change', ()=> game.settings.sumWrongEnds = sumWrEl.checked);
+  ['collectByAnswer','keepRoundOrder'].forEach(k=>{ const e = document.getElementById(k); e.checked = !!game.settings[k]; e.addEventListener('change', ()=> game.settings[k] = e.checked); });
   const mirAnsEl = document.getElementById('mirrorAnswers');
   mirAnsEl.checked = game.settings.mirrorAnswers !== false;
   mirAnsEl.addEventListener('change', ()=>{ game.settings.mirrorAnswers = mirAnsEl.checked; renderStage(); });
@@ -3579,6 +3601,7 @@ function syncArrangementUi(){
   document.getElementById('spawnSpeed').value = sf.speedPct;
   document.getElementById('spawnInterval').value = sf.spawnIntervalSec;
   document.getElementById('spawnMaxConcurrent').value = sf.maxConcurrent;
+  document.getElementById('spawnStay').value = (sf.stayTimeSec!=null ? sf.stayTimeSec : 2);
   document.getElementById('segSpawnDir').querySelectorAll('button').forEach(b=> b.classList.toggle('active', b.dataset.v===sf.direction));
   document.getElementById('segShape').querySelectorAll('button').forEach(b=> b.classList.toggle('active', b.dataset.v===g.shape));
   const locked = isShapeLocked();
@@ -3708,7 +3731,7 @@ function renderStage(){
         halfR.appendChild(makeRAreaEl(flipRight ? mirror(g.area) : g.area, W, H, true));
       }
     }
-    if (spawnAns) return;
+    if (spawnAns && game.layout.spawnFlow.direction!=='PopUp') return; // Trồi từ ô: vẫn vẽ ô (= hang) để đặt vị trí
     g.slots.forEach((sl, i)=>{
       if (sharedQ){ qLayer.appendChild(makeSlotEl(sl, i, QW, QH, false, key, cur)); return; }
       halfL.appendChild(makeSlotEl(sl, i, W, H, false, key, cur));
@@ -4004,8 +4027,9 @@ function readSpawnInputs(){
   sf.speedPct = Math.max(1, parseFloat(document.getElementById('spawnSpeed').value||'25'));
   sf.spawnIntervalSec = Math.max(0.1, parseFloat(document.getElementById('spawnInterval').value||'1'));
   sf.maxConcurrent = Math.max(1, parseInt(document.getElementById('spawnMaxConcurrent').value||'4', 10));
+  sf.stayTimeSec = Math.max(0.3, parseFloat(document.getElementById('spawnStay').value||'2'));
 }
-['spawnItemW','spawnItemH','spawnSpeed','spawnInterval','spawnMaxConcurrent'].forEach(id=>{
+['spawnItemW','spawnItemH','spawnSpeed','spawnInterval','spawnMaxConcurrent','spawnStay'].forEach(id=>{
   document.getElementById(id).addEventListener('input', ()=>{
     if (id==='spawnItemW' && isShapeLocked()) document.getElementById('spawnItemH').value = Math.round(lockedHeightFor(parseFloat(document.getElementById('spawnItemW').value)||15));
     readSpawnInputs();
@@ -4156,6 +4180,7 @@ function buildSlotRow(r, ri, key, si){
   if (!isA){
     const mk = (txt, title, on, fn)=>{ const b = document.createElement('button'); b.className='upload-btn' + (on ? ' on' : ''); b.textContent=txt; b.title=title; b.addEventListener('click', fn); row.appendChild(b); };
     mk('👻', 'Biến mất sau khi chọn ĐÚNG (đợi mảnh bay tới nơi rồi mờ đi) — dùng cho ảnh có lỗ khuyết', !!s.hideOnCorrect, ()=>{ s.hideOnCorrect = !s.hideOnCorrect; afterRoundsEdit(); });
+    mk('🎆', 'v4.32 (chỉ builder): PHÁO NỔ ĐẦU LƯỢT — lúc bắt đầu lượt các ô bật 🎆 ẩn, một quả pháo bay từ dưới lên nổ to 1 phát rồi tất cả ô bung ra cùng lúc (mỗi nửa sân 1 quả)', !!s.introFirework, ()=>{ s.introFirework = !s.introFirework; afterRoundsEdit(); });
     mk('⬇', 'Xếp PHÍA SAU các ảnh khác trong nhóm câu hỏi — vd ảnh hoàn chỉnh nằm sau ảnh khuyết', !!s.sendToBack, ()=>{ s.sendToBack = !s.sendToBack; afterRoundsEdit(); });
     if (game.settings.answerMode === 'OrderedSequence'){
       const st = document.createElement('input'); st.type='number'; st.min='0'; st.max='20'; st.style.cssText='width:44px; font-size:11px';
@@ -4651,7 +4676,7 @@ async function doExport(){
     slots: g.slots.map(s=>({
       xPct:s.xPct, yPct:s.yPct, wPct:s.wPct, hPct:s.hPct,
       image:s.image||null, imagePool:s.imagePool||null, text:s.text||'', icon:s.icon||null, sound:s.sound||null,
-      correct:!!s.correct, hideOnCorrect:!!s.hideOnCorrect, sendToBack:!!s.sendToBack, showAtStep:(+s.showAtStep>0 ? Math.floor(+s.showAtStep) : 0), fx:cleanFx(s.fx),
+      correct:!!s.correct, hideOnCorrect:!!s.hideOnCorrect, sendToBack:!!s.sendToBack, showAtStep:(+s.showAtStep>0 ? Math.floor(+s.showAtStep) : 0), introFirework:!!s.introFirework, fx:cleanFx(s.fx),
     })),
   });
   const cleanRounds = game.rounds.map(r=>({
@@ -4705,7 +4730,7 @@ document.getElementById('btnExport').addEventListener('click', doExport);
 // phải chỉnh lại từ đầu.
 // ─────────────────────────────────────────────────────────────────
 const DEFAULT_SETTINGS = { playMode:"Combined", answerMode:"Single", scoringMode:"flat", flatPoints:1, countdownMode:"nextInN", countdownSeconds:3, hasTargetScore:false, targetScore:10, wrongEndsRound:true, waitBothTeams:true,showCorrectWrongTint:true, questionAudioOnly:false, questionFontSize:50, answerFontSize:50, questionTextColor:"", answerTextColor:"", iconColumns:2, keepAnswerOrder:false, mirrorAnswers:true };
-const DEFAULT_LAYOUT = { spawnFlow:{enabled:false,direction:"BottomToTop",itemWPct:15,itemHPct:15,speedPct:25,spawnIntervalSec:1,maxConcurrent:4}, background:null, backgroundAudio:null, qFrame:null, slotFrames:[], layerOrder:[], decorations:[] };
+const DEFAULT_LAYOUT = { spawnFlow:{enabled:false,direction:"BottomToTop",itemWPct:15,itemHPct:15,speedPct:25,spawnIntervalSec:1,maxConcurrent:4,stayTimeSec:2}, background:null, backgroundAudio:null, qFrame:null, slotFrames:[], layerOrder:[], decorations:[] };
 const DEFAULT_EFFECTS = { onIdle:newActionFx(), onCorrectTap:newActionFx(), onWrongTap:newActionFx(), onCorrectRemove:newActionFx() };
 
 /// Game v1 (schemaVersion 1: layout.slots/answerArea/randomArea/questionArea chung + round.answers[] nội dung riêng) → v2.
@@ -4813,7 +4838,10 @@ function syncUiFromGame(keepSel){
   document.getElementById('flatPoints').value = game.settings.flatPoints;
   document.getElementById('showTint').checked = game.settings.showCorrectWrongTint;
   document.getElementById('keepAnswerOrder').checked = !!game.settings.keepAnswerOrder;
+  document.getElementById('iconAtTap').checked = !!game.settings.iconAtTap;
   document.getElementById('sumWrongEnds').checked = !!game.settings.sumWrongEnds;
+  document.getElementById('collectByAnswer').checked = !!game.settings.collectByAnswer;
+  document.getElementById('keepRoundOrder').checked = !!game.settings.keepRoundOrder;
   document.getElementById('mirrorAnswers').checked = game.settings.mirrorAnswers !== false;
   document.getElementById('partialPoints').checked = !!game.settings.partialPoints;
   document.getElementById('completeBonus').value = game.settings.completeBonus || 0;
@@ -5027,7 +5055,7 @@ function fsdTypeSelect(kind, spec, onType){
   return sel;
 }
 let fsdFlowIdx = 0;
-const FSD_EVENTS = [['start','Bắt đầu lượt (trước khi sinh câu)'],['setup','Sau khi dựng cảnh'],['intro','Mở đầu (kịch bản chạy xong mới hiện đáp án)'],['step','Mỗi bước/lần chạm'],['right','Khi đúng / xong'],['wrong','Khi sai'],['end','Trước khi sang lượt sau']];
+const FSD_EVENTS = [['start','Bắt đầu lượt (trước khi sinh câu)'],['setup','Sau khi dựng cảnh'],['step','Mỗi bước/lần chạm'],['right','Khi đúng / xong'],['wrong','Khi sai'],['end','Trước khi sang lượt sau']];
 function fsdNormalize(d){
   d.theme = d.theme || {}; d.items = d.items || [];
   if (!d.flows || !d.flows.length){ d.flows = d.flow ? [d.flow] : []; }
@@ -5785,13 +5813,6 @@ function fseRenderRound(){
     const o = document.createElement('input'); o.type = 'text'; o.placeholder = 'để trống = tự tạo (vd 3,4,5)'; o.value = (r.options || []).join(','); o.title = 'Các số làm đáp án (1–12). Số đúng tự được thêm vào.';
     o.addEventListener('change', ()=>{ const a = o.value.split(/[,\s]+/).map(Number).filter(v=> v >= 1 && v <= 12); if (a.length) r.options = a; else delete r.options; fseSoon(); });
     box.appendChild(fseRow('Các đáp án', o));
-    if (Object.keys(r.vars || {}).length || d.vars){   // biến riêng của câu (vd a=2, b=1 cho câu chuyện xe buýt)
-      const vi = document.createElement('input'); vi.type = 'text'; vi.placeholder = 'vd: a=2, b=1'; vi.title = 'Biến riêng của câu này (dùng trong lời hỏi, số vật trên cảnh... bằng $tên). Nhiều biến cách nhau dấu phẩy.';
-      vi.value = Object.keys(r.vars || {}).map(k=> k + '=' + r.vars[k]).join(', ');
-      vi.addEventListener('change', ()=>{ const o2 = {}; vi.value.split(',').forEach(pp=>{ const m = pp.split('='); const k = (m[0] || '').trim(); if (k && m.length > 1){ const v = m.slice(1).join('=').trim(); o2[k] = v !== '' && !isNaN(+v) ? +v : v; } }); if (Object.keys(o2).length) r.vars = o2; else delete r.vars; fseSoon(); });
-      const vr = fseRow('Biến', vi); vr.title = vi.title; box.appendChild(vr);
-      need('Biến của game: ' + Object.keys(d.vars || {}).map(k=> k + ' (mặc định ' + d.vars[k] + ')').join(', ') + '. Nhớ đặt Số lượng = đáp án đúng.');
-    }
   }
   box.appendChild(fsdEl('p', 'fsd-desc', 'Hình ảnh các vật sửa ở tab "Kho vật". Lời hỏi / câu khen sửa ở tab "Luật chơi".'));
 }
@@ -6445,6 +6466,7 @@ function openPlaytest(){
 }
 function shuffledPool(){
   const arr = game.rounds.map((r,i)=>i);
+  if (game.settings.keepRoundOrder) return arr; // v4.28: giữ thứ tự round
   for (let i=arr.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [arr[i],arr[j]]=[arr[j],arr[i]]; }
   return arr;
 }
@@ -6462,7 +6484,7 @@ function resolveRoundsForPlaytest(){
         const pool = game.imagePools.find(p=>p.id===sl.imagePool);
         if (pool && pool.images.length) image = pool.images[Math.floor(Math.random()*pool.images.length)];
       }
-      return { src:sl, image, icon: sl.icon || g.bgIcon || null, text: sl.text || '', sound: sl.sound || null, correct: !!sl.correct, hideOnCorrect: !!sl.hideOnCorrect, sendToBack: !!sl.sendToBack, showAtStep: (+sl.showAtStep>0 ? Math.floor(+sl.showAtStep) : 0), fx: sl.fx || {} };
+      return { src:sl, image, icon: sl.icon || g.bgIcon || null, text: sl.text || '', sound: sl.sound || null, correct: !!sl.correct, hideOnCorrect: !!sl.hideOnCorrect, sendToBack: !!sl.sendToBack, showAtStep: (+sl.showAtStep>0 ? Math.floor(+sl.showAtStep) : 0), introFirework: !!sl.introFirework, fx: sl.fx || {} };
     });
     return { target: r.target || null, qGroup: r.question, aGroup: r.answers, cGroup: r.collect, qSlots: res(r.question), answers: res(r.answers) };
   });
@@ -6589,7 +6611,7 @@ function renderQuestion(side, round){
   const W = host.clientWidth, H = host.clientHeight;
   const pos = positionsFor(round.qGroup, 'left' === side || shared ? 'left' : side);
   const fs = game.settings.questionFontSize;
-  const backs = [];
+  const backs = [], introEls = [];
   round.qSlots.forEach((qs, i)=>{
     if (!qs.image && !qs.icon && !qs.text) return;
     const p = pos[i];
@@ -6609,12 +6631,66 @@ function renderQuestion(side, round){
     }
     host.appendChild(el);
     el._qs = qs; if (qs.sendToBack) backs.push(el);
+    if (qs.introFirework) introEls.push(el); // v4.32
     if (qs.showAtStep > 0) el.dataset.step = qs.showAtStep; // v4.23: chỉ hiện ở bước N (Theo đúng thứ tự)
     if (hasFx(qs.fx.onIdle)) startIdleOnElement(el, qs.fx.onIdle);
   });
   // Ảnh đánh dấu "xếp sau" nằm DƯỚI mọi ảnh câu hỏi còn lại (cùng lớp) — vd ảnh hoàn chỉnh nằm sau ảnh khuyết.
   backs.slice().reverse().forEach(b=> host.insertBefore(b, host.querySelector('.pt-qs')));
   applyStepVisibility(side, 0);
+  if (introEls.length) runIntroFireworks(host, introEls);
+}
+/// v4.32 (chỉ builder, Unity chưa có): pháo nổ đầu lượt — các ô 🎆 ẩn; MỘT quả pháo bay từ đáy lên giữa đám ô → nổ to 1 phát → tất cả ô bung ra cùng lúc.
+function runIntroFireworks(host, els){
+  const W = host.clientWidth, H = host.clientHeight, hr = host.getBoundingClientRect();
+  els.forEach(el=>{ el.style.opacity='0'; el.style.transform='scale(.2)'; });
+  setTimeout(()=>{
+    const live = els.filter(e=>e.isConnected); if (!live.length) return;
+    // gom theo từng nửa sân (stage chung 2 nửa) → mỗi nửa 1 quả pháo
+    const groups = {};
+    live.forEach(el=>{ const r=el.getBoundingClientRect(); const cx=r.left-hr.left+r.width/2; const key = (W>H*1.2) ? (cx < W/2 ? 'L' : 'R') : 'A'; (groups[key]=groups[key]||[]).push({el,r}); });
+    Object.values(groups).forEach(g=>{
+      let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
+      g.forEach(({r})=>{ x0=Math.min(x0,r.left-hr.left); y0=Math.min(y0,r.top-hr.top); x1=Math.max(x1,r.right-hr.left); y1=Math.max(y1,r.bottom-hr.top); });
+      const cx=(x0+x1)/2, cy=(y0+y1)/2, size=Math.max(x1-x0, y1-y0)*0.9;
+      const col = burstColorOf(g[0].el);
+      const layer = document.createElement('div');
+      layer.style.cssText = 'position:absolute;left:0;top:0;width:0;height:0;pointer-events:none;z-index:' + (zOf('collect')+1);
+      host.appendChild(layer);
+      const rise = 600, rs = Math.max(10, H*0.018);
+      const rk = document.createElement('div');
+      rk.style.cssText = `position:absolute;left:${cx-rs/2}px;top:${H}px;width:${rs}px;height:${rs*3.5}px;border-radius:${rs}px;` +
+        `background:linear-gradient(to bottom,#fff 0%,#ffd35a 35%,rgba(255,200,80,0) 100%);box-shadow:0 0 ${rs*1.2}px ${rs*0.5}px #ffd35a;`;
+      layer.appendChild(rk);
+      rk.animate([{ transform:'translateY(0)' }, { transform:`translateY(${cy-H}px)` }], { duration:rise, easing:'cubic-bezier(.3,.6,.4,1)', fill:'forwards' });
+      setTimeout(()=>{
+        rk.remove();
+        const flash = document.createElement('div');
+        flash.style.cssText = `position:absolute;left:${cx-size/2}px;top:${cy-size/2}px;width:${size}px;height:${size}px;border-radius:50%;` +
+          `background:radial-gradient(circle, rgba(255,255,255,.95) 0%, rgba(255,230,120,.7) 25%, rgba(255,255,255,0) 62%);`;
+        layer.appendChild(flash);
+        flash.animate([{ transform:'scale(.15)', opacity:1 }, { transform:'scale(1.3)', opacity:0 }], { duration:650, easing:'ease-out', fill:'forwards' });
+        const COLS=['#ffd35a','#ff5fa8','#5fe3ff','#7dff6a','#c07bff','#ffffff'], n=36;
+        for (let i=0;i<n;i++){
+          const a=(i/n)*Math.PI*2+(Math.random()-.5)*.15, len=size*(0.42+Math.random()*0.18), w=Math.max(4, size*0.018), c=COLS[i%COLS.length];
+          const ray=document.createElement('div');
+          ray.style.cssText=`position:absolute;left:${cx-w/2}px;top:${cy}px;width:${w}px;height:${size*0.14}px;border-radius:${w}px;transform-origin:50% 0;background:linear-gradient(to bottom,${c},rgba(255,255,255,0));box-shadow:0 0 ${w}px ${c};`;
+          layer.appendChild(ray);
+          const deg=a*180/Math.PI-90;
+          ray.animate([
+            { transform:`rotate(${deg}deg) translateY(0) scaleY(.3)`, opacity:1 },
+            { transform:`rotate(${deg}deg) translateY(${len}px) scaleY(1)`, opacity:.95, offset:.6 },
+            { transform:`rotate(${deg}deg) translateY(${len*1.12}px) scaleY(.4)`, opacity:0 },
+          ], { duration:1000, easing:'cubic-bezier(.15,.7,.35,1)', fill:'forwards' });
+        }
+        g.forEach(({el})=>{
+          el.style.opacity='1'; el.style.transform='';
+          el.animate([{ transform:'scale(.2)', opacity:0 }, { transform:'scale(1.15)', opacity:1, offset:.6 }, { transform:'scale(1)', opacity:1 }], { duration:450, easing:'ease-out' });
+        });
+        setTimeout(()=> layer.remove(), 1200);
+      }, rise);
+    });
+  }, 250);
 }
 /// v4.23: ô câu hỏi có showAtStep=N chỉ hiện khi đang ở bước N (đếm từ 1) của chế độ Theo đúng thứ tự — ẩn ở mọi bước khác.
 /// Chế độ khác (Single…) thì luôn coi là bước 1. Gộp 2 đội dùng chung 1 câu hỏi → theo bước của đội đi trước.
@@ -6800,6 +6876,7 @@ function spawnOneItem(side, onPick){
     candidates.push(i);
   }
   if (!candidates.length) return;
+  if (sf.direction==='PopUp') return spawnPopUpItem(side, onPick, candidates);
   const idx = candidates[Math.floor(Math.random()*candidates.length)];
   const a = round.answers[idx];
   const ga = round.aGroup.area;
@@ -6835,10 +6912,84 @@ function spawnOneItem(side, onPick){
   };
   info.raf = requestAnimationFrame(frame);
 }
+/// v4.24 — Spawn kiểu "Trồi từ ô" (đập chuột): đáp án trồi lên tại 1 ô trả lời (hang) còn trống,
+/// đứng sf.stayTimeSec rồi thụt xuống. Bỏ lỡ = không trừ điểm, đáp án có thể trồi lại sau. Chỉ builder web.
+const POPUP_RISE = 0.25, POPUP_GAP = 0.6;
+function spawnPopUpItem(side, onPick, candidates){
+  const st = spawnState[side]; const sf = game.layout.spawnFlow; const round = st.round;
+  const slots = (round.aGroup && round.aGroup.slots) || [];
+  if (!slots.length) return;
+  if (!st.slotFreeAt) st.slotFreeAt = [];
+  const now = performance.now();
+  const used = new Set(); st.items.forEach(o=>{ if (o.slotIdx!=null) used.add(o.slotIdx); });
+  const free = []; for (let i=0;i<slots.length;i++) if (!used.has(i) && !((st.slotFreeAt[i]||0) > now)) free.push(i);
+  if (!free.length) return;
+  const slotIdx = free[Math.floor(Math.random()*free.length)];
+  const idx = candidates[Math.floor(Math.random()*candidates.length)];
+  const a = round.answers[idx];
+  const sl = slots[slotIdx];
+  const rect = (side==='left' || game.settings.mirrorAnswers === false) ? {xPct:sl.xPct,yPct:sl.yPct,wPct:sl.wPct,hPct:sl.hPct} : mirror(sl);
+  const s = pt.sides[side];
+  const el = document.createElement('div'); el.className = 'pt-slot' + ((a.image && assetFiles[a.image]) ? '' : ' txt');
+  el.style.zIndex = zOf('answers');
+  if (round.aGroup.shape==='circle') el.style.borderRadius='50%';
+  fillSlotContent(el, a, { placeholder:(a.image && assetFiles[a.image]) ? '' : '?' });
+  el._ans = a; el.dataset.ansIdx = idx;
+  positionEl(el, rect, s.half.clientWidth, s.half.clientHeight);
+  el.style.clipPath = 'inset(0 0 100% 0)';
+  s.half.appendChild(el);
+  el.addEventListener('click', ()=>{ const inf = st.items.get(idx); if (inf && inf.el===el && inf.down) return; if (inf && inf.el===el && !st.finalised && !(pt && pt.combinedDone)){ el.style.clipPath=''; el.style.transform=''; } if (a.sound) playSoundAsset(a.sound); onPick(idx, el); });
+  const info = { el, raf:null, frozen:false, x:rect.xPct, y:rect.yPct, slotIdx, down:true };
+  st.items.set(idx, info);
+  const stay = Math.max(0.3, sf.stayTimeSec!=null ? sf.stayTimeSec : 2);
+  const total = POPUP_RISE*2 + stay;
+  st.slotFreeAt[slotIdx] = now + (total + POPUP_GAP)*1000;
+  const t0 = performance.now();
+  const frame = (tnow)=>{
+    if (st.items.get(idx)!==info || !el.isConnected) return;
+    if (info.frozen){ el.style.clipPath=''; return; } // vừa chạm trúng → hiện đủ, để hiệu ứng chạy
+    const t = (tnow-t0)/1000;
+    let k; // 0 = chìm hẳn, 1 = trồi hẳn
+    if (t < POPUP_RISE) k = t/POPUP_RISE;
+    else if (t < POPUP_RISE+stay) k = 1;
+    else if (t < total) k = 1 - (t-POPUP_RISE-stay)/POPUP_RISE;
+    else { destroySpawnItem(side, idx); return; } // thụt hẳn, không chạm — không trừ điểm
+    k = Math.max(0, Math.min(1, k)); const e = 1-(1-k)*(1-k); // ease-out
+    const hpx = el.offsetHeight || 1; const d = (1-e)*hpx;
+    el.style.transform = 'translateY(' + d.toFixed(1) + 'px)';
+    el.style.clipPath = 'inset(0 0 ' + d.toFixed(1) + 'px 0)';
+    info.down = e < 0.35; // còn gần như trong hang → chưa chạm được
+    info.raf = requestAnimationFrame(frame);
+  };
+  info.raf = requestAnimationFrame(frame);
+}
+/// v4.24 — Trồi từ ô + "Chạm sai = hết round" TẮT: khoá đội 0.7s, đáp án sai thụt xuống, rồi chơi tiếp (giữ điểm/đáp án đã chọn).
+function popUpWrongRetry(side, ansIdx){
+  const st = spawnState[side]; if (!st) return;
+  st.finalised = true; stopSpawnTimer(side);
+  const info = st.items.get(ansIdx); if (info) info.frozen = true;
+  pt.sides[side].wrongLocked = true;
+  setTimeout(()=>{
+    if (!pt || spawnState[side]!==st) return;
+    const inf = st.items.get(ansIdx);
+    if (inf && inf.el && inf.el.isConnected){ // đáp án sai thụt xuống hang rồi mới dọn
+      const el = inf.el; const h = el.offsetHeight || 1; const t0 = performance.now();
+      const sink = (now)=>{ if (st.items.get(ansIdx)!==inf) return; const k = Math.min(1,(now-t0)/(POPUP_RISE*1000)); const d=(k*k*h).toFixed(1);
+        el.style.transform='translateY('+d+'px)'; el.style.clipPath='inset(0 0 '+d+'px 0)';
+        if (k<1) inf.raf=requestAnimationFrame(sink); else destroySpawnItem(side, ansIdx); };
+      inf.raf = requestAnimationFrame(sink);
+    } else destroySpawnItem(side, ansIdx);
+    pt.sides[side].wrongLocked = false;
+    if (pt.combinedDone) return;
+    st.finalised = false;
+    st.timer = setInterval(()=> spawnOneItem(side, st.onPick), Math.max(100, game.layout.spawnFlow.spawnIntervalSec*1000));
+  }, 700);
+}
+function isPopUpRetry(){ return game.layout.spawnFlow.direction==='PopUp' && !game.settings.wrongEndsRound; }
 function startSpawnFlow(side, round, onPick){
   stopSpawnTimer(side);
   if (spawnState[side]) clearAllSpawnItems(side);
-  spawnState[side] = { items:new Map(), retired:new Set(), timer:null, finalised:false, round, seqStep:0, picked:0 };
+  spawnState[side] = { items:new Map(), retired:new Set(), timer:null, finalised:false, round, seqStep:0, picked:0, onPick, slotFreeAt:[] };
   spawnOneItem(side, onPick);
   spawnState[side].timer = setInterval(()=> spawnOneItem(side, onPick), Math.max(100, game.layout.spawnFlow.spawnIntervalSec*1000));
 }
@@ -6860,6 +7011,7 @@ function onSpawnPickIndependent(side, round, ansIdx, el, totalCorrect){
     if (ansIdx !== expected){
       doWrong(side, el);
       if (game.settings.showCorrectWrongTint) el.classList.add('tint-wrong');
+      if (isPopUpRetry()){ popUpWrongRetry(side, ansIdx); return; }
       st.finalised = true; stopSpawnTimer(side); freeze(); clearOtherSpawnItems(side, ansIdx);
       setTimeout(()=>{
         if (game.settings.wrongEndsRound) goNext();
@@ -6899,6 +7051,7 @@ function onSpawnPickIndependent(side, round, ansIdx, el, totalCorrect){
   } else {
     doWrong(side, el);
     if (game.settings.showCorrectWrongTint) el.classList.add('tint-wrong');
+    if (isPopUpRetry()){ popUpWrongRetry(side, ansIdx); return; }
     st.finalised = true; stopSpawnTimer(side); freeze(); clearOtherSpawnItems(side, ansIdx);
     setTimeout(()=>{
       if (game.settings.wrongEndsRound) goNext();
@@ -6935,6 +7088,7 @@ function onSpawnPickCombined(side, round, ansIdx, el){
     if (ansIdx !== expected){
       doWrong(side, el);
       if (game.settings.showCorrectWrongTint) el.classList.add('tint-wrong');
+      if (isPopUpRetry()){ popUpWrongRetry(side, ansIdx); return; }
       st.finalised = true; stopSpawnTimer(side); freeze(); clearOtherSpawnItems(side, ansIdx);
       pt.combinedWrong[side] = true;
       if (waitBothOn()){ teamDoneCombined(side, 500, true); return; }
@@ -6971,6 +7125,7 @@ function onSpawnPickCombined(side, round, ansIdx, el){
   } else {
     doWrong(side, el);
     if (game.settings.showCorrectWrongTint) el.classList.add('tint-wrong');
+    if (isPopUpRetry()){ popUpWrongRetry(side, ansIdx); return; }
     st.finalised = true; stopSpawnTimer(side); freeze(); clearOtherSpawnItems(side, ansIdx);
     pt.combinedWrong[side] = true;
     if (waitBothOn()){ teamDoneCombined(side, 500, true); return; }
@@ -7289,7 +7444,7 @@ function finishCorrectTap(side, el, round){
   launchDecos(side);
   const rm = effFx(el._ans, 'onCorrectRemove');
   const tapFx = effFx(el._ans, 'onCorrectTap');
-  const collect = !slotHasOwnFx(el._ans, 'onCorrectTap') && (rm.effects||[]).some(s=>s.type==='FlyToStay');
+  const collect = !slotHasOwnFx(el._ans, 'onCorrectTap') && (rm.effects||[]).some(s=>s.type==='FlyToStay' || s.type==='Glow'); // v4.29: Glow cũng phải chạy cho đáp án CUỐI (trước đây đáp án cuối không hiện dấu tích)
   let revealMs = fxDurationMs(tapFx);
   if (collect){
     runCorrectRemove(side, el, rm);
@@ -7492,6 +7647,7 @@ function mirrorForSide(side, type, params){
   const p = Object.assign({}, params);
   if (type==='FlyTo') p.targetXPct = 100 - (p.targetXPct||0);
   if (type==='FlyOff') { let a = (180 - (p.angleDeg||0)) % 360; if (a<0) a+=360; p.angleDeg = a; }
+  if (type==='Hammer') p.flip = 1;
   return p;
 }
 /// `correct`: bắt buộc truyền đúng — hàm này CHỈ được gọi cho onCorrectTap (true)/onWrongTap
@@ -7501,7 +7657,7 @@ function mirrorForSide(side, type, params){
 /// (fx.showIcon!==false, mặc định bật).
 function runActionFx(side, el, fx, correct){
   if (fx.sound && fx.playSound!==false) playSoundAsset(fx.sound);
-  if (fx.showIcon!==false) showFeedbackIcon(side, correct);
+  if (fx.showIcon!==false) showFeedbackIcon(side, correct, tapPointOf(el));
   (fx.effects||[]).forEach(spec=>{
     if (spec.type==='None') return;
     runSingleEffect(el, spec.type, mirrorForSide(side, spec.type, spec.effectParams||{}));
@@ -7509,7 +7665,13 @@ function runActionFx(side, el, fx, correct){
 }
 /// Icon ✔/✖ fallback — mô phỏng FeedbackIconBuilder/FeedbackEffect của Unity (bounce ~1s rồi ẩn,
 /// KHÔNG tự fade, ẩn hẳn khi round mới bắt đầu — xem hideFeedbackIcon).
-function showFeedbackIcon(side, correct){
+/// v4.30 — tâm ô vừa chạm (toạ độ màn hình), dùng cho tuỳ chọn settings.iconAtTap.
+function tapPointOf(el){
+  if (!el || !el.getBoundingClientRect) return null;
+  const r = el.getBoundingClientRect(); if (!r.width) return null;
+  return { x: r.left + r.width/2, y: r.top + r.height/2, w: r.width };
+}
+function showFeedbackIcon(side, correct, at){
   const s = pt && pt.sides[side];
   if (!s) return;
   const old = s.half.querySelector('.pt-feedback-icon');
@@ -7518,6 +7680,12 @@ function showFeedbackIcon(side, correct){
   el.className = 'pt-feedback-icon ' + (correct?'correct':'wrong');
   el.textContent = correct ? '✔' : '✖';
   el.style.zIndex = zOf('feedback');
+  if (at && game.settings.iconAtTap){
+    const hr = s.half.getBoundingClientRect();
+    el.style.left = (at.x - hr.left) + 'px';
+    el.style.top = (at.y - hr.top) + 'px';
+    el.style.width = Math.max(48, at.w*0.6) + 'px';
+  }
   s.half.appendChild(el);
   clearTimeout(s.feedbackIconTimer);
   if (!s.holdIcon) s.feedbackIconTimer = setTimeout(()=>{ el.remove(); }, 1000);
@@ -7569,6 +7737,8 @@ function runSingleEffect(el, type, p){
     runBurst(el, p);
   } else if (type==='Fireworks'){
     runFireworks(el, p);
+  } else if (type==='Hammer'){
+    runHammer(el, p);
   }
   // FlyOff/FlyTo/Breathing trên chính nút (không clone) ít dùng thực tế — mô phỏng đủ qua runCorrectRemove bên dưới
 }
@@ -7634,6 +7804,63 @@ function runFireworks(el, p){
   }
   setTimeout(()=> layer.remove(), dur + life*0.3 + 200);
 }
+/// Búa đập xuống (v4.25, chỉ preview web — Unity chưa có): búa vung từ trên-phải (nửa phải: trên-trái)
+/// đập trúng tâm ô, nảy nhẹ rồi mờ. burst=1 → ô nổ tung đúng lúc búa chạm. Búa vẽ ở lớp của cả nửa sân
+/// (không bị khung hang cắt). Ảnh búa: asset "bua.png" (đầu búa ở TRÊN, cán thẳng xuống DƯỚI), không có thì dùng búa vẽ sẵn.
+const HAMMER_SVG = 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 130"><rect x="43" y="34" width="14" height="92" rx="6" fill="#c8843f" stroke="#3a2210" stroke-width="4"/><rect x="47" y="40" width="4" height="80" rx="2" fill="#e8b073"/><rect x="8" y="6" width="84" height="36" rx="10" fill="#e8463c" stroke="#3a2210" stroke-width="4"/><rect x="14" y="11" width="72" height="9" rx="4" fill="#ff8f86"/><rect x="2" y="9" width="12" height="30" rx="4" fill="#9aa3ad" stroke="#3a2210" stroke-width="4"/><rect x="86" y="9" width="12" height="30" rx="4" fill="#9aa3ad" stroke="#3a2210" stroke-width="4"/></svg>');
+function runHammer(el, p){
+  const host = el.closest('.pt-half') || el.parentElement; if (!host) return;
+  const dur = (p.duration||0.55)*1000;
+  const rect = el.getBoundingClientRect(), hr = host.getBoundingClientRect();
+  const cx = rect.left - hr.left + rect.width/2, cy = rect.top - hr.top + rect.height/2;
+  const H = Math.min(rect.width, rect.height) * (p.size||1.1) * 1.3, W = H*100/130;
+  const L = H*0.86;                       // từ chốt (đáy cán) tới tâm đầu búa
+  const sg = p.flip ? -1 : 1;              // nửa phải: vung từ bên trái
+  const aStrike = -80*sg, aUp = -5*sg, aBounce = -68*sg;
+  const rad = aStrike*Math.PI/180;
+  const px = cx - L*Math.sin(rad), py = cy + L*Math.cos(rad);   // chốt sao cho đầu búa trúng tâm ô
+  const img = document.createElement('img');
+  img.src = (assetFiles['bua.png'] && assetFiles['bua.png'].url) || HAMMER_SVG;
+  img.style.cssText = `position:absolute;left:${px-W/2}px;top:${py-H}px;width:${W}px;height:${H}px;object-fit:contain;` +
+    `transform-origin:50% 100%;pointer-events:none;z-index:${zOf('feedback')};filter:drop-shadow(0 4px 4px rgba(0,0,0,.35));` +
+    (p.flip ? '' : '');
+  host.appendChild(img);
+  const tf = a => `rotate(${a}deg)` + (p.flip ? ' scaleX(-1)' : '');
+  img.animate([
+    { transform: tf(aUp), opacity:0, offset:0 },
+    { transform: tf(aUp - 8*sg), opacity:1, offset:0.18 },
+    { transform: tf(aStrike), opacity:1, offset:0.42, easing:'ease-out' },
+    { transform: tf(aBounce), opacity:1, offset:0.6 },
+    { transform: tf(aStrike+4*sg), opacity:1, offset:0.75 },
+    { transform: tf(aStrike+4*sg), opacity:0, offset:1 },
+  ], { duration: dur, easing:'cubic-bezier(.5,0,.9,.5)', fill:'forwards' });
+  setTimeout(()=>{
+    // chấn động nhỏ tại chỗ đập
+    const ring = document.createElement('div');
+    const r = Math.min(rect.width, rect.height)*0.9;
+    ring.style.cssText = `position:absolute;left:${cx-r/2}px;top:${cy-r/2}px;width:${r}px;height:${r}px;border-radius:50%;border:${Math.max(3,r*0.05)}px solid rgba(255,255,255,.9);pointer-events:none;z-index:${zOf('feedback')-1}`;
+    host.appendChild(ring);
+    ring.animate([{transform:'scale(.3)',opacity:1},{transform:'scale(1.3)',opacity:0}],{duration:dur*0.5,easing:'ease-out',fill:'forwards'});
+    setTimeout(()=>ring.remove(), dur*0.5+50);
+    if ((p.burst ?? 1) >= 0.5) runBurst(el, { duration:0.55, pieces:16, spread:0.9 });
+  }, dur*0.42);
+  setTimeout(()=> img.remove(), dur + 80);
+}
+/// v4.31: khung bao phần có hình (alpha) của ảnh trong ô, theo tỉ lệ 0..1 của ô (ảnh object-fit giả định lấp đầy ô).
+const _tightCache = {};
+function tightBoxOf(el){
+  const im = el.querySelector('img'); if (!im || !im.src) return null;
+  if (_tightCache[im.src]) return _tightCache[im.src];
+  const ready = (im.complete && im.naturalWidth) ? im : Array.from(document.querySelectorAll('img')).find(x=> x.src===im.src && x.complete && x.naturalWidth);
+  if (!ready) return null;
+  try{
+    const N=64, c=document.createElement('canvas'); c.width=c.height=N; const g=c.getContext('2d'); g.drawImage(ready,0,0,N,N);
+    const d=g.getImageData(0,0,N,N).data; let x0=N,y0=N,x1=-1,y1=-1;
+    for (let y=0;y<N;y++) for (let x=0;x<N;x++) if (d[(y*N+x)*4+3]>30){ if(x<x0)x0=x; if(x>x1)x1=x; if(y<y0)y0=y; if(y>y1)y1=y; }
+    if (x1<0) return null;
+    return _tightCache[im.src] = {x:x0/N, y:y0/N, w:(x1-x0+1)/N, h:(y1-y0+1)/N};
+  }catch(e){ return null; }
+}
 function runBurst(el, p){
   const host = el.parentElement; if (!host) return;
   const dur = (p.duration||0.55)*1000;
@@ -7689,7 +7916,8 @@ function runCorrectRemove(side, el, fx){
       const p = mirrorForSide(side, spec.type, spec.effectParams||{});
       return Math.max(m, (p.duration||0.45)*1000);
     }, 0);
-    setTimeout(()=> showFeedbackIcon(side, true), maxDurMs);
+    const at = tapPointOf(el);
+    setTimeout(()=> showFeedbackIcon(side, true, at), maxDurMs);
   }
   if (!realEffects.length) return;
   const rect = el.getBoundingClientRect();
@@ -7746,7 +7974,11 @@ function runCorrectRemove(side, el, fx){
           const v = parseInt(String((el._ans && el._ans.text) || el.textContent || '').trim(), 10);
           span = (isFinite(v) && v>0) ? v : 1;
         }
-        const first = Math.min(s.collectCounter, slots.length-1);
+        let first = Math.min(s.collectCounter, slots.length-1);
+        if (game.settings.collectByAnswer){ // v4.28: đáp án đúng thứ k → ô Đã chọn thứ k
+          const rr = roundOf(side), ci = rr ? rr.answers.filter(a=>a.correct).indexOf(el._ans) : -1;
+          if (ci >= 0) first = Math.min(ci, slots.length-1);
+        }
         const last = Math.min(first + span - 1, slots.length-1);
         s.collectCounter += span;
         const group = [];
@@ -7793,6 +8025,69 @@ function runCorrectRemove(side, el, fx){
         if (stayMs>0){
           setTimeout(()=>{ clone.style.transition='opacity .25s ease'; clone.style.opacity='0'; }, dur+stayMs);
           setTimeout(()=> clone.remove(), dur+stayMs+320);
+        }
+      }
+    } else if (spec.type==='Glow'){
+      // Sáng lên tại chỗ (v4.26, chỉ preview web): bản sao đứng yên đúng chỗ, phồng nhẹ rồi phát sáng vàng
+      // và ở lại tới hết round; nếu có "Vùng thu thập" thì chấm kế tiếp sáng vàng kèm dấu ✔.
+      keepClone = true;
+      const s = pt.sides[side];
+      s.collectedEls = s.collectedEls || []; s.collectedEls.push(clone);
+      const glowOn = 'drop-shadow(0 0 5px #fffbd0) drop-shadow(0 0 12px #ffe000) drop-shadow(0 0 22px #ffc000) drop-shadow(0 0 34px #ffaa00) brightness(1.2)';
+      clone.animate([{transform:'scale(1)'},{transform:'scale(1.18)',offset:0.5},{transform:'scale(1)'}],{duration:dur,easing:'ease-out'});
+      if ((p.glow ?? 0) >= 0.5){
+        clone.style.filter = glowOn;
+        clone.animate([{filter:glowOn},{filter:'drop-shadow(0 0 3px #fff6a0) drop-shadow(0 0 8px #ffd400) brightness(1.05)'},{filter:glowOn}],{duration:1200,delay:dur,iterations:Infinity});
+      }
+      if ((p.ring ?? 0) >= 0.5){
+        // v4.31: vòng đỏ khoanh quanh phần CÓ HÌNH của ô (bỏ phần trong suốt của ảnh), như bút đỏ khoanh lại.
+        const host = el.parentElement;
+        const tb = tightBoxOf(el) || {x:0,y:0,w:1,h:1};
+        const bx = rect.left-parentRect.left + tb.x*rect.width, by = rect.top-parentRect.top + tb.y*rect.height;
+        const bw = tb.w*rect.width, bh = tb.h*rect.height, mx = bw*0.16+8, my = bh*0.16+8;
+        const th = Math.max(4, Math.min(10, Math.min(bw,bh)*0.07));
+        const rg = document.createElement('div');
+        rg.style.cssText = `position:absolute;left:${bx-mx}px;top:${by-my}px;width:${bw+2*mx}px;height:${bh+2*my}px;box-sizing:border-box;border-radius:50%;`
+          + `border:${th}px solid #e8231e;box-shadow:0 0 0 2px rgba(255,255,255,.85), inset 0 0 0 2px rgba(255,255,255,.6);pointer-events:none;z-index:${zOf('collect')+2}`;
+        host.appendChild(rg); s.collectedEls.push(rg);
+        rg.animate([{transform:'scale(1.35) rotate(-12deg)',opacity:0},{transform:'scale(0.95) rotate(3deg)',opacity:1,offset:0.65},{transform:'scale(1) rotate(0deg)',opacity:1}],{duration:dur+200,easing:'ease-out',fill:'forwards'});
+      }
+      if ((p.tick ?? 1) >= 0.5){
+        const host = el.parentElement, t = Math.max(34, Math.min(90, Math.min(rect.width, rect.height)*0.42));
+        const cx = rect.left-parentRect.left+rect.width/2, cy = rect.top-parentRect.top+rect.height/2;
+        const tk = document.createElement('div');
+        tk.style.cssText = `position:absolute;left:${cx-t/2}px;top:${cy-t/2}px;width:${t}px;height:${t}px;border-radius:50%;box-sizing:border-box;`
+          + `background:#2ec04f;border:${Math.max(3,t*0.08)}px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center;`
+          + `color:#fff;font-weight:900;font-size:${t*0.62}px;line-height:1;pointer-events:none;user-select:none;-webkit-user-select:none;z-index:${zOf('collect')+2}`;
+        tk.innerHTML = '<svg viewBox="0 0 100 100" style="width:72%;height:72%;display:block"><path d="M22 53 L42 72 L79 31" fill="none" stroke="#fff" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+        host.appendChild(tk); s.collectedEls.push(tk);
+        tk.animate([{transform:'scale(0) rotate(-30deg)'},{transform:'scale(1.3) rotate(8deg)',offset:0.6},{transform:'scale(1) rotate(0deg)'}],{duration:dur+200,easing:'ease-out'});
+        tk.animate([{transform:'translateY(0) scale(1)'},{transform:'translateY(-14%) scale(1.12)',offset:0.4},{transform:'translateY(0) scale(1)',offset:0.7},{transform:'translateY(0) scale(1)'}],{duration:1000,delay:dur+200,iterations:Infinity,easing:'ease-in-out'});
+      }
+      const slots = s.effectiveCollectSlots || [];
+      if ((p.dot ?? 1) >= 0.5 && slots.length){
+        s.collectCounter = s.collectCounter||0;
+        const k = Math.min(s.collectCounter, slots.length-1); s.collectCounter++;
+        const sl = cMirror(side, slots[k]);
+        const stageEl = el.closest('.pt-half'); const sr = stageEl.getBoundingClientRect();
+        const sw = sl.wPct/100*sr.width, sh = sl.hPct/100*sr.height, d = Math.min(sw, sh);
+        const dimg = slots[k] && slots[k].image && assetFiles[slots[k].image] && assetFiles[slots[k].image].url;
+        if (dimg){
+          // v4.31: ô thu thập có ảnh riêng → hiện ảnh đó phủ đúng ô (vd hình viền LIỀN + dấu tích thay cho ô nét đứt)
+          const im2 = document.createElement('img'); im2.src = dimg; im2.draggable = false;
+          im2.style.cssText = `position:absolute;z-index:${zOf('collect')+1};pointer-events:none;user-select:none;object-fit:fill;`
+            + `left:${sl.xPct/100*sr.width}px;top:${sl.yPct/100*sr.height}px;width:${sw}px;height:${sh}px;`;
+          stageEl.appendChild(im2); s.collectedEls.push(im2);
+          im2.animate([{opacity:0,transform:'scale(.6)'},{opacity:1,transform:'scale(1.12)',offset:0.6},{opacity:1,transform:'scale(1)'}],{duration:dur+150,easing:'ease-out',fill:'forwards'});
+        } else {
+        const dotEl = document.createElement('div');
+        dotEl.style.cssText = `position:absolute;z-index:${zOf('collect')+1};pointer-events:none;box-sizing:border-box;display:flex;align-items:center;justify-content:center;`
+          + `left:${sl.xPct/100*sr.width + (sw-d)/2}px;top:${sl.yPct/100*sr.height + (sh-d)/2}px;width:${d}px;height:${d}px;border-radius:50%;`
+          + `background:radial-gradient(circle,#7ee08a 0%,#2ec04f 60%,#1e9a3c 100%);border:${Math.max(2,d*0.06)}px solid #fff;box-shadow:0 0 ${d*0.35}px #2ec04f;`
+          + `color:#fff;font-weight:900;font-size:${d*0.62}px;line-height:1;user-select:none;-webkit-user-select:none;opacity:0;transform:scale(.3)`;
+        dotEl.textContent = '✔';
+        stageEl.appendChild(dotEl); s.collectedEls.push(dotEl);
+        dotEl.animate([{opacity:0,transform:'scale(.3)'},{opacity:1,transform:'scale(1.2)',offset:0.6},{opacity:1,transform:'scale(1)'}],{duration:dur+150,easing:'ease-out',fill:'forwards'});
         }
       }
     } else if (spec.type==='FadeOut'){
@@ -8120,7 +8415,7 @@ function initShell(){
       group('Game', [rowOf('gameId'), rowOf('cycPlayMode'), rowOf('selAnswerMode')], 'col'),
       group('Chữ & ô', [rowOf('questionFontSize'), rowOf('iconColumns')], 'col'),
       group('Điểm & lượt', [rowOf('cycScoring'), rowOf('cycCountdown'), rowOf('cycWrong'), rowOf('partialPoints'), rowOf('hasTargetScore'), rowOf('showTint'), $e('rowWaitBoth')], 'colflow'),
-      group('Đáp án', [rowOf('keepAnswerOrder'), rowOf('mirrorAnswers'), rowOf('sumWrongEnds')], 'col'),
+      group('Đáp án', [rowOf('keepAnswerOrder'), rowOf('iconAtTap'), rowOf('mirrorAnswers'), rowOf('sumWrongEnds'), rowOf('collectByAnswer'), rowOf('keepRoundOrder')], 'col'),
       group('Nền chung', [rowOf('bgThumb'), rowOf('qFrameThumb'), rowOf('slotFramesThumbs')], 'grid2'),
       group('Nhân vật / Item', [btn('Thêm nhân vật', 'c', click('btnAddDeco'), 'Thêm đồ vật/con vật trang trí cho cả game', 'Trang trí cả game'), layBtn]),
       group('Thể loại', [autoLbl, poolBtn], 'col')],
