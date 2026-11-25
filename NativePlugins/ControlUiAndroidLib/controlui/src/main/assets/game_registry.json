@@ -109,6 +109,12 @@
     {"name": "ChoThuAn", "displayName": "Cho thú ăn đúng món", "group": "Thử nghiệm", "sceneName": "ChoThuAn", "category": 0},
     {"name": "SoSanhDienSo", "displayName": "So sánh 2 phép tính\n(Điền số)", "group": "So sánh", "sceneName": "SoSanhDienSo", "category": 0},
     {"name": "SoSanhDienDau", "displayName": "So sánh 2 phép tính\n(Điền dấu)", "group": "So sánh", "sceneName": "SoSanhDienDau", "category": 0},
-    {"name": "SoSanhDienDauDe", "displayName": "So sánh phép tính với số", "group": "So sánh", "sceneName": "SoSanhDienDauDe", "category": 0}
+    {"name": "SoSanhDienDauDe", "displayName": "So sánh phép tính với số", "group": "So sánh", "sceneName": "SoSanhDienDauDe", "category": 0},
+    {"name": "ThamTuSanHinh", "displayName": "ThamTuSanHinh", "group": "Hình học", "sceneName": "ThamTuSanHinh", "category": 0},
+    {"name": "DemHinh", "displayName": "DemHinh", "group": "Hình học", "sceneName": "DemHinh", "category": 0},
+    {"name": "DapChuotHinhMau", "displayName": "DapChuotHinhMau", "group": "Hình học", "sceneName": "DapChuotHinhMau", "category": 0},
+    {"name": "MoCuaKimTuThap", "displayName": "MoCuaKimTuThap", "group": "Hình học", "sceneName": "MoCuaKimTuThap", "category": 0},
+    {"name": "TauChoHangDungToa", "displayName": "TauChoHangDungToa", "group": "Hình học", "sceneName": "TauChoHangDungToa", "category": 0},
+    {"name": "PhaoHoaHinhDocLap", "displayName": "PhaoHoaHinhDocLap", "group": "Hình học", "sceneName": "PhaoHoaHinhDocLap", "category": 0}
   ]
 }
