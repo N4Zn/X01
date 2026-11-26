@@ -246,7 +246,7 @@ public class PlanetOrderController : MonoBehaviour
 
         FloorZoneClearer.AwaitSideIfEnabled((Team)playerIndex, gameView.GetComponent<RectTransform>(), () => {
             if (gameObject.activeInHierarchy) StartCoroutine(PostClearLoadNextRound(playerIndex));
-        });
+        }, gameView.AnswerZones(playerIndex));
     }
 
     private IEnumerator PostClearLoadNextRound(int playerIndex)
@@ -275,7 +275,7 @@ public class PlanetOrderController : MonoBehaviour
 
         FloorZoneClearer.AwaitSideIfEnabled((Team)playerIndex, gameView.GetComponent<RectTransform>(), () => {
             if (gameObject.activeInHierarchy) StartCoroutine(PostClearResetRound(playerIndex));
-        });
+        }, gameView.AnswerZones(playerIndex));
     }
 
     private IEnumerator PostClearResetRound(int playerIndex)

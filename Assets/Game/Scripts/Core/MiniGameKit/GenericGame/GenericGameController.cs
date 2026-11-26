@@ -998,24 +998,6 @@ public class GenericGameController : MiniGameControllerBase
         // Lật ngang nền ở nửa phải — khớp hành vi web tool (bg.style.transform='scaleX(-1)').
         var s = rightBackgroundImage.rectTransform.localScale;
         rightBackgroundImage.rectTransform.localScale = new Vector3(-Mathf.Abs(s.x), s.y, s.z);
-        AddCenterDivider();
-    }
-
-    /// <summary>Vạch trắng 3px chia đôi màn hình — nền của game (2 ảnh nửa trái/phải) che mất vạch của GameHUD nên vẽ lại NGAY TRÊN nền:
-    /// Canvas riêng sortingOrder 1 (nền = 0, các layer của game bắt đầu từ 10, HUD cao hơn) → không đè lên câu hỏi/đáp án/HUD.</summary>
-    void AddCenterDivider()
-    {
-        var root = leftBackgroundImage.canvas != null ? leftBackgroundImage.canvas.rootCanvas.transform : null;
-        if (root == null || root.Find("BgCenterDivider") != null) return;
-        var go = new GameObject("BgCenterDivider", typeof(RectTransform), typeof(Image));
-        var rt = (RectTransform)go.transform;
-        rt.SetParent(root, false);
-        rt.anchorMin = new Vector2(0.5f, 0f); rt.anchorMax = new Vector2(0.5f, 1f);
-        rt.pivot = new Vector2(0.5f, 0.5f); rt.sizeDelta = new Vector2(3f, 0f); rt.anchoredPosition = Vector2.zero;
-        var img = go.GetComponent<Image>();
-        img.color = Color.white; img.raycastTarget = false;
-        var cv = go.AddComponent<Canvas>();
-        cv.overrideSorting = true; cv.sortingOrder = 1;
     }
 
     /// <summary>GameHUD (P1/P2/Timer) vẽ trên mọi layer của game (nền, câu hỏi, item, đáp án) nhưng DƯỚI icon ✔/✖ (luôn trên cùng) — GameHUD tự đặt
@@ -1034,6 +1016,9 @@ public class GenericGameController : MiniGameControllerBase
             if (fb <= q)
                 Debug.LogWarning("[GenericGameKit] XUNG ĐỘT: layerOrder trong game.json đặt icon ✔/✖ DƯỚI câu hỏi — giữ đúng json cho icon, nhưng HUD (muốn nằm trên câu hỏi) cũng bị kẹt dưới câu hỏi. Cần thống nhất.");
         }
+        // Vạch trắng chia đôi MẶC ĐỊNH cho mọi game: ngay DƯỚI HUD, trên mọi layer của game — ảnh nền của game thường là item/deco (layer ≥100)
+        // nên đặt thấp hơn sẽ bị nền che mất. Vạch chỉ rộng 3px nên đè lên nội dung giữa màn hình không đáng kể.
+        hud.EnsureCenterDivider(cv != null ? cv.sortingOrder - 1 : 1);
         if (!string.IsNullOrEmpty(_package.layout.background))
             hud.SetBackground(AssetOverrideLoader.GetSprite(ResolveImagePath(_package.layout.background)));
     }
@@ -1246,7 +1231,7 @@ public class GenericGameController : MiniGameControllerBase
     }
 
     // ── LAYERS ── thứ tự vẽ theo layout.layerOrder (khớp panel Layers của web). Mỗi đối tượng gắn 1 Canvas
-    // overrideSorting với sortingOrder = (vị trí+1)*10 → không phụ thuộc cây hierarchy (Combined/Independent khác parent).
+    // overrideSorting với sortingOrder = (vị trí+1)*100 → không phụ thuộc cây hierarchy (Combined/Independent khác parent).
     Dictionary<string, int> _layerIndex;
 
     /// <summary>Chuẩn hoá layerOrder — PHẢI giống layerKeys() trong web: khoá hệ thống thiếu chèn theo thứ tự mặc định, item thiếu chèn ngay dưới "answers".</summary>
@@ -1534,9 +1519,54 @@ public class GenericGameController : MiniGameControllerBase
         HideQuestionAndAnswers(Team.Right);
     }
 
+    // ── Vùng "chờ sạch" = hộp bao CHỖ ĐÁP ÁN ──────────────────────────────────
+
+    protected override Rect[] GetClearZones(Team? team)
+    {
+        if (_package?.rounds == null) return null;
+        if (team.HasValue)
+        {
+            var z = AnswerZone(team.Value);
+            return z.HasValue ? new[] { z.Value } : null;
+        }
+        var l = AnswerZone(Team.Left);
+        var r = AnswerZone(Team.Right);
+        if (!l.HasValue || !r.HasValue) return null;
+        return new[] { l.Value, r.Value };
+    }
+
+    /// <summary>Hộp bao (world) mọi chỗ đáp án CÓ THỂ xuất hiện của 1 bên, gộp qua MỌI round (ô đang ẩn/đã dọn vẫn tính được vì chỉ
+    /// dựa vào toạ độ trong game.json + RectTransform gốc). Random = vùng `area`; manual/matrix = hộp bao các ô; spawn flow = `area`.</summary>
+    Rect? AnswerZone(Team team)
+    {
+        var root = UsesSpawnFlow ? spawnFlowDisplay.SpawnParent(team) : (team == Team.Left ? leftButtonsRoot : rightButtonsRoot);
+        if (root == null) return null;
+        bool flip = team == Team.Right && _package.settings.mirrorAnswers;
+        bool popUp = UsesSpawnFlow && _package.layout.spawnFlow.direction == "PopUp";
+        bool any = false; Rect u = default;
+        void Add(RectPct p)
+        {
+            if (p.wPct <= 0f || p.hPct <= 0f) return;
+            var r = FloorZoneClearer.WorldRectFromPct(root, flip ? 100f - p.xPct - p.wPct : p.xPct, p.yPct, p.wPct, p.hPct);
+            u = any ? FloorZoneClearer.Union(u, r) : r; any = true;
+        }
+        foreach (var rd in _package.rounds)
+        {
+            var g = rd?.answers;
+            if (g == null) continue;
+            bool useArea = g.arrangement == "random" || (UsesSpawnFlow && !popUp);
+            if (useArea && g.area.wPct > 0f && g.area.hPct > 0f) { Add(g.area); continue; }
+            if (g.slots == null) continue;
+            foreach (var s in g.slots) Add(new RectPct { xPct = s.xPct, yPct = s.yPct, wPct = s.wPct, hPct = s.hPct });
+        }
+        return any ? u : (Rect?)null;
+    }
+
     IEnumerator RetryWrongAfterDelay(Team team)
     {
-        yield return new WaitForSeconds(feedbackDelayWrong);
+        // Trồi từ ô + thử lại: web khoá đội 0.7s rồi chuột sai thụt xuống hang (popUpWrongRetry).
+        bool popUpRetry = UsesSpawnFlow && spawnFlowDisplay.PopUpRetry;
+        yield return new WaitForSeconds(popUpRetry ? 0.7f : feedbackDelayWrong);
         if (UsesSpawnFlow) spawnFlowDisplay.ResetTeamAttempt(team);
         else buttonDisplay.ResetTeamAttempt(team);
         RestoreAnswerAlpha(team); // ô sai vừa "mờ dần biến mất" (FadeOut mặc định) hiện lại để thử tiếp
@@ -1693,6 +1723,9 @@ public class GenericGameController : MiniGameControllerBase
                 PlayCorrectRemoveClone(team, btn, rt, partialFx);
                 // OrderedSequence: Kit chỉ khoá nút (không ẩn) → đáp án gốc vẫn nằm ở hàng dưới trong khi bản sao đã bay lên. Bay đi = ẩn gốc (như đáp án cuối).
                 if (HasFlyToStay(partialFx)) btn.gameObject.SetActive(false);
+                // Spawn flow (đập chuột / bóng bay…): SpawnFlowDisplay KHÔNG tự ẩn bản gốc như ButtonDisplay → chuột vừa đập đúng vẫn đứng nguyên
+                // dưới bản sao đang nổ. Web (doPartial): có hiệu ứng thật thì ẩn gốc ngay, chỉ còn bản sao chạy hiệu ứng.
+                else if (UsesSpawnFlow && HasRealEffects(partialFx)) btn.gameObject.SetActive(false);
                 FireItems(team, ItemTrigger.Partial);
                 // "perCorrectCount": mỗi đáp án đúng CHƯA hết round cũng phải +1 vào điểm round
                 // hiển thị NGAY (không đợi tới lúc round kết thúc mới cộng dồn 1 lần) — đáp án
@@ -2077,6 +2110,21 @@ public class GenericGameController : MiniGameControllerBase
         if (at.HasValue && _package?.settings != null && _package.settings.iconAtTap)
             PlaceIconAtTap(team == Team.Left ? leftWrongIcon : rightWrongIcon, at.Value);
         ShowFeedbackIcon(team, correct);
+        // Trồi từ ô (đập chuột): mỗi cú đập báo ✔/✖ rồi tắt sau 1s như web (showFeedbackIcon) — không giữ tới hết round vì round còn nhiều cú đập.
+        if (UsesSpawnFlow && _package.layout.spawnFlow != null && _package.layout.spawnFlow.direction == "PopUp")
+        {
+            _iconHideToken.TryGetValue(team, out int tok);
+            _iconHideToken[team] = ++tok;
+            StartCoroutine(HideFeedbackIconAfter(team, 1f, tok));
+        }
+    }
+
+    readonly Dictionary<Team, int> _iconHideToken = new Dictionary<Team, int>();
+
+    IEnumerator HideFeedbackIconAfter(Team team, float delay, int token)
+    {
+        yield return new WaitForSeconds(delay);
+        if (_iconHideToken.TryGetValue(team, out int cur) && cur == token) HideFeedbackIcon(team);
     }
 
     static void PlaceIconAtTap(GameObject icon, TapPoint at)

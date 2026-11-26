@@ -22,8 +22,12 @@ using UnityEngine.UI;
 /// (true, winner, [loserWordCount]) — loserWordCount = số từ bên thua đã hoàn thành tại thời điểm
 /// đó, để WordHuntMazeGameController tự tính điểm (thắng 3+2=5, thua = loserWordCount).
 /// </summary>
-public class WordGridDisplay : MonoBehaviour, IAnswerDisplay
+public class WordGridDisplay : MonoBehaviour, IAnswerDisplay, IAnswerZoneProvider
 {
+    /// <summary>Hộp bao lưới ô chữ mỗi bên (kể cả ô đang ẩn). team null → [trái, phải].</summary>
+    public Rect[] AnswerZones(Team? team)
+        => FloorZoneClearer.ButtonZones(team.HasValue ? (int)team.Value : -1, leftCells, rightCells);
+
     const int WordCount = 3;
 
     [SerializeField] int gridSize = 7;

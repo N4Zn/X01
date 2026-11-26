@@ -260,6 +260,12 @@ public static class GameRegistry
         Set(0, 68, "SoSanhDienSo", "So sánh 2 phép tính\n(Điền số)", "SoSanhDienSo", Engine.MiniGameKit, group: "So sánh");
         Set(0, 69, "SoSanhDienDau", "So sánh 2 phép tính\n(Điền dấu)", "SoSanhDienDau", Engine.MiniGameKit, group: "So sánh");
         Set(0, 70, "SoSanhDienDauDe", "So sánh phép tính với số", "SoSanhDienDauDe", Engine.MiniGameKit, group: "So sánh");
+        Set(0, 71, "ThamTuSanHinh", "ThamTuSanHinh", "ThamTuSanHinh", Engine.MiniGameKit, group: "Hình học");
+        Set(0, 72, "DemHinh", "DemHinh", "DemHinh", Engine.MiniGameKit, group: "Hình học");
+        Set(0, 74, "DapChuotHinhMau", "DapChuotHinhMau", "DapChuotHinhMau", Engine.MiniGameKit, group: "Hình học");
+        Set(0, 75, "MoCuaKimTuThap", "MoCuaKimTuThap", "MoCuaKimTuThap", Engine.MiniGameKit, group: "Hình học");
+        Set(0, 76, "TauChoHangDungToa", "TauChoHangDungToa", "TauChoHangDungToa", Engine.MiniGameKit, group: "Hình học");
+        Set(0, 77, "PhaoHoaHinhDocLap", "PhaoHoaHinhDocLap", "PhaoHoaHinhDocLap", Engine.MiniGameKit, group: "Hình học");
         // <GENERIC-GAMES>
     }
 

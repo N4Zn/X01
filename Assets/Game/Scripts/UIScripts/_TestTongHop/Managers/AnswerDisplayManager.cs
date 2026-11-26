@@ -110,7 +110,7 @@ public class AnswerDisplayManager : MonoBehaviour
             {
                 _zoneCleared = false;
                 _activeZone  = FloorZoneClearer.AwaitBothSides(_canvasRoot,
-                    () => { _zoneCleared = true; _activeZone = null; });
+                    () => { _zoneCleared = true; _activeZone = null; }, ClearZones(null));
             }
         };
 
@@ -259,6 +259,14 @@ public class AnswerDisplayManager : MonoBehaviour
         return go;
     }
 
+    /// <summary>Vùng đáp án (world) để FloorZoneClearer canh thay cho cả màn hình — null nếu display đang dùng không có chỗ cố định.
+    /// Tính được cả khi ô đã bị ẩn (chỉ cần toạ độ).</summary>
+    public Rect[] ClearZones(Team? team)
+    {
+        var d = _active ?? _independentDisplay ?? (IAnswerDisplay)buttonDisplay;
+        return (d as IAnswerZoneProvider)?.AnswerZones(team);
+    }
+
     /// <summary>Ẩn phần đáp án của 1 player — giữ nguyên bên player kia.
     /// Shared mode: qua _active. Independent mode: gọi thẳng buttonDisplay.</summary>
     public void HidePlayerAnswers(Team team)
@@ -396,4 +404,14 @@ public interface IAnswerDisplay
 public interface IRevealable
 {
     void RevealCorrectAnswer();
+}
+
+/// <summary>
+/// Optional: display có chỗ đáp án CỐ ĐỊNH → cho biết hộp bao (world-space) để FloorZoneClearer chỉ canh đúng vùng đó
+/// (chạm ở rìa ngoài vùng không tính). team null = cả 2 bên (trả 1 rect mỗi bên). Trả null = không rõ/đáp án trôi
+/// khắp nửa màn hình (Floating, SolarSystem, PlanetOrder) → clearer giữ cả nửa/cả màn hình như cũ.
+/// </summary>
+public interface IAnswerZoneProvider
+{
+    Rect[] AnswerZones(Team? team);
 }

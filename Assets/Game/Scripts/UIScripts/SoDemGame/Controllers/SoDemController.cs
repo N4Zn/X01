@@ -255,7 +255,7 @@ public class SoDemController : MonoBehaviour
 
         FloorZoneClearer.AwaitIfEnabled(gameView.GetComponent<RectTransform>(), () => {
             if (gameObject.activeInHierarchy) StartCoroutine(PostClearNextRound());
-        });
+        }, gameView.AnswerZones(-1));
     }
 
     private IEnumerator PostClearNextRound()

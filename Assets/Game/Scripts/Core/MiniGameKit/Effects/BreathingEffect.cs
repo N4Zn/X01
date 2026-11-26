@@ -17,9 +17,9 @@ public class BreathingEffect : IVisualEffect
         while (remaining < 0 || remaining-- > 0)
         {
             float t = 0f;
-            while (t < half) { t += Time.deltaTime; target.localScale = Vector3.Lerp(original, peak, t / half); yield return null; }
+            while (t < half) { if (target == null) yield break; t += Time.deltaTime; target.localScale = Vector3.Lerp(original, peak, t / half); yield return null; }
             t = 0f;
-            while (t < half) { t += Time.deltaTime; target.localScale = Vector3.Lerp(peak, original, t / half); yield return null; }
+            while (t < half) { if (target == null) yield break; t += Time.deltaTime; target.localScale = Vector3.Lerp(peak, original, t / half); yield return null; }
             if (target == null) yield break;
         }
         if (target != null) target.localScale = original;

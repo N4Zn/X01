@@ -209,6 +209,19 @@ public class DemQuaController : MiniGameControllerBase
 
     protected override IAnswerDisplay GetDisplayForQuestion(QuestionData q) => buttonDisplay;
 
+    // Quả được rải ngẫu nhiên trong khu vườn mỗi bên (fractional 0-1 toàn Canvas) → vùng chờ-sạch = đúng khu vườn đó.
+    protected override Rect[] GetClearZones(Team? team)
+    {
+        var root = hud != null ? hud.transform.root as RectTransform : null;
+        if (root == null) return null;
+        Rect Z(Vector2 mn, Vector2 mx) => FloorZoneClearer.WorldRectFromPct(
+            root, mn.x * 100f, (1f - mx.y) * 100f, (mx.x - mn.x) * 100f, (mx.y - mn.y) * 100f);
+        var l = Z(leftGardenMin, leftGardenMax); var r = Z(rightGardenMin, rightGardenMax);
+        if (team == Team.Left) return new[] { l };
+        if (team == Team.Right) return new[] { r };
+        return new[] { l, r };
+    }
+
     // TẠM THỜI chỉ test 1 loại có ảnh/nền thật (CaRot) — 5 loại còn lại chưa có art, để random đủ
     // hết sẽ ra placeholder xen kẽ gây khó test. Đổi lại thành null (hoặc xoá điều kiện bên dưới
     // trong PullNextQuestion) để random đủ 6 loại như thiết kế gốc khi có đủ ảnh/nền các loại kia.

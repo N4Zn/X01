@@ -14,6 +14,7 @@ public class PunchEffect : IVisualEffect
         float t = 0f;
         while (t < half)
         {
+            if (target == null) yield break;
             t += Time.deltaTime;
             target.localScale = Vector3.Lerp(original, peak, t / half);
             yield return null;
@@ -21,6 +22,7 @@ public class PunchEffect : IVisualEffect
         t = 0f;
         while (t < half)
         {
+            if (target == null) yield break;
             t += Time.deltaTime;
             target.localScale = Vector3.Lerp(peak, original, t / half);
             yield return null;

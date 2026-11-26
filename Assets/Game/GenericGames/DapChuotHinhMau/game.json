@@ -1,0 +1,5600 @@
+{
+  "schemaVersion": 2,
+  "meta": {
+    "gameId": "DapChuotHinhMau",
+    "displayName": "DapChuotHinhMau",
+    "category": "Nhận biết hình"
+  },
+  "settings": {
+    "playMode": "Independent",
+    "answerMode": "MultiSelect",
+    "scoringMode": "perCorrectCount",
+    "flatPoints": 1,
+    "countdownMode": "nextInN",
+    "countdownSeconds": 3,
+    "hasTargetScore": false,
+    "targetScore": 10,
+    "wrongEndsRound": false,
+    "waitBothTeams": false,
+    "showCorrectWrongTint": false,
+    "questionAudioOnly": false,
+    "questionFontSize": 50,
+    "answerFontSize": 50,
+    "questionTextColor": "",
+    "answerTextColor": "",
+    "iconColumns": 2,
+    "keepAnswerOrder": true,
+    "mirrorAnswers": true,
+    "iconAtTap": true
+  },
+  "layout": {
+    "spawnFlow": {
+      "enabled": true,
+      "direction": "PopUp",
+      "itemWPct": 15,
+      "itemHPct": 15,
+      "speedPct": 25,
+      "spawnIntervalSec": 0.8,
+      "maxConcurrent": 3,
+      "stayTimeSec": 2
+    },
+    "background": "nen.jpg",
+    "backgroundAudio": null,
+    "qFrame": null,
+    "slotFrames": [],
+    "layerOrder": [
+      "question",
+      "answers",
+      "collect",
+      "feedback"
+    ],
+    "decorations": [],
+    "questionSpace": "stage"
+  },
+  "effects": {
+    "onIdle": {
+      "effects": [
+        {
+          "type": "Breathing",
+          "effectParams": {
+            "duration": 0.8,
+            "scale": 1.05
+          }
+        }
+      ],
+      "sound": null,
+      "playSound": true,
+      "showIcon": true
+    },
+    "onCorrectTap": {
+      "effects": [],
+      "sound": null,
+      "playSound": true,
+      "showIcon": false
+    },
+    "onWrongTap": {
+      "effects": [
+        {
+          "type": "Shake",
+          "effectParams": {
+            "duration": 0.5,
+            "amplitudePct": 4,
+            "speed": 40
+          }
+        }
+      ],
+      "sound": null,
+      "playSound": true,
+      "showIcon": true
+    },
+    "onCorrectRemove": {
+      "effects": [
+        {
+          "type": "Hammer",
+          "effectParams": {
+            "duration": 0.55,
+            "size": 1.1,
+            "burst": 1
+          }
+        },
+        {
+          "type": "Glow",
+          "effectParams": {
+            "duration": 0.3,
+            "dot": 1,
+            "glow": 0,
+            "tick": 0,
+            "ring": 0,
+            "keep": 0
+          }
+        }
+      ],
+      "sound": null,
+      "playSound": true,
+      "showIcon": true
+    }
+  },
+  "rounds": [
+    {
+      "target": 0,
+      "question": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 0,
+          "wPct": 100,
+          "hPct": 30
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 44,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 40,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 10.902,
+            "yPct": 0,
+            "wPct": 78.196,
+            "hPct": 35.86,
+            "image": "bang_1.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          }
+        ]
+      },
+      "answers": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 35,
+          "wPct": 100,
+          "hPct": 60
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 9.323,
+            "yPct": 41.282,
+            "wPct": 19.85,
+            "hPct": 15.769,
+            "image": "chuot_9.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 40.301,
+            "yPct": 41.282,
+            "wPct": 19.85,
+            "hPct": 15.769,
+            "image": "chuot_6.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": true,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 71.278,
+            "yPct": 41.282,
+            "wPct": 19.85,
+            "hPct": 15.769,
+            "image": "chuot_5.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 9.323,
+            "yPct": 58.846,
+            "wPct": 19.85,
+            "hPct": 15.769,
+            "image": "chuot_12.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 71.278,
+            "yPct": 58.846,
+            "wPct": 19.85,
+            "hPct": 15.769,
+            "image": "chuot_11.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 9.323,
+            "yPct": 76.667,
+            "wPct": 19.85,
+            "hPct": 15.769,
+            "image": "chuot_6.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": true,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 71.278,
+            "yPct": 76.667,
+            "wPct": 19.85,
+            "hPct": 15.769,
+            "image": "chuot_1.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": true,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          }
+        ]
+      },
+      "collect": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 10,
+          "yPct": 0,
+          "wPct": 80,
+          "hPct": 30
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 20.646,
+            "yPct": 24.344,
+            "wPct": 7.82,
+            "hPct": 6.667,
+            "image": null,
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 46.064,
+            "yPct": 24.344,
+            "wPct": 7.82,
+            "hPct": 6.667,
+            "image": null,
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 71.482,
+            "yPct": 24.344,
+            "wPct": 7.82,
+            "hPct": 6.667,
+            "image": null,
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          }
+        ]
+      }
+    },
+    {
+      "target": 0,
+      "question": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 0,
+          "wPct": 100,
+          "hPct": 30
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 44,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 40,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 10.902,
+            "yPct": 0,
+            "wPct": 78.196,
+            "hPct": 35.86,
+            "image": "bang_10.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          }
+        ]
+      },
+      "answers": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 35,
+          "wPct": 100,
+          "hPct": 60
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 9.323,
+            "yPct": 41.282,
+            "wPct": 19.85,
+            "hPct": 15.769,
+            "image": "chuot_10.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": true,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 40.301,
+            "yPct": 41.282,
+            "wPct": 19.85,
+            "hPct": 15.769,
+            "image": "chuot_5.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 71.278,
+            "yPct": 41.282,
+            "wPct": 19.85,
+            "hPct": 15.769,
+            "image": "chuot_10.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": true,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 9.323,
+            "yPct": 58.846,
+            "wPct": 19.85,
+            "hPct": 15.769,
+            "image": "chuot_8.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 71.278,
+            "yPct": 58.846,
+            "wPct": 19.85,
+            "hPct": 15.769,
+            "image": "chuot_2.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 9.323,
+            "yPct": 76.667,
+            "wPct": 19.85,
+            "hPct": 15.769,
+            "image": "chuot_10.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": true,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 71.278,
+            "yPct": 76.667,
+            "wPct": 19.85,
+            "hPct": 15.769,
+            "image": "chuot_12.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          }
+        ]
+      },
+      "collect": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 10,
+          "yPct": 0,
+          "wPct": 80,
+          "hPct": 30
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 20.646,
+            "yPct": 24.344,
+            "wPct": 7.82,
+            "hPct": 6.667,
+            "image": null,
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 46.064,
+            "yPct": 24.344,
+            "wPct": 7.82,
+            "hPct": 6.667,
+            "image": null,
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 71.482,
+            "yPct": 24.344,
+            "wPct": 7.82,
+            "hPct": 6.667,
+            "image": null,
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          }
+        ]
+      }
+    },
+    {
+      "target": 0,
+      "question": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 0,
+          "wPct": 100,
+          "hPct": 30
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 44,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 40,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 10.902,
+            "yPct": 0,
+            "wPct": 78.196,
+            "hPct": 35.86,
+            "image": "bang_9.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          }
+        ]
+      },
+      "answers": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 35,
+          "wPct": 100,
+          "hPct": 60
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 9.323,
+            "yPct": 41.282,
+            "wPct": 19.85,
+            "hPct": 15.769,
+            "image": "chuot_3.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 40.301,
+            "yPct": 41.282,
+            "wPct": 19.85,
+            "hPct": 15.769,
+            "image": "chuot_9.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": true,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 71.278,
+            "yPct": 41.282,
+            "wPct": 19.85,
+            "hPct": 15.769,
+            "image": "chuot_2.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 9.323,
+            "yPct": 58.846,
+            "wPct": 19.85,
+            "hPct": 15.769,
+            "image": "chuot_9.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": true,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 71.278,
+            "yPct": 58.846,
+            "wPct": 19.85,
+            "hPct": 15.769,
+            "image": "chuot_6.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 9.323,
+            "yPct": 76.667,
+            "wPct": 19.85,
+            "hPct": 15.769,
+            "image": "chuot_5.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 71.278,
+            "yPct": 76.667,
+            "wPct": 19.85,
+            "hPct": 15.769,
+            "image": "chuot_9.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": true,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          }
+        ]
+      },
+      "collect": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 10,
+          "yPct": 0,
+          "wPct": 80,
+          "hPct": 30
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 20.646,
+            "yPct": 24.344,
+            "wPct": 7.82,
+            "hPct": 6.667,
+            "image": null,
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 46.064,
+            "yPct": 24.344,
+            "wPct": 7.82,
+            "hPct": 6.667,
+            "image": null,
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 71.482,
+            "yPct": 24.344,
+            "wPct": 7.82,
+            "hPct": 6.667,
+            "image": null,
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          }
+        ]
+      }
+    },
+    {
+      "target": 0,
+      "question": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 0,
+          "wPct": 100,
+          "hPct": 30
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 44,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 40,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 10.902,
+            "yPct": 0,
+            "wPct": 78.196,
+            "hPct": 35.86,
+            "image": "bang_12.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          }
+        ]
+      },
+      "answers": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 35,
+          "wPct": 100,
+          "hPct": 60
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 9.323,
+            "yPct": 41.282,
+            "wPct": 19.85,
+            "hPct": 15.769,
+            "image": "chuot_12.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": true,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 40.301,
+            "yPct": 41.282,
+            "wPct": 19.85,
+            "hPct": 15.769,
+            "image": "chuot_3.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 71.278,
+            "yPct": 41.282,
+            "wPct": 19.85,
+            "hPct": 15.769,
+            "image": "chuot_11.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 9.323,
+            "yPct": 58.846,
+            "wPct": 19.85,
+            "hPct": 15.769,
+            "image": "chuot_2.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 71.278,
+            "yPct": 58.846,
+            "wPct": 19.85,
+            "hPct": 15.769,
+            "image": "chuot_7.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 9.323,
+            "yPct": 76.667,
+            "wPct": 19.85,
+            "hPct": 15.769,
+            "image": "chuot_12.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": true,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 71.278,
+            "yPct": 76.667,
+            "wPct": 19.85,
+            "hPct": 15.769,
+            "image": "chuot_12.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": true,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          }
+        ]
+      },
+      "collect": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 10,
+          "yPct": 0,
+          "wPct": 80,
+          "hPct": 30
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 20.646,
+            "yPct": 24.344,
+            "wPct": 7.82,
+            "hPct": 6.667,
+            "image": null,
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 46.064,
+            "yPct": 24.344,
+            "wPct": 7.82,
+            "hPct": 6.667,
+            "image": null,
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 71.482,
+            "yPct": 24.344,
+            "wPct": 7.82,
+            "hPct": 6.667,
+            "image": null,
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          }
+        ]
+      }
+    },
+    {
+      "target": 0,
+      "question": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 0,
+          "wPct": 100,
+          "hPct": 30
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 44,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 40,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 10.902,
+            "yPct": 0,
+            "wPct": 78.196,
+            "hPct": 35.86,
+            "image": "bang_5.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          }
+        ]
+      },
+      "answers": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 35,
+          "wPct": 100,
+          "hPct": 60
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 9.323,
+            "yPct": 41.282,
+            "wPct": 19.85,
+            "hPct": 15.769,
+            "image": "chuot_9.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 40.301,
+            "yPct": 41.282,
+            "wPct": 19.85,
+            "hPct": 15.769,
+            "image": "chuot_5.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": true,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 71.278,
+            "yPct": 41.282,
+            "wPct": 19.85,
+            "hPct": 15.769,
+            "image": "chuot_6.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 9.323,
+            "yPct": 58.846,
+            "wPct": 19.85,
+            "hPct": 15.769,
+            "image": "chuot_3.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 71.278,
+            "yPct": 58.846,
+            "wPct": 19.85,
+            "hPct": 15.769,
+            "image": "chuot_5.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": true,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 9.323,
+            "yPct": 76.667,
+            "wPct": 19.85,
+            "hPct": 15.769,
+            "image": "chuot_5.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": true,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 71.278,
+            "yPct": 76.667,
+            "wPct": 19.85,
+            "hPct": 15.769,
+            "image": "chuot_11.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          }
+        ]
+      },
+      "collect": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 10,
+          "yPct": 0,
+          "wPct": 80,
+          "hPct": 30
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 20.646,
+            "yPct": 24.344,
+            "wPct": 7.82,
+            "hPct": 6.667,
+            "image": null,
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 46.064,
+            "yPct": 24.344,
+            "wPct": 7.82,
+            "hPct": 6.667,
+            "image": null,
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 71.482,
+            "yPct": 24.344,
+            "wPct": 7.82,
+            "hPct": 6.667,
+            "image": null,
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          }
+        ]
+      }
+    },
+    {
+      "target": 0,
+      "question": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 0,
+          "wPct": 100,
+          "hPct": 30
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 44,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 40,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 10.902,
+            "yPct": 0,
+            "wPct": 78.196,
+            "hPct": 35.86,
+            "image": "bang_7.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          }
+        ]
+      },
+      "answers": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 35,
+          "wPct": 100,
+          "hPct": 60
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 9.323,
+            "yPct": 41.282,
+            "wPct": 19.85,
+            "hPct": 15.769,
+            "image": "chuot_12.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 40.301,
+            "yPct": 41.282,
+            "wPct": 19.85,
+            "hPct": 15.769,
+            "image": "chuot_7.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": true,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 71.278,
+            "yPct": 41.282,
+            "wPct": 19.85,
+            "hPct": 15.769,
+            "image": "chuot_7.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": true,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 9.323,
+            "yPct": 58.846,
+            "wPct": 19.85,
+            "hPct": 15.769,
+            "image": "chuot_3.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 71.278,
+            "yPct": 58.846,
+            "wPct": 19.85,
+            "hPct": 15.769,
+            "image": "chuot_2.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 9.323,
+            "yPct": 76.667,
+            "wPct": 19.85,
+            "hPct": 15.769,
+            "image": "chuot_9.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 71.278,
+            "yPct": 76.667,
+            "wPct": 19.85,
+            "hPct": 15.769,
+            "image": "chuot_7.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": true,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          }
+        ]
+      },
+      "collect": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 10,
+          "yPct": 0,
+          "wPct": 80,
+          "hPct": 30
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 20.646,
+            "yPct": 24.344,
+            "wPct": 7.82,
+            "hPct": 6.667,
+            "image": null,
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 46.064,
+            "yPct": 24.344,
+            "wPct": 7.82,
+            "hPct": 6.667,
+            "image": null,
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 71.482,
+            "yPct": 24.344,
+            "wPct": 7.82,
+            "hPct": 6.667,
+            "image": null,
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          }
+        ]
+      }
+    },
+    {
+      "target": 0,
+      "question": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 0,
+          "wPct": 100,
+          "hPct": 30
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 44,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 40,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 10.902,
+            "yPct": 0,
+            "wPct": 78.196,
+            "hPct": 35.86,
+            "image": "bang_2.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          }
+        ]
+      },
+      "answers": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 35,
+          "wPct": 100,
+          "hPct": 60
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 9.323,
+            "yPct": 41.282,
+            "wPct": 19.85,
+            "hPct": 15.769,
+            "image": "chuot_9.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 40.301,
+            "yPct": 41.282,
+            "wPct": 19.85,
+            "hPct": 15.769,
+            "image": "chuot_11.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 71.278,
+            "yPct": 41.282,
+            "wPct": 19.85,
+            "hPct": 15.769,
+            "image": "chuot_10.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 9.323,
+            "yPct": 58.846,
+            "wPct": 19.85,
+            "hPct": 15.769,
+            "image": "chuot_2.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": true,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 71.278,
+            "yPct": 58.846,
+            "wPct": 19.85,
+            "hPct": 15.769,
+            "image": "chuot_8.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": true,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 9.323,
+            "yPct": 76.667,
+            "wPct": 19.85,
+            "hPct": 15.769,
+            "image": "chuot_10.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 71.278,
+            "yPct": 76.667,
+            "wPct": 19.85,
+            "hPct": 15.769,
+            "image": "chuot_8.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": true,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          }
+        ]
+      },
+      "collect": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 10,
+          "yPct": 0,
+          "wPct": 80,
+          "hPct": 30
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 20.646,
+            "yPct": 24.344,
+            "wPct": 7.82,
+            "hPct": 6.667,
+            "image": null,
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 46.064,
+            "yPct": 24.344,
+            "wPct": 7.82,
+            "hPct": 6.667,
+            "image": null,
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 71.482,
+            "yPct": 24.344,
+            "wPct": 7.82,
+            "hPct": 6.667,
+            "image": null,
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          }
+        ]
+      }
+    },
+    {
+      "target": 0,
+      "question": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 0,
+          "wPct": 100,
+          "hPct": 30
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 44,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 40,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 10.902,
+            "yPct": 0,
+            "wPct": 78.196,
+            "hPct": 35.86,
+            "image": "bang_11.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          }
+        ]
+      },
+      "answers": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 35,
+          "wPct": 100,
+          "hPct": 60
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 9.323,
+            "yPct": 41.282,
+            "wPct": 19.85,
+            "hPct": 15.769,
+            "image": "chuot_4.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 40.301,
+            "yPct": 41.282,
+            "wPct": 19.85,
+            "hPct": 15.769,
+            "image": "chuot_4.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 71.278,
+            "yPct": 41.282,
+            "wPct": 19.85,
+            "hPct": 15.769,
+            "image": "chuot_11.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": true,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 9.323,
+            "yPct": 58.846,
+            "wPct": 19.85,
+            "hPct": 15.769,
+            "image": "chuot_11.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": true,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 71.278,
+            "yPct": 58.846,
+            "wPct": 19.85,
+            "hPct": 15.769,
+            "image": "chuot_12.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 9.323,
+            "yPct": 76.667,
+            "wPct": 19.85,
+            "hPct": 15.769,
+            "image": "chuot_11.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": true,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 71.278,
+            "yPct": 76.667,
+            "wPct": 19.85,
+            "hPct": 15.769,
+            "image": "chuot_5.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          }
+        ]
+      },
+      "collect": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 10,
+          "yPct": 0,
+          "wPct": 80,
+          "hPct": 30
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 20.646,
+            "yPct": 24.344,
+            "wPct": 7.82,
+            "hPct": 6.667,
+            "image": null,
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 46.064,
+            "yPct": 24.344,
+            "wPct": 7.82,
+            "hPct": 6.667,
+            "image": null,
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 71.482,
+            "yPct": 24.344,
+            "wPct": 7.82,
+            "hPct": 6.667,
+            "image": null,
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          }
+        ]
+      }
+    },
+    {
+      "target": 0,
+      "question": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 0,
+          "wPct": 100,
+          "hPct": 30
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 44,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 40,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 10.902,
+            "yPct": 0,
+            "wPct": 78.196,
+            "hPct": 35.86,
+            "image": "bang_12.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          }
+        ]
+      },
+      "answers": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 35,
+          "wPct": 100,
+          "hPct": 60
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 9.323,
+            "yPct": 41.282,
+            "wPct": 19.85,
+            "hPct": 15.769,
+            "image": "chuot_8.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 40.301,
+            "yPct": 41.282,
+            "wPct": 19.85,
+            "hPct": 15.769,
+            "image": "chuot_4.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 71.278,
+            "yPct": 41.282,
+            "wPct": 19.85,
+            "hPct": 15.769,
+            "image": "chuot_7.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 9.323,
+            "yPct": 58.846,
+            "wPct": 19.85,
+            "hPct": 15.769,
+            "image": "chuot_3.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 71.278,
+            "yPct": 58.846,
+            "wPct": 19.85,
+            "hPct": 15.769,
+            "image": "chuot_12.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": true,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 9.323,
+            "yPct": 76.667,
+            "wPct": 19.85,
+            "hPct": 15.769,
+            "image": "chuot_12.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": true,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 71.278,
+            "yPct": 76.667,
+            "wPct": 19.85,
+            "hPct": 15.769,
+            "image": "chuot_12.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": true,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          }
+        ]
+      },
+      "collect": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 10,
+          "yPct": 0,
+          "wPct": 80,
+          "hPct": 30
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 20.646,
+            "yPct": 24.344,
+            "wPct": 7.82,
+            "hPct": 6.667,
+            "image": null,
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 46.064,
+            "yPct": 24.344,
+            "wPct": 7.82,
+            "hPct": 6.667,
+            "image": null,
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 71.482,
+            "yPct": 24.344,
+            "wPct": 7.82,
+            "hPct": 6.667,
+            "image": null,
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          }
+        ]
+      }
+    },
+    {
+      "target": 0,
+      "question": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 0,
+          "wPct": 100,
+          "hPct": 30
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 44,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 40,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 10.902,
+            "yPct": 0,
+            "wPct": 78.196,
+            "hPct": 35.86,
+            "image": "bang_3.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          }
+        ]
+      },
+      "answers": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 35,
+          "wPct": 100,
+          "hPct": 60
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 9.323,
+            "yPct": 41.282,
+            "wPct": 19.85,
+            "hPct": 15.769,
+            "image": "chuot_3.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": true,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 40.301,
+            "yPct": 41.282,
+            "wPct": 19.85,
+            "hPct": 15.769,
+            "image": "chuot_3.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": true,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 71.278,
+            "yPct": 41.282,
+            "wPct": 19.85,
+            "hPct": 15.769,
+            "image": "chuot_11.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 9.323,
+            "yPct": 58.846,
+            "wPct": 19.85,
+            "hPct": 15.769,
+            "image": "chuot_12.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 71.278,
+            "yPct": 58.846,
+            "wPct": 19.85,
+            "hPct": 15.769,
+            "image": "chuot_3.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": true,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 9.323,
+            "yPct": 76.667,
+            "wPct": 19.85,
+            "hPct": 15.769,
+            "image": "chuot_1.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 71.278,
+            "yPct": 76.667,
+            "wPct": 19.85,
+            "hPct": 15.769,
+            "image": "chuot_7.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          }
+        ]
+      },
+      "collect": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 10,
+          "yPct": 0,
+          "wPct": 80,
+          "hPct": 30
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 20.646,
+            "yPct": 24.344,
+            "wPct": 7.82,
+            "hPct": 6.667,
+            "image": null,
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 46.064,
+            "yPct": 24.344,
+            "wPct": 7.82,
+            "hPct": 6.667,
+            "image": null,
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 71.482,
+            "yPct": 24.344,
+            "wPct": 7.82,
+            "hPct": 6.667,
+            "image": null,
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          }
+        ]
+      }
+    },
+    {
+      "target": 0,
+      "question": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 0,
+          "wPct": 100,
+          "hPct": 30
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 44,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 40,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 10.902,
+            "yPct": 0,
+            "wPct": 78.196,
+            "hPct": 35.86,
+            "image": "bang_2.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          }
+        ]
+      },
+      "answers": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 35,
+          "wPct": 100,
+          "hPct": 60
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 9.323,
+            "yPct": 41.282,
+            "wPct": 19.85,
+            "hPct": 15.769,
+            "image": "chuot_11.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 40.301,
+            "yPct": 41.282,
+            "wPct": 19.85,
+            "hPct": 15.769,
+            "image": "chuot_3.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 71.278,
+            "yPct": 41.282,
+            "wPct": 19.85,
+            "hPct": 15.769,
+            "image": "chuot_10.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 9.323,
+            "yPct": 58.846,
+            "wPct": 19.85,
+            "hPct": 15.769,
+            "image": "chuot_2.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": true,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 71.278,
+            "yPct": 58.846,
+            "wPct": 19.85,
+            "hPct": 15.769,
+            "image": "chuot_8.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": true,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 9.323,
+            "yPct": 76.667,
+            "wPct": 19.85,
+            "hPct": 15.769,
+            "image": "chuot_2.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": true,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 71.278,
+            "yPct": 76.667,
+            "wPct": 19.85,
+            "hPct": 15.769,
+            "image": "chuot_10.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          }
+        ]
+      },
+      "collect": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 10,
+          "yPct": 0,
+          "wPct": 80,
+          "hPct": 30
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 20.646,
+            "yPct": 24.344,
+            "wPct": 7.82,
+            "hPct": 6.667,
+            "image": null,
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 46.064,
+            "yPct": 24.344,
+            "wPct": 7.82,
+            "hPct": 6.667,
+            "image": null,
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 71.482,
+            "yPct": 24.344,
+            "wPct": 7.82,
+            "hPct": 6.667,
+            "image": null,
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          }
+        ]
+      }
+    },
+    {
+      "target": 0,
+      "question": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 0,
+          "wPct": 100,
+          "hPct": 30
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 44,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 40,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 10.902,
+            "yPct": 0,
+            "wPct": 78.196,
+            "hPct": 35.86,
+            "image": "bang_4.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          }
+        ]
+      },
+      "answers": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 35,
+          "wPct": 100,
+          "hPct": 60
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 9.323,
+            "yPct": 41.282,
+            "wPct": 19.85,
+            "hPct": 15.769,
+            "image": "chuot_8.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 40.301,
+            "yPct": 41.282,
+            "wPct": 19.85,
+            "hPct": 15.769,
+            "image": "chuot_4.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": true,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 71.278,
+            "yPct": 41.282,
+            "wPct": 19.85,
+            "hPct": 15.769,
+            "image": "chuot_4.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": true,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 9.323,
+            "yPct": 58.846,
+            "wPct": 19.85,
+            "hPct": 15.769,
+            "image": "chuot_4.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": true,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 71.278,
+            "yPct": 58.846,
+            "wPct": 19.85,
+            "hPct": 15.769,
+            "image": "chuot_11.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 9.323,
+            "yPct": 76.667,
+            "wPct": 19.85,
+            "hPct": 15.769,
+            "image": "chuot_11.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 71.278,
+            "yPct": 76.667,
+            "wPct": 19.85,
+            "hPct": 15.769,
+            "image": "chuot_1.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          }
+        ]
+      },
+      "collect": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 10,
+          "yPct": 0,
+          "wPct": 80,
+          "hPct": 30
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 20.646,
+            "yPct": 24.344,
+            "wPct": 7.82,
+            "hPct": 6.667,
+            "image": null,
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 46.064,
+            "yPct": 24.344,
+            "wPct": 7.82,
+            "hPct": 6.667,
+            "image": null,
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 71.482,
+            "yPct": 24.344,
+            "wPct": 7.82,
+            "hPct": 6.667,
+            "image": null,
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          }
+        ]
+      }
+    },
+    {
+      "target": 0,
+      "question": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 0,
+          "wPct": 100,
+          "hPct": 30
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 44,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 40,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 10.902,
+            "yPct": 0,
+            "wPct": 78.196,
+            "hPct": 35.86,
+            "image": "bang_11.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          }
+        ]
+      },
+      "answers": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 35,
+          "wPct": 100,
+          "hPct": 60
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 9.323,
+            "yPct": 41.282,
+            "wPct": 19.85,
+            "hPct": 15.769,
+            "image": "chuot_12.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 40.301,
+            "yPct": 41.282,
+            "wPct": 19.85,
+            "hPct": 15.769,
+            "image": "chuot_11.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": true,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 71.278,
+            "yPct": 41.282,
+            "wPct": 19.85,
+            "hPct": 15.769,
+            "image": "chuot_4.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 9.323,
+            "yPct": 58.846,
+            "wPct": 19.85,
+            "hPct": 15.769,
+            "image": "chuot_4.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 71.278,
+            "yPct": 58.846,
+            "wPct": 19.85,
+            "hPct": 15.769,
+            "image": "chuot_11.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": true,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 9.323,
+            "yPct": 76.667,
+            "wPct": 19.85,
+            "hPct": 15.769,
+            "image": "chuot_11.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": true,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 71.278,
+            "yPct": 76.667,
+            "wPct": 19.85,
+            "hPct": 15.769,
+            "image": "chuot_2.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          }
+        ]
+      },
+      "collect": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 10,
+          "yPct": 0,
+          "wPct": 80,
+          "hPct": 30
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 20.646,
+            "yPct": 24.344,
+            "wPct": 7.82,
+            "hPct": 6.667,
+            "image": null,
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 46.064,
+            "yPct": 24.344,
+            "wPct": 7.82,
+            "hPct": 6.667,
+            "image": null,
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 71.482,
+            "yPct": 24.344,
+            "wPct": 7.82,
+            "hPct": 6.667,
+            "image": null,
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          }
+        ]
+      }
+    },
+    {
+      "target": 0,
+      "question": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 0,
+          "wPct": 100,
+          "hPct": 30
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 44,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 40,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 10.902,
+            "yPct": 0,
+            "wPct": 78.196,
+            "hPct": 35.86,
+            "image": "bang_9.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          }
+        ]
+      },
+      "answers": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 35,
+          "wPct": 100,
+          "hPct": 60
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 9.323,
+            "yPct": 41.282,
+            "wPct": 19.85,
+            "hPct": 15.769,
+            "image": "chuot_9.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": true,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 40.301,
+            "yPct": 41.282,
+            "wPct": 19.85,
+            "hPct": 15.769,
+            "image": "chuot_9.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": true,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 71.278,
+            "yPct": 41.282,
+            "wPct": 19.85,
+            "hPct": 15.769,
+            "image": "chuot_4.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 9.323,
+            "yPct": 58.846,
+            "wPct": 19.85,
+            "hPct": 15.769,
+            "image": "chuot_2.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 71.278,
+            "yPct": 58.846,
+            "wPct": 19.85,
+            "hPct": 15.769,
+            "image": "chuot_5.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 9.323,
+            "yPct": 76.667,
+            "wPct": 19.85,
+            "hPct": 15.769,
+            "image": "chuot_9.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": true,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 71.278,
+            "yPct": 76.667,
+            "wPct": 19.85,
+            "hPct": 15.769,
+            "image": "chuot_1.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          }
+        ]
+      },
+      "collect": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 10,
+          "yPct": 0,
+          "wPct": 80,
+          "hPct": 30
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 20.646,
+            "yPct": 24.344,
+            "wPct": 7.82,
+            "hPct": 6.667,
+            "image": null,
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 46.064,
+            "yPct": 24.344,
+            "wPct": 7.82,
+            "hPct": 6.667,
+            "image": null,
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 71.482,
+            "yPct": 24.344,
+            "wPct": 7.82,
+            "hPct": 6.667,
+            "image": null,
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          }
+        ]
+      }
+    },
+    {
+      "target": 0,
+      "question": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 0,
+          "wPct": 100,
+          "hPct": 30
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 44,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 40,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 10.902,
+            "yPct": 0,
+            "wPct": 78.196,
+            "hPct": 35.86,
+            "image": "bang_5.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          }
+        ]
+      },
+      "answers": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 35,
+          "wPct": 100,
+          "hPct": 60
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 9.323,
+            "yPct": 41.282,
+            "wPct": 19.85,
+            "hPct": 15.769,
+            "image": "chuot_5.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": true,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 40.301,
+            "yPct": 41.282,
+            "wPct": 19.85,
+            "hPct": 15.769,
+            "image": "chuot_5.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": true,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 71.278,
+            "yPct": 41.282,
+            "wPct": 19.85,
+            "hPct": 15.769,
+            "image": "chuot_1.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 9.323,
+            "yPct": 58.846,
+            "wPct": 19.85,
+            "hPct": 15.769,
+            "image": "chuot_3.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 71.278,
+            "yPct": 58.846,
+            "wPct": 19.85,
+            "hPct": 15.769,
+            "image": "chuot_5.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": true,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 9.323,
+            "yPct": 76.667,
+            "wPct": 19.85,
+            "hPct": 15.769,
+            "image": "chuot_6.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 71.278,
+            "yPct": 76.667,
+            "wPct": 19.85,
+            "hPct": 15.769,
+            "image": "chuot_8.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          }
+        ]
+      },
+      "collect": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 10,
+          "yPct": 0,
+          "wPct": 80,
+          "hPct": 30
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 20.646,
+            "yPct": 24.344,
+            "wPct": 7.82,
+            "hPct": 6.667,
+            "image": null,
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 46.064,
+            "yPct": 24.344,
+            "wPct": 7.82,
+            "hPct": 6.667,
+            "image": null,
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 71.482,
+            "yPct": 24.344,
+            "wPct": 7.82,
+            "hPct": 6.667,
+            "image": null,
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          }
+        ]
+      }
+    },
+    {
+      "target": 0,
+      "question": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 0,
+          "wPct": 100,
+          "hPct": 30
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 44,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 40,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 10.902,
+            "yPct": 0,
+            "wPct": 78.196,
+            "hPct": 35.86,
+            "image": "bang_1.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          }
+        ]
+      },
+      "answers": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 35,
+          "wPct": 100,
+          "hPct": 60
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 9.323,
+            "yPct": 41.282,
+            "wPct": 19.85,
+            "hPct": 15.769,
+            "image": "chuot_6.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": true,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 40.301,
+            "yPct": 41.282,
+            "wPct": 19.85,
+            "hPct": 15.769,
+            "image": "chuot_5.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 71.278,
+            "yPct": 41.282,
+            "wPct": 19.85,
+            "hPct": 15.769,
+            "image": "chuot_6.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": true,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 9.323,
+            "yPct": 58.846,
+            "wPct": 19.85,
+            "hPct": 15.769,
+            "image": "chuot_10.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 71.278,
+            "yPct": 58.846,
+            "wPct": 19.85,
+            "hPct": 15.769,
+            "image": "chuot_7.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 9.323,
+            "yPct": 76.667,
+            "wPct": 19.85,
+            "hPct": 15.769,
+            "image": "chuot_1.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": true,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 71.278,
+            "yPct": 76.667,
+            "wPct": 19.85,
+            "hPct": 15.769,
+            "image": "chuot_9.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          }
+        ]
+      },
+      "collect": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 10,
+          "yPct": 0,
+          "wPct": 80,
+          "hPct": 30
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 20.646,
+            "yPct": 24.344,
+            "wPct": 7.82,
+            "hPct": 6.667,
+            "image": null,
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 46.064,
+            "yPct": 24.344,
+            "wPct": 7.82,
+            "hPct": 6.667,
+            "image": null,
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 71.482,
+            "yPct": 24.344,
+            "wPct": 7.82,
+            "hPct": 6.667,
+            "image": null,
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          }
+        ]
+      }
+    },
+    {
+      "target": 0,
+      "question": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 0,
+          "wPct": 100,
+          "hPct": 30
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 44,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 40,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 10.902,
+            "yPct": 0,
+            "wPct": 78.196,
+            "hPct": 35.86,
+            "image": "bang_4.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          }
+        ]
+      },
+      "answers": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 35,
+          "wPct": 100,
+          "hPct": 60
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 9.323,
+            "yPct": 41.282,
+            "wPct": 19.85,
+            "hPct": 15.769,
+            "image": "chuot_4.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": true,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 40.301,
+            "yPct": 41.282,
+            "wPct": 19.85,
+            "hPct": 15.769,
+            "image": "chuot_11.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 71.278,
+            "yPct": 41.282,
+            "wPct": 19.85,
+            "hPct": 15.769,
+            "image": "chuot_11.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 9.323,
+            "yPct": 58.846,
+            "wPct": 19.85,
+            "hPct": 15.769,
+            "image": "chuot_4.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": true,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 71.278,
+            "yPct": 58.846,
+            "wPct": 19.85,
+            "hPct": 15.769,
+            "image": "chuot_9.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 9.323,
+            "yPct": 76.667,
+            "wPct": 19.85,
+            "hPct": 15.769,
+            "image": "chuot_4.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": true,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 71.278,
+            "yPct": 76.667,
+            "wPct": 19.85,
+            "hPct": 15.769,
+            "image": "chuot_7.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          }
+        ]
+      },
+      "collect": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 10,
+          "yPct": 0,
+          "wPct": 80,
+          "hPct": 30
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 20.646,
+            "yPct": 24.344,
+            "wPct": 7.82,
+            "hPct": 6.667,
+            "image": null,
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 46.064,
+            "yPct": 24.344,
+            "wPct": 7.82,
+            "hPct": 6.667,
+            "image": null,
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 71.482,
+            "yPct": 24.344,
+            "wPct": 7.82,
+            "hPct": 6.667,
+            "image": null,
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          }
+        ]
+      }
+    },
+    {
+      "target": 0,
+      "question": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 0,
+          "wPct": 100,
+          "hPct": 30
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 44,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 40,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 10.902,
+            "yPct": 0,
+            "wPct": 78.196,
+            "hPct": 35.86,
+            "image": "bang_3.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          }
+        ]
+      },
+      "answers": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 35,
+          "wPct": 100,
+          "hPct": 60
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 9.323,
+            "yPct": 41.282,
+            "wPct": 19.85,
+            "hPct": 15.769,
+            "image": "chuot_10.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 40.301,
+            "yPct": 41.282,
+            "wPct": 19.85,
+            "hPct": 15.769,
+            "image": "chuot_3.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": true,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 71.278,
+            "yPct": 41.282,
+            "wPct": 19.85,
+            "hPct": 15.769,
+            "image": "chuot_3.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": true,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 9.323,
+            "yPct": 58.846,
+            "wPct": 19.85,
+            "hPct": 15.769,
+            "image": "chuot_7.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 71.278,
+            "yPct": 58.846,
+            "wPct": 19.85,
+            "hPct": 15.769,
+            "image": "chuot_12.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 9.323,
+            "yPct": 76.667,
+            "wPct": 19.85,
+            "hPct": 15.769,
+            "image": "chuot_3.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": true,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 71.278,
+            "yPct": 76.667,
+            "wPct": 19.85,
+            "hPct": 15.769,
+            "image": "chuot_9.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          }
+        ]
+      },
+      "collect": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 10,
+          "yPct": 0,
+          "wPct": 80,
+          "hPct": 30
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 20.646,
+            "yPct": 24.344,
+            "wPct": 7.82,
+            "hPct": 6.667,
+            "image": null,
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 46.064,
+            "yPct": 24.344,
+            "wPct": 7.82,
+            "hPct": 6.667,
+            "image": null,
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 71.482,
+            "yPct": 24.344,
+            "wPct": 7.82,
+            "hPct": 6.667,
+            "image": null,
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          }
+        ]
+      }
+    },
+    {
+      "target": 0,
+      "question": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 0,
+          "wPct": 100,
+          "hPct": 30
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 44,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 40,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 10.902,
+            "yPct": 0,
+            "wPct": 78.196,
+            "hPct": 35.86,
+            "image": "bang_7.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          }
+        ]
+      },
+      "answers": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 35,
+          "wPct": 100,
+          "hPct": 60
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 9.323,
+            "yPct": 41.282,
+            "wPct": 19.85,
+            "hPct": 15.769,
+            "image": "chuot_4.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 40.301,
+            "yPct": 41.282,
+            "wPct": 19.85,
+            "hPct": 15.769,
+            "image": "chuot_9.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 71.278,
+            "yPct": 41.282,
+            "wPct": 19.85,
+            "hPct": 15.769,
+            "image": "chuot_3.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 9.323,
+            "yPct": 58.846,
+            "wPct": 19.85,
+            "hPct": 15.769,
+            "image": "chuot_7.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": true,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 71.278,
+            "yPct": 58.846,
+            "wPct": 19.85,
+            "hPct": 15.769,
+            "image": "chuot_7.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": true,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 9.323,
+            "yPct": 76.667,
+            "wPct": 19.85,
+            "hPct": 15.769,
+            "image": "chuot_7.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": true,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 71.278,
+            "yPct": 76.667,
+            "wPct": 19.85,
+            "hPct": 15.769,
+            "image": "chuot_12.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          }
+        ]
+      },
+      "collect": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 10,
+          "yPct": 0,
+          "wPct": 80,
+          "hPct": 30
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 20.646,
+            "yPct": 24.344,
+            "wPct": 7.82,
+            "hPct": 6.667,
+            "image": null,
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 46.064,
+            "yPct": 24.344,
+            "wPct": 7.82,
+            "hPct": 6.667,
+            "image": null,
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 71.482,
+            "yPct": 24.344,
+            "wPct": 7.82,
+            "hPct": 6.667,
+            "image": null,
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          }
+        ]
+      }
+    },
+    {
+      "target": 0,
+      "question": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 0,
+          "wPct": 100,
+          "hPct": 30
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 44,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 40,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 10.902,
+            "yPct": 0,
+            "wPct": 78.196,
+            "hPct": 35.86,
+            "image": "bang_10.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          }
+        ]
+      },
+      "answers": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 35,
+          "wPct": 100,
+          "hPct": 60
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 9.323,
+            "yPct": 41.282,
+            "wPct": 19.85,
+            "hPct": 15.769,
+            "image": "chuot_3.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 40.301,
+            "yPct": 41.282,
+            "wPct": 19.85,
+            "hPct": 15.769,
+            "image": "chuot_10.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": true,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 71.278,
+            "yPct": 41.282,
+            "wPct": 19.85,
+            "hPct": 15.769,
+            "image": "chuot_8.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 9.323,
+            "yPct": 58.846,
+            "wPct": 19.85,
+            "hPct": 15.769,
+            "image": "chuot_5.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 71.278,
+            "yPct": 58.846,
+            "wPct": 19.85,
+            "hPct": 15.769,
+            "image": "chuot_10.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": true,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 9.323,
+            "yPct": 76.667,
+            "wPct": 19.85,
+            "hPct": 15.769,
+            "image": "chuot_2.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 71.278,
+            "yPct": 76.667,
+            "wPct": 19.85,
+            "hPct": 15.769,
+            "image": "chuot_10.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": true,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          }
+        ]
+      },
+      "collect": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 10,
+          "yPct": 0,
+          "wPct": 80,
+          "hPct": 30
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 20.646,
+            "yPct": 24.344,
+            "wPct": 7.82,
+            "hPct": 6.667,
+            "image": null,
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 46.064,
+            "yPct": 24.344,
+            "wPct": 7.82,
+            "hPct": 6.667,
+            "image": null,
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 71.482,
+            "yPct": 24.344,
+            "wPct": 7.82,
+            "hPct": 6.667,
+            "image": null,
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          }
+        ]
+      }
+    }
+  ],
+  "imagePools": []
+}

@@ -28,6 +28,7 @@ public class FlyOffEffect : IVisualEffect
         float dur = Mathf.Max(0.01f, p.duration);
         while (t < dur)
         {
+            if (target == null) yield break;
             t += Time.deltaTime;
             float k = t / dur;
             target.anchoredPosition = Vector2.Lerp(startPos, endPos, k);

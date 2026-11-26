@@ -30,6 +30,7 @@ public class FlyToEffect : IVisualEffect
         float dur = Mathf.Max(0.01f, p.duration);
         while (t < dur)
         {
+            if (target == null) yield break;
             t += Time.deltaTime;
             float k = t / dur;
             target.anchorMin = Vector2.Lerp(startMin, endMin, k);

@@ -500,7 +500,7 @@ public class SubNumberGameController : MonoBehaviour
 
         FloorZoneClearer.AwaitSideIfEnabled((Team)playerIndex, gameView.GetComponent<RectTransform>(), () => {
             if (gameObject.activeInHierarchy) StartCoroutine(PostClearLoadNextQuestion(playerIndex));
-        });
+        }, gameView.AnswerZones(playerIndex));
     }
 
     private IEnumerator PostClearLoadNextQuestion(int playerIndex)

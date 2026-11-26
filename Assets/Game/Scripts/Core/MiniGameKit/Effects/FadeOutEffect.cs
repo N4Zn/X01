@@ -17,6 +17,7 @@ public class FadeOutEffect : IVisualEffect
         float dur = Mathf.Max(0.01f, p.duration);
         while (t < dur)
         {
+            if (target == null) yield break;
             t += Time.deltaTime;
             cg.alpha = Mathf.Lerp(start, 0f, t / dur);
             yield return null;

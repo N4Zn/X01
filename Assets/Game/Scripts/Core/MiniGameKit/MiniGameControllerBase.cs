@@ -548,6 +548,15 @@ public abstract class MiniGameControllerBase : MonoBehaviour
              "Independent mode (xem UseIndependentRoundCountdown/IndependentRoundCountdown riêng).")]
     [SerializeField] protected bool waitForZoneClearBeforeCountdown = false;
 
+    /// <summary>Vùng (world-space) chứa ĐÁP ÁN mà "chờ vùng sạch" cần canh: chỉ chạm TRONG các hình chữ nhật này mới
+    /// giữ bước sang câu; chạm ở rìa/ngoài thì bỏ qua. <paramref name="team"/> null = cả 2 bên (Combined/Solo).
+    /// Mặc định null = cả nửa/cả màn hình như cũ — game nào biết vùng đáp án của mình thì override
+    /// (vùng phải bao hết mọi chỗ đáp án CÓ THỂ xuất hiện ở câu sau, tính được cả khi ô đang ẩn).
+    /// Mặc định: nếu display của game (GetDisplayForQuestion) cài <see cref="IAnswerZoneProvider"/>
+    /// (ButtonDisplay, MatchingDisplay...) thì lấy vùng từ đó; không thì null.</summary>
+    protected virtual Rect[] GetClearZones(Team? team)
+        => (GetDisplayForQuestion(CurrentQuestion) as IAnswerZoneProvider)?.AnswerZones(team);
+
     bool WaitForClearEnabled => waitForZoneClearBeforeCountdown ||
                                 (GameSettings.Instance != null && GameSettings.Instance.WaitForClear);
 
@@ -571,7 +580,7 @@ public abstract class MiniGameControllerBase : MonoBehaviour
         if (canWait)
         {
             bool cleared = false;
-            FloorZoneClearer.AwaitBothSides(hud.transform.root as RectTransform, () => cleared = true);
+            FloorZoneClearer.AwaitBothSides(hud.transform.root as RectTransform, () => cleared = true, GetClearZones(null));
             yield return new WaitUntil(() => cleared);
         }
 
@@ -802,7 +811,7 @@ public abstract class MiniGameControllerBase : MonoBehaviour
                 if (waitClear && hud != null)
                 {
                     bool cleared = false;
-                    FloorZoneClearer.AwaitSide(team, hud.transform.root as RectTransform, () => cleared = true);
+                    FloorZoneClearer.AwaitSide(team, hud.transform.root as RectTransform, () => cleared = true, GetClearZones(team));
                     yield return new WaitUntil(() => cleared || !_independentRunning);
                     if (!_independentRunning) yield break;
                 }

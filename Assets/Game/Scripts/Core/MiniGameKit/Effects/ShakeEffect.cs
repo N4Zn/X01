@@ -15,6 +15,7 @@ public class ShakeEffect : IVisualEffect
         float t = 0f;
         while (t < p.duration)
         {
+            if (target == null) yield break;   // item bị huỷ giữa chừng (vd chuột PopUp chìm xuống)
             t += Time.deltaTime;
             float decay = 1f - (t / Mathf.Max(0.01f, p.duration));
             float x = Mathf.Sin(t * speed) * amp * decay;

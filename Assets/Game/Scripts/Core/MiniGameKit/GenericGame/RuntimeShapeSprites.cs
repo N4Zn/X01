@@ -47,6 +47,42 @@ public static class RuntimeShapeSprites
         return _ring;
     }
 
+    static readonly System.Collections.Generic.Dictionary<long, Sprite> _fixedRings = new System.Collections.Generic.Dictionary<long, Sprite>();
+
+    /// <summary>Vành elip trắng NÉT DÀY CỐ ĐỊNH `strokePx` (đơn vị canvas) bất kể cỡ vòng — vòng đỏ khoanh đáp án (GlowEffect).
+    /// Bake theo kích thước (w×h) và cache; vẽ Image.Type.Simple đúng kích thước đó thì nét đúng `strokePx`. Texture tối đa 512px/cạnh
+    /// (lớn hơn thì nét được nhân tỉ lệ ngược để sau khi kéo giãn vẫn đúng `strokePx`).</summary>
+    public static Sprite GetRing(float w, float h, float strokePx)
+    {
+        int iw = Mathf.Max(8, Mathf.RoundToInt(w)), ih = Mathf.Max(8, Mathf.RoundToInt(h));
+        float s = Mathf.Min(1f, 512f / Mathf.Max(iw, ih));
+        int tw = Mathf.Max(8, Mathf.RoundToInt(iw * s)), th = Mathf.Max(8, Mathf.RoundToInt(ih * s));
+        int st = Mathf.Max(1, Mathf.RoundToInt(strokePx));
+        long key = ((long)tw << 40) | ((long)th << 20) | (uint)(st * 64 + Mathf.RoundToInt(s * 63f));
+        if (_fixedRings.TryGetValue(key, out var cached) && cached != null) return cached;
+
+        float a = tw * 0.5f, b = th * 0.5f, stroke = strokePx * s;
+        var tex = new Texture2D(tw, th, TextureFormat.RGBA32, false);
+        var px = new Color32[tw * th];
+        for (int y = 0; y < th; y++)
+            for (int x = 0; x < tw; x++)
+            {
+                float dx = x + 0.5f - a, dy = y + 0.5f - b;
+                // Khoảng cách xấp xỉ tới elip viền ngoài (f/|∇f|) → độ dày đều quanh vòng, không mỏng ở 2 đầu trục dài.
+                float f = (dx * dx) / (a * a) + (dy * dy) / (b * b) - 1f;
+                float gx = 2f * dx / (a * a), gy = 2f * dy / (b * b);
+                float dOut = -f / Mathf.Max(1e-6f, Mathf.Sqrt(gx * gx + gy * gy));   // >0 = bên trong elip, khoảng cách tới mép
+                float al = Mathf.Clamp01(Mathf.Min(dOut, stroke - dOut) + 0.5f);
+                px[y * tw + x] = new Color32(255, 255, 255, (byte)Mathf.RoundToInt(al * 255f));
+            }
+        tex.SetPixels32(px);
+        tex.Apply();
+        tex.filterMode = FilterMode.Bilinear;
+        var sp = Sprite.Create(tex, new Rect(0, 0, tw, th), new Vector2(0.5f, 0.5f), 100f);
+        _fixedRings[key] = sp;
+        return sp;
+    }
+
     /// <summary>Dấu tích ✔ trắng (nét dày, đầu tròn) trên nền trong suốt — tô màu bằng Image.color.</summary>
     public static Sprite GetCheck()
     {

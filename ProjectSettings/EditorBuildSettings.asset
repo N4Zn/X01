@@ -341,5 +341,23 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Game/Scenes/_GenericGame/Games/SoSanhDienDauDe.unity
     guid: cf37a00ee40788445b44a1e82b79521e
+  - enabled: 1
+    path: Assets/Game/Scenes/_GenericGame/Games/ThamTuSanHinh.unity
+    guid: 03e6186215959524399fd45cd8a5c2ce
+  - enabled: 1
+    path: Assets/Game/Scenes/_GenericGame/Games/DemHinh.unity
+    guid: a44bc5a2114e4ad40b25b15153348321
+  - enabled: 1
+    path: Assets/Game/Scenes/_GenericGame/Games/DapChuotHinhMau.unity
+    guid: 983fa8bd8ad0bc14e92a41e015efa6aa
+  - enabled: 1
+    path: Assets/Game/Scenes/_GenericGame/Games/MoCuaKimTuThap.unity
+    guid: 7913398e265af064bb6d8ff9c772a122
+  - enabled: 1
+    path: Assets/Game/Scenes/_GenericGame/Games/TauChoHangDungToa.unity
+    guid: f657dc67952daa942ad2c8e5df99150f
+  - enabled: 1
+    path: Assets/Game/Scenes/_GenericGame/Games/PhaoHoaHinhDocLap.unity
+    guid: 303cf29cf7622ed408ec21109073b26a
   m_configObjects: {}
   m_UseUCBPForAssetBundles: 0

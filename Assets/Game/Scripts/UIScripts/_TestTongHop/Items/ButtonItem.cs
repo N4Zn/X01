@@ -31,7 +31,32 @@ public class ButtonItem : MonoBehaviour, IPointerClickHandler, ICanvasRaycastFil
     // (layout cung/ma trận) → dẫm ô 3 lại trúng ô 2 (LidarTouchBridge lấy RaycastResults[0] rồi bubble lên).
     // Thu mỗi cạnh 8% (hình tròn: chỉ nhận trong elip) để vùng chạm ≈ phần nhìn thấy, không tràn sang ô kề.
     const float GenericHitInset = 0.08f;
+    // Đáp án nhỏ quá (ô ≈ vài chục px) khó dẫm trúng → vùng chạm tối thiểu = HÌNH TRÒN đường kính MinHitDiameter (đơn vị canvas, tâm = tâm ô).
+    // Vùng nở ra có thể chồng sang ô kề — chấp nhận (chỉ xảy ra khi đáp án nhỏ hơn mức này).
+    const float MinHitDiameter = 70f;   // dưới khoảng cách tâm nhỏ nhất của vòng 6 đáp án MoCuaKimTuThap (~78) → các vùng nở không chồng nhau
     float _hitInset;
+    Vector2 _lastHitRectSize = new Vector2(-1f, -1f);
+
+    /// <summary>Nửa trục khung chứa vùng nhận chạm (đơn vị local của bgImage): phần thu 8% nhưng không nhỏ hơn MinHitDiameter/2.</summary>
+    void HitHalfExtents(Rect r, out float a, out float b)
+    {
+        float k = 1f - 2f * _hitInset;
+        a = Mathf.Max(r.width * 0.5f * k, MinHitDiameter * 0.5f);
+        b = Mathf.Max(r.height * 0.5f * k, MinHitDiameter * 0.5f);
+    }
+
+    // Graphic chỉ gọi bộ lọc bên dưới khi điểm chạm nằm trong rect của nó → nở rect raycast (raycastPadding âm) cho ô nhỏ.
+    void LateUpdate()
+    {
+        if (_hitInset <= 0f || bgImage == null) return;
+        var r = ((RectTransform)bgImage.transform).rect;
+        var size = new Vector2(r.width, r.height);
+        if (size == _lastHitRectSize) return;
+        _lastHitRectSize = size;
+        HitHalfExtents(r, out float a, out float b);
+        float px = Mathf.Max(0f, a - r.width * 0.5f), py = Mathf.Max(0f, b - r.height * 0.5f);
+        bgImage.raycastPadding = new Vector4(-px, -py, -px, -py);   // (trái, dưới, phải, trên); âm = nở ra
+    }
 
     public bool IsRaycastLocationValid(Vector2 sp, Camera eventCamera)
     {
@@ -40,11 +65,15 @@ public class ButtonItem : MonoBehaviour, IPointerClickHandler, ICanvasRaycastFil
         if (!RectTransformUtility.ScreenPointToLocalPointInRectangle(rt, sp, eventCamera, out var lp)) return true;
         var r = rt.rect;
         if (r.width <= 0f || r.height <= 0f) return true;
-        float nx = (lp.x - r.center.x) / (r.width * 0.5f);   // -1..1
-        float ny = (lp.y - r.center.y) / (r.height * 0.5f);
-        float k = 1f - 2f * _hitInset;                        // phần nhận chạm (0.84)
-        if (_circleShape) return nx * nx + ny * ny <= k * k;
-        return Mathf.Abs(nx) <= k && Mathf.Abs(ny) <= k;
+        float dx = lp.x - r.center.x, dy = lp.y - r.center.y;
+        // Vùng chạm tối thiểu: HÌNH TRÒN đường kính MinHitDiameter quanh tâm ô (ô nhỏ vẫn dẫm trúng được).
+        float minR = MinHitDiameter * 0.5f;
+        if (dx * dx + dy * dy <= minR * minR) return true;
+        // Vùng chạm thường: phần nhìn thấy thu 8% (hình tròn: elip; còn lại: chữ nhật).
+        float k = 1f - 2f * _hitInset;
+        float nx = dx / (r.width * 0.5f * k), ny = dy / (r.height * 0.5f * k);
+        if (_circleShape) return nx * nx + ny * ny <= 1f;
+        return Mathf.Abs(nx) <= 1f && Mathf.Abs(ny) <= 1f;
     }
 
     /// <summary>Sprite đang hiện trên item (AnswerMediaType.Image) — null nếu đang hiện dạng chữ/

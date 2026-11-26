@@ -1,0 +1,4841 @@
+{
+  "schemaVersion": 2,
+  "meta": {
+    "gameId": "ThamTuSanHinh",
+    "displayName": "ThamTuSanHinh",
+    "category": "Nhận biết hình"
+  },
+  "settings": {
+    "playMode": "Combined",
+    "answerMode": "MultiSelect",
+    "scoringMode": "perCorrectCount",
+    "flatPoints": 1,
+    "countdownMode": "nextInN",
+    "countdownSeconds": 3,
+    "hasTargetScore": false,
+    "targetScore": 10,
+    "wrongEndsRound": false,
+    "waitBothTeams": false,
+    "showCorrectWrongTint": false,
+    "questionAudioOnly": false,
+    "questionFontSize": 50,
+    "answerFontSize": 50,
+    "questionTextColor": "",
+    "answerTextColor": "",
+    "iconColumns": 2,
+    "keepAnswerOrder": true,
+    "mirrorAnswers": false
+  },
+  "layout": {
+    "spawnFlow": {
+      "enabled": false,
+      "direction": "BottomToTop",
+      "itemWPct": 15,
+      "itemHPct": 15,
+      "speedPct": 25,
+      "spawnIntervalSec": 1,
+      "maxConcurrent": 4,
+      "stayTimeSec": 2
+    },
+    "background": null,
+    "backgroundAudio": null,
+    "qFrame": null,
+    "slotFrames": [],
+    "layerOrder": [
+      "question",
+      "answers",
+      "collect",
+      "feedback"
+    ],
+    "decorations": [],
+    "questionSpace": "stage"
+  },
+  "effects": {
+    "onIdle": {
+      "effects": [],
+      "sound": null,
+      "playSound": true,
+      "showIcon": false
+    },
+    "onCorrectTap": {
+      "effects": [
+        {
+          "type": "Glow",
+          "effectParams": {
+            "duration": 0.35,
+            "dot": 1,
+            "glow": 0,
+            "tick": 0,
+            "ring": 1
+          }
+        }
+      ],
+      "sound": null,
+      "playSound": true,
+      "showIcon": false
+    },
+    "onWrongTap": {
+      "effects": [
+        {
+          "type": "Shake",
+          "effectParams": {
+            "duration": 0.5,
+            "amplitudePct": 3,
+            "speed": 40
+          }
+        }
+      ],
+      "sound": null,
+      "playSound": true,
+      "showIcon": true
+    },
+    "onCorrectRemove": {
+      "effects": [
+        {
+          "type": "Glow",
+          "effectParams": {
+            "duration": 0.35,
+            "dot": 1,
+            "glow": 0,
+            "tick": 0,
+            "ring": 1
+          }
+        }
+      ],
+      "sound": null,
+      "playSound": true,
+      "showIcon": false
+    }
+  },
+  "rounds": [
+    {
+      "target": 0,
+      "question": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 0,
+          "wPct": 100,
+          "hPct": 100
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 0,
+            "yPct": 0,
+            "wPct": 50,
+            "hPct": 100,
+            "image": "tranh_tg2.jpg",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 50,
+            "yPct": 0,
+            "wPct": 50,
+            "hPct": 100,
+            "image": "tranh_tg2.jpg",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 9.863,
+            "yPct": 0.667,
+            "wPct": 30.273,
+            "hPct": 20.438,
+            "image": "the_tg_2.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 59.863,
+            "yPct": 0.667,
+            "wPct": 30.273,
+            "hPct": 20.438,
+            "image": "the_tg_2.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 0,
+            "yPct": 0,
+            "wPct": 1,
+            "hPct": 1,
+            "image": "trong_suot.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": true,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          }
+        ]
+      },
+      "answers": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 0,
+          "wPct": 100,
+          "hPct": 100
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 5.371,
+            "yPct": 66.833,
+            "wPct": 16.895,
+            "hPct": 12.333,
+            "image": "vat_tg2_khuon.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": true,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 64.843,
+            "yPct": 30.835,
+            "wPct": 9.158,
+            "hPct": 7.815,
+            "image": "vat_tg2_1.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": true,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          }
+        ]
+      },
+      "collect": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 10,
+          "yPct": 10,
+          "wPct": 80,
+          "hPct": 15
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 40.202,
+            "yPct": 12.351,
+            "wPct": 9.128,
+            "hPct": 6.646,
+            "image": "o_lien_tg.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 50.67,
+            "yPct": 12.351,
+            "wPct": 9.128,
+            "hPct": 6.646,
+            "image": "o_lien_tg.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          }
+        ]
+      }
+    },
+    {
+      "target": 0,
+      "question": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 0,
+          "wPct": 100,
+          "hPct": 100
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 0,
+            "yPct": 0,
+            "wPct": 50,
+            "hPct": 100,
+            "image": "tranh_tr2.jpg",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 50,
+            "yPct": 0,
+            "wPct": 50,
+            "hPct": 100,
+            "image": "tranh_tr2.jpg",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 9.863,
+            "yPct": 0.667,
+            "wPct": 30.273,
+            "hPct": 20.438,
+            "image": "the_tr_3.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 59.863,
+            "yPct": 0.667,
+            "wPct": 30.273,
+            "hPct": 20.438,
+            "image": "the_tr_3.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 0,
+            "yPct": 0,
+            "wPct": 1,
+            "hPct": 1,
+            "image": "trong_suot.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": true,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          }
+        ]
+      },
+      "answers": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 0,
+          "wPct": 100,
+          "hPct": 100
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 35.157,
+            "yPct": 21.903,
+            "wPct": 13.895,
+            "hPct": 11.857,
+            "image": "vat_tr2_1.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": true,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 82.631,
+            "yPct": 73.463,
+            "wPct": 8.526,
+            "hPct": 7.276,
+            "image": "vat_tr2_2.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": true,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": -0.421,
+            "yPct": 78.583,
+            "wPct": 9.052,
+            "hPct": 7.725,
+            "image": "vat_tr2_cachua.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": true,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          }
+        ]
+      },
+      "collect": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 10,
+          "yPct": 10,
+          "wPct": 80,
+          "hPct": 15
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 35.429,
+            "yPct": 12.172,
+            "wPct": 8.207,
+            "hPct": 7.003,
+            "image": "o_lien_tr.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 45.897,
+            "yPct": 12.172,
+            "wPct": 8.207,
+            "hPct": 7.003,
+            "image": "o_lien_tr.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 56.365,
+            "yPct": 12.172,
+            "wPct": 8.207,
+            "hPct": 7.003,
+            "image": "o_lien_tr.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          }
+        ]
+      }
+    },
+    {
+      "target": 0,
+      "question": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 0,
+          "wPct": 100,
+          "hPct": 100
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 0,
+            "yPct": 0,
+            "wPct": 50,
+            "hPct": 100,
+            "image": "tranh_vu2.jpg",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 50,
+            "yPct": 0,
+            "wPct": 50,
+            "hPct": 100,
+            "image": "tranh_vu2.jpg",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 9.863,
+            "yPct": 0.667,
+            "wPct": 30.273,
+            "hPct": 20.438,
+            "image": "the_vu_2.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 59.863,
+            "yPct": 0.667,
+            "wPct": 30.273,
+            "hPct": 20.438,
+            "image": "the_vu_2.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 0,
+            "yPct": 0,
+            "wPct": 1,
+            "hPct": 1,
+            "image": "trong_suot.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": true,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          }
+        ]
+      },
+      "answers": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 0,
+          "wPct": 100,
+          "hPct": 100
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 66,
+            "yPct": 27.062,
+            "wPct": 15.473,
+            "hPct": 13.204,
+            "image": "vat_vu2_1.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": true,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 5.369,
+            "yPct": 76.106,
+            "wPct": 12.526,
+            "hPct": 10.689,
+            "image": "vat_vu2_2.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": true,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          }
+        ]
+      },
+      "collect": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 10,
+          "yPct": 10,
+          "wPct": 80,
+          "hPct": 15
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 40.663,
+            "yPct": 12.172,
+            "wPct": 8.207,
+            "hPct": 7.003,
+            "image": "o_lien_vu.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 51.131,
+            "yPct": 12.172,
+            "wPct": 8.207,
+            "hPct": 7.003,
+            "image": "o_lien_vu.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          }
+        ]
+      }
+    },
+    {
+      "target": 0,
+      "question": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 0,
+          "wPct": 100,
+          "hPct": 100
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 0,
+            "yPct": 0,
+            "wPct": 50,
+            "hPct": 100,
+            "image": "tranh_cn2.jpg",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 50,
+            "yPct": 0,
+            "wPct": 50,
+            "hPct": 100,
+            "image": "tranh_cn2.jpg",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 9.863,
+            "yPct": 0.667,
+            "wPct": 30.273,
+            "hPct": 20.438,
+            "image": "the_cn_2.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 59.863,
+            "yPct": 0.667,
+            "wPct": 30.273,
+            "hPct": 20.438,
+            "image": "the_cn_2.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 0,
+            "yPct": 0,
+            "wPct": 1,
+            "hPct": 1,
+            "image": "trong_suot.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": true,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          }
+        ]
+      },
+      "answers": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 0,
+          "wPct": 100,
+          "hPct": 100
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 39.685,
+            "yPct": 24.817,
+            "wPct": 19.685,
+            "hPct": 16.797,
+            "image": "vat_cn2_1.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": true,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 81.158,
+            "yPct": 77.454,
+            "wPct": 18,
+            "hPct": 15.36,
+            "image": "vat_cn2_2.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": true,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          }
+        ]
+      },
+      "collect": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 10,
+          "yPct": 10,
+          "wPct": 80,
+          "hPct": 15
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 40.16,
+            "yPct": 13.602,
+            "wPct": 9.212,
+            "hPct": 4.145,
+            "image": "o_lien_cn.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 50.628,
+            "yPct": 13.602,
+            "wPct": 9.212,
+            "hPct": 4.145,
+            "image": "o_lien_cn.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          }
+        ]
+      }
+    },
+    {
+      "target": 0,
+      "question": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 0,
+          "wPct": 100,
+          "hPct": 100
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 0,
+            "yPct": 0,
+            "wPct": 50,
+            "hPct": 100,
+            "image": "tranh_tg3.jpg",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 50,
+            "yPct": 0,
+            "wPct": 50,
+            "hPct": 100,
+            "image": "tranh_tg3.jpg",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 9.863,
+            "yPct": 0.667,
+            "wPct": 30.273,
+            "hPct": 20.438,
+            "image": "the_tg_3.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 59.863,
+            "yPct": 0.667,
+            "wPct": 30.273,
+            "hPct": 20.438,
+            "image": "the_tg_3.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 0,
+            "yPct": 0,
+            "wPct": 1,
+            "hPct": 1,
+            "image": "trong_suot.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": true,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          }
+        ]
+      },
+      "answers": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 0,
+          "wPct": 100,
+          "hPct": 100
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 4.211,
+            "yPct": 69.999,
+            "wPct": 22.631,
+            "hPct": 19.313,
+            "image": "vat_tg3_3.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": true,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 19.79,
+            "yPct": 23.828,
+            "wPct": 12.105,
+            "hPct": 10.329,
+            "image": "vat_tg3_1.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": true,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 79.684,
+            "yPct": 60.387,
+            "wPct": 10.421,
+            "hPct": 8.893,
+            "image": "vat_tg3_2.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": true,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          }
+        ]
+      },
+      "collect": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 10,
+          "yPct": 10,
+          "wPct": 80,
+          "hPct": 15
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 34.968,
+            "yPct": 12.351,
+            "wPct": 9.128,
+            "hPct": 6.646,
+            "image": "o_lien_tg.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 45.436,
+            "yPct": 12.351,
+            "wPct": 9.128,
+            "hPct": 6.646,
+            "image": "o_lien_tg.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 55.904,
+            "yPct": 12.351,
+            "wPct": 9.128,
+            "hPct": 6.646,
+            "image": "o_lien_tg.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          }
+        ]
+      }
+    },
+    {
+      "target": 0,
+      "question": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 0,
+          "wPct": 100,
+          "hPct": 100
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 0,
+            "yPct": 0,
+            "wPct": 50,
+            "hPct": 100,
+            "image": "tranh_tr3.jpg",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 50,
+            "yPct": 0,
+            "wPct": 50,
+            "hPct": 100,
+            "image": "tranh_tr3.jpg",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 9.863,
+            "yPct": 0.667,
+            "wPct": 30.273,
+            "hPct": 20.438,
+            "image": "the_tr_3.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 59.863,
+            "yPct": 0.667,
+            "wPct": 30.273,
+            "hPct": 20.438,
+            "image": "the_tr_3.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 0,
+            "yPct": 0,
+            "wPct": 1,
+            "hPct": 1,
+            "image": "trong_suot.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": true,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          }
+        ]
+      },
+      "answers": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 0,
+          "wPct": 100,
+          "hPct": 100
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 62,
+            "yPct": 21.875,
+            "wPct": 16,
+            "hPct": 13.654,
+            "image": "vat_tr3_1.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": true,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 77.579,
+            "yPct": 74.872,
+            "wPct": 15.789,
+            "hPct": 13.474,
+            "image": "vat_tr3_3.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": true,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 8.842,
+            "yPct": 77.747,
+            "wPct": 9.263,
+            "hPct": 7.904,
+            "image": "vat_tr3_2.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": true,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          }
+        ]
+      },
+      "collect": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 10,
+          "yPct": 10,
+          "wPct": 80,
+          "hPct": 15
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 35.429,
+            "yPct": 12.172,
+            "wPct": 8.207,
+            "hPct": 7.003,
+            "image": "o_lien_tr.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 45.897,
+            "yPct": 12.172,
+            "wPct": 8.207,
+            "hPct": 7.003,
+            "image": "o_lien_tr.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 56.365,
+            "yPct": 12.172,
+            "wPct": 8.207,
+            "hPct": 7.003,
+            "image": "o_lien_tr.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          }
+        ]
+      }
+    },
+    {
+      "target": 0,
+      "question": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 0,
+          "wPct": 100,
+          "hPct": 100
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 0,
+            "yPct": 0,
+            "wPct": 50,
+            "hPct": 100,
+            "image": "tranh_vu3.jpg",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 50,
+            "yPct": 0,
+            "wPct": 50,
+            "hPct": 100,
+            "image": "tranh_vu3.jpg",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 9.863,
+            "yPct": 0.667,
+            "wPct": 30.273,
+            "hPct": 20.438,
+            "image": "the_vu_3.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 59.863,
+            "yPct": 0.667,
+            "wPct": 30.273,
+            "hPct": 20.438,
+            "image": "the_vu_3.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 0,
+            "yPct": 0,
+            "wPct": 1,
+            "hPct": 1,
+            "image": "trong_suot.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": true,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          }
+        ]
+      },
+      "answers": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 0,
+          "wPct": 100,
+          "hPct": 100
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 4.421,
+            "yPct": 60.657,
+            "wPct": 13.052,
+            "hPct": 11.138,
+            "image": "vat_vu3_2.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": true,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 70.316,
+            "yPct": 70.358,
+            "wPct": 8.21,
+            "hPct": 7.006,
+            "image": "vat_vu3_3.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": true,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 21.789,
+            "yPct": 35.326,
+            "wPct": 8,
+            "hPct": 6.826,
+            "image": "vat_vu3_1.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": true,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          }
+        ]
+      },
+      "collect": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 10,
+          "yPct": 10,
+          "wPct": 80,
+          "hPct": 15
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 35.429,
+            "yPct": 12.172,
+            "wPct": 8.207,
+            "hPct": 7.003,
+            "image": "o_lien_vu.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 45.897,
+            "yPct": 12.172,
+            "wPct": 8.207,
+            "hPct": 7.003,
+            "image": "o_lien_vu.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 56.365,
+            "yPct": 12.172,
+            "wPct": 8.207,
+            "hPct": 7.003,
+            "image": "o_lien_vu.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          }
+        ]
+      }
+    },
+    {
+      "target": 0,
+      "question": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 0,
+          "wPct": 100,
+          "hPct": 100
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 0,
+            "yPct": 0,
+            "wPct": 50,
+            "hPct": 100,
+            "image": "tranh_cn3.jpg",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 50,
+            "yPct": 0,
+            "wPct": 50,
+            "hPct": 100,
+            "image": "tranh_cn3.jpg",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 9.863,
+            "yPct": 0.667,
+            "wPct": 30.273,
+            "hPct": 20.438,
+            "image": "the_cn_4.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 59.863,
+            "yPct": 0.667,
+            "wPct": 30.273,
+            "hPct": 20.438,
+            "image": "the_cn_4.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 0,
+            "yPct": 0,
+            "wPct": 1,
+            "hPct": 1,
+            "image": "trong_suot.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": true,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          }
+        ]
+      },
+      "answers": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 0,
+          "wPct": 100,
+          "hPct": 100
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 21.895,
+            "yPct": 21.925,
+            "wPct": 35.158,
+            "hPct": 30.001,
+            "image": "vat_cn3_1.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": true,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 70.211,
+            "yPct": 65.49,
+            "wPct": 29.263,
+            "hPct": 24.972,
+            "image": "vat_cn3_3.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": true,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 9.263,
+            "yPct": 53.094,
+            "wPct": 15.789,
+            "hPct": 13.474,
+            "image": "vat_cn3_2.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": true,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 4.631,
+            "yPct": 63.154,
+            "wPct": 17.79,
+            "hPct": 5.209,
+            "image": "vat_cn3_ngankeo.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": true,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          }
+        ]
+      },
+      "collect": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 10,
+          "yPct": 10,
+          "wPct": 80,
+          "hPct": 15
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 29.692,
+            "yPct": 13.602,
+            "wPct": 9.212,
+            "hPct": 4.145,
+            "image": "o_lien_cn.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 40.16,
+            "yPct": 13.602,
+            "wPct": 9.212,
+            "hPct": 4.145,
+            "image": "o_lien_cn.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 50.628,
+            "yPct": 13.602,
+            "wPct": 9.212,
+            "hPct": 4.145,
+            "image": "o_lien_cn.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 61.096,
+            "yPct": 13.602,
+            "wPct": 9.212,
+            "hPct": 4.145,
+            "image": "o_lien_cn.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          }
+        ]
+      }
+    },
+    {
+      "target": 0,
+      "question": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 0,
+          "wPct": 100,
+          "hPct": 100
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 0,
+            "yPct": 0,
+            "wPct": 50,
+            "hPct": 100,
+            "image": "tranh_tg2b.jpg",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 50,
+            "yPct": 0,
+            "wPct": 50,
+            "hPct": 100,
+            "image": "tranh_tg2b.jpg",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 9.863,
+            "yPct": 0.667,
+            "wPct": 30.273,
+            "hPct": 20.438,
+            "image": "the_tg_2.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 59.863,
+            "yPct": 0.667,
+            "wPct": 30.273,
+            "hPct": 20.438,
+            "image": "the_tg_2.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 0,
+            "yPct": 0,
+            "wPct": 1,
+            "hPct": 1,
+            "image": "trong_suot.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": true,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          }
+        ]
+      },
+      "answers": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 0,
+          "wPct": 100,
+          "hPct": 100
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 12.316,
+            "yPct": 71.166,
+            "wPct": 11.263,
+            "hPct": 9.612,
+            "image": "vat_tg2b_2.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": true,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 68.737,
+            "yPct": 30.656,
+            "wPct": 9.158,
+            "hPct": 7.815,
+            "image": "vat_tg2b_1.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": true,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          }
+        ]
+      },
+      "collect": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 10,
+          "yPct": 10,
+          "wPct": 80,
+          "hPct": 15
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 40.202,
+            "yPct": 12.351,
+            "wPct": 9.128,
+            "hPct": 6.646,
+            "image": "o_lien_tg.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 50.67,
+            "yPct": 12.351,
+            "wPct": 9.128,
+            "hPct": 6.646,
+            "image": "o_lien_tg.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          }
+        ]
+      }
+    },
+    {
+      "target": 0,
+      "question": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 0,
+          "wPct": 100,
+          "hPct": 100
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 0,
+            "yPct": 0,
+            "wPct": 50,
+            "hPct": 100,
+            "image": "tranh_tr2b.jpg",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 50,
+            "yPct": 0,
+            "wPct": 50,
+            "hPct": 100,
+            "image": "tranh_tr2b.jpg",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 9.863,
+            "yPct": 0.667,
+            "wPct": 30.273,
+            "hPct": 20.438,
+            "image": "the_tr_2.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 59.863,
+            "yPct": 0.667,
+            "wPct": 30.273,
+            "hPct": 20.438,
+            "image": "the_tr_2.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 0,
+            "yPct": 0,
+            "wPct": 1,
+            "hPct": 1,
+            "image": "trong_suot.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": true,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          }
+        ]
+      },
+      "answers": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 0,
+          "wPct": 100,
+          "hPct": 100
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 22.631,
+            "yPct": 21.282,
+            "wPct": 15.684,
+            "hPct": 13.384,
+            "image": "vat_tr2b_1.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": true,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 77.263,
+            "yPct": 83.081,
+            "wPct": 10.843,
+            "hPct": 9.252,
+            "image": "vat_tr2b_2.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": true,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          }
+        ]
+      },
+      "collect": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 10,
+          "yPct": 10,
+          "wPct": 80,
+          "hPct": 15
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 40.663,
+            "yPct": 12.172,
+            "wPct": 8.207,
+            "hPct": 7.003,
+            "image": "o_lien_tr.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 51.131,
+            "yPct": 12.172,
+            "wPct": 8.207,
+            "hPct": 7.003,
+            "image": "o_lien_tr.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          }
+        ]
+      }
+    },
+    {
+      "target": 0,
+      "question": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 0,
+          "wPct": 100,
+          "hPct": 100
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 0,
+            "yPct": 0,
+            "wPct": 50,
+            "hPct": 100,
+            "image": "tranh_vu2b.jpg",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 50,
+            "yPct": 0,
+            "wPct": 50,
+            "hPct": 100,
+            "image": "tranh_vu2b.jpg",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 9.863,
+            "yPct": 0.667,
+            "wPct": 30.273,
+            "hPct": 20.438,
+            "image": "the_vu_2.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 59.863,
+            "yPct": 0.667,
+            "wPct": 30.273,
+            "hPct": 20.438,
+            "image": "the_vu_2.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 0,
+            "yPct": 0,
+            "wPct": 1,
+            "hPct": 1,
+            "image": "trong_suot.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": true,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          }
+        ]
+      },
+      "answers": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 0,
+          "wPct": 100,
+          "hPct": 100
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 36.316,
+            "yPct": 21.91,
+            "wPct": 22.21,
+            "hPct": 18.953,
+            "image": "vat_vu2b_1.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": true,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 18.211,
+            "yPct": 31.79,
+            "wPct": 7.368,
+            "hPct": 6.287,
+            "image": "vat_vu2b_2.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": true,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          }
+        ]
+      },
+      "collect": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 10,
+          "yPct": 10,
+          "wPct": 80,
+          "hPct": 15
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 40.663,
+            "yPct": 12.172,
+            "wPct": 8.207,
+            "hPct": 7.003,
+            "image": "o_lien_vu.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 51.131,
+            "yPct": 12.172,
+            "wPct": 8.207,
+            "hPct": 7.003,
+            "image": "o_lien_vu.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          }
+        ]
+      }
+    },
+    {
+      "target": 0,
+      "question": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 0,
+          "wPct": 100,
+          "hPct": 100
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 0,
+            "yPct": 0,
+            "wPct": 50,
+            "hPct": 100,
+            "image": "tranh_cn2b.jpg",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 50,
+            "yPct": 0,
+            "wPct": 50,
+            "hPct": 100,
+            "image": "tranh_cn2b.jpg",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 9.863,
+            "yPct": 0.667,
+            "wPct": 30.273,
+            "hPct": 20.438,
+            "image": "the_cn_2.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 59.863,
+            "yPct": 0.667,
+            "wPct": 30.273,
+            "hPct": 20.438,
+            "image": "the_cn_2.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 0,
+            "yPct": 0,
+            "wPct": 1,
+            "hPct": 1,
+            "image": "trong_suot.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": true,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          }
+        ]
+      },
+      "answers": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 0,
+          "wPct": 100,
+          "hPct": 100
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 66.632,
+            "yPct": 64.16,
+            "wPct": 33.053,
+            "hPct": 28.205,
+            "image": "vat_cn2b_2.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": true,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 58.21,
+            "yPct": 23.649,
+            "wPct": 21.052,
+            "hPct": 17.965,
+            "image": "vat_cn2b_1.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": true,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          }
+        ]
+      },
+      "collect": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 10,
+          "yPct": 10,
+          "wPct": 80,
+          "hPct": 15
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 40.16,
+            "yPct": 13.602,
+            "wPct": 9.212,
+            "hPct": 4.145,
+            "image": "o_lien_cn.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 50.628,
+            "yPct": 13.602,
+            "wPct": 9.212,
+            "hPct": 4.145,
+            "image": "o_lien_cn.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          }
+        ]
+      }
+    },
+    {
+      "target": 0,
+      "question": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 0,
+          "wPct": 100,
+          "hPct": 100
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 0,
+            "yPct": 0,
+            "wPct": 50,
+            "hPct": 100,
+            "image": "tranh_vu2c.jpg",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 50,
+            "yPct": 0,
+            "wPct": 50,
+            "hPct": 100,
+            "image": "tranh_vu2c.jpg",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 9.863,
+            "yPct": 0.667,
+            "wPct": 30.273,
+            "hPct": 20.438,
+            "image": "the_vu_2.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 59.863,
+            "yPct": 0.667,
+            "wPct": 30.273,
+            "hPct": 20.438,
+            "image": "the_vu_2.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 0,
+            "yPct": 0,
+            "wPct": 1,
+            "hPct": 1,
+            "image": "trong_suot.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": true,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          }
+        ]
+      },
+      "answers": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 0,
+          "wPct": 100,
+          "hPct": 100
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 0.316,
+            "yPct": 66.226,
+            "wPct": 14.105,
+            "hPct": 12.037,
+            "image": "vat_vu2c_2.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": true,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 54,
+            "yPct": 28.679,
+            "wPct": 8.948,
+            "hPct": 7.635,
+            "image": "vat_vu2c_1.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": true,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          }
+        ]
+      },
+      "collect": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 10,
+          "yPct": 10,
+          "wPct": 80,
+          "hPct": 15
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 40.663,
+            "yPct": 12.172,
+            "wPct": 8.207,
+            "hPct": 7.003,
+            "image": "o_lien_vu.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 51.131,
+            "yPct": 12.172,
+            "wPct": 8.207,
+            "hPct": 7.003,
+            "image": "o_lien_vu.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          }
+        ]
+      }
+    },
+    {
+      "target": 0,
+      "question": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 0,
+          "wPct": 100,
+          "hPct": 100
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 0,
+            "yPct": 0,
+            "wPct": 50,
+            "hPct": 100,
+            "image": "tranh_tg3b.jpg",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 50,
+            "yPct": 0,
+            "wPct": 50,
+            "hPct": 100,
+            "image": "tranh_tg3b.jpg",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 9.863,
+            "yPct": 0.667,
+            "wPct": 30.273,
+            "hPct": 20.438,
+            "image": "the_tg_3.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 59.863,
+            "yPct": 0.667,
+            "wPct": 30.273,
+            "hPct": 20.438,
+            "image": "the_tg_3.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 0,
+            "yPct": 0,
+            "wPct": 1,
+            "hPct": 1,
+            "image": "trong_suot.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": true,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          }
+        ]
+      },
+      "answers": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 0,
+          "wPct": 100,
+          "hPct": 100
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 68.842,
+            "yPct": 21.942,
+            "wPct": 15.895,
+            "hPct": 13.563,
+            "image": "vat_tg3b_2.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": true,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 8.421,
+            "yPct": 69.369,
+            "wPct": 14.737,
+            "hPct": 12.576,
+            "image": "vat_tg3b_3.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": true,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 24.526,
+            "yPct": 27.961,
+            "wPct": 11.474,
+            "hPct": 9.791,
+            "image": "vat_tg3b_1.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": true,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          }
+        ]
+      },
+      "collect": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 10,
+          "yPct": 10,
+          "wPct": 80,
+          "hPct": 15
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 34.968,
+            "yPct": 12.351,
+            "wPct": 9.128,
+            "hPct": 6.646,
+            "image": "o_lien_tg.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 45.436,
+            "yPct": 12.351,
+            "wPct": 9.128,
+            "hPct": 6.646,
+            "image": "o_lien_tg.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 55.904,
+            "yPct": 12.351,
+            "wPct": 9.128,
+            "hPct": 6.646,
+            "image": "o_lien_tg.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          }
+        ]
+      }
+    },
+    {
+      "target": 0,
+      "question": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 0,
+          "wPct": 100,
+          "hPct": 100
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 0,
+            "yPct": 0,
+            "wPct": 50,
+            "hPct": 100,
+            "image": "tranh_tr3b.jpg",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 50,
+            "yPct": 0,
+            "wPct": 50,
+            "hPct": 100,
+            "image": "tranh_tr3b.jpg",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 9.863,
+            "yPct": 0.667,
+            "wPct": 30.273,
+            "hPct": 20.438,
+            "image": "the_tr_4.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 59.863,
+            "yPct": 0.667,
+            "wPct": 30.273,
+            "hPct": 20.438,
+            "image": "the_tr_4.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 0,
+            "yPct": 0,
+            "wPct": 1,
+            "hPct": 1,
+            "image": "trong_suot.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": true,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          }
+        ]
+      },
+      "answers": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 0,
+          "wPct": 100,
+          "hPct": 100
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 64.105,
+            "yPct": 21.913,
+            "wPct": 16.632,
+            "hPct": 14.193,
+            "image": "vat_tr3b_1.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": true,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 2.316,
+            "yPct": 72.933,
+            "wPct": 14.421,
+            "hPct": 12.306,
+            "image": "vat_tr3b_2.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": true,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 73.685,
+            "yPct": 67.454,
+            "wPct": 8.421,
+            "hPct": 7.186,
+            "image": "vat_tr3b_3.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": true,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 38,
+            "yPct": 36.643,
+            "wPct": 4.316,
+            "hPct": 3.593,
+            "image": "vat_tr3b_cuaso.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": true,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          }
+        ]
+      },
+      "collect": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 10,
+          "yPct": 10,
+          "wPct": 80,
+          "hPct": 15
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 30.195,
+            "yPct": 12.172,
+            "wPct": 8.207,
+            "hPct": 7.003,
+            "image": "o_lien_tr.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 40.663,
+            "yPct": 12.172,
+            "wPct": 8.207,
+            "hPct": 7.003,
+            "image": "o_lien_tr.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 51.131,
+            "yPct": 12.172,
+            "wPct": 8.207,
+            "hPct": 7.003,
+            "image": "o_lien_tr.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 61.599,
+            "yPct": 12.172,
+            "wPct": 8.207,
+            "hPct": 7.003,
+            "image": "o_lien_tr.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          }
+        ]
+      }
+    },
+    {
+      "target": 0,
+      "question": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 0,
+          "wPct": 100,
+          "hPct": 100
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 0,
+            "yPct": 0,
+            "wPct": 50,
+            "hPct": 100,
+            "image": "tranh_vu3b.jpg",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 50,
+            "yPct": 0,
+            "wPct": 50,
+            "hPct": 100,
+            "image": "tranh_vu3b.jpg",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 9.863,
+            "yPct": 0.667,
+            "wPct": 30.273,
+            "hPct": 20.438,
+            "image": "the_vu_3.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 59.863,
+            "yPct": 0.667,
+            "wPct": 30.273,
+            "hPct": 20.438,
+            "image": "the_vu_3.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 0,
+            "yPct": 0,
+            "wPct": 1,
+            "hPct": 1,
+            "image": "trong_suot.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": true,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          }
+        ]
+      },
+      "answers": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 0,
+          "wPct": 100,
+          "hPct": 100
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 21.263,
+            "yPct": 21.921,
+            "wPct": 15.053,
+            "hPct": 12.845,
+            "image": "vat_vu3b_1.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": true,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 81.685,
+            "yPct": 73.121,
+            "wPct": 13.368,
+            "hPct": 11.407,
+            "image": "vat_vu3b_3.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": true,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 71.79,
+            "yPct": 24.795,
+            "wPct": 9.474,
+            "hPct": 8.084,
+            "image": "vat_vu3b_2.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": true,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          }
+        ]
+      },
+      "collect": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 10,
+          "yPct": 10,
+          "wPct": 80,
+          "hPct": 15
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 35.429,
+            "yPct": 12.172,
+            "wPct": 8.207,
+            "hPct": 7.003,
+            "image": "o_lien_vu.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 45.897,
+            "yPct": 12.172,
+            "wPct": 8.207,
+            "hPct": 7.003,
+            "image": "o_lien_vu.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 56.365,
+            "yPct": 12.172,
+            "wPct": 8.207,
+            "hPct": 7.003,
+            "image": "o_lien_vu.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          }
+        ]
+      }
+    },
+    {
+      "target": 0,
+      "question": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 0,
+          "wPct": 100,
+          "hPct": 100
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 0,
+            "yPct": 0,
+            "wPct": 50,
+            "hPct": 100,
+            "image": "tranh_cn3b.jpg",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 50,
+            "yPct": 0,
+            "wPct": 50,
+            "hPct": 100,
+            "image": "tranh_cn3b.jpg",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 9.863,
+            "yPct": 0.667,
+            "wPct": 30.273,
+            "hPct": 20.438,
+            "image": "the_cn_3.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 59.863,
+            "yPct": 0.667,
+            "wPct": 30.273,
+            "hPct": 20.438,
+            "image": "the_cn_3.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 0,
+            "yPct": 0,
+            "wPct": 1,
+            "hPct": 1,
+            "image": "trong_suot.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": true,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          }
+        ]
+      },
+      "answers": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 0,
+          "wPct": 100,
+          "hPct": 100
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 35.473,
+            "yPct": 21.958,
+            "wPct": 28.842,
+            "hPct": 24.612,
+            "image": "vat_cn3b_1.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": true,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 4.105,
+            "yPct": 81.511,
+            "wPct": 20.737,
+            "hPct": 17.696,
+            "image": "vat_cn3b_2.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": true,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 77.895,
+            "yPct": 75.044,
+            "wPct": 14.527,
+            "hPct": 12.396,
+            "image": "vat_cn3b_3.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": true,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          }
+        ]
+      },
+      "collect": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 10,
+          "yPct": 10,
+          "wPct": 80,
+          "hPct": 15
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 34.926,
+            "yPct": 13.602,
+            "wPct": 9.212,
+            "hPct": 4.145,
+            "image": "o_lien_cn.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 45.394,
+            "yPct": 13.602,
+            "wPct": 9.212,
+            "hPct": 4.145,
+            "image": "o_lien_cn.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 55.862,
+            "yPct": 13.602,
+            "wPct": 9.212,
+            "hPct": 4.145,
+            "image": "o_lien_cn.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          }
+        ]
+      }
+    },
+    {
+      "target": 0,
+      "question": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 0,
+          "wPct": 100,
+          "hPct": 100
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 0,
+            "yPct": 0,
+            "wPct": 50,
+            "hPct": 100,
+            "image": "tranh_tg3c.jpg",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 50,
+            "yPct": 0,
+            "wPct": 50,
+            "hPct": 100,
+            "image": "tranh_tg3c.jpg",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 9.863,
+            "yPct": 0.667,
+            "wPct": 30.273,
+            "hPct": 20.438,
+            "image": "the_tg_3.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 59.863,
+            "yPct": 0.667,
+            "wPct": 30.273,
+            "hPct": 20.438,
+            "image": "the_tg_3.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 0,
+            "yPct": 0,
+            "wPct": 1,
+            "hPct": 1,
+            "image": "trong_suot.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": true,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          }
+        ]
+      },
+      "answers": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 0,
+          "wPct": 100,
+          "hPct": 100
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 21.789,
+            "yPct": 27.512,
+            "wPct": 11.053,
+            "hPct": 9.432,
+            "image": "vat_tg3c_1.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": true,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 70.737,
+            "yPct": 24.906,
+            "wPct": 9.158,
+            "hPct": 7.815,
+            "image": "vat_tg3c_2.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": true,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 75.578,
+            "yPct": 67.394,
+            "wPct": 7.579,
+            "hPct": 6.467,
+            "image": "vat_tg3c_3.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": true,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          }
+        ]
+      },
+      "collect": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 10,
+          "yPct": 10,
+          "wPct": 80,
+          "hPct": 15
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 34.968,
+            "yPct": 12.351,
+            "wPct": 9.128,
+            "hPct": 6.646,
+            "image": "o_lien_tg.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 45.436,
+            "yPct": 12.351,
+            "wPct": 9.128,
+            "hPct": 6.646,
+            "image": "o_lien_tg.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 55.904,
+            "yPct": 12.351,
+            "wPct": 9.128,
+            "hPct": 6.646,
+            "image": "o_lien_tg.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          }
+        ]
+      }
+    }
+  ],
+  "imagePools": []
+}

@@ -1,0 +1,5226 @@
+{
+  "schemaVersion": 2,
+  "meta": {
+    "gameId": "DemHinh",
+    "displayName": "DemHinh",
+    "category": "Nhận biết hình"
+  },
+  "settings": {
+    "playMode": "Independent",
+    "answerMode": "Single",
+    "scoringMode": "flat",
+    "flatPoints": 1,
+    "countdownMode": "nextInN",
+    "countdownSeconds": 3,
+    "hasTargetScore": false,
+    "targetScore": 10,
+    "wrongEndsRound": true,
+    "waitBothTeams": false,
+    "showCorrectWrongTint": false,
+    "questionAudioOnly": false,
+    "questionFontSize": 50,
+    "answerFontSize": 50,
+    "questionTextColor": "",
+    "answerTextColor": "",
+    "iconColumns": 2,
+    "keepAnswerOrder": true,
+    "mirrorAnswers": false,
+    "collectByAnswer": false,
+    "keepRoundOrder": true
+  },
+  "layout": {
+    "spawnFlow": {
+      "enabled": false,
+      "direction": "BottomToTop",
+      "itemWPct": 15,
+      "itemHPct": 15,
+      "speedPct": 25,
+      "spawnIntervalSec": 1,
+      "maxConcurrent": 4,
+      "stayTimeSec": 2
+    },
+    "background": null,
+    "backgroundAudio": null,
+    "qFrame": null,
+    "slotFrames": [],
+    "layerOrder": [
+      "question",
+      "answers",
+      "collect",
+      "feedback"
+    ],
+    "decorations": [],
+    "questionSpace": "stage"
+  },
+  "effects": {
+    "onIdle": {
+      "effects": [],
+      "sound": null,
+      "playSound": true,
+      "showIcon": false
+    },
+    "onCorrectTap": {
+      "effects": [
+        {
+          "type": "Punch",
+          "effectParams": {
+            "duration": 0.4,
+            "scale": 1.25
+          }
+        }
+      ],
+      "sound": null,
+      "playSound": true,
+      "showIcon": true
+    },
+    "onWrongTap": {
+      "effects": [
+        {
+          "type": "Shake",
+          "effectParams": {
+            "duration": 0.5,
+            "amplitudePct": 3,
+            "speed": 40
+          }
+        }
+      ],
+      "sound": null,
+      "playSound": true,
+      "showIcon": true
+    },
+    "onCorrectRemove": {
+      "effects": [],
+      "sound": null,
+      "playSound": true,
+      "showIcon": false
+    }
+  },
+  "rounds": [
+    {
+      "target": 0,
+      "question": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 0,
+          "wPct": 100,
+          "hPct": 100
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 0,
+            "yPct": 0,
+            "wPct": 100,
+            "hPct": 100,
+            "image": "nen.jpg",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 27.051,
+            "yPct": 0,
+            "wPct": 45.898,
+            "hPct": 26,
+            "image": "bang_r1.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 25.098,
+            "yPct": 26.5,
+            "wPct": 49.805,
+            "hPct": 42.5,
+            "image": "tranh_r1.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          }
+        ]
+      },
+      "answers": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 0,
+          "wPct": 100,
+          "hPct": 100
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 0.781,
+            "yPct": 78.75,
+            "wPct": 23.926,
+            "hPct": 20.417,
+            "image": "so_o_hong_4.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 25.684,
+            "yPct": 71.5,
+            "wPct": 23.926,
+            "hPct": 20.417,
+            "image": "so_o_vang_3.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 50.391,
+            "yPct": 71.5,
+            "wPct": 23.926,
+            "hPct": 20.417,
+            "image": "so_o_xanh_2.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": true,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 75.293,
+            "yPct": 78.75,
+            "wPct": 23.926,
+            "hPct": 20.417,
+            "image": "so_o_la_1.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          }
+        ]
+      },
+      "collect": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 0,
+          "wPct": 100,
+          "hPct": 100
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": []
+      }
+    },
+    {
+      "target": 0,
+      "question": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 0,
+          "wPct": 100,
+          "hPct": 100
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 0,
+            "yPct": 0,
+            "wPct": 100,
+            "hPct": 100,
+            "image": "nen.jpg",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 27.051,
+            "yPct": 0,
+            "wPct": 45.898,
+            "hPct": 26,
+            "image": "bang_r2.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 25.098,
+            "yPct": 26.5,
+            "wPct": 49.805,
+            "hPct": 42.5,
+            "image": "tranh_r2.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          }
+        ]
+      },
+      "answers": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 0,
+          "wPct": 100,
+          "hPct": 100
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 0.781,
+            "yPct": 78.75,
+            "wPct": 23.926,
+            "hPct": 20.417,
+            "image": "so_o_hong_2.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": true,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 25.684,
+            "yPct": 71.5,
+            "wPct": 23.926,
+            "hPct": 20.417,
+            "image": "so_o_vang_3.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 50.391,
+            "yPct": 71.5,
+            "wPct": 23.926,
+            "hPct": 20.417,
+            "image": "so_o_xanh_4.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 75.293,
+            "yPct": 78.75,
+            "wPct": 23.926,
+            "hPct": 20.417,
+            "image": "so_o_la_1.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          }
+        ]
+      },
+      "collect": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 0,
+          "wPct": 100,
+          "hPct": 100
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": []
+      }
+    },
+    {
+      "target": 0,
+      "question": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 0,
+          "wPct": 100,
+          "hPct": 100
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 0,
+            "yPct": 0,
+            "wPct": 100,
+            "hPct": 100,
+            "image": "nen.jpg",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 27.051,
+            "yPct": 0,
+            "wPct": 45.898,
+            "hPct": 26,
+            "image": "bang_r3.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 25.098,
+            "yPct": 26.5,
+            "wPct": 49.805,
+            "hPct": 42.5,
+            "image": "tranh_r3.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          }
+        ]
+      },
+      "answers": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 0,
+          "wPct": 100,
+          "hPct": 100
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 0.781,
+            "yPct": 78.75,
+            "wPct": 23.926,
+            "hPct": 20.417,
+            "image": "so_o_hong_2.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 25.684,
+            "yPct": 71.5,
+            "wPct": 23.926,
+            "hPct": 20.417,
+            "image": "so_o_vang_3.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": true,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 50.391,
+            "yPct": 71.5,
+            "wPct": 23.926,
+            "hPct": 20.417,
+            "image": "so_o_xanh_4.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 75.293,
+            "yPct": 78.75,
+            "wPct": 23.926,
+            "hPct": 20.417,
+            "image": "so_o_la_5.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          }
+        ]
+      },
+      "collect": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 0,
+          "wPct": 100,
+          "hPct": 100
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": []
+      }
+    },
+    {
+      "target": 0,
+      "question": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 0,
+          "wPct": 100,
+          "hPct": 100
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 0,
+            "yPct": 0,
+            "wPct": 100,
+            "hPct": 100,
+            "image": "nen.jpg",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 27.051,
+            "yPct": 0,
+            "wPct": 45.898,
+            "hPct": 26,
+            "image": "bang_r4.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 25.098,
+            "yPct": 26.5,
+            "wPct": 49.805,
+            "hPct": 42.5,
+            "image": "tranh_r4.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          }
+        ]
+      },
+      "answers": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 0,
+          "wPct": 100,
+          "hPct": 100
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 0.781,
+            "yPct": 78.75,
+            "wPct": 23.926,
+            "hPct": 20.417,
+            "image": "so_o_hong_4.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 25.684,
+            "yPct": 71.5,
+            "wPct": 23.926,
+            "hPct": 20.417,
+            "image": "so_o_vang_2.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 50.391,
+            "yPct": 71.5,
+            "wPct": 23.926,
+            "hPct": 20.417,
+            "image": "so_o_xanh_1.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 75.293,
+            "yPct": 78.75,
+            "wPct": 23.926,
+            "hPct": 20.417,
+            "image": "so_o_la_3.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": true,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          }
+        ]
+      },
+      "collect": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 0,
+          "wPct": 100,
+          "hPct": 100
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": []
+      }
+    },
+    {
+      "target": 0,
+      "question": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 0,
+          "wPct": 100,
+          "hPct": 100
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 0,
+            "yPct": 0,
+            "wPct": 100,
+            "hPct": 100,
+            "image": "nen.jpg",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 27.051,
+            "yPct": 0,
+            "wPct": 45.898,
+            "hPct": 26,
+            "image": "bang_r5.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 25.098,
+            "yPct": 26.5,
+            "wPct": 49.805,
+            "hPct": 42.5,
+            "image": "tranh_r5.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          }
+        ]
+      },
+      "answers": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 0,
+          "wPct": 100,
+          "hPct": 100
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 0.781,
+            "yPct": 78.75,
+            "wPct": 23.926,
+            "hPct": 20.417,
+            "image": "so_o_hong_4.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 25.684,
+            "yPct": 71.5,
+            "wPct": 23.926,
+            "hPct": 20.417,
+            "image": "so_o_vang_3.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": true,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 50.391,
+            "yPct": 71.5,
+            "wPct": 23.926,
+            "hPct": 20.417,
+            "image": "so_o_xanh_2.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 75.293,
+            "yPct": 78.75,
+            "wPct": 23.926,
+            "hPct": 20.417,
+            "image": "so_o_la_5.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          }
+        ]
+      },
+      "collect": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 0,
+          "wPct": 100,
+          "hPct": 100
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": []
+      }
+    },
+    {
+      "target": 0,
+      "question": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 0,
+          "wPct": 100,
+          "hPct": 100
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 0,
+            "yPct": 0,
+            "wPct": 100,
+            "hPct": 100,
+            "image": "nen.jpg",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 27.051,
+            "yPct": 0,
+            "wPct": 45.898,
+            "hPct": 26,
+            "image": "bang_r6.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 25.098,
+            "yPct": 26.5,
+            "wPct": 49.805,
+            "hPct": 42.5,
+            "image": "tranh_r6.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          }
+        ]
+      },
+      "answers": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 0,
+          "wPct": 100,
+          "hPct": 100
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 0.781,
+            "yPct": 78.75,
+            "wPct": 23.926,
+            "hPct": 20.417,
+            "image": "so_o_hong_5.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 25.684,
+            "yPct": 71.5,
+            "wPct": 23.926,
+            "hPct": 20.417,
+            "image": "so_o_vang_4.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": true,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 50.391,
+            "yPct": 71.5,
+            "wPct": 23.926,
+            "hPct": 20.417,
+            "image": "so_o_xanh_6.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 75.293,
+            "yPct": 78.75,
+            "wPct": 23.926,
+            "hPct": 20.417,
+            "image": "so_o_la_3.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          }
+        ]
+      },
+      "collect": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 0,
+          "wPct": 100,
+          "hPct": 100
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": []
+      }
+    },
+    {
+      "target": 0,
+      "question": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 0,
+          "wPct": 100,
+          "hPct": 100
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 0,
+            "yPct": 0,
+            "wPct": 100,
+            "hPct": 100,
+            "image": "nen.jpg",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 27.051,
+            "yPct": 0,
+            "wPct": 45.898,
+            "hPct": 26,
+            "image": "bang_r7.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 25.098,
+            "yPct": 26.5,
+            "wPct": 49.805,
+            "hPct": 42.5,
+            "image": "tranh_r7.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          }
+        ]
+      },
+      "answers": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 0,
+          "wPct": 100,
+          "hPct": 100
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 0.781,
+            "yPct": 78.75,
+            "wPct": 23.926,
+            "hPct": 20.417,
+            "image": "so_o_hong_5.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 25.684,
+            "yPct": 71.5,
+            "wPct": 23.926,
+            "hPct": 20.417,
+            "image": "so_o_vang_4.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": true,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 50.391,
+            "yPct": 71.5,
+            "wPct": 23.926,
+            "hPct": 20.417,
+            "image": "so_o_xanh_3.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 75.293,
+            "yPct": 78.75,
+            "wPct": 23.926,
+            "hPct": 20.417,
+            "image": "so_o_la_2.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          }
+        ]
+      },
+      "collect": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 0,
+          "wPct": 100,
+          "hPct": 100
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": []
+      }
+    },
+    {
+      "target": 0,
+      "question": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 0,
+          "wPct": 100,
+          "hPct": 100
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 0,
+            "yPct": 0,
+            "wPct": 100,
+            "hPct": 100,
+            "image": "nen.jpg",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 27.051,
+            "yPct": 0,
+            "wPct": 45.898,
+            "hPct": 26,
+            "image": "bang_r8.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 25.098,
+            "yPct": 26.5,
+            "wPct": 49.805,
+            "hPct": 42.5,
+            "image": "tranh_r8.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          }
+        ]
+      },
+      "answers": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 0,
+          "wPct": 100,
+          "hPct": 100
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 0.781,
+            "yPct": 78.75,
+            "wPct": 23.926,
+            "hPct": 20.417,
+            "image": "so_o_hong_5.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 25.684,
+            "yPct": 71.5,
+            "wPct": 23.926,
+            "hPct": 20.417,
+            "image": "so_o_vang_4.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 50.391,
+            "yPct": 71.5,
+            "wPct": 23.926,
+            "hPct": 20.417,
+            "image": "so_o_xanh_3.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": true,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 75.293,
+            "yPct": 78.75,
+            "wPct": 23.926,
+            "hPct": 20.417,
+            "image": "so_o_la_2.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          }
+        ]
+      },
+      "collect": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 0,
+          "wPct": 100,
+          "hPct": 100
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": []
+      }
+    },
+    {
+      "target": 0,
+      "question": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 0,
+          "wPct": 100,
+          "hPct": 100
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 0,
+            "yPct": 0,
+            "wPct": 100,
+            "hPct": 100,
+            "image": "nen.jpg",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 27.051,
+            "yPct": 0,
+            "wPct": 45.898,
+            "hPct": 26,
+            "image": "bang_r9.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 25.098,
+            "yPct": 26.5,
+            "wPct": 49.805,
+            "hPct": 42.5,
+            "image": "tranh_r9.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          }
+        ]
+      },
+      "answers": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 0,
+          "wPct": 100,
+          "hPct": 100
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 0.781,
+            "yPct": 78.75,
+            "wPct": 23.926,
+            "hPct": 20.417,
+            "image": "so_o_hong_6.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 25.684,
+            "yPct": 71.5,
+            "wPct": 23.926,
+            "hPct": 20.417,
+            "image": "so_o_vang_3.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 50.391,
+            "yPct": 71.5,
+            "wPct": 23.926,
+            "hPct": 20.417,
+            "image": "so_o_xanh_4.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": true,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 75.293,
+            "yPct": 78.75,
+            "wPct": 23.926,
+            "hPct": 20.417,
+            "image": "so_o_la_5.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          }
+        ]
+      },
+      "collect": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 0,
+          "wPct": 100,
+          "hPct": 100
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": []
+      }
+    },
+    {
+      "target": 0,
+      "question": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 0,
+          "wPct": 100,
+          "hPct": 100
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 0,
+            "yPct": 0,
+            "wPct": 100,
+            "hPct": 100,
+            "image": "nen.jpg",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 27.051,
+            "yPct": 0,
+            "wPct": 45.898,
+            "hPct": 26,
+            "image": "bang_r10.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 25.098,
+            "yPct": 26.5,
+            "wPct": 49.805,
+            "hPct": 42.5,
+            "image": "tranh_r10.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          }
+        ]
+      },
+      "answers": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 0,
+          "wPct": 100,
+          "hPct": 100
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 0.781,
+            "yPct": 78.75,
+            "wPct": 23.926,
+            "hPct": 20.417,
+            "image": "so_o_hong_1.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 25.684,
+            "yPct": 71.5,
+            "wPct": 23.926,
+            "hPct": 20.417,
+            "image": "so_o_vang_4.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 50.391,
+            "yPct": 71.5,
+            "wPct": 23.926,
+            "hPct": 20.417,
+            "image": "so_o_xanh_3.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": true,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 75.293,
+            "yPct": 78.75,
+            "wPct": 23.926,
+            "hPct": 20.417,
+            "image": "so_o_la_2.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          }
+        ]
+      },
+      "collect": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 0,
+          "wPct": 100,
+          "hPct": 100
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": []
+      }
+    },
+    {
+      "target": 0,
+      "question": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 0,
+          "wPct": 100,
+          "hPct": 100
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 0,
+            "yPct": 0,
+            "wPct": 100,
+            "hPct": 100,
+            "image": "nen.jpg",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 27.051,
+            "yPct": 0,
+            "wPct": 45.898,
+            "hPct": 26,
+            "image": "bang_r11.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 25.098,
+            "yPct": 26.5,
+            "wPct": 49.805,
+            "hPct": 42.5,
+            "image": "tranh_r11.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          }
+        ]
+      },
+      "answers": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 0,
+          "wPct": 100,
+          "hPct": 100
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 0.781,
+            "yPct": 78.75,
+            "wPct": 23.926,
+            "hPct": 20.417,
+            "image": "so_o_hong_5.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": true,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 25.684,
+            "yPct": 71.5,
+            "wPct": 23.926,
+            "hPct": 20.417,
+            "image": "so_o_vang_6.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 50.391,
+            "yPct": 71.5,
+            "wPct": 23.926,
+            "hPct": 20.417,
+            "image": "so_o_xanh_7.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 75.293,
+            "yPct": 78.75,
+            "wPct": 23.926,
+            "hPct": 20.417,
+            "image": "so_o_la_4.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          }
+        ]
+      },
+      "collect": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 0,
+          "wPct": 100,
+          "hPct": 100
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": []
+      }
+    },
+    {
+      "target": 0,
+      "question": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 0,
+          "wPct": 100,
+          "hPct": 100
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 0,
+            "yPct": 0,
+            "wPct": 100,
+            "hPct": 100,
+            "image": "nen.jpg",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 27.051,
+            "yPct": 0,
+            "wPct": 45.898,
+            "hPct": 26,
+            "image": "bang_r12.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 25.098,
+            "yPct": 26.5,
+            "wPct": 49.805,
+            "hPct": 42.5,
+            "image": "tranh_r12.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          }
+        ]
+      },
+      "answers": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 0,
+          "wPct": 100,
+          "hPct": 100
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 0.781,
+            "yPct": 78.75,
+            "wPct": 23.926,
+            "hPct": 20.417,
+            "image": "so_o_hong_7.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 25.684,
+            "yPct": 71.5,
+            "wPct": 23.926,
+            "hPct": 20.417,
+            "image": "so_o_vang_4.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 50.391,
+            "yPct": 71.5,
+            "wPct": 23.926,
+            "hPct": 20.417,
+            "image": "so_o_xanh_5.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 75.293,
+            "yPct": 78.75,
+            "wPct": 23.926,
+            "hPct": 20.417,
+            "image": "so_o_la_6.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": true,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          }
+        ]
+      },
+      "collect": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 0,
+          "wPct": 100,
+          "hPct": 100
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": []
+      }
+    },
+    {
+      "target": 0,
+      "question": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 0,
+          "wPct": 100,
+          "hPct": 100
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 0,
+            "yPct": 0,
+            "wPct": 100,
+            "hPct": 100,
+            "image": "nen.jpg",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 27.051,
+            "yPct": 0,
+            "wPct": 45.898,
+            "hPct": 26,
+            "image": "bang_r13.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 25.098,
+            "yPct": 26.5,
+            "wPct": 49.805,
+            "hPct": 42.5,
+            "image": "tranh_r13.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          }
+        ]
+      },
+      "answers": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 0,
+          "wPct": 100,
+          "hPct": 100
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 0.781,
+            "yPct": 78.75,
+            "wPct": 23.926,
+            "hPct": 20.417,
+            "image": "so_o_hong_8.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 25.684,
+            "yPct": 71.5,
+            "wPct": 23.926,
+            "hPct": 20.417,
+            "image": "so_o_vang_6.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": true,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 50.391,
+            "yPct": 71.5,
+            "wPct": 23.926,
+            "hPct": 20.417,
+            "image": "so_o_xanh_7.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 75.293,
+            "yPct": 78.75,
+            "wPct": 23.926,
+            "hPct": 20.417,
+            "image": "so_o_la_5.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          }
+        ]
+      },
+      "collect": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 0,
+          "wPct": 100,
+          "hPct": 100
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": []
+      }
+    },
+    {
+      "target": 0,
+      "question": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 0,
+          "wPct": 100,
+          "hPct": 100
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 0,
+            "yPct": 0,
+            "wPct": 100,
+            "hPct": 100,
+            "image": "nen.jpg",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 27.051,
+            "yPct": 0,
+            "wPct": 45.898,
+            "hPct": 26,
+            "image": "bang_r14.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 25.098,
+            "yPct": 26.5,
+            "wPct": 49.805,
+            "hPct": 42.5,
+            "image": "tranh_r14.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          }
+        ]
+      },
+      "answers": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 0,
+          "wPct": 100,
+          "hPct": 100
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 0.781,
+            "yPct": 78.75,
+            "wPct": 23.926,
+            "hPct": 20.417,
+            "image": "so_o_hong_4.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 25.684,
+            "yPct": 71.5,
+            "wPct": 23.926,
+            "hPct": 20.417,
+            "image": "so_o_vang_7.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 50.391,
+            "yPct": 71.5,
+            "wPct": 23.926,
+            "hPct": 20.417,
+            "image": "so_o_xanh_6.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": true,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 75.293,
+            "yPct": 78.75,
+            "wPct": 23.926,
+            "hPct": 20.417,
+            "image": "so_o_la_5.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          }
+        ]
+      },
+      "collect": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 0,
+          "wPct": 100,
+          "hPct": 100
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": []
+      }
+    },
+    {
+      "target": 0,
+      "question": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 0,
+          "wPct": 100,
+          "hPct": 100
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 0,
+            "yPct": 0,
+            "wPct": 100,
+            "hPct": 100,
+            "image": "nen.jpg",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 27.051,
+            "yPct": 0,
+            "wPct": 45.898,
+            "hPct": 26,
+            "image": "bang_r15.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 25.098,
+            "yPct": 26.5,
+            "wPct": 49.805,
+            "hPct": 42.5,
+            "image": "tranh_r15.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          }
+        ]
+      },
+      "answers": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 0,
+          "wPct": 100,
+          "hPct": 100
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 0.781,
+            "yPct": 78.75,
+            "wPct": 23.926,
+            "hPct": 20.417,
+            "image": "so_o_hong_6.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 25.684,
+            "yPct": 71.5,
+            "wPct": 23.926,
+            "hPct": 20.417,
+            "image": "so_o_vang_3.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 50.391,
+            "yPct": 71.5,
+            "wPct": 23.926,
+            "hPct": 20.417,
+            "image": "so_o_xanh_4.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 75.293,
+            "yPct": 78.75,
+            "wPct": 23.926,
+            "hPct": 20.417,
+            "image": "so_o_la_5.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": true,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          }
+        ]
+      },
+      "collect": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 0,
+          "wPct": 100,
+          "hPct": 100
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": []
+      }
+    },
+    {
+      "target": 0,
+      "question": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 0,
+          "wPct": 100,
+          "hPct": 100
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 0,
+            "yPct": 0,
+            "wPct": 100,
+            "hPct": 100,
+            "image": "nen.jpg",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 27.051,
+            "yPct": 0,
+            "wPct": 45.898,
+            "hPct": 26,
+            "image": "bang_r16.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 25.098,
+            "yPct": 26.5,
+            "wPct": 49.805,
+            "hPct": 42.5,
+            "image": "tranh_r16.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          }
+        ]
+      },
+      "answers": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 0,
+          "wPct": 100,
+          "hPct": 100
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 0.781,
+            "yPct": 78.75,
+            "wPct": 23.926,
+            "hPct": 20.417,
+            "image": "so_o_hong_4.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 25.684,
+            "yPct": 71.5,
+            "wPct": 23.926,
+            "hPct": 20.417,
+            "image": "so_o_vang_6.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 50.391,
+            "yPct": 71.5,
+            "wPct": 23.926,
+            "hPct": 20.417,
+            "image": "so_o_xanh_5.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": true,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 75.293,
+            "yPct": 78.75,
+            "wPct": 23.926,
+            "hPct": 20.417,
+            "image": "so_o_la_3.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          }
+        ]
+      },
+      "collect": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 0,
+          "wPct": 100,
+          "hPct": 100
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": []
+      }
+    },
+    {
+      "target": 0,
+      "question": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 0,
+          "wPct": 100,
+          "hPct": 100
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 0,
+            "yPct": 0,
+            "wPct": 100,
+            "hPct": 100,
+            "image": "nen.jpg",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 27.051,
+            "yPct": 0,
+            "wPct": 45.898,
+            "hPct": 26,
+            "image": "bang_r17.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 25.098,
+            "yPct": 26.5,
+            "wPct": 49.805,
+            "hPct": 42.5,
+            "image": "tranh_r17.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          }
+        ]
+      },
+      "answers": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 0,
+          "wPct": 100,
+          "hPct": 100
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 0.781,
+            "yPct": 78.75,
+            "wPct": 23.926,
+            "hPct": 20.417,
+            "image": "so_o_hong_8.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 25.684,
+            "yPct": 71.5,
+            "wPct": 23.926,
+            "hPct": 20.417,
+            "image": "so_o_vang_6.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 50.391,
+            "yPct": 71.5,
+            "wPct": 23.926,
+            "hPct": 20.417,
+            "image": "so_o_xanh_7.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": true,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 75.293,
+            "yPct": 78.75,
+            "wPct": 23.926,
+            "hPct": 20.417,
+            "image": "so_o_la_5.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          }
+        ]
+      },
+      "collect": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 0,
+          "wPct": 100,
+          "hPct": 100
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": []
+      }
+    },
+    {
+      "target": 0,
+      "question": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 0,
+          "wPct": 100,
+          "hPct": 100
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 0,
+            "yPct": 0,
+            "wPct": 100,
+            "hPct": 100,
+            "image": "nen.jpg",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 27.051,
+            "yPct": 0,
+            "wPct": 45.898,
+            "hPct": 26,
+            "image": "bang_r18.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 25.098,
+            "yPct": 26.5,
+            "wPct": 49.805,
+            "hPct": 42.5,
+            "image": "tranh_r18.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          }
+        ]
+      },
+      "answers": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 0,
+          "wPct": 100,
+          "hPct": 100
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 0.781,
+            "yPct": 78.75,
+            "wPct": 23.926,
+            "hPct": 20.417,
+            "image": "so_o_hong_7.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": true,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 25.684,
+            "yPct": 71.5,
+            "wPct": 23.926,
+            "hPct": 20.417,
+            "image": "so_o_vang_6.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 50.391,
+            "yPct": 71.5,
+            "wPct": 23.926,
+            "hPct": 20.417,
+            "image": "so_o_xanh_9.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 75.293,
+            "yPct": 78.75,
+            "wPct": 23.926,
+            "hPct": 20.417,
+            "image": "so_o_la_8.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          }
+        ]
+      },
+      "collect": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 0,
+          "wPct": 100,
+          "hPct": 100
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": []
+      }
+    },
+    {
+      "target": 0,
+      "question": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 0,
+          "wPct": 100,
+          "hPct": 100
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 0,
+            "yPct": 0,
+            "wPct": 100,
+            "hPct": 100,
+            "image": "nen.jpg",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 27.051,
+            "yPct": 0,
+            "wPct": 45.898,
+            "hPct": 26,
+            "image": "bang_r19.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 25.098,
+            "yPct": 26.5,
+            "wPct": 49.805,
+            "hPct": 42.5,
+            "image": "tranh_r19.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          }
+        ]
+      },
+      "answers": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 0,
+          "wPct": 100,
+          "hPct": 100
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 0.781,
+            "yPct": 78.75,
+            "wPct": 23.926,
+            "hPct": 20.417,
+            "image": "so_o_hong_7.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": true,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 25.684,
+            "yPct": 71.5,
+            "wPct": 23.926,
+            "hPct": 20.417,
+            "image": "so_o_vang_5.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 50.391,
+            "yPct": 71.5,
+            "wPct": 23.926,
+            "hPct": 20.417,
+            "image": "so_o_xanh_6.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 75.293,
+            "yPct": 78.75,
+            "wPct": 23.926,
+            "hPct": 20.417,
+            "image": "so_o_la_8.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          }
+        ]
+      },
+      "collect": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 0,
+          "wPct": 100,
+          "hPct": 100
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": []
+      }
+    },
+    {
+      "target": 0,
+      "question": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 0,
+          "wPct": 100,
+          "hPct": 100
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 0,
+            "yPct": 0,
+            "wPct": 100,
+            "hPct": 100,
+            "image": "nen.jpg",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 27.051,
+            "yPct": 0,
+            "wPct": 45.898,
+            "hPct": 26,
+            "image": "bang_r20.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 25.098,
+            "yPct": 26.5,
+            "wPct": 49.805,
+            "hPct": 42.5,
+            "image": "tranh_r20.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          }
+        ]
+      },
+      "answers": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 0,
+          "wPct": 100,
+          "hPct": 100
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 0.781,
+            "yPct": 78.75,
+            "wPct": 23.926,
+            "hPct": 20.417,
+            "image": "so_o_hong_9.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 25.684,
+            "yPct": 71.5,
+            "wPct": 23.926,
+            "hPct": 20.417,
+            "image": "so_o_vang_6.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 50.391,
+            "yPct": 71.5,
+            "wPct": 23.926,
+            "hPct": 20.417,
+            "image": "so_o_xanh_8.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 75.293,
+            "yPct": 78.75,
+            "wPct": 23.926,
+            "hPct": 20.417,
+            "image": "so_o_la_7.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": true,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          }
+        ]
+      },
+      "collect": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 0,
+          "wPct": 100,
+          "hPct": 100
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": []
+      }
+    },
+    {
+      "target": 0,
+      "question": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 0,
+          "wPct": 100,
+          "hPct": 100
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 0,
+            "yPct": 0,
+            "wPct": 100,
+            "hPct": 100,
+            "image": "nen.jpg",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 27.051,
+            "yPct": 0,
+            "wPct": 45.898,
+            "hPct": 26,
+            "image": "bang_r21.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 25.098,
+            "yPct": 26.5,
+            "wPct": 49.805,
+            "hPct": 42.5,
+            "image": "tranh_r21.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          }
+        ]
+      },
+      "answers": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 0,
+          "wPct": 100,
+          "hPct": 100
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 0.781,
+            "yPct": 78.75,
+            "wPct": 23.926,
+            "hPct": 20.417,
+            "image": "so_o_hong_5.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": true,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 25.684,
+            "yPct": 71.5,
+            "wPct": 23.926,
+            "hPct": 20.417,
+            "image": "so_o_vang_6.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 50.391,
+            "yPct": 71.5,
+            "wPct": 23.926,
+            "hPct": 20.417,
+            "image": "so_o_xanh_7.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 75.293,
+            "yPct": 78.75,
+            "wPct": 23.926,
+            "hPct": 20.417,
+            "image": "so_o_la_4.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          }
+        ]
+      },
+      "collect": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 0,
+          "wPct": 100,
+          "hPct": 100
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": []
+      }
+    },
+    {
+      "target": 0,
+      "question": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 0,
+          "wPct": 100,
+          "hPct": 100
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 0,
+            "yPct": 0,
+            "wPct": 100,
+            "hPct": 100,
+            "image": "nen.jpg",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 27.051,
+            "yPct": 0,
+            "wPct": 45.898,
+            "hPct": 26,
+            "image": "bang_r22.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 25.098,
+            "yPct": 26.5,
+            "wPct": 49.805,
+            "hPct": 42.5,
+            "image": "tranh_r22.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          }
+        ]
+      },
+      "answers": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 0,
+          "wPct": 100,
+          "hPct": 100
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 0.781,
+            "yPct": 78.75,
+            "wPct": 23.926,
+            "hPct": 20.417,
+            "image": "so_o_hong_7.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 25.684,
+            "yPct": 71.5,
+            "wPct": 23.926,
+            "hPct": 20.417,
+            "image": "so_o_vang_5.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 50.391,
+            "yPct": 71.5,
+            "wPct": 23.926,
+            "hPct": 20.417,
+            "image": "so_o_xanh_6.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": true,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 75.293,
+            "yPct": 78.75,
+            "wPct": 23.926,
+            "hPct": 20.417,
+            "image": "so_o_la_4.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          }
+        ]
+      },
+      "collect": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 0,
+          "wPct": 100,
+          "hPct": 100
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": []
+      }
+    },
+    {
+      "target": 0,
+      "question": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 0,
+          "wPct": 100,
+          "hPct": 100
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 0,
+            "yPct": 0,
+            "wPct": 100,
+            "hPct": 100,
+            "image": "nen.jpg",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 27.051,
+            "yPct": 0,
+            "wPct": 45.898,
+            "hPct": 26,
+            "image": "bang_r23.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 25.098,
+            "yPct": 26.5,
+            "wPct": 49.805,
+            "hPct": 42.5,
+            "image": "tranh_r23.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          }
+        ]
+      },
+      "answers": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 0,
+          "wPct": 100,
+          "hPct": 100
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 0.781,
+            "yPct": 78.75,
+            "wPct": 23.926,
+            "hPct": 20.417,
+            "image": "so_o_hong_6.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 25.684,
+            "yPct": 71.5,
+            "wPct": 23.926,
+            "hPct": 20.417,
+            "image": "so_o_vang_9.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 50.391,
+            "yPct": 71.5,
+            "wPct": 23.926,
+            "hPct": 20.417,
+            "image": "so_o_xanh_7.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 75.293,
+            "yPct": 78.75,
+            "wPct": 23.926,
+            "hPct": 20.417,
+            "image": "so_o_la_8.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": true,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          }
+        ]
+      },
+      "collect": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 0,
+          "wPct": 100,
+          "hPct": 100
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": []
+      }
+    },
+    {
+      "target": 0,
+      "question": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 0,
+          "wPct": 100,
+          "hPct": 100
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 0,
+            "yPct": 0,
+            "wPct": 100,
+            "hPct": 100,
+            "image": "nen.jpg",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 27.051,
+            "yPct": 0,
+            "wPct": 45.898,
+            "hPct": 26,
+            "image": "bang_r24.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 25.098,
+            "yPct": 26.5,
+            "wPct": 49.805,
+            "hPct": 42.5,
+            "image": "tranh_r24.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          }
+        ]
+      },
+      "answers": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 0,
+          "wPct": 100,
+          "hPct": 100
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 0.781,
+            "yPct": 78.75,
+            "wPct": 23.926,
+            "hPct": 20.417,
+            "image": "so_o_hong_9.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 25.684,
+            "yPct": 71.5,
+            "wPct": 23.926,
+            "hPct": 20.417,
+            "image": "so_o_vang_7.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 50.391,
+            "yPct": 71.5,
+            "wPct": 23.926,
+            "hPct": 20.417,
+            "image": "so_o_xanh_8.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": true,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 75.293,
+            "yPct": 78.75,
+            "wPct": 23.926,
+            "hPct": 20.417,
+            "image": "so_o_la_10.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          }
+        ]
+      },
+      "collect": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 0,
+          "wPct": 100,
+          "hPct": 100
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": []
+      }
+    },
+    {
+      "target": 0,
+      "question": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 0,
+          "wPct": 100,
+          "hPct": 100
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 0,
+            "yPct": 0,
+            "wPct": 100,
+            "hPct": 100,
+            "image": "nen.jpg",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 27.051,
+            "yPct": 0,
+            "wPct": 45.898,
+            "hPct": 26,
+            "image": "bang_r25.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 25.098,
+            "yPct": 26.5,
+            "wPct": 49.805,
+            "hPct": 42.5,
+            "image": "tranh_r25.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          }
+        ]
+      },
+      "answers": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 0,
+          "wPct": 100,
+          "hPct": 100
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": [
+          {
+            "xPct": 0.781,
+            "yPct": 78.75,
+            "wPct": 23.926,
+            "hPct": 20.417,
+            "image": "so_o_hong_8.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 25.684,
+            "yPct": 71.5,
+            "wPct": 23.926,
+            "hPct": 20.417,
+            "image": "so_o_vang_9.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": true,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 50.391,
+            "yPct": 71.5,
+            "wPct": 23.926,
+            "hPct": 20.417,
+            "image": "so_o_xanh_7.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          },
+          {
+            "xPct": 75.293,
+            "yPct": 78.75,
+            "wPct": 23.926,
+            "hPct": 20.417,
+            "image": "so_o_la_10.png",
+            "imagePool": null,
+            "text": "",
+            "icon": null,
+            "sound": null,
+            "correct": false,
+            "hideOnCorrect": false,
+            "sendToBack": false,
+            "showAtStep": 0,
+            "introFirework": false,
+            "fx": {}
+          }
+        ]
+      },
+      "collect": {
+        "arrangement": "manual",
+        "area": {
+          "xPct": 0,
+          "yPct": 0,
+          "wPct": 100,
+          "hPct": 100
+        },
+        "matrix": {
+          "cols": 3,
+          "itemWPct": 22,
+          "itemHPct": 22
+        },
+        "random": {
+          "itemWPct": 20,
+          "itemHPct": 20,
+          "gapPct": 2
+        },
+        "shape": "rectangle",
+        "mirror": false,
+        "autoStretch": false,
+        "fillByValue": false,
+        "fillReverse": false,
+        "bgImage": null,
+        "bgIcon": null,
+        "slots": []
+      }
+    }
+  ],
+  "imagePools": []
+}

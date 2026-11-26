@@ -90,6 +90,26 @@ public class TongHopToanController : MiniGameControllerBase
 
     protected override IAnswerDisplay GetDisplayForQuestion(QuestionData q) => _display;
 
+    // Vùng chờ-sạch = dải hàng đáp án (RelayoutRow đổi số nút/vị trí mỗi câu → lấy cả dải theo anchor, không theo nút hiện tại).
+    protected override Rect[] GetClearZones(Team? team)
+    {
+        Rect? Row(ButtonItem[] row)
+        {
+            if (row == null) return null;
+            foreach (var b in row)
+            {
+                var parent = b != null ? b.transform.parent as RectTransform : null;
+                if (parent == null) continue;
+                return FloorZoneClearer.WorldRectFromPct(parent, 0f, (1f - AnswerYMax) * 100f, 100f, (AnswerYMax - AnswerYMin) * 100f);
+            }
+            return null;
+        }
+        var l = Row(leftAnswerButtons); var r = Row(rightAnswerButtons);
+        if (team == Team.Left) return l.HasValue ? new[] { l.Value } : null;
+        if (team == Team.Right) return r.HasValue ? new[] { r.Value } : null;
+        return (l.HasValue && r.HasValue) ? new[] { l.Value, r.Value } : null;
+    }
+
     // Kết hợp nhưng KHÔNG ai thắng trước: mỗi đội trả lời xong câu của mình, cả 2 xong mới sang câu mới.
     protected override bool WaitForBothTeams => true;
 

@@ -239,6 +239,46 @@ def SoSanhDienDauDe(): return _soSanhDien('SoSanhDienDauDe', '9 − 1  ?  8', ['
 def SoSanhDienSo(): return _soSanhDien('SoSanhDienSo', '5 +  ?  >  3 + 6', ['3', '4', '5'])
 GAMES.update({f.__name__: f for f in [SoSanhDienDau, SoSanhDienDauDe, SoSanhDienSo]})
 
+# ── 6 game GenericGame nhập 2026-11 (Thám tử săn hình, Đếm hình, Đập chuột hình mẫu, Mở cửa kim tự tháp, Tàu chở hàng, Pháo hoa hình độc lập) ──
+def gbg(g, f, dim=0, y=.5):   # nền dọc 1024x1200: cắt lệch theo y (0 = sát trên, 1 = sát dưới)
+    im = gimg(g, f); r = max(W * S / im.width, H * S / im.height); im = im.resize((int(im.width * r + .5), int(im.height * r + .5)), Image.LANCZOS)
+    x0, y0 = (im.width - W * S) // 2, int((im.height - H * S) * y); b = im.crop((x0, y0, x0 + W * S, y0 + H * S))
+    if dim: b = Image.alpha_composite(b, Image.new('RGBA', b.size, (255, 255, 255, dim)))
+    return b
+def ThamTuSanHinh():
+    g = 'ThamTuSanHinh'; c = gbg(g, 'tranh_tg2.jpg', 0, .5)
+    paste(c, gimg(g, 'the_tg_2.png'), 240, 70, 360)
+    return c
+def DemHinh():
+    g = 'DemHinh'; c = gbg(g, 'nen.jpg', 0, .5)
+    paste(c, gimg(g, 'bang_r1.png'), 240, 62, 200)
+    shadow(c, 130, 250, 100, 12); paste(c, gimg(g, 'tranh_r1.png'), 130, 190, 110)
+    paste(c, gimg(g, 'so_o_xanh_3.png'), 350, 195, 100)
+    return c
+def DapChuotHinhMau():
+    g = 'DapChuotHinhMau'
+    # Nền gốc có sẵn 7 lỗ chuột → không khớp chuột dán vào. Chỉ lấy phần trời + đồi + cỏ TRÊN hàng lỗ đầu (y<372), để chuột (kèm gò đất riêng) + búa là đủ.
+    im = gimg(g, 'nen.jpg').crop((22, 0, 643, 372)).resize((W * S, H * S), Image.LANCZOS); c = im
+    paste(c, gimg(g, 'chuot_1.png'), 150, 170, 150); paste(c, gimg(g, 'chuot_5.png'), 330, 130, 120)
+    paste(c, gimg(g, 'bua.png'), 400, 190, 100, 35)
+    return c
+def MoCuaKimTuThap():
+    g = 'MoCuaKimTuThap'; c = gbg(g, 'nen_r01.jpg', 0, .45)
+    for cx, f in [(96, 'manhp_CIR.png'), (240, 'manhp_TRI_UP.png'), (384, 'manhp_SQ.png')]:
+        shadow(c, cx, 262, 70, 10); paste(c, gimg(g, f), cx, 232, 70)
+    return c
+def TauChoHangDungToa():
+    g = 'TauChoHangDungToa'; c = gbg(g, 'nen_tau.jpg', 0, .5)
+    paste(c, gimg(g, 'hang_r01.png'), 240, 112, 74)
+    shadow(c, 140, 262, 150, 12); paste(c, gimg(g, 'toa_hop.png'), 140, 226, 160); paste(c, gimg(g, 'toa_khoi.png'), 350, 226, 160)
+    return c
+def PhaoHoaHinhDocLap():
+    g = 'PhaoHoaHinhDocLap'; c = gbg(g, 'nen_lp_duong.jpg', 0, .5)
+    for cx, f in [(100, 'hinh_lap_phuong_duong_1.png'), (240, 'hinh_hop_nam_do_4.png'), (380, 'hinh_chu_nhat_vang_2.png')]:
+        paste(c, gimg(g, f), cx, 150, 120)
+    return c
+GAMES.update({f.__name__: f for f in [ThamTuSanHinh, DemHinh, DapChuotHinhMau, MoCuaKimTuThap, TauChoHangDungToa, PhaoHoaHinhDocLap]})
+
 if __name__ == '__main__':
     for gid in (sys.argv[1:] or GAMES):
         im = GAMES[gid]().convert('RGB').resize((W, H), Image.LANCZOS)

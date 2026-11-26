@@ -21,13 +21,14 @@ public static class PulseEffect
         float t = 0f;
         while (t < duration)
         {
+            if (target == null) yield break;
             t += Time.deltaTime;
             float p = Mathf.Clamp01(t / duration);
             target.localScale = Vector3.one * Mathf.Lerp(fromScale, toScale, p);
             if (group != null) group.alpha = Mathf.Lerp(1f, 0f, p);
             yield return null;
         }
-        target.gameObject.SetActive(false);
+        if (target != null) target.gameObject.SetActive(false);
         onComplete?.Invoke();
     }
 }

@@ -12,8 +12,23 @@ using UnityEngine;
 ///     mới có thể bỏ chọn hoặc đổi sang ô khác cùng phía
 ///   - Bấm ô đối diện bất kỳ lúc nào để hoàn thành cặp (không bị timer giới hạn)
 /// </summary>
-public class MatchingDisplay : MonoBehaviour, IAnswerDisplay
+public class MatchingDisplay : MonoBehaviour, IAnswerDisplay, IAnswerZoneProvider
 {
+    /// <summary>Hộp bao bàn nối cặp của mỗi bên (P1 = trái, P2 = phải). team null → [trái, phải].</summary>
+    public Rect[] AnswerZones(Team? team)
+    {
+        Rect[] Side(MatchingItem[] a, MatchingItem[] b)
+        {
+            var rts = new List<RectTransform>();
+            foreach (var arr in new[] { a, b })
+                if (arr != null) foreach (var m in arr) if (m != null) rts.Add((RectTransform)m.transform);
+            return FloorZoneClearer.ZonesOf(rts);
+        }
+        var l = Side(p1LeftItems, p1RightItems); var r = Side(p2LeftItems, p2RightItems);
+        if (team.HasValue) return team.Value == Team.Left ? l : r;
+        return l != null && r != null ? new[] { l[0], r[0] } : null;
+    }
+
     [Header("Player 1 board (left half)")]
     [SerializeField] MatchingItem[] p1LeftItems;
     [SerializeField] MatchingItem[] p1RightItems;

@@ -625,6 +625,10 @@ public class SubNumberGameView : MonoBehaviour
             return new Transform[] { p2Answer1ImageContainer, p2Answer2ImageContainer, p2Answer3ImageContainer, p2Answer4ImageContainer };
     }
 
+    /// <summary>Vùng chứa 4 nút đáp án của 1 bên (world) cho wait-clear.</summary>
+    public Rect[] AnswerZones(int playerIndex)
+        => FloorZoneClearer.ButtonZones(playerIndex, GetAnswerButtons(0), GetAnswerButtons(1));
+
     private Button[] GetAnswerButtons(int playerIndex)
     {
         if (playerIndex == 0)

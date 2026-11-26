@@ -864,7 +864,7 @@ public class TestTongHopController : MonoBehaviour
             bool sideCleared = false;
             var clearRoot = answerDisplayManager.CanvasRoot;
             if (clearRoot != null)
-                FloorZoneClearer.AwaitSideIfEnabled(team, clearRoot, () => sideCleared = true);
+                FloorZoneClearer.AwaitSideIfEnabled(team, clearRoot, () => sideCleared = true, answerDisplayManager.ClearZones(team));
             else
                 sideCleared = true;
             yield return new WaitUntil(() => sideCleared ||

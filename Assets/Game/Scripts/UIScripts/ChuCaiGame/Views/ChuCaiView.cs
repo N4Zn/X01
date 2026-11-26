@@ -297,6 +297,9 @@ public class ChuCaiView : MonoBehaviour
     public void HideCountdown(int playerIndex) { if (playerIndex == 0) p1CountdownText?.gameObject.SetActive(false); else p2CountdownText?.gameObject.SetActive(false); }
 
     private Button[] GetButtons(int p) => p == 0 ? p1Boxes : p2Boxes;
+
+    /// <summary>Vùng chứa đáp án (world) cho wait-clear; playerIndex &lt; 0 = [trái, phải].</summary>
+    public Rect[] AnswerZones(int playerIndex) => FloorZoneClearer.PlanetAreaZones(playerIndex, p1Boxes, p2Boxes);
     private Text[] GetTexts(int p) => p == 0 ? p1Texts : p2Texts;
     private Image[] GetImages(int p) => p == 0 ? p1Images : p2Images;
 }

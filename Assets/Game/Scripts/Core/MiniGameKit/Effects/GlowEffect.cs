@@ -8,6 +8,9 @@ using UnityEngine.UI;
 /// Chấm "vùng thu thập" (dot) do controller dựng vì cần biết ô kế tiếp. Khác web: vòng đỏ khoanh cả khung ô (không đo vùng alpha của ảnh).</summary>
 public class GlowEffect : IVisualEffect
 {
+    /// <summary>Độ dày nét vòng đỏ (đơn vị canvas, canvas tham chiếu 1024×600) — cố định cho mọi cỡ đáp án.</summary>
+    const float RingStrokePx = 8f;
+
     public IEnumerator Play(RectTransform target, EffectParams p, MonoBehaviour runner)
     {
         if (target == null) yield break;
@@ -34,7 +37,8 @@ public class GlowEffect : IVisualEffect
         if (p.ring >= 0.5f)
         {
             float m = Mathf.Min(w, h) * 0.16f + 8f;
-            var im = NewImage(target, "RedRing", RuntimeShapeSprites.GetRing(), new Color(0.91f, 0.14f, 0.12f, 1f));
+            // Nét vòng CỐ ĐỊNH (RingStrokePx) — sprite bake đúng cỡ vòng nên đáp án to không làm nét dày theo.
+            var im = NewImage(target, "RedRing", RuntimeShapeSprites.GetRing(w + 2f * m, h + 2f * m, RingStrokePx), new Color(0.91f, 0.14f, 0.12f, 1f));
             ring = im.rectTransform;
             ring.anchorMin = Vector2.zero; ring.anchorMax = Vector2.one;
             ring.offsetMin = new Vector2(-m, -m); ring.offsetMax = new Vector2(m, m);

@@ -86,6 +86,36 @@ public class GameHUD : MonoBehaviour
         img.raycastTarget = false;
     }
 
+    /// <summary>Vạch chia đôi MẶC ĐỊNH, vẽ trên mọi nền (kể cả Image "Background" riêng của scene và ảnh nền của game) nhưng dưới nội dung:
+    /// Canvas riêng ở gốc canvas, sortingOrder thấp (mặc định 1: nền = 0, layer nội dung của GenericGame từ 100). Gọi nhiều lần an toàn.
+    /// Vạch trong Background (Awake) vẫn giữ cho các game cũ — vạch này chỉ do game chủ động gọi.</summary>
+    public void EnsureCenterDivider(int sortingOrder = 1)
+    {
+        var root = GetComponentInParent<Canvas>()?.rootCanvas;
+        if (root == null) return;
+        var existing = root.transform.Find("HudCenterDivider");
+        GameObject go;
+        if (existing != null) go = existing.gameObject;
+        else
+        {
+            go = new GameObject("HudCenterDivider", typeof(RectTransform), typeof(Image));
+            var rt = (RectTransform)go.transform;
+            rt.SetParent(root.transform, false);
+            rt.anchorMin = new Vector2(0.5f, 0f);
+            rt.anchorMax = new Vector2(0.5f, 1f);
+            rt.pivot     = new Vector2(0.5f, 0.5f);
+            rt.sizeDelta = new Vector2(DividerWidth, 0f);
+            rt.anchoredPosition = Vector2.zero;
+            var img = go.GetComponent<Image>();
+            img.color = Color.white;
+            img.raycastTarget = false;
+        }
+        var cv = go.GetComponent<Canvas>();
+        if (cv == null) cv = go.AddComponent<Canvas>();
+        cv.overrideSorting = true;
+        cv.sortingOrder = sortingOrder;
+    }
+
     // ── Public API ─────────────────────────────────────────────────────────────
 
     /// <summary>

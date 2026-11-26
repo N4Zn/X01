@@ -411,6 +411,9 @@ public class PlanetOrderView : MonoBehaviour
     }
 
     private Button[] GetButtons(int p) { return p == 0 ? p1Boxes : p2Boxes; }
+
+    /// <summary>Vùng chứa đáp án (world) cho wait-clear.</summary>
+    public Rect[] AnswerZones(int playerIndex) => FloorZoneClearer.PlanetAreaZones(playerIndex, p1Boxes, p2Boxes);
     private Text[] GetTexts(int p) { return p == 0 ? p1Texts : p2Texts; }
     private Image[] GetImages(int p) { return p == 0 ? p1Images : p2Images; }
 }

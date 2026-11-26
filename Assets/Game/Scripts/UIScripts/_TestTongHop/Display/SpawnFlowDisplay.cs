@@ -356,7 +356,7 @@ public class SpawnFlowDisplay : MonoBehaviour, IAnswerDisplay
         var hrt = (RectTransform)live.Holder.transform;
         while (true)
         {
-            if (live.Item == null || live.Frozen) yield break;   // bị dọn / vừa chạm trúng (đã gỡ khung, để hiệu ứng chạy)
+            if (live.Item == null || live.Holder == null || live.Frozen) yield break;   // bị dọn / vừa chạm trúng (đã gỡ khung, để hiệu ứng chạy)
             t += Time.deltaTime;
             if (t >= total) break;
             float k = t < PopRise ? t / PopRise
@@ -381,12 +381,13 @@ public class SpawnFlowDisplay : MonoBehaviour, IAnswerDisplay
         var rt = (RectTransform)live.Item.transform;
         rt.anchoredPosition = Vector2.zero;
         Mask(team, live);
-        var hrt = (RectTransform)live.Holder.transform;
+        if (live.Holder == null) yield break;
+        float holeH = ((RectTransform)live.Holder.transform).rect.height;   // đọc 1 lần: Holder/Item có thể bị huỷ giữa chừng (hết round, ClearActive)
         for (float t = 0f; t < PopRise; t += Time.deltaTime)
         {
-            if (live.Item == null) yield break;
+            if (live.Item == null || rt == null) yield break;
             float k = t / PopRise;
-            rt.anchoredPosition = new Vector2(0f, -k * k * hrt.rect.height);
+            rt.anchoredPosition = new Vector2(0f, -k * k * holeH);
             yield return null;
         }
         if (active.TryGetValue(live.Index, out var cur) && cur == live) active.Remove(live.Index);
@@ -527,11 +528,16 @@ public class SpawnFlowDisplay : MonoBehaviour, IAnswerDisplay
 
         active.TryGetValue(answerIndex, out var live);
         if (live != null && live.Down) return; // PopUp: còn gần như chìm trong hang → chưa chạm được
+        // Đã chạm 1 lần = đổi trạng thái, KHÔNG tính chạm lại: item đóng băng (sai, đang thụt xuống hang sau khi thử lại) bỏ qua mọi chạm.
+        // Một lần dẫm LiDAR sinh nhiều chạm liên tiếp → không chặn thì bị báo sai nhiều lần.
+        if (live != null && live.Frozen) return;
 
         var result = validator.RegisterClick(answerIndex);
         GameLogger.Current?.LogClick(team, answerIndex, result);
+        // PopUp: gỡ khung cắt TRƯỚC khi báo chạm — hiệu ứng (Búa/Nổ/Lắc) gắn lớp vào cha của item; nếu còn trong khung thì bị RectMask2D cắt
+        // và bị Destroy(Holder) kéo theo → búa không hiện.
+        if (live != null && live.Holder != null) Unmask(team, live);
         onAnswerTapped?.Invoke(team, answerIndex, result);
-        if (live != null && live.Holder != null) Unmask(team, live); // PopUp: hiện đủ để hiệu ứng chạy không bị cắt
 
         switch (result)
         {

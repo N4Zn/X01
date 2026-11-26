@@ -6,8 +6,22 @@ using UnityEngine;
 /// 2-player split: leftButtons (nửa trái) và rightButtons (nửa phải).
 /// Mỗi bên có validator độc lập. Ai đúng trước → win round.
 /// </summary>
-public class ButtonDisplay : MonoBehaviour, IAnswerDisplay, IRevealable
+public class ButtonDisplay : MonoBehaviour, IAnswerDisplay, IRevealable, IAnswerZoneProvider
 {
+    /// <summary>Hộp bao các nút của mỗi bên (kể cả nút đang ẩn). team null → [trái, phải].</summary>
+    public Rect[] AnswerZones(Team? team)
+    {
+        Rect[] Side(ButtonItem[] items)
+        {
+            var rts = new System.Collections.Generic.List<RectTransform>();
+            if (items != null) foreach (var b in items) if (b != null) rts.Add((RectTransform)b.transform);
+            return FloorZoneClearer.ZonesOf(rts);
+        }
+        if (team.HasValue) return Side(team.Value == Team.Left ? leftButtons : rightButtons);
+        var l = Side(leftButtons); var r = Side(rightButtons);
+        return l != null && r != null ? new[] { l[0], r[0] } : null;
+    }
+
     [SerializeField] ButtonItem[] leftButtons;   // 4-5 buttons phía trái màn hình
     [SerializeField] ButtonItem[] rightButtons;  // 4-5 buttons phía phải màn hình
 
