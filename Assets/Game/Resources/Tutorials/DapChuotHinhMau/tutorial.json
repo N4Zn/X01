@@ -1,0 +1,208 @@
+{
+  "schemaVersion": 1,
+  "kind": "tutorial",
+  "gameId": "DapChuotHinhMau",
+  "frame": {
+    "xPct": 11,
+    "yPct": 5,
+    "wPct": 78,
+    "hPct": 78
+  },
+  "dim": 0.62,
+  "musicVolume": 0.35,
+  "startButton": {
+    "xPct": 89.5,
+    "yPct": 86,
+    "wPct": 9,
+    "hPct": 11,
+    "text": "BẮT ĐẦU"
+  },
+  "foot": {
+    "image": "",
+    "wPct": 3.9,
+    "hPct": 10.53,
+    "tipFromTop": 0.4,
+    "homeLeft": {
+      "xPct": 30.5,
+      "yPct": 91.58
+    },
+    "homeRight": {
+      "xPct": 69.5,
+      "yPct": 91.58
+    }
+  },
+  "firstImage": "tutorial/dc1_dau.png",
+  "mirrorDefault": false,
+  "steps": [
+    {
+      "type": "say",
+      "audio": "",
+      "text": "Biển gỗ yêu cầu hình tam giác MÀU ĐỎ. Dẫm vào chuột giơ tam giác đỏ để đập. Chuột giơ tam giác xanh lá hay vàng thì không đập, đập sai sẽ bị khóa một chút. Đập đủ 3 con là thắng!",
+      "wait": true
+    },
+    {
+      "type": "video",
+      "video": "tutorial/dc1.mp4",
+      "wait": false,
+      "loop": false,
+      "sound": false
+    },
+    {
+      "type": "wait",
+      "sec": 0.8
+    },
+    {
+      "type": "tap",
+      "left": {
+        "xPct": 9.6,
+        "yPct": 49.2
+      },
+      "right": {
+        "xPct": 59.6,
+        "yPct": 49.2
+      },
+      "mark": "none",
+      "after": "",
+      "mirror": false
+    },
+    {
+      "type": "wait",
+      "sec": 0.12
+    },
+    {
+      "type": "tap",
+      "left": {
+        "xPct": 9.6,
+        "yPct": 84.6
+      },
+      "right": {
+        "xPct": 59.6,
+        "yPct": 84.6
+      },
+      "mark": "wrong",
+      "after": "",
+      "mirror": false
+    },
+    {
+      "type": "wait",
+      "sec": 1.26
+    },
+    {
+      "type": "tap",
+      "left": {
+        "xPct": 40.5,
+        "yPct": 84.6
+      },
+      "right": {
+        "xPct": 90.5,
+        "yPct": 84.6
+      },
+      "mark": "none",
+      "after": "",
+      "mirror": false
+    },
+    {
+      "type": "wait",
+      "sec": 0.59
+    },
+    {
+      "type": "tap",
+      "left": {
+        "xPct": 25.1,
+        "yPct": 49.2
+      },
+      "right": {
+        "xPct": 75.1,
+        "yPct": 49.2
+      },
+      "mark": "correct",
+      "after": "",
+      "mirror": false
+    },
+    {
+      "type": "wait",
+      "sec": 1.5
+    },
+    {
+      "type": "home"
+    },
+    {
+      "type": "scene",
+      "image": "tutorial/dc2_dau.png"
+    },
+    {
+      "type": "say",
+      "audio": "",
+      "text": "Lần này là hình tròn MÀU CAM. Chuột giơ hình khác thì bỏ qua, chỉ đập chuột giơ hình tròn cam.",
+      "wait": true
+    },
+    {
+      "type": "video",
+      "video": "tutorial/dc2.mp4",
+      "wait": false,
+      "loop": false,
+      "sound": false
+    },
+    {
+      "type": "wait",
+      "sec": 0.96
+    },
+    {
+      "type": "tap",
+      "left": {
+        "xPct": 40.5,
+        "yPct": 66.7
+      },
+      "right": {
+        "xPct": 90.5,
+        "yPct": 66.7
+      },
+      "mark": "none",
+      "after": "",
+      "mirror": false
+    },
+    {
+      "type": "wait",
+      "sec": 0.55
+    },
+    {
+      "type": "tap",
+      "left": {
+        "xPct": 9.6,
+        "yPct": 66.7
+      },
+      "right": {
+        "xPct": 59.6,
+        "yPct": 66.7
+      },
+      "mark": "none",
+      "after": "",
+      "mirror": false
+    },
+    {
+      "type": "wait",
+      "sec": 0.63
+    },
+    {
+      "type": "tap",
+      "left": {
+        "xPct": 25.1,
+        "yPct": 49.2
+      },
+      "right": {
+        "xPct": 75.1,
+        "yPct": 49.2
+      },
+      "mark": "correct",
+      "after": "",
+      "mirror": false
+    },
+    {
+      "type": "wait",
+      "sec": 1.5
+    },
+    {
+      "type": "home"
+    }
+  ]
+}
