@@ -1,3 +1,5 @@
+> **v4.36 (2026-12-03)**: gộp Drive v4.33 (Sáng lên tại chỗ: tuỳ chọn `keep`) + v4.34–v4.36 (chế độ **Ghép hình** `meta.kind="tangram"`, mẫu thuyền/mèo/5 con vật; xem `docs/tangram-game.md`; Unity: `TangramGameController`). File bản cuối nay là `game_builder_v4.36.html` (mọi chỗ ghi v4.33/v4.19 bên dưới đọc là bản này).
+
 # GenericGame Builder (bản cuối v4.33 = repo v4.24 (bản máy v4.21 + Drive v4.20–v4.23) + Drive v4.32, gộp 3 chiều 2026-11-25) — ghi chú dự án (schema v2.1)
 
 > v4.33 = v4.24 + các tính năng Drive v4.24–v4.32 (Trồi từ ô, Búa, Sáng lên tại chỗ, dấu ✔/✖ tại chỗ chạm, Mảnh về đúng chỗ, Giữ thứ tự round, Pháo nổ đầu lượt) — đã port sang Unity C# (2026-11-25, chi tiết `GenericGame/SCHEMA.md` mục "Gộp tính năng web v4.24–v4.32"; Roslyn 0 lỗi, CHƯA chạy Editor). File Drive `game_builder_v4.32.html` là bản trước khi gộp.

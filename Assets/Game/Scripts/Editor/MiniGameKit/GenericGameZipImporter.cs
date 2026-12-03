@@ -57,6 +57,7 @@ public static class GenericGameZipImporter
         var generic = new List<string>();
         foreach (var z in zips)
         {
+            if (TangramImporter.IsTangram(z)) { TangramImporter.Import(z); continue; }   // game Ghép hình (meta.kind = "tangram") → scene Tangram riêng
             if (!FloorStoryPackImporter.IsPack(z)) { generic.Add(z); continue; }
             try { int n = FloorStoryPackImporter.ImportZip(z); Debug.Log($"[FloorStoryPack] {Path.GetFileName(z)}: {n} ảnh thay thế."); }
             catch (Exception e) { Debug.LogError($"[FloorStoryPack] Lỗi import '{z}': {e}"); }

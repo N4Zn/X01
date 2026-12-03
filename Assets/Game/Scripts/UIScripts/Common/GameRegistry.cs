@@ -266,6 +266,7 @@ public static class GameRegistry
         Set(0, 75, "MoCuaKimTuThap", "MoCuaKimTuThap", "MoCuaKimTuThap", Engine.MiniGameKit, group: "Hình học");
         Set(0, 76, "TauChoHangDungToa", "TauChoHangDungToa", "TauChoHangDungToa", Engine.MiniGameKit, group: "Hình học");
         Set(0, 77, "PhaoHoaHinhDocLap", "PhaoHoaHinhDocLap", "PhaoHoaHinhDocLap", Engine.MiniGameKit, group: "Hình học");
+        Set(0, 78, "GhepHinhConVat", "Ghép hình 5 con vật", "GhepHinhConVat", Engine.MiniGameKit, group: "Hình học");
         // <GENERIC-GAMES>
     }
 

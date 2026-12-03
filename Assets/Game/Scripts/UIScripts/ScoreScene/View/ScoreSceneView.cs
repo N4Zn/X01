@@ -94,12 +94,21 @@ public class ScoreSceneView : MonoBehaviour
     private List<GameObject> _blueAvatarSlots = new List<GameObject>();
     private List<GameObject> _redAvatarSlots = new List<GameObject>();
 
+    [Tooltip("true = ẨN nút Chơi lại / Đổi đội trên màn kết quả: giáo viên điều khiển (bắt đầu/chơi lại/đổi game) trên ControlActivity, 2 nút này không dùng. Áp dụng cho mọi game (cùng ScoreScene).")]
+    [SerializeField] private bool hideSharedButtons = true;
+
     public void InitView()
     {
         if (replayButton != null)
+        {
             replayButton.onClick.AddListener(() => onClickReplay?.Invoke());
+            if (hideSharedButtons) replayButton.gameObject.SetActive(false);
+        }
         if (changeTeamButton != null)
+        {
             changeTeamButton.onClick.AddListener(() => onClickChangeTeam?.Invoke());
+            if (hideSharedButtons) changeTeamButton.gameObject.SetActive(false);
+        }
     }
 
     // ===== Mode Switching =====

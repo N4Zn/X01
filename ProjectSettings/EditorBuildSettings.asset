@@ -359,5 +359,8 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Game/Scenes/_GenericGame/Games/PhaoHoaHinhDocLap.unity
     guid: 303cf29cf7622ed408ec21109073b26a
+  - enabled: 1
+    path: Assets/Game/Scenes/Tangram/GhepHinhConVat.unity
+    guid: 00000000000000000000000000000000
   m_configObjects: {}
   m_UseUCBPForAssetBundles: 0

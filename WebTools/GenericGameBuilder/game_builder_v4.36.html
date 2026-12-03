@@ -8717,7 +8717,7 @@ TG.play = function(cv, data, opts){
   let S, finishOrder, particles=[], alive=true, scores=[0,0];
   function reset(){finishOrder=[];particles=[];clearTimeout(nextTimer);over=false;roundT=performance.now();
     let order=round.pieces.map((p,i)=>i); if(CH&&CH.order==='random')for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]];}   // 2 đội cùng thứ tự
-    S=data.teams.map((T,ti)=>({T,ti,sel:null,wrong:0,lockUntil:0,btnT:{xoay:0,lat:0},done:false,doneT:0,blink:null,ghost:null,press:null,fill:{},
+    S=data.teams.map((T,ti)=>({T,ti,touch:{},sel:null,wrong:0,lockUntil:0,btnT:{xoay:0,lat:0},done:false,doneT:0,blink:null,ghost:null,press:null,fill:{},
       pieces:round.pieces.map((p,i)=>({id:p.id,rot:p.startRot||0,flip:!!p.startFlip,placed:false,i,
         x:T.shelf.x+(p.trayDx||0),y:T.shelf.ys[i]+(p.trayDy||0),s:U,dx:p.trayDx||0,dy:p.trayDy||0,top:p.trayTop?-((T.shelf.cellH||88)/2)+4:null,dRot:p.startRot||0,dFlip:p.startFlip?-1:1,anim:null,shakeT:0,red:0,slot:null,hidden:false}))}));
     S.forEach(st=>{st.queue=order.map(i=>st.pieces[i]); layoutChute(st,false);});}
@@ -8739,28 +8739,34 @@ TG.play = function(cv, data, opts){
     for(const st of S){const T=st.T;
       for(const b of ['xoay','lat']){const B=T[b];if(Math.hypot(x-B.x,y-B.y)<(B.r||70)){
         if(now-st.btnT[b]<data.buttonDebounceMs)return; st.btnT[b]=now; st.press={b,t:now};
-        const pc=st.sel; if(!pc||pc.anim)return; if(b==='xoay')pc.rot+=STEP; else pc.flip=!pc.flip; return;}}
+        const pc=st.sel; if(!pc||pc.anim)return; if(b==='xoay')pc.rot+=STEP; else { pc.flip=!pc.flip; pc.rot=-pc.rot; pc.mirT=now; } return;   /* LẬT = đối xứng gương qua trục dọc MÀN HÌNH: M·R(θ)·F = R(−θ)·M·F → đảo cờ lật + đảo dấu góc */}}
       const sh=T.shelf;
       if(Math.abs(x-sh.x)<sh.w/2&&y>sh.ys[0]-55&&y<sh.ys[sh.ys.length-1]+55){
         let best=null,bd=1e9;for(const pc of st.pieces){if(pc.slot!=null||pc.hidden)continue;const d=Math.abs(sh.ys[pc.i]-y);if(d<bd){bd=d;best=pc;}}
         if(best&&!best.anim)st.sel=best; return;}   // mảnh đang bay về: bỏ qua, không chọn nhầm mảnh bên cạnh
       const B=T.board;
       if(x>=B.x0&&x<=B.x1&&y>=B.y0&&y<=B.y1){
-        const pc=st.sel; if(!pc||pc.anim||now<st.lockUntil||st.done)return;
-        // CHỈ ô trống CÙNG LOẠI với mảnh đang cầm mới nhận chạm → chân bước qua ô khác: bỏ qua (ô hợp nhất nháy gợi ý)
-        const emp=SLOTS.filter(id=>!st.fill[id]&&DEF[id].kind===DEF[pc.id].kind), hit=emp.find(id=>nearPoly(x,y,slotPoly(T,id),data.hitTolerancePx));
-        if(!hit){const pref=emp.find(id=>orientOK(pc,id))||emp[0]; if(pref)st.blink={id:pref,t:now}; return;}
-        if(orientOK(pc,hit)){const c=slotCenter(T,hit);
-          st.fill[hit]=pc; pc.slot=hit; st.sel=null;st.wrong=0;st.ghost=null;st.lockUntil=now+data.boardLockMs;
+        touchBoard(st,x,y,now);   // MỌI ô xám chứa điểm dẫm đều sáng vàng (dung sai 0), kể cả chưa chọn mảnh
+        const pc=st.sel; if(!pc||pc.anim||st.done||now<st.lockUntil)return;   // khoá bảng boardLockMs CHỈ sau lần bay đúng
+        const lit=litSlots(st,now); if(!lit.length)return;
+        // có ô sáng ĐÚNG HƯỚNG (cùng hình+hướng với mảnh đang cầm) → bay ngay; nhiều ô giống hệt cùng sáng → ô sáng TRƯỚC được chọn
+        const hit=lit.find(id=>orientOK(pc,id));
+        if(hit){const c=slotCenter(T,hit);
+          st.fill[hit]=pc; pc.slot=hit; st.sel=null;st.wrong=0;st.lockUntil=now+data.boardLockMs;
           fly(pc,c,450,()=>{pc.placed=true;burst(c[0],c[1],DEF[pc.id].color,14);layoutChute(st,true);checkDone(st);});
-        } else {
-          st.lockUntil=now+data.boardLockMs; st.wrong++; const back=[T.shelf.x+pc.dx,T.shelf.ys[pc.i]+pc.dy];
-          fly(pc,[x,y],380,()=>{pc.shakeT=performance.now();pc.red=1;setTimeout(()=>{if(alive)fly(pc,back,400,()=>{pc.red=0;},true);},550);});
-          if(st.wrong>=data.ghostAfterWrong)st.ghost={id:hit,c:DEF[pc.id].color,t:now+380};
-        }
+          return;}
+        // không ô sáng nào khớp → mảnh rung đỏ tại chỗ; chạm sai liên tục thì cứ rung liên tục, KHÔNG khoá
+        st.wrong++;
+        pc.shakeT=performance.now(); pc.red=1; setTimeout(()=>{if(alive)pc.red=0;},500);
         return;}
     }
   }
+  /** Ô xám chứa điểm dẫm (dung sai 0) → ghi giờ chạm; ô sáng nếu có chạm trong LIT_MS gần nhất. Không giới hạn số ô sáng cùng lúc. */
+  const LIT_MS=200;
+  function touchBoard(st,x,y,now){for(const sid of SLOTS){if(st.fill[sid])continue;if(!inPoly(x,y,slotPoly(st.T,sid)))continue;
+      const t=st.touch[sid]; if(!t||now-t.last>=LIT_MS)st.touch[sid]={first:now,last:now}; else t.last=now;}}
+  /** Các ô đang sáng, xếp theo thứ tự bắt đầu sáng (sáng trước đứng trước). */
+  function litSlots(st,now){return SLOTS.filter(id=>!st.fill[id]&&st.touch[id]&&now-st.touch[id].last<LIT_MS).sort((a,b)=>st.touch[a].first-st.touch[b].first);}
   function checkDone(st){if(!SLOTS.every(id=>st.fill[id]&&st.fill[id].placed))return;st.done=true;st.doneT=performance.now();finishOrder.push(st.ti);
     if(finishOrder.length===1)scores[st.ti]++;
     if(S.every(s=>s.done)){ if(RI+1<NR) nextTimer=setTimeout(()=>{if(alive){setRound(RI+1);reset();}},data.nextRoundMs||3000); else over=true; }
@@ -8773,9 +8779,11 @@ TG.play = function(cv, data, opts){
       pc.x=a.fx+(a.tx-a.fx)*e;pc.y=a.fy+(a.ty-a.fy)*e-Math.sin(t*Math.PI)*60;
       if(t>=1){pc.x=a.tx;pc.y=a.ty;pc.anim=null;a.then&&a.then();}}
     let w=0; if(pc.anim){const e=ease(Math.min(1,(now-pc.anim.t0)/pc.anim.ms));w=pc.anim.fromShelf&&pc.anim.toShelf?1:pc.anim.fromShelf?1-e:pc.anim.toShelf?e:0;} else if(!pc.placed&&!pc.away)w=1;
-    pc.dRot+=(pc.rot-pc.dRot)*.25; pc.dFlip+=((pc.flip?-1:1)-pc.dFlip)*.25;
+    // LẬT = hiệu ứng lật gương: trong 260ms thu hẹp theo chiều ngang MÀN HÌNH (mx: 1→−1) quanh trục dọc qua mảnh, vẫn giữ góc/cờ lật cũ; hết hiệu ứng mới nhảy sang góc/cờ mới (tương đương hình học, không giật)
+    let mx=1; if(pc.mirT>0){const t=(now-pc.mirT)/260; if(t>=1){pc.mirT=0;pc.dRot=pc.rot;pc.dFlip=pc.flip?-1:1;} else mx=Math.cos(ease(t)*Math.PI);}
+    if(!pc.mirT){pc.dRot+=(pc.rot-pc.dRot)*.25; pc.dFlip+=((pc.flip?-1:1)-pc.dFlip)*.25;}
     let ox=0; if(pc.shakeT){const t=(now-pc.shakeT)/500; if(t<1)ox=Math.sin(t*40)*12*(1-t); else pc.shakeT=0;}
-    const D=DEF[pc.id]; let offx=0,offy=0; if(w){const o=bbOff(pc);offx=-o[0]*w;offy=-o[1]*w;} ctx.save();ctx.translate(pc.x+ox+offx,pc.y+offy);ctx.rotate(pc.dRot*Math.PI/180);ctx.scale(pc.dFlip,1);
+    const D=DEF[pc.id]; let offx=0,offy=0; if(w){const o=bbOff(pc);offx=-o[0]*w*mx;offy=-o[1]*w;} ctx.save();ctx.translate(pc.x+ox+offx,pc.y+offy);ctx.scale(mx,1);ctx.rotate(pc.dRot*Math.PI/180);ctx.scale(pc.dFlip,1);
     poly(D.local.map(([x,y])=>[x*pc.s,y*pc.s]));ctx.fillStyle=pc.red?'#D50000':D.color;ctx.fill();
     ctx.lineJoin='round';ctx.lineWidth=4;ctx.strokeStyle='#fff';ctx.stroke();
     if(pc.red){ctx.lineWidth=7;ctx.strokeStyle='rgba(255,0,0,.8)';ctx.stroke();} ctx.restore();}
@@ -8792,7 +8800,7 @@ TG.play = function(cv, data, opts){
         for(const id of E){poly(slotPoly(T,id));ctx.fillStyle='#7a7a7a';ctx.fill();ctx.lineWidth=1;ctx.strokeStyle='#7a7a7a';ctx.stroke();}
         if(data.innerLines!==false){ctx.save();ctx.setLineDash([7,6]);ctx.lineCap='butt';for(const id of E){poly(slotPoly(T,id));ctx.lineWidth=2;ctx.strokeStyle=data.innerLineColor||'rgba(255,255,255,.3)';ctx.stroke();}ctx.restore();
           ctx.save();ctx.beginPath();ctx.rect(0,0,W,H);for(const id of E)slotPoly(T,id).forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.clip('evenodd');for(const id of E){poly(slotPoly(T,id));ctx.lineWidth=10;ctx.strokeStyle='#fff';ctx.stroke();}ctx.restore();} }   // nét trong: đứt + mờ; vẽ lại viền ngoài cho gọn
-      if(st.blink){const t=(now-st.blink.t)/900;if(t<1){if(Math.floor(t*6)%2===0){poly(slotPoly(T,st.blink.id));ctx.fillStyle='rgba(255,235,59,.85)';ctx.fill();}}else st.blink=null;}
+      for(const id of litSlots(st,now)){poly(slotPoly(T,id));ctx.fillStyle='rgba(255,235,59,.9)';ctx.fill();}
       if(st.ghost&&now>st.ghost.t){const t=(now-st.ghost.t)/data.ghostMs;
         if(t<1&&!st.fill[st.ghost.id]){ctx.save();ctx.globalAlpha=.35+.3*Math.sin(t*25);poly(slotPoly(T,st.ghost.id));ctx.fillStyle=st.ghost.c;ctx.fill();ctx.restore();}else if(t>=1)st.ghost=null;}
       if(st.sel&&!st.sel.anim){const y=T.shelf.ys[st.sel.i],pul=4+3*Math.sin(now/150),hw=T.shelf.w/2-8;

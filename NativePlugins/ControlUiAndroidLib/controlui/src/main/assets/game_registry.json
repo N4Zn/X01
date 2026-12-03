@@ -115,6 +115,7 @@
     {"name": "GhepBongConVat", "displayName": "Ghép bóng con vật", "group": "Thử nghiệm", "sceneName": "GhepBongConVat", "category": 0},
     {"name": "BeThayTheNao", "displayName": "Bé thấy thế nào?", "group": "Thử nghiệm", "sceneName": "BeThayTheNao", "category": 0},
     {"name": "ChoThuAn", "displayName": "Cho thú ăn đúng món", "group": "Thử nghiệm", "sceneName": "ChoThuAn", "category": 0},
-    {"name": "SauCongTruNoiTiep", "displayName": "Sâu cộng trừ nối tiếp", "group": "Tổng hợp", "sceneName": "SauCongTruNoiTiep", "category": 0}
+    {"name": "SauCongTruNoiTiep", "displayName": "Sâu cộng trừ nối tiếp", "group": "Tổng hợp", "sceneName": "SauCongTruNoiTiep", "category": 0},
+    {"name": "GhepHinhConVat", "displayName": "Ghép hình 5 con vật", "group": "Hình học", "sceneName": "GhepHinhConVat", "category": 0}
   ]
 }
