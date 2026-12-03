@@ -99,6 +99,15 @@ Không sửa được từ code app. Vì vậy:
 
 Bảng liệt kê TẤT CẢ học sinh của lớp (kể cả bạn chưa chơi gì). Điểm theo phạm vi đang chọn (Tất cả/Môn/Phần): chưa có điểm hiện **"-"** (thanh rỗng), KHÔNG phải 0 và không đưa vào trung bình (điểm tổng = trung bình các môn ĐÃ có điểm). Sort theo điểm thì bạn chưa có điểm luôn nằm cuối. Bạn chưa chơi chưa bấm vào tab Năng lực được. Dải "Chưa chơi (n): ..." cũ đã bỏ.
 
+### Máy gọi tên vào vị trí (2026-12-02)
+
+Thay "các bạn lên tự do + nhận diện mặt": cô bấm Start → hộp "Gọi tên vào vị trí" hiện cặp kế tiếp ("Đội xanh: A / Đội đỏ: B"), máy đọc "Đội xanh, A. Đội đỏ, B. Mời hai bạn vào vị trí xuất phát.", cô bấm VÀO CHƠI.
+- **Tổ 1-4** của mỗi học sinh: field `group` trong `enrolled.json` (+ `roster.json`), chỉnh ở panel học sinh của Quản lý lớp (ô "TỔ", lưu ngay). `ClassRepo.Student.group` (0 = chưa chia).
+- **Hàng đợi** `ui/CallNames.java` (trong bộ nhớ, theo lớp đang dùng): lượt 1 = tổ 1 vs 2, lượt 2 = tổ 3 vs 4; mỗi ván mỗi tổ ra 1 bạn theo thứ tự; tổ ít người hơn quay vòng; hết lượt 2 quay về lượt 1. Nút VẮNG bỏ bạn đó (bạn kế vào thay), LÀM LẠI TỪ ĐẦU xoá tiến trình + danh sách vắng. Lớp chưa chia tổ hoặc tắt ô "Máy gọi tên…" (tab Cài đặt, `callNames` trong `game_settings.json`, mặc định bật) = Start như cũ.
+- **Giọng** `ui/CallVoice.java`: Google Translate TTS (đường dẫn không chính thức, cùng thứ GreetingTts của FaceEnroll dùng) đọc CẢ CÂU, lưu `/sdcard/EduXplore/call_audio/<md5 câu>.mp3`, phát bằng MediaPlayer ×1,2 giữ cao độ. Tải sẵn câu của ván sắp gọi (khi mở app/đổi lớp và sau mỗi lần Vào chơi) → mất mạng mà đã có file vẫn đọc được; chưa có file + mất mạng = chỉ hiện chữ. Gửi tên (tên thường gọi) lên Google; đã bàn: ghép từng âm tiết không dùng được (nghe sai), vais1000 chỉ là dự phòng vì giấy phép.
+- **Unity**: `OnPlayersAssigned` (xem `docs/contracts/java-unity-bridge.md`) → `PlayerRecognitionService.SetPresetFromJson`; slot có tên thì `RecognizeSlot` bỏ nhận diện mặt. Áp ở cả chế độ đội lẫn 1 vs 1.
+- **Chưa làm**: nút "Chơi lại" trên ScoreScene (Unity tự nạp) giữ nguyên 2 bạn vừa chơi, chưa tự sang cặp kế; tên chưa hiện trên màn máy chiếu lúc gọi (chỉ tablet + tiếng); bước nói "vắng" bằng giọng; thử trên thiết bị thật cần build lại APK Unity.
+
 ## Tutorial đang chạy — 3 nút điều khiển (2026-10-22)
 Khi Unity chạy tutorial (`TutorialPlayer`/`GenericSumTutorial`) nó gọi `ControlActivity.SetTutorialRunning(true)` (`TutorialPlayer` đẩy lại mỗi 2s để không lỡ), thanh nút dưới cùng thành:
 - **VÀO CHƠI** → `OnStartPlayRequested` (nếu đang tạm dừng thì gửi `OnResumeRequested` trước) = bỏ qua tutorial như chạm nút BẮT ĐẦU trên sàn.

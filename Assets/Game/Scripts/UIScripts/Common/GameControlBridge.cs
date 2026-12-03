@@ -204,6 +204,10 @@ public class GameControlBridge : Singleton<GameControlBridge>
         else Debug.LogWarning("[GameControlBridge] OnSettingsChanged: GameSettings.Instance null.");
     }
 
+    /// <summary>Gọi từ ControlActivity TRƯỚC mỗi lần Start (cả lần đầu qua Intent extra, xem ControlBridge): người chơi do máy đã gọi tên.
+    /// json = {"left":"Tên thật","right":"Tên thật"}; rỗng = không gọi tên (quay về nhận diện mặt).</summary>
+    public void OnPlayersAssigned(string json) => PlayerRecognitionService.SetPresetFromJson(json);
+
     /// <summary>Gọi từ ControlActivity khi bấm Start LẦN 2 TRỞ ĐI — UnityPlayerActivity đã
     /// sống sẵn từ lần chơi trước (Stop không còn destroy nó nữa), nên chỉ cần lệnh nạp game
     /// mới qua message thay vì khởi động lại Activity (Intent extra chỉ đọc được 1 lần lúc

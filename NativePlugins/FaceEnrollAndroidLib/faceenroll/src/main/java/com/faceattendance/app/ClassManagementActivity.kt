@@ -1260,6 +1260,22 @@ class ClassManagementActivity : AppCompatActivity() {
             }.show()
         }
         leftCol.addView(birthdateInput)
+
+        // TỔ 1-4: lưu NGAY khi chọn (giống ngày sinh). Máy gọi tên theo tổ: lượt 1 = tổ 1 vs 2, lượt 2 = tổ 3 vs 4.
+        leftCol.addView(fieldLabel("TỔ"))
+        val groupLabels = listOf("Chưa chia tổ", "Tổ 1", "Tổ 2", "Tổ 3", "Tổ 4")
+        val groupSpinner = Spinner(this).apply {
+            adapter = ArrayAdapter(this@ClassManagementActivity, android.R.layout.simple_spinner_dropdown_item, groupLabels)
+            setSelection(attendanceStore.groupOf(currentName) ?: 0)
+        }
+        groupSpinner.onItemSelectedListener = object : android.widget.AdapterView.OnItemSelectedListener {
+            override fun onItemSelected(parent: android.widget.AdapterView<*>?, view: View?, position: Int, id: Long) {
+                val g = position.takeIf { it in 1..4 }
+                if (g != attendanceStore.groupOf(currentName)) attendanceStore.setGroup(currentName, g)
+            }
+            override fun onNothingSelected(parent: android.widget.AdapterView<*>?) {}
+        }
+        leftCol.addView(groupSpinner)
         // Enter ở ô tên thật: ẩn bàn phím, mở luôn bộ chọn ngày sinh (ô kế tiếp).
         realInput.setOnEditorActionListener { v, _, _ ->
             (getSystemService(INPUT_METHOD_SERVICE) as android.view.inputmethod.InputMethodManager)

@@ -58,6 +58,46 @@ public class PlayerRecognitionService : Singleton<PlayerRecognitionService>
         return _owner[slot] ?? fallback;
     }
 
+    // ── Người chơi do MÁY GỌI TÊN (ControlActivity "Gọi tên vào vị trí") ─────────────────────────
+    // ControlActivity gọi tên từng cặp (đội xanh = slot 0, đội đỏ = slot 1) rồi gửi cho Unity TRƯỚC khi nạp game. Slot nào có tên ở
+    // đây thì KHÔNG nhận diện mặt nữa: RecognizeSlot() lấy luôn tên đã gọi (coi như nhận ra, độ tin cậy 1). Tên = khoá (tên thật).
+    // static: sống qua các scene/ván; ControlActivity gửi lại (hoặc xoá) trước MỖI lần Start. Chỉ áp ở chế độ cá nhân (1 vs 1).
+    static readonly string[] _preset = new string[2];
+
+    [Serializable] class PresetDto { public string left; public string right; }
+
+    /// <summary>json = {"left":"Tên thật","right":"Tên thật"}; thiếu/rỗng = slot đó quay về nhận diện mặt. null/rỗng = xoá cả hai.</summary>
+    public static void SetPresetFromJson(string json)
+    {
+        _preset[0] = _preset[1] = null;
+        if (!string.IsNullOrWhiteSpace(json))
+        {
+            try
+            {
+                var d = JsonUtility.FromJson<PresetDto>(json);
+                if (d != null)
+                {
+                    _preset[0] = string.IsNullOrWhiteSpace(d.left) ? null : d.left.Trim();
+                    _preset[1] = string.IsNullOrWhiteSpace(d.right) ? null : d.right.Trim();
+                }
+            }
+            catch (Exception e) { Debug.LogWarning("[PlayerRecognitionService] preset JSON lỗi: " + e.Message); }
+        }
+        Debug.Log($"[PlayerRecognitionService] Người chơi đã gọi tên: xanh='{_preset[0]}' đỏ='{_preset[1]}'");
+    }
+
+    /// <summary>Tên đã gọi cho slot (null = không có). Áp ở cả chế độ cá nhân lẫn đội: máy chỉ gọi 1 bạn mỗi bên.</summary>
+    static string PresetFor(int slot) => slot >= 0 && slot < 2 ? _preset[slot] : null;
+
+    IEnumerator PresetRoutine(int slot, string name, Action<string> onDone)
+    {
+        _requested[slot] = true;
+        int myGen = ++_gen[slot];
+        yield return null; // giữ cùng nhịp bất đồng bộ như nhận diện thật: nơi gọi gán xong onDone/biến rồi mới nhận kết quả
+        if (_gen[slot] != myGen) yield break; // có request/ván mới thay thế
+        ApplyRecognition(slot, name, true, 0f, 1f, onDone);
+    }
+
     /// <summary>Tên mặc định khi không nhận ra ai ở slot (cùng quy ước với nhánh timeout): mọi chế độ đều Blue_1 / Red_1.</summary>
     static string DefaultName(int slot) => slot == 0 ? "Blue_1" : "Red_1";
 
@@ -92,7 +132,7 @@ public class PlayerRecognitionService : Singleton<PlayerRecognitionService>
         // GameSessionManager (singleton sống qua các scene) — nếu không HUD/ControlActivity hiện tên cũ
         // cho tới khi nhận diện xong.
         _gen[0]++; _gen[1]++;
-        for (int s = 0; s < 2; s++) SetSessionName(s, DefaultName(s));
+        for (int s = 0; s < 2; s++) SetSessionName(s, PresetFor(s) ?? DefaultName(s));
         // File này tự được SheetsSyncManager gửi nguyên văn lên Drive (mỗi phiên 1 file, cùng tên).
         _sessionFileName = $"{DateTime.Now:yyyy-MM-dd_HHmmss}_{gameName}.json";
     }
@@ -105,6 +145,8 @@ public class PlayerRecognitionService : Singleton<PlayerRecognitionService>
     /// </summary>
     public void RecognizeSlot(int slot, Action<string> onDone = null)
     {
+        string preset = PresetFor(slot);
+        if (!string.IsNullOrEmpty(preset)) { StartCoroutine(PresetRoutine(slot, preset, onDone)); return; } // máy đã gọi tên: bỏ nhận diện mặt
         StartCoroutine(RecognizeSlotRoutine(slot, onDone));
     }
 

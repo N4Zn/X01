@@ -1,0 +1,169 @@
+{
+  "schemaVersion": 1,
+  "kind": "tutorial",
+  "gameId": "PhaoHoaHinhDocLap",
+  "frame": {
+    "xPct": 11,
+    "yPct": 5,
+    "wPct": 78,
+    "hPct": 78
+  },
+  "dim": 0.62,
+  "musicVolume": 0.35,
+  "startButton": {
+    "xPct": 89.5,
+    "yPct": 86,
+    "wPct": 9,
+    "hPct": 11,
+    "text": "BẮT ĐẦU"
+  },
+  "foot": {
+    "image": "",
+    "wPct": 3.9,
+    "hPct": 10.53,
+    "tipFromTop": 0.4,
+    "homeLeft": {
+      "xPct": 30.5,
+      "yPct": 91.58
+    },
+    "homeRight": {
+      "xPct": 69.5,
+      "yPct": 91.58
+    }
+  },
+  "firstImage": "tutorial/scene_1.png",
+  "mirrorDefault": false,
+  "steps": [
+    {
+      "type": "say",
+      "audio": "",
+      "text": "Pháo hoa nổ, các hình hiện ra! Nhìn biển của cú mèo: hôm nay đếm hình tròn. Đếm nhé: 1, 2.",
+      "wait": true
+    },
+    {
+      "type": "scene",
+      "image": "tutorial/scene_2.png"
+    },
+    {
+      "type": "wait",
+      "sec": 1.5
+    },
+    {
+      "type": "say",
+      "audio": "",
+      "text": "Có 2 hình tròn, dẫm vào ô số 2!",
+      "wait": true
+    },
+    {
+      "type": "tap",
+      "left": {
+        "xPct": 19.04,
+        "yPct": 79.58
+      },
+      "right": {
+        "xPct": 69,
+        "yPct": 79.58
+      },
+      "mark": "correct",
+      "after": "tutorial/scene_2.png",
+      "mirror": false
+    },
+    {
+      "type": "wait",
+      "sec": 1.2
+    },
+    {
+      "type": "home"
+    },
+    {
+      "type": "scene",
+      "image": "tutorial/scene_3.png"
+    },
+    {
+      "type": "say",
+      "audio": "",
+      "text": "Lần này đếm khối lập phương. Khối hộp chữ nhật thì không đếm: 1, 2, 3.",
+      "wait": true
+    },
+    {
+      "type": "scene",
+      "image": "tutorial/scene_4.png"
+    },
+    {
+      "type": "wait",
+      "sec": 1.5
+    },
+    {
+      "type": "say",
+      "audio": "",
+      "text": "Có 3 khối lập phương, dẫm vào ô số 3!",
+      "wait": true
+    },
+    {
+      "type": "tap",
+      "left": {
+        "xPct": 30.96,
+        "yPct": 79.58
+      },
+      "right": {
+        "xPct": 81,
+        "yPct": 79.58
+      },
+      "mark": "correct",
+      "after": "tutorial/scene_4.png",
+      "mirror": false
+    },
+    {
+      "type": "wait",
+      "sec": 1.2
+    },
+    {
+      "type": "home"
+    },
+    {
+      "type": "scene",
+      "image": "tutorial/scene_5.png"
+    },
+    {
+      "type": "say",
+      "audio": "",
+      "text": "Bây giờ biển có cả MÀU! Chỉ đếm khối lập phương màu xanh dương. Khối lập phương màu khác hay khối hộp chữ nhật thì không đếm: 1, 2, 3.",
+      "wait": true
+    },
+    {
+      "type": "scene",
+      "image": "tutorial/scene_6.png"
+    },
+    {
+      "type": "wait",
+      "sec": 1.5
+    },
+    {
+      "type": "say",
+      "audio": "",
+      "text": "Có 3 khối lập phương xanh dương, dẫm vào ô số 3!",
+      "wait": true
+    },
+    {
+      "type": "tap",
+      "left": {
+        "xPct": 30.96,
+        "yPct": 79.58
+      },
+      "right": {
+        "xPct": 81,
+        "yPct": 79.58
+      },
+      "mark": "correct",
+      "after": "tutorial/scene_6.png",
+      "mirror": false
+    },
+    {
+      "type": "wait",
+      "sec": 1.2
+    },
+    {
+      "type": "home"
+    }
+  ]
+}

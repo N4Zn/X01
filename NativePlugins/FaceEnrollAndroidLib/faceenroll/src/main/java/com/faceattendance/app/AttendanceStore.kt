@@ -65,6 +65,8 @@ class AttendanceStore(private val context: Context) {
     // Tiền đề để chuẩn hoá năng lực mầm non theo THÁNG tuổi (xem ageInMonthsOf()) thay vì theo
     // năm - 3 tuổi 1 tháng và 3 tuổi 11 tháng không nên bị coi là cùng 1 nhóm.
     private val birthdates = HashMap<String, String>()
+    // Tổ 1-4 (chia đội khi máy gọi tên vào vị trí: lượt 1 = tổ 1 vs 2, lượt 2 = tổ 3 vs 4). Vắng = chưa chia tổ.
+    private val groups = HashMap<String, Int>()
     // Known class names, including ones with zero students yet (created via "Thêm lớp mới") -
     // a plain list separate from classNames' values so an empty class still shows up.
     private val knownClasses = LinkedHashSet<String>()
@@ -160,6 +162,9 @@ class AttendanceStore(private val context: Context) {
                 if (obj.has("birthdate") && !obj.isNull("birthdate")) {
                     birthdates[name] = obj.getString("birthdate")
                 }
+                if (obj.has("group") && !obj.isNull("group")) {
+                    obj.optInt("group", 0).takeIf { it in 1..4 }?.let { groups[name] = it }
+                }
             }
             val totalSamples = enrolled.values.sumOf { it.size }
             android.util.Log.e("FaceAttendance", "Loaded ${enrolled.size} persisted enrollments ($totalSamples samples)")
@@ -178,6 +183,7 @@ class AttendanceStore(private val context: Context) {
             obj.put("className", classNames[name])
             obj.put("alias", aliasNames[name])
             obj.put("birthdate", birthdates[name])
+            obj.put("group", groups[name])
             val samplesArr = org.json.JSONArray()
             for (s in samples) {
                 val sObj = org.json.JSONObject()
@@ -243,6 +249,7 @@ class AttendanceStore(private val context: Context) {
                     aliasNames[name]?.let { o.put("alias", it) }
                     o.put("gender", genders[name] ?: "nam")
                     birthdates[name]?.let { o.put("birthdate", it) }
+                    groups[name]?.let { o.put("group", it) }
                     o.put("samples", samples.size) // chỉ để xem; bỏ qua khi nạp
                     studs.put(o)
                 }
@@ -291,6 +298,9 @@ class AttendanceStore(private val context: Context) {
                 } else if (isNew) genders[name] = "nam"
                 if (so.has("birthdate") && !so.isNull("birthdate")) {
                     parseBirthdate(so.getString("birthdate"))?.let { if (birthdates[name] != it) { birthdates[name] = it; changed = true } }
+                }
+                if (so.has("group") && !so.isNull("group")) {
+                    so.optInt("group", 0).takeIf { it in 1..4 }?.let { if (groups[name] != it) { groups[name] = it; changed = true } }
                 }
             }
         }
@@ -441,6 +451,7 @@ class AttendanceStore(private val context: Context) {
         classNames.remove(oldName)?.let { classNames[trimmed] = it }
         aliasNames.remove(oldName)?.let { aliasNames[trimmed] = it }
         birthdates.remove(oldName)?.let { birthdates[trimmed] = it }
+        groups.remove(oldName)?.let { groups[trimmed] = it }
         lastLogged.remove(oldName)?.let { lastLogged[trimmed] = it }
         personLog.remove(oldName)?.let { personLog[trimmed] = it }
         val idx = recentNames.indexOf(oldName)
@@ -621,6 +632,15 @@ class AttendanceStore(private val context: Context) {
     /** ISO "yyyy-MM-dd", null nếu giáo viên chưa nhập. */
     @Synchronized fun birthdateOf(name: String): String? = birthdates[name]
 
+    /** Tổ 1-4 của học sinh, null nếu chưa chia tổ. */
+    @Synchronized fun groupOf(name: String): Int? = groups[name]
+
+    /** group 1-4 gán tổ; null hoặc ngoài 1-4 = bỏ chia tổ. */
+    @Synchronized fun setGroup(name: String, group: Int?) {
+        if (group != null && group in 1..4) groups[name] = group else groups.remove(name)
+        persist()
+    }
+
     @Synchronized fun setBirthdate(name: String, isoDate: String) {
         birthdates[name] = isoDate
         persist()
@@ -658,6 +678,7 @@ class AttendanceStore(private val context: Context) {
         genders.remove(name)
         aliasNames.remove(name)
         birthdates.remove(name)
+        groups.remove(name)
         classNames.remove(name)
         lastLogged.remove(name)
         personLog.remove(name)

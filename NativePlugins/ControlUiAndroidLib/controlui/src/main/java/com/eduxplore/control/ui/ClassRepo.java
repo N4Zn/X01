@@ -31,10 +31,13 @@ public final class ClassRepo {
         /** Tên thường gọi hiện trên UI (alias nếu có, không thì tên thật — giống AttendanceStore.aliasOf). */
         public final String display;
         public final String className;
-        Student(String name, String alias, String className) {
+        /** Tổ 1-4, 0 = chưa chia tổ. */
+        public final int group;
+        Student(String name, String alias, String className, int group) {
             this.name = name;
             this.display = alias != null && !alias.trim().isEmpty() ? alias.trim() : name;
             this.className = className;
+            this.group = group;
         }
     }
 
@@ -73,6 +76,7 @@ public final class ClassRepo {
                 r.beginArray();
                 while (r.hasNext()) {
                     String name = null, alias = null, cls = null;
+                    int group = 0;
                     r.beginObject();
                     while (r.hasNext()) {
                         String key = r.nextName();
@@ -80,11 +84,12 @@ public final class ClassRepo {
                         if ("name".equals(key)) name = r.nextString();
                         else if ("alias".equals(key)) alias = r.nextString();
                         else if ("className".equals(key)) cls = r.nextString();
+                        else if ("group".equals(key) && r.peek() == JsonToken.NUMBER) group = r.nextInt();
                         else r.skipValue(); // samples/embedding/gender/birthdate...
                     }
                     r.endObject();
                     if (name == null) continue;
-                    snap.students.add(new Student(name, alias, cls));
+                    snap.students.add(new Student(name, alias, cls, group >= 1 && group <= 4 ? group : 0));
                     if (cls != null && !cls.isEmpty()) classSet.add(cls);
                 }
                 r.endArray();

@@ -23,7 +23,8 @@ public final class SettingsStore {
     public int waitForClear = 1; // 1: bật, 0: tắt, -1: không đổi
     public int showTutorial = 1; // 1: chạy hướng dẫn trước khi chơi (mặc định), 0: vào thẳng game
     public int showRealName = 0; // 0: tên thường gọi (mặc định), 1: tên thật (cả 2 chỉ hiện 2 tiếng cuối)
-    public int teamPlay = 1;     // 1: chơi theo đội (mặc định), 0: 1 vs 1 (mỗi bên 1 người cả ván, tên theo số lần nhận diện)
+    public int callNames = 1;    // 1: bấm Start thì máy gọi tên 2 bạn vào vị trí theo tổ (chỉ khi lớp đã chia tổ); 0: tắt, vào thẳng game
+    public int teamPlay = 1;    // 1: chơi theo đội (mặc định), 0: 1 vs 1 (mỗi bên 1 người cả ván, tên theo số lần nhận diện)
 
     private final File primary;
     private final File fallback;
@@ -53,6 +54,7 @@ public final class SettingsStore {
             showTutorial = o.optInt("showTutorial", showTutorial);
             showRealName = o.optInt("showRealName", showRealName);
             teamPlay = o.optInt("teamPlay", teamPlay);
+            callNames = o.optInt("callNames", callNames);
         } catch (Exception e) {
             Log.e(TAG, "đọc " + f + " lỗi: " + e);
         }
@@ -82,6 +84,7 @@ public final class SettingsStore {
         o.put("showTutorial", showTutorial);
         o.put("showRealName", showRealName);
         o.put("teamPlay", teamPlay);
+        o.put("callNames", callNames);
         return o;
     }
 

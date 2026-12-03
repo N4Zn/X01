@@ -24,6 +24,8 @@ import android.text.TextWatcher;
 import android.text.InputType;
 
 import com.eduxplore.control.ui.ActiveClass;
+import com.eduxplore.control.ui.CallNames;
+import com.eduxplore.control.ui.CallVoice;
 import com.eduxplore.control.ui.ClassRepo;
 import com.eduxplore.control.ui.LidarConfigStore;
 import com.eduxplore.control.ui.ScoreStore;
@@ -65,6 +67,8 @@ public class ControlActivity extends Activity {
     public static final String EXTRA_SCENE_NAME = "com.eduxplore.control.SCENE_NAME";
     public static final String EXTRA_GAME_NAME = "com.eduxplore.control.GAME_NAME";
     public static final String EXTRA_SETTINGS_JSON = "com.eduxplore.control.SETTINGS_JSON";
+    /** Người chơi do máy gọi tên (JSON {"left","right"} = tên thật), cold-boot; ControlBridge.cs đọc — xem OnPlayersAssigned. */
+    public static final String EXTRA_PLAYERS_JSON = "com.eduxplore.control.PLAYERS_JSON";
 
     private static final String GAME_REGISTRY_ASSET = "game_registry.json";
     private static final String UNITY_GAME_OBJECT = "GameControlBridge";
@@ -121,6 +125,10 @@ public class ControlActivity extends Activity {
     private int domain = 0;
     private String classKey; // tên lớp đang chọn (null = chưa có lớp nào)
     private ClassRepo.Snapshot roster = new ClassRepo.Snapshot();
+    // Máy gọi tên vào vị trí: hàng đợi theo tổ + giọng đọc (tải sẵn/lưu file) + người chơi đã chọn cho lần Start sắp tới.
+    private final CallNames callNames = new CallNames();
+    private CallVoice callVoice;
+    private String pendingPlayersJson = ""; // "" = không gọi tên (Unity quay về nhận diện mặt)
     private ScoreStore scoreStore;
     private SettingsStore settingsStore;
     private String selectedScene = null;      // sceneName Unity thật (Start dùng cái này)
@@ -300,6 +308,11 @@ public class ControlActivity extends Activity {
                 else if (classKey == null || !roster.classes.contains(classKey))
                     classKey = roster.classes.isEmpty() ? null : roster.classes.get(0);
                 ActiveClass.write(classKey);
+                callNames.setClass(classKey, roster.inClass(classKey));
+                if (settingsStore.callNames == 1 && callNames.hasGroups()) { // tải sẵn giọng ván sắp gọi → lúc chơi không phải chờ mạng
+                    CallNames.Pair next = callNames.current();
+                    if (next != null) voice().prefetch(CallNames.sentence(next));
+                }
                 if (!"playing".equals(scene)) renderAll();
             });
         }, "roster-load").start();
@@ -1297,7 +1310,98 @@ public class ControlActivity extends Activity {
     }
 
     private void onStartClicked() {
+        // Lớp đã chia tổ + bật "máy gọi tên": hiện hộp gọi tên 2 bạn vào vị trí rồi mới vào game. Lớp chưa chia tổ = như cũ.
+        callNames.setClass(classKey, roster.inClass(classKey));
+        if (selectedScene != null && settingsStore.callNames == 1 && callNames.hasGroups() && callNames.current() != null) {
+            showCallNamesDialog();
+            return;
+        }
+        pendingPlayersJson = "";
         startGame(false);
+    }
+
+    private CallVoice voice() {
+        if (callVoice == null) callVoice = new CallVoice(this);
+        return callVoice;
+    }
+
+    /** Hộp "Gọi tên vào vị trí": cặp kế tiếp (đội xanh / đội đỏ), máy đọc to, cô bấm Vắng nếu bạn không có mặt (bạn kế trong tổ vào thay). */
+    private void showCallNamesDialog() {
+        final CallNames.Pair p = callNames.current();
+        if (p == null) { pendingPlayersJson = ""; startGame(false); return; }
+        final android.app.Dialog dlg = new android.app.Dialog(this);
+        dlg.requestWindowFeature(android.view.Window.FEATURE_NO_TITLE);
+
+        LinearLayout box = new LinearLayout(this);
+        box.setOrientation(LinearLayout.VERTICAL);
+        int pad = UiUtil.dp(this, 24);
+        box.setPadding(pad, pad, pad, pad);
+        box.setBackground(UiUtil.roundedRect(UiUtil.ContextColor(this, R.color.panel), 16, UiUtil.ContextColor(this, R.color.border), 1, this));
+
+        box.addView(UiUtil.label(this, "Gọi tên vào vị trí", 20f, R.color.text, true));
+        box.addView(UiUtil.label(this, "Lượt " + (p.round + 1) + " · Tổ " + p.leftGroup() + " gặp Tổ " + p.rightGroup()
+                + " · ván " + (p.index + 1) + "/" + p.total, 13f, R.color.text_dim, false));
+
+        box.addView(callRow("ĐỘI XANH", p.left, R.color.live, () -> { callNames.markAbsent(p.left); dlg.dismiss(); showCallNamesDialog(); }));
+        box.addView(callRow("ĐỘI ĐỎ", p.right, R.color.bad, () -> { callNames.markAbsent(p.right); dlg.dismiss(); showCallNamesDialog(); }));
+
+        final TextView status = UiUtil.label(this, "Đang đọc…", 12f, R.color.text_dim, false);
+        status.setPadding(0, UiUtil.dp(this, 8), 0, UiUtil.dp(this, 8));
+        box.addView(status);
+
+        LinearLayout btns = new LinearLayout(this);
+        btns.setOrientation(LinearLayout.HORIZONTAL);
+        TextView again = bigButton("GỌI LẠI", R.color.live, 0xFFFFFFFF, 150, 15f, 20);
+        TextView skip = bigButton("CHƠI KHÔNG GỌI", R.color.idle, 0xFFFFFFFF, 190, 15f, 20);
+        TextView go = bigButton("VÀO CHƠI", R.color.good, 0xFFFFFFFF, 170, 15f, 20);
+        TextView reset = bigButton("LÀM LẠI TỪ ĐẦU", R.color.idle, 0xFFFFFFFF, 190, 15f, 20);
+        for (TextView b : new TextView[]{again, skip, reset, go}) {
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            lp.rightMargin = UiUtil.dp(this, 10);
+            btns.addView(b, lp);
+        }
+        box.addView(btns);
+
+        final String sentence = CallNames.sentence(p);
+        final Runnable speak = () -> {
+            status.setText("Đang đọc…");
+            voice().speak(sentence, played -> status.setText(played ? "" : "Chưa đọc được (mất mạng và chưa có file đã lưu) — tên vẫn hiện trên màn hình."));
+        };
+        again.setOnClickListener(v -> speak.run());
+        skip.setOnClickListener(v -> { voice().stop(); pendingPlayersJson = ""; dlg.dismiss(); startGame(false); });
+        reset.setOnClickListener(v -> { callNames.reset(); dlg.dismiss(); showCallNamesDialog(); });
+        go.setOnClickListener(v -> {
+            voice().stop();
+            pendingPlayersJson = CallNames.playersJson(p);
+            callNames.advance();
+            dlg.dismiss();
+            startGame(false);
+            CallNames.Pair next = callNames.current(); // tải sẵn giọng ván sau
+            if (next != null) voice().prefetch(CallNames.sentence(next));
+        });
+        dlg.setOnCancelListener(d -> voice().stop());
+        dlg.setContentView(box);
+        dlg.show();
+        if (dlg.getWindow() != null) dlg.getWindow().setLayout(UiUtil.dp(this, 760), ViewGroup.LayoutParams.WRAP_CONTENT);
+        speak.run();
+    }
+
+    /** 1 dòng "ĐỘI XANH — Khánh An [Vắng]" trong hộp gọi tên; student null = đội đó không có ai (để nhận diện mặt). */
+    private View callRow(String teamLabel, ClassRepo.Student s, int colorRes, final Runnable onAbsent) {
+        LinearLayout row = new LinearLayout(this);
+        row.setOrientation(LinearLayout.HORIZONTAL);
+        row.setGravity(Gravity.CENTER_VERTICAL);
+        row.setPadding(0, UiUtil.dp(this, 10), 0, UiUtil.dp(this, 10));
+        TextView team = UiUtil.label(this, teamLabel, 14f, colorRes, true);
+        row.addView(team, new LinearLayout.LayoutParams(UiUtil.dp(this, 120), ViewGroup.LayoutParams.WRAP_CONTENT));
+        TextView name = UiUtil.label(this, s != null ? s.display : "(không có ai — nhận diện mặt)", s != null ? 28f : 15f, R.color.text, s != null);
+        row.addView(name, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        if (s != null) {
+            TextView absent = bigButton("VẮNG", R.color.idle, 0xFFFFFFFF, 100, 14f, 16);
+            absent.setOnClickListener(v -> onAbsent.run());
+            row.addView(absent);
+        }
+        return row;
     }
 
     /** Bắt đầu 1 ván. fromUnity=true: ván do CHÍNH Unity mở (nút "Chơi lại" trên ScoreScene ở máy chiếu) — chỉ đồng bộ
@@ -1317,12 +1421,14 @@ public class ControlActivity extends Activity {
             intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
             intent.putExtra(EXTRA_SCENE_NAME, selectedScene);
             intent.putExtra(EXTRA_GAME_NAME, selectedGameName);
+            intent.putExtra(EXTRA_PLAYERS_JSON, pendingPlayersJson); // người chơi máy đã gọi tên ("" = nhận diện mặt như cũ)
             try {
                 intent.putExtra(EXTRA_SETTINGS_JSON, settingsStore.toJson().toString());
             } catch (Exception ignored) {}
             startUnityOnSecondary(intent);
             unityStarted = true;
         } else {
+            sendToUnity("OnPlayersAssigned", pendingPlayersJson); // PHẢI trước OnLoadGameRequested: game đọc tên lúc BeginGameSession
             sendToUnity("OnLoadGameRequested", selectedScene + "|" + (selectedGameName != null ? selectedGameName : ""));
         }
 
@@ -1429,6 +1535,13 @@ public class ControlActivity extends Activity {
             settingsStore.showTutorial = checked ? 1 : 0;
             settingsStore.save();
             syncSettingsToUnity();
+        }));
+
+        // 6c. Máy gọi tên vào vị trí: bấm Start thì máy đọc "Đội xanh, A. Đội đỏ, B. Mời hai bạn vào vị trí xuất phát." (chỉ khi lớp đã
+        // chia tổ 1-4 ở Quản lý lớp; lượt 1 = tổ 1 vs 2, lượt 2 = tổ 3 vs 4). Bỏ tick = vào thẳng game, nhận diện mặt như cũ.
+        settingsBody.addView(buildCheckboxSetting("Máy gọi tên 2 bạn vào vị trí khi bấm Start (theo tổ)", settingsStore.callNames == 1, checked -> {
+            settingsStore.callNames = checked ? 1 : 0;
+            settingsStore.save();
         }));
 
         // 7. Tên hiển thị trong game: tên thường gọi (mặc định) hay tên thật; cả 2 chỉ hiện 2 tiếng cuối.
@@ -2043,6 +2156,7 @@ public class ControlActivity extends Activity {
     @Override
     protected void onDestroy() {
         if (sInstance == this) sInstance = null;
+        if (callVoice != null) callVoice.release();
         super.onDestroy();
     }
 }
