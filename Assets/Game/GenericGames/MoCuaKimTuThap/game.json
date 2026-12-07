@@ -190,7 +190,9 @@
             "hideOnCorrect": false,
             "sendToBack": false,
             "showAtStep": 0,
-            "fx": {}
+            "fx": {},
+            "hitWPct": 18.37,
+            "hitHPct": 15.68
           },
           {
             "xPct": 16.75,
@@ -206,7 +208,9 @@
             "hideOnCorrect": false,
             "sendToBack": false,
             "showAtStep": 0,
-            "fx": {}
+            "fx": {},
+            "hitWPct": 18.37,
+            "hitHPct": 15.68
           },
           {
             "xPct": 67.231,
@@ -222,7 +226,9 @@
             "hideOnCorrect": false,
             "sendToBack": false,
             "showAtStep": 0,
-            "fx": {}
+            "fx": {},
+            "hitWPct": 18.37,
+            "hitHPct": 15.68
           }
         ]
       },
@@ -357,7 +363,9 @@
             "hideOnCorrect": false,
             "sendToBack": false,
             "showAtStep": 0,
-            "fx": {}
+            "fx": {},
+            "hitWPct": 18.37,
+            "hitHPct": 15.68
           },
           {
             "xPct": 17.195,
@@ -373,7 +381,9 @@
             "hideOnCorrect": false,
             "sendToBack": false,
             "showAtStep": 0,
-            "fx": {}
+            "fx": {},
+            "hitWPct": 18.37,
+            "hitHPct": 15.68
           },
           {
             "xPct": 43.907,
@@ -389,7 +399,9 @@
             "hideOnCorrect": false,
             "sendToBack": false,
             "showAtStep": 0,
-            "fx": {}
+            "fx": {},
+            "hitWPct": 18.37,
+            "hitHPct": 15.68
           }
         ]
       },
@@ -524,7 +536,9 @@
             "hideOnCorrect": false,
             "sendToBack": false,
             "showAtStep": 0,
-            "fx": {}
+            "fx": {},
+            "hitWPct": 18.37,
+            "hitHPct": 15.68
           },
           {
             "xPct": 16.75,
@@ -540,7 +554,9 @@
             "hideOnCorrect": false,
             "sendToBack": false,
             "showAtStep": 0,
-            "fx": {}
+            "fx": {},
+            "hitWPct": 18.37,
+            "hitHPct": 15.68
           },
           {
             "xPct": 43.907,
@@ -556,7 +572,9 @@
             "hideOnCorrect": false,
             "sendToBack": false,
             "showAtStep": 0,
-            "fx": {}
+            "fx": {},
+            "hitWPct": 18.37,
+            "hitHPct": 15.68
           }
         ]
       },
@@ -691,7 +709,9 @@
             "hideOnCorrect": false,
             "sendToBack": false,
             "showAtStep": 0,
-            "fx": {}
+            "fx": {},
+            "hitWPct": 18.37,
+            "hitHPct": 15.68
           },
           {
             "xPct": 41.645,
@@ -707,7 +727,9 @@
             "hideOnCorrect": false,
             "sendToBack": false,
             "showAtStep": 0,
-            "fx": {}
+            "fx": {},
+            "hitWPct": 18.37,
+            "hitHPct": 15.68
           },
           {
             "xPct": 17.215,
@@ -723,7 +745,9 @@
             "hideOnCorrect": false,
             "sendToBack": false,
             "showAtStep": 0,
-            "fx": {}
+            "fx": {},
+            "hitWPct": 18.37,
+            "hitHPct": 15.68
           }
         ]
       },
@@ -858,7 +882,9 @@
             "hideOnCorrect": false,
             "sendToBack": false,
             "showAtStep": 0,
-            "fx": {}
+            "fx": {},
+            "hitWPct": 18.37,
+            "hitHPct": 15.68
           },
           {
             "xPct": 57.292,
@@ -874,7 +900,9 @@
             "hideOnCorrect": false,
             "sendToBack": false,
             "showAtStep": 0,
-            "fx": {}
+            "fx": {},
+            "hitWPct": 18.37,
+            "hitHPct": 15.68
           },
           {
             "xPct": 5.317,
@@ -890,7 +918,9 @@
             "hideOnCorrect": false,
             "sendToBack": false,
             "showAtStep": 0,
-            "fx": {}
+            "fx": {},
+            "hitWPct": 18.37,
+            "hitHPct": 15.68
           },
           {
             "xPct": 79.129,
@@ -906,7 +936,9 @@
             "hideOnCorrect": false,
             "sendToBack": false,
             "showAtStep": 0,
-            "fx": {}
+            "fx": {},
+            "hitWPct": 18.37,
+            "hitHPct": 15.68
           }
         ]
       },
@@ -1057,7 +1089,9 @@
             "hideOnCorrect": false,
             "sendToBack": false,
             "showAtStep": 0,
-            "fx": {}
+            "fx": {},
+            "hitWPct": 18.37,
+            "hitHPct": 15.68
           },
           {
             "xPct": 54.911,
@@ -1073,7 +1107,9 @@
             "hideOnCorrect": false,
             "sendToBack": false,
             "showAtStep": 0,
-            "fx": {}
+            "fx": {},
+            "hitWPct": 18.37,
+            "hitHPct": 15.68
           },
           {
             "xPct": 79.109,
@@ -1089,7 +1125,9 @@
             "hideOnCorrect": false,
             "sendToBack": false,
             "showAtStep": 0,
-            "fx": {}
+            "fx": {},
+            "hitWPct": 18.37,
+            "hitHPct": 15.68
           },
           {
             "xPct": 30.227,
@@ -1105,7 +1143,9 @@
             "hideOnCorrect": false,
             "sendToBack": false,
             "showAtStep": 0,
-            "fx": {}
+            "fx": {},
+            "hitWPct": 18.37,
+            "hitHPct": 15.68
           }
         ]
       },
@@ -1256,7 +1296,9 @@
             "hideOnCorrect": false,
             "sendToBack": false,
             "showAtStep": 0,
-            "fx": {}
+            "fx": {},
+            "hitWPct": 18.37,
+            "hitHPct": 15.68
           },
           {
             "xPct": 5.522,
@@ -1272,7 +1314,9 @@
             "hideOnCorrect": false,
             "sendToBack": false,
             "showAtStep": 0,
-            "fx": {}
+            "fx": {},
+            "hitWPct": 18.37,
+            "hitHPct": 15.68
           },
           {
             "xPct": 29.536,
@@ -1288,7 +1332,9 @@
             "hideOnCorrect": false,
             "sendToBack": false,
             "showAtStep": 0,
-            "fx": {}
+            "fx": {},
+            "hitWPct": 18.37,
+            "hitHPct": 15.68
           },
           {
             "xPct": 79.129,
@@ -1304,7 +1350,9 @@
             "hideOnCorrect": false,
             "sendToBack": false,
             "showAtStep": 0,
-            "fx": {}
+            "fx": {},
+            "hitWPct": 18.37,
+            "hitHPct": 15.68
           }
         ]
       },
@@ -1455,7 +1503,9 @@
             "hideOnCorrect": false,
             "sendToBack": false,
             "showAtStep": 0,
-            "fx": {}
+            "fx": {},
+            "hitWPct": 18.37,
+            "hitHPct": 15.68
           },
           {
             "xPct": 57.292,
@@ -1471,7 +1521,9 @@
             "hideOnCorrect": false,
             "sendToBack": false,
             "showAtStep": 0,
-            "fx": {}
+            "fx": {},
+            "hitWPct": 18.37,
+            "hitHPct": 15.68
           },
           {
             "xPct": 82.504,
@@ -1487,7 +1539,9 @@
             "hideOnCorrect": false,
             "sendToBack": false,
             "showAtStep": 0,
-            "fx": {}
+            "fx": {},
+            "hitWPct": 18.37,
+            "hitHPct": 15.68
           },
           {
             "xPct": 32.151,
@@ -1503,7 +1557,9 @@
             "hideOnCorrect": false,
             "sendToBack": false,
             "showAtStep": 0,
-            "fx": {}
+            "fx": {},
+            "hitWPct": 18.37,
+            "hitHPct": 15.68
           }
         ]
       },
@@ -1654,7 +1710,9 @@
             "hideOnCorrect": false,
             "sendToBack": false,
             "showAtStep": 0,
-            "fx": {}
+            "fx": {},
+            "hitWPct": 18.37,
+            "hitHPct": 15.68
           },
           {
             "xPct": 5.522,
@@ -1670,7 +1728,9 @@
             "hideOnCorrect": false,
             "sendToBack": false,
             "showAtStep": 0,
-            "fx": {}
+            "fx": {},
+            "hitWPct": 18.37,
+            "hitHPct": 15.68
           },
           {
             "xPct": 29.536,
@@ -1686,7 +1746,9 @@
             "hideOnCorrect": false,
             "sendToBack": false,
             "showAtStep": 0,
-            "fx": {}
+            "fx": {},
+            "hitWPct": 18.37,
+            "hitHPct": 15.68
           },
           {
             "xPct": 53.977,
@@ -1702,7 +1764,9 @@
             "hideOnCorrect": false,
             "sendToBack": false,
             "showAtStep": 0,
-            "fx": {}
+            "fx": {},
+            "hitWPct": 18.37,
+            "hitHPct": 15.68
           }
         ]
       },
@@ -1853,7 +1917,9 @@
             "hideOnCorrect": false,
             "sendToBack": false,
             "showAtStep": 0,
-            "fx": {}
+            "fx": {},
+            "hitWPct": 18.37,
+            "hitHPct": 15.68
           },
           {
             "xPct": 5.317,
@@ -1869,7 +1935,9 @@
             "hideOnCorrect": false,
             "sendToBack": false,
             "showAtStep": 0,
-            "fx": {}
+            "fx": {},
+            "hitWPct": 18.37,
+            "hitHPct": 15.68
           },
           {
             "xPct": 31.798,
@@ -1885,7 +1953,9 @@
             "hideOnCorrect": false,
             "sendToBack": false,
             "showAtStep": 0,
-            "fx": {}
+            "fx": {},
+            "hitWPct": 18.37,
+            "hitHPct": 15.68
           },
           {
             "xPct": 78.664,
@@ -1901,7 +1971,9 @@
             "hideOnCorrect": false,
             "sendToBack": false,
             "showAtStep": 0,
-            "fx": {}
+            "fx": {},
+            "hitWPct": 18.37,
+            "hitHPct": 15.68
           }
         ]
       },
@@ -2052,7 +2124,9 @@
             "hideOnCorrect": false,
             "sendToBack": false,
             "showAtStep": 0,
-            "fx": {}
+            "fx": {},
+            "hitWPct": 18.37,
+            "hitHPct": 15.68
           },
           {
             "xPct": 7.932,
@@ -2068,7 +2142,9 @@
             "hideOnCorrect": false,
             "sendToBack": false,
             "showAtStep": 0,
-            "fx": {}
+            "fx": {},
+            "hitWPct": 18.37,
+            "hitHPct": 15.68
           },
           {
             "xPct": 57.292,
@@ -2084,7 +2160,9 @@
             "hideOnCorrect": false,
             "sendToBack": false,
             "showAtStep": 0,
-            "fx": {}
+            "fx": {},
+            "hitWPct": 18.37,
+            "hitHPct": 15.68
           },
           {
             "xPct": 31.798,
@@ -2100,7 +2178,9 @@
             "hideOnCorrect": false,
             "sendToBack": false,
             "showAtStep": 0,
-            "fx": {}
+            "fx": {},
+            "hitWPct": 18.37,
+            "hitHPct": 15.68
           }
         ]
       },
@@ -2251,7 +2331,9 @@
             "hideOnCorrect": false,
             "sendToBack": false,
             "showAtStep": 0,
-            "fx": {}
+            "fx": {},
+            "hitWPct": 18.37,
+            "hitHPct": 15.68
           },
           {
             "xPct": 43.907,
@@ -2267,7 +2349,9 @@
             "hideOnCorrect": false,
             "sendToBack": false,
             "showAtStep": 0,
-            "fx": {}
+            "fx": {},
+            "hitWPct": 18.37,
+            "hitHPct": 15.68
           },
           {
             "xPct": 81.864,
@@ -2283,7 +2367,9 @@
             "hideOnCorrect": false,
             "sendToBack": false,
             "showAtStep": 0,
-            "fx": {}
+            "fx": {},
+            "hitWPct": 18.37,
+            "hitHPct": 15.68
           },
           {
             "xPct": 22.114,
@@ -2299,7 +2385,9 @@
             "hideOnCorrect": false,
             "sendToBack": false,
             "showAtStep": 0,
-            "fx": {}
+            "fx": {},
+            "hitWPct": 18.37,
+            "hitHPct": 15.68
           },
           {
             "xPct": 3.719,
@@ -2315,7 +2403,9 @@
             "hideOnCorrect": false,
             "sendToBack": false,
             "showAtStep": 0,
-            "fx": {}
+            "fx": {},
+            "hitWPct": 18.37,
+            "hitHPct": 15.68
           }
         ]
       },
@@ -2482,7 +2572,9 @@
             "hideOnCorrect": false,
             "sendToBack": false,
             "showAtStep": 0,
-            "fx": {}
+            "fx": {},
+            "hitWPct": 18.37,
+            "hitHPct": 15.68
           },
           {
             "xPct": 82.97,
@@ -2498,7 +2590,9 @@
             "hideOnCorrect": false,
             "sendToBack": false,
             "showAtStep": 0,
-            "fx": {}
+            "fx": {},
+            "hitWPct": 18.37,
+            "hitHPct": 15.68
           },
           {
             "xPct": 61.176,
@@ -2514,7 +2608,9 @@
             "hideOnCorrect": false,
             "sendToBack": false,
             "showAtStep": 0,
-            "fx": {}
+            "fx": {},
+            "hitWPct": 18.37,
+            "hitHPct": 15.68
           },
           {
             "xPct": 41.85,
@@ -2530,7 +2626,9 @@
             "hideOnCorrect": false,
             "sendToBack": false,
             "showAtStep": 0,
-            "fx": {}
+            "fx": {},
+            "hitWPct": 18.37,
+            "hitHPct": 15.68
           },
           {
             "xPct": 26.644,
@@ -2546,7 +2644,9 @@
             "hideOnCorrect": false,
             "sendToBack": false,
             "showAtStep": 0,
-            "fx": {}
+            "fx": {},
+            "hitWPct": 18.37,
+            "hitHPct": 15.68
           }
         ]
       },
@@ -2713,7 +2813,9 @@
             "hideOnCorrect": false,
             "sendToBack": false,
             "showAtStep": 0,
-            "fx": {}
+            "fx": {},
+            "hitWPct": 18.37,
+            "hitHPct": 15.68
           },
           {
             "xPct": 63.439,
@@ -2729,7 +2831,9 @@
             "hideOnCorrect": false,
             "sendToBack": false,
             "showAtStep": 0,
-            "fx": {}
+            "fx": {},
+            "hitWPct": 18.37,
+            "hitHPct": 15.68
           },
           {
             "xPct": 3.739,
@@ -2745,7 +2849,9 @@
             "hideOnCorrect": false,
             "sendToBack": false,
             "showAtStep": 0,
-            "fx": {}
+            "fx": {},
+            "hitWPct": 18.37,
+            "hitHPct": 15.68
           },
           {
             "xPct": 80.708,
@@ -2761,7 +2867,9 @@
             "hideOnCorrect": false,
             "sendToBack": false,
             "showAtStep": 0,
-            "fx": {}
+            "fx": {},
+            "hitWPct": 18.37,
+            "hitHPct": 15.68
           },
           {
             "xPct": 42.781,
@@ -2777,7 +2885,9 @@
             "hideOnCorrect": false,
             "sendToBack": false,
             "showAtStep": 0,
-            "fx": {}
+            "fx": {},
+            "hitWPct": 18.37,
+            "hitHPct": 15.68
           }
         ]
       },
@@ -2944,7 +3054,9 @@
             "hideOnCorrect": false,
             "sendToBack": false,
             "showAtStep": 0,
-            "fx": {}
+            "fx": {},
+            "hitWPct": 18.37,
+            "hitHPct": 15.68
           },
           {
             "xPct": 82.97,
@@ -2960,7 +3072,9 @@
             "hideOnCorrect": false,
             "sendToBack": false,
             "showAtStep": 0,
-            "fx": {}
+            "fx": {},
+            "hitWPct": 18.37,
+            "hitHPct": 15.68
           },
           {
             "xPct": 61.382,
@@ -2976,7 +3090,9 @@
             "hideOnCorrect": false,
             "sendToBack": false,
             "showAtStep": 0,
-            "fx": {}
+            "fx": {},
+            "hitWPct": 18.37,
+            "hitHPct": 15.68
           },
           {
             "xPct": 41.645,
@@ -2992,7 +3108,9 @@
             "hideOnCorrect": false,
             "sendToBack": false,
             "showAtStep": 0,
-            "fx": {}
+            "fx": {},
+            "hitWPct": 18.37,
+            "hitHPct": 15.68
           },
           {
             "xPct": 3.739,
@@ -3008,7 +3126,9 @@
             "hideOnCorrect": false,
             "sendToBack": false,
             "showAtStep": 0,
-            "fx": {}
+            "fx": {},
+            "hitWPct": 18.37,
+            "hitHPct": 15.68
           }
         ]
       },
@@ -3175,7 +3295,9 @@
             "hideOnCorrect": false,
             "sendToBack": false,
             "showAtStep": 0,
-            "fx": {}
+            "fx": {},
+            "hitWPct": 18.37,
+            "hitHPct": 15.68
           },
           {
             "xPct": 42.801,
@@ -3191,7 +3313,9 @@
             "hideOnCorrect": false,
             "sendToBack": false,
             "showAtStep": 0,
-            "fx": {}
+            "fx": {},
+            "hitWPct": 18.37,
+            "hitHPct": 15.68
           },
           {
             "xPct": 2.805,
@@ -3207,7 +3331,9 @@
             "hideOnCorrect": false,
             "sendToBack": false,
             "showAtStep": 0,
-            "fx": {}
+            "fx": {},
+            "hitWPct": 18.37,
+            "hitHPct": 15.68
           },
           {
             "xPct": 80.913,
@@ -3223,7 +3349,9 @@
             "hideOnCorrect": false,
             "sendToBack": false,
             "showAtStep": 0,
-            "fx": {}
+            "fx": {},
+            "hitWPct": 18.37,
+            "hitHPct": 15.68
           },
           {
             "xPct": 22.805,
@@ -3239,7 +3367,9 @@
             "hideOnCorrect": false,
             "sendToBack": false,
             "showAtStep": 0,
-            "fx": {}
+            "fx": {},
+            "hitWPct": 18.37,
+            "hitHPct": 15.68
           }
         ]
       },
@@ -3406,7 +3536,9 @@
             "hideOnCorrect": false,
             "sendToBack": false,
             "showAtStep": 0,
-            "fx": {}
+            "fx": {},
+            "hitWPct": 18.37,
+            "hitHPct": 15.68
           },
           {
             "xPct": 2.583,
@@ -3422,7 +3554,9 @@
             "hideOnCorrect": false,
             "sendToBack": false,
             "showAtStep": 0,
-            "fx": {}
+            "fx": {},
+            "hitWPct": 18.37,
+            "hitHPct": 15.68
           },
           {
             "xPct": 22.114,
@@ -3438,7 +3572,9 @@
             "hideOnCorrect": false,
             "sendToBack": false,
             "showAtStep": 0,
-            "fx": {}
+            "fx": {},
+            "hitWPct": 18.37,
+            "hitHPct": 15.68
           },
           {
             "xPct": 43.907,
@@ -3454,7 +3590,9 @@
             "hideOnCorrect": false,
             "sendToBack": false,
             "showAtStep": 0,
-            "fx": {}
+            "fx": {},
+            "hitWPct": 18.37,
+            "hitHPct": 15.68
           },
           {
             "xPct": 80.913,
@@ -3470,7 +3608,9 @@
             "hideOnCorrect": false,
             "sendToBack": false,
             "showAtStep": 0,
-            "fx": {}
+            "fx": {},
+            "hitWPct": 18.37,
+            "hitHPct": 15.68
           }
         ]
       },
@@ -3637,7 +3777,9 @@
             "hideOnCorrect": false,
             "sendToBack": false,
             "showAtStep": 0,
-            "fx": {}
+            "fx": {},
+            "hitWPct": 18.37,
+            "hitHPct": 15.68
           },
           {
             "xPct": 24.376,
@@ -3653,7 +3795,9 @@
             "hideOnCorrect": false,
             "sendToBack": false,
             "showAtStep": 0,
-            "fx": {}
+            "fx": {},
+            "hitWPct": 18.37,
+            "hitHPct": 15.68
           },
           {
             "xPct": 3.739,
@@ -3669,7 +3813,9 @@
             "hideOnCorrect": false,
             "sendToBack": false,
             "showAtStep": 0,
-            "fx": {}
+            "fx": {},
+            "hitWPct": 18.37,
+            "hitHPct": 15.68
           },
           {
             "xPct": 61.867,
@@ -3685,7 +3831,9 @@
             "hideOnCorrect": false,
             "sendToBack": false,
             "showAtStep": 0,
-            "fx": {}
+            "fx": {},
+            "hitWPct": 18.37,
+            "hitHPct": 15.68
           },
           {
             "xPct": 41.645,
@@ -3701,7 +3849,9 @@
             "hideOnCorrect": false,
             "sendToBack": false,
             "showAtStep": 0,
-            "fx": {}
+            "fx": {},
+            "hitWPct": 18.37,
+            "hitHPct": 15.68
           }
         ]
       },
@@ -3868,7 +4018,9 @@
             "hideOnCorrect": false,
             "sendToBack": false,
             "showAtStep": 0,
-            "fx": {}
+            "fx": {},
+            "hitWPct": 14.93,
+            "hitHPct": 12.74
           },
           {
             "xPct": 83.705,
@@ -3884,7 +4036,9 @@
             "hideOnCorrect": false,
             "sendToBack": false,
             "showAtStep": 0,
-            "fx": {}
+            "fx": {},
+            "hitWPct": 14.93,
+            "hitHPct": 12.74
           },
           {
             "xPct": 2.259,
@@ -3900,7 +4054,9 @@
             "hideOnCorrect": false,
             "sendToBack": false,
             "showAtStep": 0,
-            "fx": {}
+            "fx": {},
+            "hitWPct": 14.93,
+            "hitHPct": 12.74
           },
           {
             "xPct": 19.832,
@@ -3916,7 +4072,9 @@
             "hideOnCorrect": false,
             "sendToBack": false,
             "showAtStep": 0,
-            "fx": {}
+            "fx": {},
+            "hitWPct": 14.93,
+            "hitHPct": 12.74
           },
           {
             "xPct": 53.085,
@@ -3932,7 +4090,9 @@
             "hideOnCorrect": false,
             "sendToBack": false,
             "showAtStep": 0,
-            "fx": {}
+            "fx": {},
+            "hitWPct": 14.93,
+            "hitHPct": 12.74
           },
           {
             "xPct": 67.275,
@@ -3948,7 +4108,9 @@
             "hideOnCorrect": false,
             "sendToBack": false,
             "showAtStep": 0,
-            "fx": {}
+            "fx": {},
+            "hitWPct": 14.93,
+            "hitHPct": 12.74
           }
         ]
       },
@@ -4131,7 +4293,9 @@
             "hideOnCorrect": false,
             "sendToBack": false,
             "showAtStep": 0,
-            "fx": {}
+            "fx": {},
+            "hitWPct": 14.93,
+            "hitHPct": 12.74
           },
           {
             "xPct": 51.765,
@@ -4147,7 +4311,9 @@
             "hideOnCorrect": false,
             "sendToBack": false,
             "showAtStep": 0,
-            "fx": {}
+            "fx": {},
+            "hitWPct": 14.93,
+            "hitHPct": 12.74
           },
           {
             "xPct": 36.679,
@@ -4163,7 +4329,9 @@
             "hideOnCorrect": false,
             "sendToBack": false,
             "showAtStep": 0,
-            "fx": {}
+            "fx": {},
+            "hitWPct": 14.93,
+            "hitHPct": 12.74
           },
           {
             "xPct": 19.832,
@@ -4179,7 +4347,9 @@
             "hideOnCorrect": false,
             "sendToBack": false,
             "showAtStep": 0,
-            "fx": {}
+            "fx": {},
+            "hitWPct": 14.93,
+            "hitHPct": 12.74
           },
           {
             "xPct": 2.259,
@@ -4195,7 +4365,9 @@
             "hideOnCorrect": false,
             "sendToBack": false,
             "showAtStep": 0,
-            "fx": {}
+            "fx": {},
+            "hitWPct": 14.93,
+            "hitHPct": 12.74
           },
           {
             "xPct": 84.659,
@@ -4211,7 +4383,9 @@
             "hideOnCorrect": false,
             "sendToBack": false,
             "showAtStep": 0,
-            "fx": {}
+            "fx": {},
+            "hitWPct": 14.93,
+            "hitHPct": 12.74
           }
         ]
       },
@@ -4394,7 +4568,9 @@
             "hideOnCorrect": false,
             "sendToBack": false,
             "showAtStep": 0,
-            "fx": {}
+            "fx": {},
+            "hitWPct": 14.93,
+            "hitHPct": 12.74
           },
           {
             "xPct": 51.185,
@@ -4410,7 +4586,9 @@
             "hideOnCorrect": false,
             "sendToBack": false,
             "showAtStep": 0,
-            "fx": {}
+            "fx": {},
+            "hitWPct": 14.93,
+            "hitHPct": 12.74
           },
           {
             "xPct": 87.51,
@@ -4426,7 +4604,9 @@
             "hideOnCorrect": false,
             "sendToBack": false,
             "showAtStep": 0,
-            "fx": {}
+            "fx": {},
+            "hitWPct": 14.93,
+            "hitHPct": 12.74
           },
           {
             "xPct": 6.065,
@@ -4442,7 +4622,9 @@
             "hideOnCorrect": false,
             "sendToBack": false,
             "showAtStep": 0,
-            "fx": {}
+            "fx": {},
+            "hitWPct": 14.93,
+            "hitHPct": 12.74
           },
           {
             "xPct": 19.441,
@@ -4458,7 +4640,9 @@
             "hideOnCorrect": false,
             "sendToBack": false,
             "showAtStep": 0,
-            "fx": {}
+            "fx": {},
+            "hitWPct": 14.93,
+            "hitHPct": 12.74
           },
           {
             "xPct": 34.951,
@@ -4474,7 +4658,9 @@
             "hideOnCorrect": false,
             "sendToBack": false,
             "showAtStep": 0,
-            "fx": {}
+            "fx": {},
+            "hitWPct": 14.93,
+            "hitHPct": 12.74
           }
         ]
       },
@@ -4657,7 +4843,9 @@
             "hideOnCorrect": false,
             "sendToBack": false,
             "showAtStep": 0,
-            "fx": {}
+            "fx": {},
+            "hitWPct": 14.93,
+            "hitHPct": 12.74
           },
           {
             "xPct": 35.75,
@@ -4673,7 +4861,9 @@
             "hideOnCorrect": false,
             "sendToBack": false,
             "showAtStep": 0,
-            "fx": {}
+            "fx": {},
+            "hitWPct": 14.93,
+            "hitHPct": 12.74
           },
           {
             "xPct": 4.456,
@@ -4689,7 +4879,9 @@
             "hideOnCorrect": false,
             "sendToBack": false,
             "showAtStep": 0,
-            "fx": {}
+            "fx": {},
+            "hitWPct": 14.93,
+            "hitHPct": 12.74
           },
           {
             "xPct": 54.156,
@@ -4705,7 +4897,9 @@
             "hideOnCorrect": false,
             "sendToBack": false,
             "showAtStep": 0,
-            "fx": {}
+            "fx": {},
+            "hitWPct": 14.93,
+            "hitHPct": 12.74
           },
           {
             "xPct": 19.815,
@@ -4721,7 +4915,9 @@
             "hideOnCorrect": false,
             "sendToBack": false,
             "showAtStep": 0,
-            "fx": {}
+            "fx": {},
+            "hitWPct": 14.93,
+            "hitHPct": 12.74
           },
           {
             "xPct": 69.003,
@@ -4737,7 +4933,9 @@
             "hideOnCorrect": false,
             "sendToBack": false,
             "showAtStep": 0,
-            "fx": {}
+            "fx": {},
+            "hitWPct": 14.93,
+            "hitHPct": 12.74
           }
         ]
       },
@@ -4920,7 +5118,9 @@
             "hideOnCorrect": false,
             "sendToBack": false,
             "showAtStep": 0,
-            "fx": {}
+            "fx": {},
+            "hitWPct": 14.93,
+            "hitHPct": 12.74
           },
           {
             "xPct": 19.441,
@@ -4936,7 +5136,9 @@
             "hideOnCorrect": false,
             "sendToBack": false,
             "showAtStep": 0,
-            "fx": {}
+            "fx": {},
+            "hitWPct": 14.93,
+            "hitHPct": 12.74
           },
           {
             "xPct": 68.074,
@@ -4952,7 +5154,9 @@
             "hideOnCorrect": false,
             "sendToBack": false,
             "showAtStep": 0,
-            "fx": {}
+            "fx": {},
+            "hitWPct": 14.93,
+            "hitHPct": 12.74
           },
           {
             "xPct": 35.75,
@@ -4968,7 +5172,9 @@
             "hideOnCorrect": false,
             "sendToBack": false,
             "showAtStep": 0,
-            "fx": {}
+            "fx": {},
+            "hitWPct": 14.93,
+            "hitHPct": 12.74
           },
           {
             "xPct": 85.605,
@@ -4984,7 +5190,9 @@
             "hideOnCorrect": false,
             "sendToBack": false,
             "showAtStep": 0,
-            "fx": {}
+            "fx": {},
+            "hitWPct": 14.93,
+            "hitHPct": 12.74
           },
           {
             "xPct": 2.432,
@@ -5000,7 +5208,9 @@
             "hideOnCorrect": false,
             "sendToBack": false,
             "showAtStep": 0,
-            "fx": {}
+            "fx": {},
+            "hitWPct": 14.93,
+            "hitHPct": 12.74
           }
         ]
       },
@@ -5183,7 +5393,9 @@
             "hideOnCorrect": false,
             "sendToBack": false,
             "showAtStep": 0,
-            "fx": {}
+            "fx": {},
+            "hitWPct": 14.93,
+            "hitHPct": 12.74
           },
           {
             "xPct": 4.159,
@@ -5199,7 +5411,9 @@
             "hideOnCorrect": false,
             "sendToBack": false,
             "showAtStep": 0,
-            "fx": {}
+            "fx": {},
+            "hitWPct": 14.93,
+            "hitHPct": 12.74
           },
           {
             "xPct": 34.966,
@@ -5215,7 +5429,9 @@
             "hideOnCorrect": false,
             "sendToBack": false,
             "showAtStep": 0,
-            "fx": {}
+            "fx": {},
+            "hitWPct": 14.93,
+            "hitHPct": 12.74
           },
           {
             "xPct": 67.29,
@@ -5231,7 +5447,9 @@
             "hideOnCorrect": false,
             "sendToBack": false,
             "showAtStep": 0,
-            "fx": {}
+            "fx": {},
+            "hitWPct": 14.93,
+            "hitHPct": 12.74
           },
           {
             "xPct": 51.185,
@@ -5247,7 +5465,9 @@
             "hideOnCorrect": false,
             "sendToBack": false,
             "showAtStep": 0,
-            "fx": {}
+            "fx": {},
+            "hitWPct": 14.93,
+            "hitHPct": 12.74
           },
           {
             "xPct": 86.676,
@@ -5263,7 +5483,9 @@
             "hideOnCorrect": false,
             "sendToBack": false,
             "showAtStep": 0,
-            "fx": {}
+            "fx": {},
+            "hitWPct": 14.93,
+            "hitHPct": 12.74
           }
         ]
       },
@@ -5446,7 +5668,9 @@
             "hideOnCorrect": false,
             "sendToBack": false,
             "showAtStep": 0,
-            "fx": {}
+            "fx": {},
+            "hitWPct": 14.93,
+            "hitHPct": 12.74
           },
           {
             "xPct": 36.679,
@@ -5462,7 +5686,9 @@
             "hideOnCorrect": false,
             "sendToBack": false,
             "showAtStep": 0,
-            "fx": {}
+            "fx": {},
+            "hitWPct": 14.93,
+            "hitHPct": 12.74
           },
           {
             "xPct": 68.074,
@@ -5478,7 +5704,9 @@
             "hideOnCorrect": false,
             "sendToBack": false,
             "showAtStep": 0,
-            "fx": {}
+            "fx": {},
+            "hitWPct": 14.93,
+            "hitHPct": 12.74
           },
           {
             "xPct": 3.23,
@@ -5494,7 +5722,9 @@
             "hideOnCorrect": false,
             "sendToBack": false,
             "showAtStep": 0,
-            "fx": {}
+            "fx": {},
+            "hitWPct": 14.93,
+            "hitHPct": 12.74
           },
           {
             "xPct": 22.666,
@@ -5510,7 +5740,9 @@
             "hideOnCorrect": false,
             "sendToBack": false,
             "showAtStep": 0,
-            "fx": {}
+            "fx": {},
+            "hitWPct": 14.93,
+            "hitHPct": 12.74
           },
           {
             "xPct": 83.705,
@@ -5526,7 +5758,9 @@
             "hideOnCorrect": false,
             "sendToBack": false,
             "showAtStep": 0,
-            "fx": {}
+            "fx": {},
+            "hitWPct": 14.93,
+            "hitHPct": 12.74
           }
         ]
       },

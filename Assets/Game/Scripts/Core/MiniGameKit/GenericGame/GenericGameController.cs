@@ -518,6 +518,7 @@ public class GenericGameController : MiniGameControllerBase
         var s = g.slots[answerIndex];
 
         item.ApplyShape(g.shape);
+        item.SetHitScale(s.wPct > 0f ? s.hitWPct / s.wPct : 0f, s.hPct > 0f ? s.hitHPct / s.hPct : 0f);   // vùng chạm riêng (nếu có)
         string imgFile = rr.answerImages[answerIndex];
         Sprite bg = string.IsNullOrEmpty(imgFile) ? null : AssetOverrideLoader.GetSprite(ResolveImagePath(imgFile));
         bool framed = false;

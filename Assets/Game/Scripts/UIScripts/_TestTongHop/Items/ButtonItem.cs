@@ -38,8 +38,13 @@ public class ButtonItem : MonoBehaviour, IPointerClickHandler, ICanvasRaycastFil
     Vector2 _lastHitRectSize = new Vector2(-1f, -1f);
 
     /// <summary>Nửa trục khung chứa vùng nhận chạm (đơn vị local của bgImage): phần thu 8% nhưng không nhỏ hơn MinHitDiameter/2.</summary>
+    // Vùng chạm riêng của ô (GenericGame: slot.hitWPct/hitHPct, vd ô tròn in sẵn trong nền to hơn ảnh đáp án): ELIP tâm ô, nửa trục = tỉ lệ × nửa rect ô. (0,0) = tắt.
+    Vector2 _hitScale;
+    public void SetHitScale(float w, float h) { var v = (w > 0f && h > 0f) ? new Vector2(w, h) : Vector2.zero; if (v == _hitScale) return; _hitScale = v; _lastHitRectSize = new Vector2(-1f, -1f); }
+
     void HitHalfExtents(Rect r, out float a, out float b)
     {
+        if (_hitScale.x > 0f) { a = r.width * 0.5f * _hitScale.x; b = r.height * 0.5f * _hitScale.y; return; }
         float k = 1f - 2f * _hitInset;
         a = Mathf.Max(r.width * 0.5f * k, MinHitDiameter * 0.5f);
         b = Mathf.Max(r.height * 0.5f * k, MinHitDiameter * 0.5f);
@@ -66,6 +71,7 @@ public class ButtonItem : MonoBehaviour, IPointerClickHandler, ICanvasRaycastFil
         var r = rt.rect;
         if (r.width <= 0f || r.height <= 0f) return true;
         float dx = lp.x - r.center.x, dy = lp.y - r.center.y;
+        if (_hitScale.x > 0f) { float ha = r.width * 0.5f * _hitScale.x, hb = r.height * 0.5f * _hitScale.y; return (dx * dx) / (ha * ha) + (dy * dy) / (hb * hb) <= 1f; }   // vùng chạm riêng: elip
         // Vùng chạm tối thiểu: HÌNH TRÒN đường kính MinHitDiameter quanh tâm ô (ô nhỏ vẫn dẫm trúng được).
         float minR = MinHitDiameter * 0.5f;
         if (dx * dx + dy * dy <= minR * minR) return true;

@@ -277,6 +277,8 @@ public class SlotFx
 public class SlotSpec
 {
     public float xPct, yPct, wPct, hPct;
+    /// <summary>CHỈ slot ĐÁP ÁN: vùng chạm riêng = ELIP kích thước này (cùng hệ % với wPct/hPct), tâm = tâm ô. 0 = dùng rect ô (thu 8%). Vd ô tròn in sẵn trong nền to hơn ảnh đáp án → dẫm vào ô tròn là nhận.</summary>
+    public float hitWPct, hitHPct;
     public string image;
     /// <summary>id của 1 ImagePool — nếu set, BỎ QUA `image`, random 1 ảnh trong pool MỖI LẦN game khởi động.</summary>
     public string imagePool;
