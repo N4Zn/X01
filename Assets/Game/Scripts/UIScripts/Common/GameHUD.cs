@@ -230,6 +230,17 @@ public class GameHUD : MonoBehaviour
         transform.Find("LeftStarIcon")?.gameObject.SetActive(false);
     }
 
+    /// <summary>Ẩn tên/điểm/thanh điểm của 1 bên (bên đó không chơi, chỉ còn nền).</summary>
+    public void HideSide(Team team)
+    {
+        bool left = team == Team.Left;
+        var name = left ? leftNameText : rightNameText; var score = left ? leftScoreText : rightScoreText; var bar = left ? leftScoreBar : rightScoreBar;
+        if (name != null) name.gameObject.SetActive(false);
+        if (score != null) score.gameObject.SetActive(false);
+        if (bar != null) bar.transform.parent.gameObject.SetActive(false);
+        transform.Find(left ? "LeftStarIcon" : "RightStarIcon")?.gameObject.SetActive(false);
+    }
+
     /// <summary>Ẩn timer khi game kết thúc theo số vòng thay vì countdown.</summary>
     public void HideTimer()
     {

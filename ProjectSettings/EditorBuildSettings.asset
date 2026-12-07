@@ -360,7 +360,16 @@ EditorBuildSettings:
     path: Assets/Game/Scenes/_GenericGame/Games/PhaoHoaHinhDocLap.unity
     guid: 303cf29cf7622ed408ec21109073b26a
   - enabled: 1
-    path: Assets/Game/Scenes/Tangram/GhepHinhConVat.unity
-    guid: 00000000000000000000000000000000
+    path: Assets/Game/Scenes/Tangram/Tangram.unity
+    guid: 6e42d6db167402d469f4f55fcfddc512
+  - enabled: 1
+    path: Assets/Game/Scenes/Tangram/Tangram2.unity
+    guid: 60031807f7dc4e819ea914c17b78056d
+  - enabled: 1
+    path: Assets/Game/Scenes/TongHopToan2Game/TongHopToan2Game.unity
+    guid: 374e1b5673ae4a68bba4cdefe9c2e42e
+  - enabled: 1
+    path: Assets/Game/Scenes/Tangram/Tangram3.unity
+    guid: 408e418e33de43fbb2879ae4a47c5fe6
   m_configObjects: {}
   m_UseUCBPForAssetBundles: 0

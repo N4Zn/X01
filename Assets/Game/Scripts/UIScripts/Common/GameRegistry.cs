@@ -266,7 +266,10 @@ public static class GameRegistry
         Set(0, 75, "MoCuaKimTuThap", "MoCuaKimTuThap", "MoCuaKimTuThap", Engine.MiniGameKit, group: "Hình học");
         Set(0, 76, "TauChoHangDungToa", "TauChoHangDungToa", "TauChoHangDungToa", Engine.MiniGameKit, group: "Hình học");
         Set(0, 77, "PhaoHoaHinhDocLap", "PhaoHoaHinhDocLap", "PhaoHoaHinhDocLap", Engine.MiniGameKit, group: "Hình học");
-        Set(0, 78, "GhepHinhConVat", "Ghép hình 5 con vật", "GhepHinhConVat", Engine.MiniGameKit, group: "Hình học");
+        Set(0, 78, "Tangram", "Tangram", "Tangram", Engine.MiniGameKit, group: "Hình học");
+        Set(0, 79, "Tangram2", "Tangram2", "Tangram2", Engine.MiniGameKit, group: "Hình học");
+        Set(0, 81, "Tangram3", "Tangram3", "Tangram3", Engine.MiniGameKit, group: "Hình học");
+        Set(0, 80, "TongHopToan2", "Tổng hợp Toán 2", "TongHopToan2Game", Engine.MiniGameKit, bg: "Background/TongHopToan2", group: "Ôn tập chung");
         // <GENERIC-GAMES>
     }
 

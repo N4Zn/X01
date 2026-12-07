@@ -116,6 +116,9 @@
     {"name": "BeThayTheNao", "displayName": "Bé thấy thế nào?", "group": "Thử nghiệm", "sceneName": "BeThayTheNao", "category": 0},
     {"name": "ChoThuAn", "displayName": "Cho thú ăn đúng món", "group": "Thử nghiệm", "sceneName": "ChoThuAn", "category": 0},
     {"name": "SauCongTruNoiTiep", "displayName": "Sâu cộng trừ nối tiếp", "group": "Tổng hợp", "sceneName": "SauCongTruNoiTiep", "category": 0},
-    {"name": "GhepHinhConVat", "displayName": "Ghép hình 5 con vật", "group": "Hình học", "sceneName": "GhepHinhConVat", "category": 0}
+    {"name": "Tangram", "displayName": "Tangram", "group": "Hình học", "sceneName": "Tangram", "category": 0},
+    {"name": "Tangram2", "displayName": "Tangram2", "group": "Hình học", "sceneName": "Tangram2", "category": 0},
+    {"name": "Tangram3", "displayName": "Tangram3", "group": "Hình học", "sceneName": "Tangram3", "category": 0},
+    {"name": "TongHopToan2", "displayName": "Tổng hợp Toán 2", "group": "Ôn tập chung", "sceneName": "TongHopToan2Game", "category": 0}
   ]
 }

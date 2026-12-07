@@ -345,6 +345,12 @@ public abstract class MiniGameControllerBase : MonoBehaviour
     }
 
     /// <summary>Mặc định: Choose trước, fallback Matching. Override nếu cần logic chọn câu khác.</summary>
+    /// <summary>Independent: false = đội này KHÔNG chơi (chỉ hiện nền) — không chạy vòng câu hỏi của đội đó. Mặc định cả 2 đội chơi.</summary>
+    protected virtual bool IsTeamActive(Team team) => true;
+
+    /// <summary>Independent mode: đội đang gọi PullNextQuestion() (chỉ có nghĩa bên trong lời gọi đó).</summary>
+    protected Team PullingTeam { get; private set; }
+
     protected virtual QuestionData PullNextQuestion()
     {
         if (questionSource == null) return null;
@@ -720,8 +726,8 @@ public abstract class MiniGameControllerBase : MonoBehaviour
             _independentRunning = true;
             _indArrived = new int[2]; _indDone = new int[2]; _indEnded = new bool[2];
             Fsm.StateMachineChange(MiniGameState.WaitAnswer);
-            _leftIndependentLoop = StartCoroutine(IndependentPlayerLoop(Team.Left));
-            _rightIndependentLoop = StartCoroutine(IndependentPlayerLoop(Team.Right));
+            if (IsTeamActive(Team.Left)) _leftIndependentLoop = StartCoroutine(IndependentPlayerLoop(Team.Left));
+            if (IsTeamActive(Team.Right)) _rightIndependentLoop = StartCoroutine(IndependentPlayerLoop(Team.Right));
         }
         else
         {
@@ -829,6 +835,7 @@ public abstract class MiniGameControllerBase : MonoBehaviour
                 if (!_independentRunning) yield break;
             }
 
+            PullingTeam = team;   // Independent: cho PullNextQuestion() biết đội nào đang xin câu
             QuestionData q = PullNextQuestion();
             if (q == null) break;
 
