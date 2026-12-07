@@ -38,8 +38,8 @@ public class TangramGameController : MiniGameControllerBase
     }
     class Data
     {
-        public float W = 1024, H = 600, unit = 60, rotStep = 45, buttonDebounceMs = 500, boardLockMs = 1000;
-        public int chuteSlots; public string chuteOrder = "fixed", background = "";
+        public float W = 1024, H = 600, unit = 60, rotStep = 45, buttonDebounceMs = 1000, boardLockMs = 1000;
+        public int chuteSlots; public string chuteOrder = "fixed", background = ""; public bool vectorButtons = false, autoSelectBottom = false; public string roundOrder = "random";
         public bool innerLines = true; public Color innerLineColor = new Color(1, 1, 1, .3f);
         public List<TeamDef> teams = new List<TeamDef>(); public List<RoundDef> rounds = new List<RoundDef>();
     }
@@ -68,7 +68,7 @@ public class TangramGameController : MiniGameControllerBase
 
     // ── Trạng thái ───────────────────────────────────────────────────────────
     Data _d; Texture2D _bg;
-    readonly Side[] _sides = new Side[2]; readonly int[] _nextRound = new int[2]; int _taskNo;
+    readonly Side[] _sides = new Side[2]; readonly int[] _nextRound = new int[2]; readonly List<int>[] _order = new List<int>[2]; readonly int[] _last = { -1, -1 }; int _taskNo;
     readonly List<(float at, Side st, int ep, Action a)> _timers = new List<(float, Side, int, Action)>();
     RectTransform _fxRoot;
     readonly List<Particle> _parts = new List<Particle>(); readonly Stack<Image> _partPool = new Stack<Image>();
@@ -109,12 +109,27 @@ public class TangramGameController : MiniGameControllerBase
         BuildStatic();
     }
 
+    /// <summary>Round kế của đội: roundOrder="random" (mặc định) = xáo riêng từng đội, hết vòng xáo lại (không lặp round vừa chơi); "fixed" = lần lượt 1→hết rồi quay lại.</summary>
+    int NextRoundIndex(int ti)
+    {
+        int n = _d.rounds.Count;
+        if (_d.roundOrder != "random") { int r = _nextRound[ti] % n; _nextRound[ti]++; return r; }
+        if (_order[ti] == null || _nextRound[ti] >= _order[ti].Count)
+        {
+            var l = new List<int>(); for (int i = 0; i < n; i++) l.Add(i);
+            for (int i = n - 1; i > 0; i--) { int j = UnityEngine.Random.Range(0, i + 1); (l[i], l[j]) = (l[j], l[i]); }
+            if (n > 1 && l[0] == _last[ti]) { (l[0], l[n - 1]) = (l[n - 1], l[0]); }
+            _order[ti] = l; _nextRound[ti] = 0;
+        }
+        int ri = _order[ti][_nextRound[ti]++]; _last[ti] = ri; return ri;
+    }
+
     protected override void SetupIndependentDisplay(Team team, QuestionData q, Action<bool, Team, int[]> onDone)
     {
         if (_d == null) { Debug.LogError("[Tangram] Chưa có dữ liệu game — không dựng được round."); return; }
         int ti = team == Team.Left ? 0 : 1;
         DestroySide(ti);
-        int ri = _nextRound[ti] % _d.rounds.Count; _nextRound[ti]++;   // mỗi đội đi hết danh sách round rồi quay lại round đầu
+        int ri = NextRoundIndex(ti);
         StartSide(ti, ri, onDone);
     }
 
@@ -146,9 +161,12 @@ public class TangramGameController : MiniGameControllerBase
         var d = new Data();
         var scr = J.List(o, "screen"); if (scr != null && scr.Count >= 2) { d.W = (float)(double)scr[0]; d.H = (float)(double)scr[1]; }
         d.unit = (float)J.Num(o, "unit", 60); d.rotStep = (float)J.Num(o, "rotStep", 45);
-        d.buttonDebounceMs = (float)J.Num(o, "buttonDebounceMs", 500); d.boardLockMs = (float)J.Num(o, "boardLockMs", 1000);
+        d.buttonDebounceMs = (float)J.Num(o, "buttonDebounceMs", 1000); d.boardLockMs = (float)J.Num(o, "boardLockMs", 1000);
         d.background = J.Str(o, "background", "");
         d.innerLines = !(J.Get(o, "innerLines") is bool b && !b);
+        d.autoSelectBottom = J.Get(o, "autoSelectBottom") is bool asb && asb;   // Tangram2: mảnh dưới cùng luôn được chọn, không chạm chọn
+        d.vectorButtons = J.Get(o, "vectorButtons") is bool vb && vb;   // mặc định DÙNG nút in sẵn trong ảnh nền (vector bị răng cưa)
+        d.roundOrder = J.Str(o, "roundOrder", "random");
         d.innerLineColor = Hex(J.Str(o, "innerLineColor", ""), d.innerLineColor);
         var ch = J.Obj(o, "chute"); if (ch != null && J.Int(ch, "slots", 0) > 0) { d.chuteSlots = J.Int(ch, "slots"); d.chuteOrder = J.Str(ch, "order", "fixed"); }
         foreach (var to in J.Arr(J.Get(o, "teams")))
@@ -344,10 +362,13 @@ public class TangramGameController : MiniGameControllerBase
             }
             if (Mathf.Abs(x - T.shX) < T.shW / 2 && y > T.shYs[0] - 55 && y < T.shYs[T.shYs.Length - 1] + 55)
             {
-                Piece best = null; float bd = 1e9f;
-                foreach (var pc in st.pieces) { if (pc.slot != null || pc.hidden) continue; float dd = Mathf.Abs(T.shYs[pc.i] - y); if (dd < bd) { bd = dd; best = pc; } }
-                if (best != null && best.anim == null) st.sel = best;   // mảnh đang bay về: bỏ qua, không chọn nhầm mảnh bên cạnh
-                return;
+                if (!_d.autoSelectBottom)
+                {
+                    Piece best = null; float bd = 1e9f;
+                    foreach (var pc in st.pieces) { if (pc.slot != null || pc.hidden) continue; float dd = Mathf.Abs(T.shYs[pc.i] - y); if (dd < bd) { bd = dd; best = pc; } }
+                    if (best != null && best.anim == null) st.sel = best;   // mảnh đang bay về: bỏ qua, không chọn nhầm mảnh bên cạnh
+                }
+                return;   // autoSelectBottom: không cho chọn tay, chạm kệ bị bỏ qua
             }
             if (x >= T.bx0 && x <= T.bx1 && y >= T.by0 && y <= T.by1)
             {
@@ -361,6 +382,7 @@ public class TangramGameController : MiniGameControllerBase
                     var c = SlotCenter(st, hit);
                     st.fill[hit] = pc; pc.slot = hit; st.sel = null; st.lockUntil = now + _d.boardLockMs;
                     ScoreManager?.AddPoint(st.team);   // mỗi ô đúng +1
+                    MusicManager.Instance?.PlayCorrectSfx();   // 1 hình vào đúng chỗ → tiếng đúng
                     Fly(pc, c, 450, () => { pc.placed = true; Burst(c.x, c.y, st.def[pc.id].color, 14); LayoutChute(st, true); CheckDone(st); });
                     return;
                 }
@@ -429,6 +451,7 @@ public class TangramGameController : MiniGameControllerBase
     }
 
     static Vector2[] Circle(float r, int n = 28) { var p = new Vector2[n]; for (int i = 0; i < n; i++) { float a = i * Mathf.PI * 2 / n; p[i] = new Vector2(Mathf.Cos(a) * r, Mathf.Sin(a) * r); } return p; }
+    static Color Shade(Color c, float a) => a < 0 ? new Color(c.r * (1 + a), c.g * (1 + a), c.b * (1 + a), 1) : new Color(c.r + (1 - c.r) * a, c.g + (1 - c.g) * a, c.b + (1 - c.b) * a, 1);
     static Vector2[] RectPts(float w, float h) => new[] { new Vector2(-w / 2, -h / 2), new Vector2(w / 2, -h / 2), new Vector2(w / 2, h / 2), new Vector2(-w / 2, h / 2) };
 
     void BuildSideUi(Side st)
@@ -444,6 +467,14 @@ public class TangramGameController : MiniGameControllerBase
             ps[2] = NewPoly(id, st.slotsInner); ps[2].Set(AbsUi(poly), 1, Color.clear, _d.innerLineColor, 2); ps[2].gameObject.SetActive(_d.innerLines);
             st.slotPolys[id] = ps;
             var lp = NewPoly(id, st.slotsLit); lp.Set(AbsUi(poly), 1, new Color(1, .92f, .23f, .9f), Color.clear, 0); lp.gameObject.SetActive(false); st.litPolys[id] = lp;
+        }
+        if (_d.vectorButtons) for (int bi = 0; bi < 2; bi++)   // v4.37: nút XOAY/LẬT vẽ bằng vector (nền không còn in sẵn nút)
+        {
+            var pos = bi == 0 ? T.xoay : T.lat; float R = Mathf.Min(52f, (bi == 0 ? T.xoayR : T.latR) - 2f); string nm = bi == 0 ? "Xoay" : "Lat";
+            var sh = NewPoly("Btn" + nm + "Shadow", st.root); sh.rectTransform.anchoredPosition = ToUi(pos.x, pos.y) + new Vector2(0, -4); sh.Set(Circle(R), 1, new Color(0, 0, 0, .3f), Color.clear, 0);
+            var bd = NewPoly("Btn" + nm + "Body", st.root); bd.rectTransform.anchoredPosition = ToUi(pos.x, pos.y); bd.Set(Circle(R), 1, Shade(T.color, -.3f), Color.clear, 0);
+            var fc = NewPoly("Btn" + nm + "Face", st.root); fc.rectTransform.anchoredPosition = ToUi(pos.x, pos.y); fc.Set(Circle(R - 4), 1, T.color, new Color(1, 1, 1, .9f), 3);
+            var tx = NewText("Btn" + nm + "Txt", st.root, Mathf.RoundToInt(R * .42f), Color.white, ToUi(pos.x, pos.y), new Vector2(R * 2, R)); tx.text = bi == 0 ? "XOAY" : "LẬT"; tx.GetComponent<Outline>().effectColor = Shade(T.color, -.55f);
         }
         st.selFrame = NewPoly("SelFrame", st.root); st.selFrame.gameObject.SetActive(false);
         st.pressPoly = NewPoly("Press", st.root); st.pressPoly.gameObject.SetActive(false);
@@ -481,6 +512,16 @@ public class TangramGameController : MiniGameControllerBase
 
     void UpdateSide(Side st, float now, float dt)
     {
+        if (_d.autoSelectBottom && !st.done)
+        {
+            // Luôn chọn mảnh dưới cùng của kệ (chỉ số i lớn nhất trong các mảnh chưa đặt/không ẩn); mảnh đang bay thì giữ nguyên.
+            if (st.sel == null || st.sel.slot != null || st.sel.hidden)
+            {
+                Piece b = null;
+                foreach (var pc in st.pieces) { if (pc.slot != null || pc.hidden || pc.anim != null) continue; if (b == null || pc.i > b.i) b = pc; }
+                st.sel = b;
+            }
+        }
         var T = st.T;
         // ô đã đặt → ẩn ô xám; ô đang sáng → vàng
         foreach (var id in st.slots)

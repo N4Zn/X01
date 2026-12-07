@@ -1,8 +1,8 @@
 # Game Ghép hình (tangram)
 
-> **TL;DR**: Web builder v4.36 có chế độ "Ghép hình" (`meta.kind="tangram"`); zip → `Tools/Tangram/Import Zip` → scene riêng `Assets/Game/Scenes/Tangram/<id>.unity`, chạy bằng `TangramGameController`.
+> **TL;DR**: Web builder v4.37 có chế độ "Ghép hình" (`meta.kind="tangram"`); zip → `Tools/Tangram/Import Zip` → scene riêng `Assets/Game/Scenes/Tangram/<id>.unity`, chạy bằng `TangramGameController`.
 > **Đọc khi**: import/sửa game ghép hình, đổi luật xoay/lật, thêm mẫu con vật.
-> **Cập nhật**: 2026-12-03 (port từ Drive v4.34–v4.36; mới compile-check Roslyn, CHƯA chạy Editor/K02)
+> **Cập nhật**: 2026-12-03 (port từ Drive v4.34–v4.37; v4.37: mẫu 25 màn + nút vector (`vectorButtons`, mặc định bật, Unity vẽ XOAY/LẬT bằng TgPoly); mới compile-check Roslyn, CHƯA chạy Editor/K02)
 
 ## Luồng
 Web: File → Game mới → "Ghép hình (tangram)" (thuyền / mèo 7 mảnh / 5 con vật) → sửa → xuất zip. Zip: `game.json` (`meta.tangram` = toàn bộ dữ liệu) + `assets/` (ảnh nền 1024×600).
@@ -22,4 +22,4 @@ Unity: `GenericGameZipImporter` tự chuyển zip `kind=tangram` sang `TangramIm
 - **Web preview (`TG.play`) chưa theo**: vẫn là 2 đội cùng màn, chờ nhau, điểm = đội xong trước. Chưa có âm thanh/icon đúng-sai; nét chia mảnh trong là nét liền mờ (không đứt).
 
 ## Việc cần làm trên máy có Editor
-Dựng lại scene, import `GhepHinhConVat.zip`, Play thử: HUD + nền, vị trí mảnh trên kệ (`BbOff`), sáng ô/bay/rung, ống trượt, sang round kế độc lập từng đội, điểm 1/ô + 3.
+Dựng lại scene, import `Tangram.zip`, Play thử: HUD + nền, vị trí mảnh trên kệ (`BbOff`), sáng ô/bay/rung, ống trượt, sang round kế độc lập từng đội, điểm 1/ô + 3.

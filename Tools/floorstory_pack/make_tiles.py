@@ -279,6 +279,26 @@ def PhaoHoaHinhDocLap():
     return c
 GAMES.update({f.__name__: f for f in [ThamTuSanHinh, DemHinh, DapChuotHinhMau, MoCuaKimTuThap, TauChoHangDungToa, PhaoHoaHinhDocLap]})
 
+def Tangram():   # nền gradient + 7 mảnh ghép thành hình đầu tiên (đọc từ zip trong repo)
+    import zipfile, io
+    zp = os.path.join(root, 'WebTools', 'GenericGameBuilder', 'zips_sau', 'Tangram.zip'); z = zipfile.ZipFile(zp)
+    import json
+    t = json.loads(z.read('game.json').decode('utf8'))['meta']['tangram']
+    c = bokeh(gradient(hexc('#E3F2FD'), hexc('#90CAF9')))
+    pcs = t['rounds'][0]['pieces']; xs = [p[0] for q in pcs for p in q['pts']]; ys = [p[1] for q in pcs for p in q['pts']]
+    k = 200 / max(max(xs) - min(xs), max(ys) - min(ys)); ox = 240 - (max(xs) + min(xs)) / 2 * k; oy = 150 - (max(ys) + min(ys)) / 2 * k
+    sh = Image.new('RGBA', c.size, (0, 0, 0, 0)); sd = ImageDraw.Draw(sh)
+    for q in pcs: sd.polygon([((p[0] * k + ox) * S, (p[1] * k + oy + 5) * S) for p in q['pts']], fill=(0, 0, 0, 80))
+    c.alpha_composite(sh.filter(ImageFilter.GaussianBlur(4 * S)))
+    d = ImageDraw.Draw(c)
+    for q in pcs:
+        pts = [((p[0] * k + ox) * S, (p[1] * k + oy) * S) for p in q['pts']]
+        d.polygon(pts, fill=hexc(q['color'])); d.line(pts + [pts[0]], fill=(255, 255, 255), width=int(3 * S), joint='curve')
+    return c
+GAMES['Tangram'] = Tangram
+GAMES['Tangram2'] = Tangram
+GAMES['Tangram3'] = Tangram
+
 if __name__ == '__main__':
     for gid in (sys.argv[1:] or GAMES):
         im = GAMES[gid]().convert('RGB').resize((W, H), Image.LANCZOS)

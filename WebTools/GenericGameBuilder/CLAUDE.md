@@ -1,3 +1,5 @@
+> **v4.37 (2026-12-03)**: gộp Drive v4.37 (tab **Thư viện** kho ảnh/câu hỏi/đáp án; Ghép hình mẫu **25 hình 25 màn**; nút XOAY/LẬT vẽ vector `vectorButtons`). Luật chạm Ghép hình GIỮ bản repo (đa ô sáng, bay chỉ khi đúng ô + đúng hướng), không lấy bản Drive. 3-way merge: base Drive v4.36.
+
 > **v4.36 (2026-12-03)**: gộp Drive v4.33 (Sáng lên tại chỗ: tuỳ chọn `keep`) + v4.34–v4.36 (chế độ **Ghép hình** `meta.kind="tangram"`, mẫu thuyền/mèo/5 con vật; xem `docs/tangram-game.md`; Unity: `TangramGameController`). File bản cuối nay là `game_builder_v4.36.html` (mọi chỗ ghi v4.33/v4.19 bên dưới đọc là bản này).
 
 # GenericGame Builder (bản cuối v4.33 = repo v4.24 (bản máy v4.21 + Drive v4.20–v4.23) + Drive v4.32, gộp 3 chiều 2026-11-25) — ghi chú dự án (schema v2.1)
