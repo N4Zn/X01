@@ -64,12 +64,20 @@ public class PlayerRecognitionService : Singleton<PlayerRecognitionService>
     // static: sống qua các scene/ván; ControlActivity gửi lại (hoặc xoá) trước MỖI lần Start. Chỉ áp ở chế độ cá nhân (1 vs 1).
     static readonly string[] _preset = new string[2];
 
-    [Serializable] class PresetDto { public string left; public string right; }
+    [Serializable] class PresetDto { public string left; public string right; public string solo; public bool test; }
+
+    // Chế độ TEST của ControlActivity: KHÔNG nhận diện mặt; slot không có tên dùng tên mặc định.
+    static bool _testMode;
+
+    /// <summary>Chế độ TEST chỉ chọn 1 đội: 0 = chỉ đội Xanh (left máy chiếu) chơi, 1 = chỉ đội Đỏ, -1 = cả hai. Game hỗ trợ (vd TongHopToan2) đọc để tắt bên kia.</summary>
+    public static int SoloSide { get; private set; } = -1;
 
     /// <summary>json = {"left":"Tên thật","right":"Tên thật"}; thiếu/rỗng = slot đó quay về nhận diện mặt. null/rỗng = xoá cả hai.</summary>
     public static void SetPresetFromJson(string json)
     {
         _preset[0] = _preset[1] = null;
+        SoloSide = -1;
+        _testMode = false;
         if (!string.IsNullOrWhiteSpace(json))
         {
             try
@@ -79,6 +87,8 @@ public class PlayerRecognitionService : Singleton<PlayerRecognitionService>
                 {
                     _preset[0] = string.IsNullOrWhiteSpace(d.left) ? null : d.left.Trim();
                     _preset[1] = string.IsNullOrWhiteSpace(d.right) ? null : d.right.Trim();
+                    SoloSide = d.solo == "left" ? 0 : d.solo == "right" ? 1 : -1;
+                    _testMode = d.test;
                 }
             }
             catch (Exception e) { Debug.LogWarning("[PlayerRecognitionService] preset JSON lỗi: " + e.Message); }
@@ -89,13 +99,13 @@ public class PlayerRecognitionService : Singleton<PlayerRecognitionService>
     /// <summary>Tên đã gọi cho slot (null = không có). Áp ở cả chế độ cá nhân lẫn đội: máy chỉ gọi 1 bạn mỗi bên.</summary>
     static string PresetFor(int slot) => slot >= 0 && slot < 2 ? _preset[slot] : null;
 
-    IEnumerator PresetRoutine(int slot, string name, Action<string> onDone)
+    IEnumerator PresetRoutine(int slot, string name, Action<string> onDone, bool recognized = true)
     {
         _requested[slot] = true;
         int myGen = ++_gen[slot];
         yield return null; // giữ cùng nhịp bất đồng bộ như nhận diện thật: nơi gọi gán xong onDone/biến rồi mới nhận kết quả
         if (_gen[slot] != myGen) yield break; // có request/ván mới thay thế
-        ApplyRecognition(slot, name, true, 0f, 1f, onDone);
+        ApplyRecognition(slot, name, recognized, 0f, recognized ? 1f : 0f, onDone);
     }
 
     /// <summary>Tên mặc định khi không nhận ra ai ở slot (cùng quy ước với nhánh timeout): mọi chế độ đều Blue_1 / Red_1.</summary>
@@ -147,6 +157,7 @@ public class PlayerRecognitionService : Singleton<PlayerRecognitionService>
     {
         string preset = PresetFor(slot);
         if (!string.IsNullOrEmpty(preset)) { StartCoroutine(PresetRoutine(slot, preset, onDone)); return; } // máy đã gọi tên: bỏ nhận diện mặt
+        if (_testMode) { StartCoroutine(PresetRoutine(slot, DefaultName(slot), onDone, false)); return; }
         StartCoroutine(RecognizeSlotRoutine(slot, onDone));
     }
 

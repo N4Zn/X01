@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chế độ TEST ControlActivity</title>
+<style>
+:root{
+  --bg:#0f1722; --panel:#18212f; --border:#2a3547; --text:#e8edf5; --dim:#8b97ab;
+  --live:#2f7bf5; --bad:#e5484d; --good:#3ecf8e; --idle:#4a5568;
+  --font:"Be Vietnam Pro","Segoe UI",system-ui,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#05080d;color:var(--text);font-family:var(--font);overflow:hidden}
+/* Khung giả lập ĐÚNG màn K02: 1024x600 px, mật độ 160dpi (1dp = 1px). Tự co theo cửa sổ xem. */
+#stage{position:absolute;left:0;top:0;width:1024px;height:600px;overflow:hidden;background:var(--bg);transform-origin:0 0}
+.app{display:grid;grid-template-columns:200px 1fr;grid-template-rows:auto 1fr auto;height:600px;width:1024px}
+.top{grid-column:1/3;display:flex;align-items:center;gap:10px;padding:6px 12px;background:#121a27;border-bottom:1px solid var(--border);position:relative}
+.trig{position:relative;border:1px solid var(--border);background:var(--panel);border-radius:10px;padding:7px 14px;font:700 18px var(--font);color:var(--text);cursor:pointer}
+.trig small{color:var(--dim);font-size:12px;margin-right:8px}
+.trig i{color:var(--live);font-style:normal;margin-left:8px}
+.ddm{display:none;position:absolute;left:0;top:44px;z-index:4;min-width:160px;background:#0b1220;border:1px solid var(--border);border-radius:10px;overflow:hidden}
+.ddm.on{display:block}
+.ddm button{display:block;width:100%;text-align:left;background:none;border:0;color:var(--text);font:16px var(--font);padding:10px 14px;cursor:pointer}
+.ddm button:hover{background:#2a3547}
+.vs{align-self:center;font:800 16px var(--font);color:var(--dim);letter-spacing:.05em}
+.players{flex:1;min-width:0;display:flex;gap:8px;align-items:center;justify-content:center;margin:0 10px}
+.pl{flex:1;max-width:210px;min-width:0;text-align:center;padding:5px 10px;border-radius:10px;font:700 16px/1.15 var(--font);color:#fff;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word}
+.pl.r{background:var(--bad)} .pl.b{background:var(--live)} .pl.none{opacity:.35}
+.logo{font:800 20px var(--font);color:var(--good);letter-spacing:.04em}
+aside{grid-row:2/4;padding:18px 14px;border-right:1px solid var(--border);display:flex;flex-direction:column;gap:10px;overflow:auto}
+aside h2{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);margin:6px 4px 0}
+.chip{border:1px solid var(--border);background:var(--panel);color:var(--text);padding:11px 12px;border-radius:12px;font:inherit;text-align:left;cursor:pointer}
+.chip.on{border-color:var(--live);box-shadow:0 0 0 2px #2f7bf533 inset}
+main{padding:18px;overflow:auto}
+.note{margin:0 0 14px;color:var(--dim);font-size:13px;max-width:62ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+.card{background:var(--panel);border:2px solid var(--border);border-radius:14px;padding:14px;min-height:96px;display:flex;align-items:flex-end;font-weight:700;cursor:pointer;text-align:left;color:var(--text);font-family:inherit;font-size:15px}
+.card.on{border-color:var(--good);background:#16302a}
+.bar{display:flex;justify-content:center;gap:6px;padding:14px;border-top:1px solid var(--border);background:var(--panel)}
+.btn{border:0;border-radius:12px;font:700 18px var(--font);padding:16px 26px;color:#fff;cursor:pointer;background:var(--idle)}
+.btn:disabled{opacity:.4;cursor:default}
+.btn.live{background:var(--live)} .btn.good{background:var(--good);color:#0b1710} .btn.idle{background:var(--idle)}
+.btn:focus-visible,.chip:focus-visible,.card:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.result{margin-top:16px;padding:14px;border:1px dashed var(--border);border-radius:12px;font-size:13px;color:var(--dim)}
+.result code{display:block;margin-top:6px;color:var(--good);font:13px ui-monospace,Consolas,monospace;white-space:pre-wrap}
+/* lớp phủ chọn người chơi — nằm trong màn hình app, sát đỉnh để bàn phím không che */
+.modal{position:absolute;inset:0;background:#000a;display:none;align-items:flex-start;justify-content:center;padding:10px 0 0}
+.modal.on{display:flex}
+.dlg{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:14px;width:780px}
+.dlg h3{margin:0 0 4px;font-size:20px}
+.dlg p{margin:0;color:var(--dim);font-size:13px}
+.hdr{display:flex;align-items:center;gap:10px;position:relative}
+.hdr .sp{flex:1}
+.hdr .btns{padding-top:0}
+.hdr .btn{font-size:13px;padding:10px 14px}
+.help{width:28px;height:28px;border-radius:50%;border:1px solid var(--dim);background:none;color:var(--dim);font:700 16px var(--font);cursor:pointer}
+.pop{display:none;position:absolute;left:0;top:38px;z-index:6;width:520px;background:#0b1220;border:1px solid var(--border);border-radius:10px;padding:10px 12px;font-size:13px;color:var(--text);box-shadow:0 8px 24px #000a}
+.pop.on{display:block}
+.cols{display:flex;gap:16px;padding-top:12px}
+.team{flex:1;min-width:0;border-radius:14px;padding:12px 14px 14px;cursor:pointer;transition:opacity .15s,background .15s,border-width .1s}
+.team.t-red{border:2px solid var(--bad)} .team.t-blue{border:2px solid var(--live)}
+.team.on{background:var(--panel);opacity:1;border-width:4px}
+.team:not(.on){background:var(--bg);opacity:.65}
+.nm{display:none;font-size:22px;font-weight:700;padding:14px 4px 4px;min-height:70px;word-break:break-word}
+.team:not(.on) .nm{display:block}
+.nm.empty{font-weight:400;font-size:16px;opacity:.6}
+.team h4{margin:0;font-size:16px}
+.t-red h4{color:var(--bad)} .t-blue h4{color:var(--live)}
+.status{font-size:20px;font-weight:700;padding:6px 0;min-height:40px}
+.status.empty{opacity:.55;font-weight:400}
+.body{display:none}
+.team.on .body{display:block}
+.team:not(.on) .body{display:none}
+.drop{width:100%;text-align:left;background:var(--bg);color:var(--text);font:700 18px var(--font);padding:12px;border-radius:10px;border:1px solid var(--border);cursor:pointer}
+.t-red .drop{border-color:var(--bad)} .t-blue .drop{border-color:var(--live)}
+.list{display:none;max-height:150px;overflow:auto;margin:6px 0;border:1px solid var(--border);border-radius:10px}
+.list.on{display:block}
+.list button{display:block;width:100%;background:none;border:0;color:var(--text);font:18px var(--font);padding:10px;text-align:left;cursor:pointer}
+.list button:hover{background:#2a3547}
+.team input{width:100%;margin-bottom:8px;background:var(--bg);border:1px solid var(--border);border-radius:10px;color:var(--text);font:20px var(--font);padding:10px 12px}
+.btns{display:flex;gap:8px;padding-top:14px}
+.tdone{margin-top:10px;font-size:16px;padding:12px 18px}
+.kb{display:none;position:absolute;left:0;right:0;bottom:0;height:295px;background:#2b3240;border-top:2px solid #4a5568;padding:10px 14px;z-index:5}
+.kb.on{display:block}
+.kb small{display:block;color:var(--dim);font-size:12px;margin-bottom:8px}
+.kb .keys{display:grid;grid-template-columns:repeat(10,1fr);gap:6px}
+.kb .keys span{background:#3a4254;border-radius:8px;padding:12px 0;text-align:center;font-size:18px}
+</style>
+</head>
+<body>
+<div id="stage">
+<div class="app">
+  <div class="top">
+    <div class="trig" id="catT"><small>Môn</small>Toán<i>▾</i></div>
+    <div class="trig" id="clsT"><small>Lớp</small><span id="clsN"></span><i>▾</i><div class="ddm" id="clsM"></div></div>
+    <div class="players" id="players"></div>
+    <div class="logo">EDUXPLORE</div>
+  </div>
+  <aside>
+    <h2>Học phần</h2>
+    <button class="chip on" type="button">Tất cả</button>
+  </aside>
+  <main>
+    <p class="note">Mô phỏng màn chọn game của ControlActivity. Chọn lớp, chọn một game, bấm TEST, chọn người chơi cho từng đội, rồi bấm BẮT ĐẦU CHƠI.</p>
+    <div class="grid" id="games"></div>
+    <div class="result" id="result" hidden></div>
+  </main>
+  <div class="bar" id="bar"></div>
+</div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mt">
+  <div class="dlg">
+    <div class="hdr">
+      <h3 id="mt">Chọn người chơi</h3>
+      <button class="help" id="help" type="button" aria-label="Hướng dẫn">?</button>
+      <div class="pop" id="pop"><span id="msub"></span></div>
+      <span class="sp"></span>
+      <div class="btns hb">
+      <button class="btn idle" id="cancel" type="button">HUỶ</button>
+      <button class="btn good" id="done" type="button">HOÀN TẤT</button>
+    </div>
+    </div>
+    <div class="cols">
+      <!-- Tablet nhìn từ phía người điều khiển: cột trái = ĐỎ (bên phải máy chiếu), cột phải = XANH (bên trái máy chiếu) -->
+      <div class="team t-red" id="tm1" data-i="1">
+        <h4>ĐỘI ĐỎ</h4><div class="nm" id="nm1"></div>
+        <div class="body">
+          <input id="in1" autocomplete="off" placeholder="Nhập tên mới">
+          <button class="drop" type="button" id="dr1">Chọn trong lớp ▾</button>
+          <div class="list" id="ls1"></div>
+        </div>
+      </div>
+      <div class="team t-blue" id="tm0" data-i="0">
+        <h4>ĐỘI XANH</h4><div class="nm" id="nm0"></div>
+        <div class="body">
+          <input id="in0" autocomplete="off" placeholder="Nhập tên mới">
+          <button class="drop" type="button" id="dr0">Chọn trong lớp ▾</button>
+          <div class="list" id="ls0"></div>
+        </div>
+      </div>
+    </div>
+    <div class="kb" id="kb"><div class="keys"><span>q</span><span>w</span><span>e</span><span>r</span><span>t</span><span>y</span><span>u</span><span>i</span><span>o</span><span>p</span><span>a</span><span>s</span><span>d</span><span>f</span><span>g</span><span>h</span><span>j</span><span>k</span><span>l</span><span>⌫</span><span>z</span><span>x</span><span>c</span><span>v</span><span>b</span><span>n</span><span>m</span><span>,</span><span>.</span><span>↵</span></div></div>
+  </div>
+</div>
+
+</div><!-- /stage -->
+<script>
+const roster = {
+  'Tuyển sinh': ['Bảo Châu','Minh Khôi','Gia Hân','Đức Anh','Thảo Vy','Quang Huy'],
+  'Lớp mới (tự đặt)': []
+};
+const games = ['Đếm đến 10','Tổng hợp Toán','Ghép hình Tangram','Mở cửa kim tự tháp','Đếm hình','Pháo hoa hình độc lập'];
+let cls = 'Tuyển sinh', game = null, test = [null, null], testMode = false;
+let active = 1;   // 0 = Xanh, 1 = Đỏ (mặc định Đỏ)
+
+const $ = id => document.getElementById(id);
+function renderClasses(){
+  $('clsN').textContent = cls; const m = $('clsM'); m.innerHTML = '';
+  Object.keys(roster).forEach(c => { const b = document.createElement('button'); b.type = 'button'; b.textContent = c;
+    b.onclick = e => { e.stopPropagation(); cls = c; test = [null, null]; m.classList.remove('on'); render(); }; m.appendChild(b); });
+  const pl = $('players'); pl.innerHTML = '';
+  if (testMode){ [[1,'r','Đỏ'],[0,'b','Xanh']].forEach(([k,c,n]) => { const d = document.createElement('div');
+    d.className = 'pl ' + c + (test[k] ? '' : ' none'); d.textContent = test[k] || 'Chưa chọn'; if (k === 0){ const v = document.createElement('div'); v.className = 'vs'; v.textContent = 'VS'; pl.appendChild(v); } pl.appendChild(d); }); }
+}
+$('clsT').addEventListener('click', () => $('clsM').classList.toggle('on'));
+function renderGames(){
+  $('games').innerHTML = '';
+  games.forEach(g => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'card' + (g === game ? ' on' : ''); b.textContent = g;
+    b.onclick = () => { game = g; render(); };
+    $('games').appendChild(b);
+  });
+}
+function renderBar(){
+  renderClasses();
+  const has = test[0] || test[1];
+  $('bar').innerHTML = '';
+  const s = document.createElement('button'); s.type = 'button'; s.className = 'btn good'; s.textContent = 'BẮT ĐẦU CHƠI';
+  s.disabled = !game || (testMode && !has); s.onclick = start;
+  const t = document.createElement('button'); t.type = 'button';
+  if (!testMode){
+    t.className = 'btn live'; t.textContent = 'TEST'; t.onclick = () => { testMode = true; renderBar(); openDlg(); };
+    $('bar').append(t, s);
+  } else {
+    const x = document.createElement('button'); x.type = 'button'; x.className = 'btn idle'; x.textContent = 'THOÁT TEST';
+    x.onclick = () => { testMode = false; test = [null, null]; renderBar(); };
+    t.className = 'btn ' + (has ? 'good' : 'live'); t.textContent = has ? 'CHỌN NGƯỜI CHƠI ✓' : 'CHỌN NGƯỜI CHƠI';
+    t.onclick = openDlg;
+    $('bar').append(x, t, s);
+  }
+}
+function render(){ renderClasses(); renderGames(); renderBar(); }
+
+function find(name){ const n = name.trim().toLowerCase(); return roster[cls].find(x => x.toLowerCase() === n); }
+// Mỗi đội CHỈ 1 ô: hiện sẵn tên đã chọn/đã nhập; chạm vào là sửa tên. Tên trong ô = tên được lưu (không có nút "xong đội").
+function val(i){ return $('in'+i).value.trim(); }   // giữ nguyên đúng chữ đã nhập, không tự chuẩn hoá
+function paint(){ [0,1].forEach(i => {
+  $('tm'+i).classList.toggle('on', active === i);
+  const v = val(i), nm = $('nm'+i);   // đội đang tối vẫn hiện tên đã nhập để kiểm tra nhanh
+  nm.textContent = v || 'Chưa chọn'; nm.className = 'nm' + (v ? '' : ' empty');
+}); }
+function hideKb(){ document.activeElement && document.activeElement.blur && document.activeElement.blur(); $('kb').classList.remove('on'); }
+function setActive(i){ active = i; [0,1].forEach(j => $('ls'+j).classList.remove('on')); hideKb(); paint(); }   // đổi sang đội kia: tên đang gõ vẫn nằm trong ô = đã lưu
+function openDlg(){
+  $('msub').innerHTML = 'Lớp: <b>' + cls + '</b>. Chạm khung đội để chọn; nhập tên mới hoặc chọn trong lớp (tên mới được thêm vào lớp). Phải có tên ít nhất 1 đội mới chơi được; đội để trống thì không chơi (chỉ hiện nền). Enter hoặc chạm ra ngoài ô = lưu; chạm ra ngoài hộp = lưu và đóng.'; $('pop').classList.remove('on');
+  [0,1].forEach(i => { $('in'+i).value = test[i] || ''; fillList(i); });
+  active = 1; paint(); $('kb').classList.remove('on');
+  $('modal').classList.add('on');
+}
+function fillList(i){
+  const ls = $('ls'+i); ls.innerHTML = ''; ls.classList.remove('on');
+  roster[cls].forEach(n => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n;
+    b.onclick = e => { e.stopPropagation(); $('in'+i).value = n; ls.classList.remove('on'); paint(); };
+    ls.appendChild(b); });
+}
+[0,1].forEach(i => {
+  $('tm'+i).addEventListener('click', () => { if (active !== i) setActive(i); });
+  $('dr'+i).addEventListener('click', e => { e.stopPropagation(); hideKb(); $('ls'+i).classList.toggle('on'); });
+  const inp = $('in'+i);
+  inp.addEventListener('click', e => { e.stopPropagation(); $('ls'+i).classList.remove('on'); $('kb').classList.add('on'); });
+  // Giống bàn phím Android (TYPE_TEXT_FLAG_CAP_WORDS): chỉ chữ VỪA GÕ ở đầu từ được viết hoa; người dùng sửa lại thành chữ thường thì giữ nguyên
+  inp.addEventListener('input', e => { if (e.inputType === 'insertText' && e.data && e.data.length === 1){
+    const v = inp.value, p = inp.selectionStart - 1;
+    if (v[p] !== v[p].toLocaleUpperCase('vi') && (p === 0 || v[p-1] === ' ')){ inp.value = v.slice(0,p) + v[p].toLocaleUpperCase('vi') + v.slice(p+1); inp.setSelectionRange(p+1,p+1); } }
+    paint(); });
+  inp.addEventListener('keydown', e => { if (e.key === 'Enter') hideKb(); });   // Enter = lưu (giữ chữ trong ô), ẩn bàn phím
+});
+// chạm trong hộp nhưng ngoài ô gõ → ẩn bàn phím (chữ vẫn giữ)
+document.querySelector('.dlg').addEventListener('click', e => { if (e.target.tagName !== 'INPUT') hideKb(); if (!e.target.closest('.pop')) $('pop').classList.remove('on'); });
+$('kb').addEventListener('click', e => e.stopPropagation());   // chạm bàn phím giả không tính là chạm ngoài ô
+$('help').addEventListener('click', e => { e.stopPropagation(); hideKb(); $('pop').classList.toggle('on'); });
+function close(){ $('modal').classList.remove('on'); $('pop').classList.remove('on'); }
+function finishAll(){
+  test = [0,1].map(i => {
+    const v = val(i); if (!v) return null;
+    const ex = find(v); if (ex) return ex;
+    roster[cls].push(v); return v;   // tên mới → thêm vào lớp
+  });
+  close(); render();
+}
+$('modal').addEventListener('click', e => { if (e.target === $('modal')) finishAll(); });   // chạm ra ngoài hộp = lưu và đóng
+$('cancel').onclick = close;
+$('done').onclick = finishAll;
+function start(){
+  const o = {left: test[0] || '', right: test[1] || ''}; if (test[0] && !test[1]) o.solo = 'left'; else if (test[1] && !test[0]) o.solo = 'right';
+  const payload = JSON.stringify(o);
+  const r = $('result'); r.hidden = false;
+  const empty = !test[0] ? 'Xanh' : !test[1] ? 'Đỏ' : '';
+  r.innerHTML = 'Đã vào game <b style="color:var(--text)">' + game + '</b> (lớp ' + cls + '). Gửi sang Unity:<code>OnPlayersAssigned ' + payload + '</code>'
+    + 'Chế độ TEST (tên giữ cố định qua các game/lần chơi lại đến khi THOÁT TEST): dùng đúng tên đã chọn, KHÔNG chạy nhận diện mặt. (left = Xanh, right = Đỏ)'
+    + (empty ? ' Đội ' + empty + ' để trống → không chơi, chỉ hiện nền (cờ "solo").' : '');
+  // người chơi giữ nguyên (testMode vẫn bật) đến khi bấm THOÁT TEST
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+render();
+function fit(){ const k = Math.min(innerWidth/1024, innerHeight/600); const st = $('stage'); st.style.transform = 'scale(' + k + ')'; st.style.left = Math.max(0,(innerWidth-1024*k)/2)+'px'; st.style.top = Math.max(0,(innerHeight-600*k)/2)+'px'; }
+addEventListener('resize', fit); fit();
+</script>
+</body>
+</html>

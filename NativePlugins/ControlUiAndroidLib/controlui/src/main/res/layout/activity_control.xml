@@ -13,7 +13,7 @@
         android:layout_height="match_parent"
         android:orientation="vertical">
 
-        <!-- ============== TOP BAR: Môn học (trái) + Lớp (phải) + logo (ngoài cùng phải) ====== -->
+        <!-- ============== TOP BAR: Môn + Lớp (sát trái) + tên 2 người chơi TEST (giữa) + logo (phải) ====== -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -22,12 +22,12 @@
             android:baselineAligned="false">
 
             <LinearLayout
-                android:layout_width="0dp"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_weight="1"
+                android:layout_gravity="center_vertical"
                 android:orientation="horizontal"
-                android:gravity="end|center_vertical"
-                android:paddingHorizontal="12dp"
+                android:gravity="center_vertical"
+                android:paddingStart="12dp"
                 android:paddingVertical="6dp">
 
                 <!-- Khung bo góc nổi bật (to hơn 1.2x bản cũ: chữ 17→20sp, padding 8x4→12x7dp). Bấm cả khung = mở dropdown. -->
@@ -40,6 +40,15 @@
                     android:background="@drawable/bg_top_trigger"
                     android:paddingHorizontal="14dp"
                     android:paddingVertical="7dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Môn"
+                        android:textColor="@color/text_faint"
+                        android:textSize="14sp"
+                        android:textStyle="bold"
+                        android:layout_marginEnd="10dp" />
 
                     <TextView
                         android:id="@+id/category_trigger"
@@ -59,26 +68,12 @@
                         android:textSize="18sp"
                         android:textStyle="bold" />
                 </LinearLayout>
-            </LinearLayout>
-
-            <View
-                android:layout_width="1dp"
-                android:layout_height="match_parent"
-                android:background="@color/border" />
-
-            <LinearLayout
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:orientation="horizontal"
-                android:gravity="start|center_vertical"
-                android:paddingHorizontal="12dp"
-                android:paddingVertical="6dp">
 
                 <LinearLayout
                     android:id="@+id/class_box"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:layout_marginStart="10dp"
                     android:orientation="horizontal"
                     android:gravity="center_vertical"
                     android:background="@drawable/bg_top_trigger"
@@ -98,7 +93,6 @@
                         android:id="@+id/class_trigger"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:minWidth="108dp"
                         android:textColor="@color/text"
                         android:textSize="20sp"
                         android:textStyle="bold"
@@ -114,6 +108,16 @@
                         android:textStyle="bold" />
                 </LinearLayout>
             </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/top_players"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_gravity="center_vertical"
+                android:gravity="center"
+                android:orientation="horizontal"
+                android:paddingHorizontal="10dp" />
 
             <ImageView
                 android:layout_width="wrap_content"
