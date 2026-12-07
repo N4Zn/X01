@@ -39,3 +39,4 @@ Assets/Plugins/Android/libvlc-all-3.6.3.aar -filter -diff -merge
 
 # Script shell luôn LF (CRLF làm sh lỗi)
 *.sh text eol=lf
+Assets/Game/Resources/Tutorials/**/*.mp4 -filter -diff -merge

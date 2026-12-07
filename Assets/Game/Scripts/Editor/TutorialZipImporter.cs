@@ -6,7 +6,7 @@ using UnityEditor;
 using UnityEngine;
 
 /// <summary>
-/// Import file zip xuất từ tutorial_builder (HTML): tutorial.json + tutorial/ (ảnh màn, giọng đọc, ảnh bàn chân).
+/// Import file zip xuất từ tutorial_builder (HTML): tutorial.json + tutorial/ (ảnh màn, giọng đọc, ảnh bàn chân, video .mp4).
 /// Chép vào Assets/Game/Resources/Tutorials/{gameId}/ — TutorialPlayer tự phát khi vào game có tên gameId
 /// (tên trong GameRegistry, vd AddNumber5). Import lại cùng gameId sẽ thay bản cũ.
 /// </summary>
@@ -55,14 +55,14 @@ public static class TutorialZipImporter
         {
             if (!e.FullName.StartsWith("tutorial/", StringComparison.OrdinalIgnoreCase) || string.IsNullOrEmpty(e.Name)) continue;
             string ext = Path.GetExtension(e.Name).ToLowerInvariant();
-            if (ext != ".png" && ext != ".jpg" && ext != ".jpeg" && ext != ".wav" && ext != ".mp3" && ext != ".ogg") continue;
+            if (ext != ".png" && ext != ".jpg" && ext != ".jpeg" && ext != ".wav" && ext != ".mp3" && ext != ".ogg" && ext != ".mp4" && ext != ".webm" && ext != ".mov") continue;
             using var src = e.Open();
             using var dst = File.Create(Path.Combine(dir, e.Name));
             src.CopyTo(dst);
             files++;
         }
         AssetDatabase.Refresh();
-        Debug.Log($"[TutorialZipImporter] {Path.GetFileName(zipPath)} → {dir} ({files} file ảnh/âm thanh)");
+        Debug.Log($"[TutorialZipImporter] {Path.GetFileName(zipPath)} → {dir} ({files} file ảnh/âm thanh/video)");
         return id;
     }
 

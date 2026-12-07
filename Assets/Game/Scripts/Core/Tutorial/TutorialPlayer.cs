@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
+using UnityEngine.Video;
 
 /// <summary>
 /// Phát tutorial làm bằng tutorial_builder (HTML) cho BẤT KỲ game nào: khung ở giữa hiện ảnh màn chơi (thu nhỏ),
@@ -23,7 +24,7 @@ public class TutorialPlayer : MonoBehaviour
     [Serializable] public class FootInfo { public string image; public float wPct, hPct, tipFromTop = 0.4f; public Pt homeLeft, homeRight; }
     [Serializable] public class Step
     {
-        public string type;            // tap | say | scene | wait | home
+        public string type;            // tap | say | scene | wait | home | video
         public Pt left, right;         // tap: chỗ dẫm (% màn hình trong ẢNH = trong khung); (0,0) = chân đó đứng yên
         public string mark;            // tap: none | correct | wrong
         public string after;           // tap: ảnh hiện sau khi dẫm
@@ -31,6 +32,8 @@ public class TutorialPlayer : MonoBehaviour
         public bool wait;              // say: đọc xong mới đi tiếp
         public string image;           // scene
         public float sec;              // wait
+        public string video;           // video: clip quay từ game (mp4) chiếu trong khung thay cho ảnh
+        public bool loop, sound;       // video: lặp lại / phát cả tiếng của video (mặc định tắt tiếng)
     }
     [Serializable] public class Data
     {
@@ -118,7 +121,9 @@ public class TutorialPlayer : MonoBehaviour
     Data _d;
     string _dir;
     RectTransform _root;
-    RawImage _imA, _imB, _front;
+    RawImage _imA, _imB, _front, _vidImg;
+    VideoPlayer _vp;
+    RenderTexture _vidRT;
     readonly RectTransform[] _feet = new RectTransform[2];
     readonly Vector2[] _tips = new Vector2[2];
     readonly Coroutine[] _footMove = new Coroutine[2];
@@ -163,6 +168,7 @@ public class TutorialPlayer : MonoBehaviour
         if (_finished || _paused == paused) return;
         _paused = paused;
         if (_voice != null) { if (paused) _voice.Pause(); else _voice.UnPause(); } // _voice bỏ qua AudioListener.pause nên phải tự dừng
+        if (_vp != null && _vidImg != null && _vidImg.enabled) { if (paused) _vp.Pause(); else _vp.Play(); }
     }
 
     void AbortNow()
@@ -172,6 +178,7 @@ public class TutorialPlayer : MonoBehaviour
         if (Current == this) Current = null;
         StopAllCoroutines();
         if (_voice != null) _voice.Stop();
+        StopVideo();
         MusicManager.Instance?.SetMusicVolumeMultiplier(1f);
         GameControlBridge.PushTutorialRunning(false);
         Destroy(gameObject);
@@ -184,6 +191,7 @@ public class TutorialPlayer : MonoBehaviour
         if (Current == this) Current = null;
         StopAllCoroutines();
         if (_voice != null) _voice.Stop();
+        StopVideo();
         Time.timeScale = _oldTimeScale <= 0f ? 1f : _oldTimeScale;
         GameControlBridge.PushTutorialRunning(false);
         MusicManager.Instance?.SetMusicVolumeMultiplier(1f);
@@ -195,6 +203,7 @@ public class TutorialPlayer : MonoBehaviour
         // Rời scene giữa chừng: trả lại tốc độ game.
         if (!_finished && _root != null) { Time.timeScale = _oldTimeScale <= 0f ? 1f : _oldTimeScale; MusicManager.Instance?.SetMusicVolumeMultiplier(1f); GameControlBridge.PushTutorialRunning(false); }
         if (Current == this) Current = null;
+        if (_vidRT != null) { _vidRT.Release(); Destroy(_vidRT); }
     }
 
     float _nextPush;
@@ -245,6 +254,9 @@ public class TutorialPlayer : MonoBehaviour
         _imB = MakeRaw(frame.rectTransform, "ImageB", null, Color.white); Stretch(_imB.rectTransform);
         _imB.color = new Color(1f, 1f, 1f, 0f);
         _front = _imA;
+        // Lớp video nằm trên 2 lớp ảnh; chỉ bật khi đang chiếu bước "video".
+        _vidImg = MakeRaw(frame.rectTransform, "Video", null, Color.white); Stretch(_vidImg.rectTransform);
+        _vidImg.enabled = false;
 
         Texture2D foot = !string.IsNullOrEmpty(_d.foot?.image) ? Tex(_d.foot.image) : null;
         if (foot == null) foot = Resources.Load<Texture2D>("ui/common_ui/icon_foot");
@@ -318,6 +330,10 @@ public class TutorialPlayer : MonoBehaviour
                         break;
                     case "home":
                         yield return Both(Home(0), Home(1));
+                        break;
+                    case "video":
+                        var vc = StartCoroutine(PlayVideo(st));
+                        if (st.wait) yield return vc; else pending.Add(vc);
                         break;
                     case "tap":
                         bool l = st.left != null && st.left.IsSet, r = st.right != null && st.right.IsSet;
@@ -535,7 +551,10 @@ public class TutorialPlayer : MonoBehaviour
 
     void ShowImage(string path, bool instant)
     {
-        if (string.IsNullOrEmpty(path) || path == _curImage) return;
+        if (string.IsNullOrEmpty(path)) return;
+        bool hadVideo = _vidImg != null && _vidImg.enabled;
+        if (hadVideo) StopVideo();
+        if (path == _curImage && !hadVideo) return;
         var tex = Tex(path);
         if (tex == null) return;
         _curImage = path;
@@ -556,6 +575,54 @@ public class TutorialPlayer : MonoBehaviour
         }
         show.color = Color.white;
         hide.color = new Color(1f, 1f, 1f, 0f);
+    }
+
+    // ── Video ───────────────────────────────────────────────────────────────
+    /// <summary>Chiếu 1 clip quay từ game trong khung. Clip nằm cùng thư mục (Resources, import thành VideoClip).
+    /// Video chạy theo đồng hồ unscaled (game phía sau đang timeScale = 0). Chiếu xong giữ khung hình cuối tới khi
+    /// một bước khác đổi ảnh. wait = false: chạy nền để các bước tap/wait sau đó khớp với video.</summary>
+    IEnumerator PlayVideo(Step st)
+    {
+        var clip = string.IsNullOrEmpty(st.video) ? null : Resources.Load<VideoClip>(ResPath(st.video));
+        if (clip == null) { Debug.LogWarning($"[TutorialPlayer] Thiếu video {ResPath(st.video)}"); yield break; }
+        if (_vp == null)
+        {
+            _vp = gameObject.AddComponent<VideoPlayer>();
+            _vp.playOnAwake = false;
+            _vp.renderMode = VideoRenderMode.RenderTexture;
+            _vp.timeUpdateMode = VideoTimeUpdateMode.UnscaledGameTime;
+            _vp.skipOnDrop = true;
+        }
+        _vp.Stop();
+        _vp.clip = clip;
+        _vp.isLooping = st.loop;
+        _vp.audioOutputMode = st.sound ? VideoAudioOutputMode.Direct : VideoAudioOutputMode.None;
+        if (st.sound) for (ushort i = 0; i < clip.audioTrackCount; i++) _vp.SetDirectAudioVolume(i, GameSettings.Instance != null ? GameSettings.Instance.SfxVolume : 1f);
+        int w = (int)Mathf.Max(16, clip.width), h = (int)Mathf.Max(16, clip.height);
+        if (_vidRT == null || _vidRT.width != w || _vidRT.height != h)
+        {
+            if (_vidRT != null) { _vidRT.Release(); Destroy(_vidRT); }
+            _vidRT = new RenderTexture(w, h, 0);
+        }
+        _vp.targetTexture = _vidRT;
+        _vp.Prepare();
+        for (float t = 0f; !_vp.isPrepared && t < 5f; t += Time.unscaledDeltaTime) yield return null;
+        if (!_vp.isPrepared) { Debug.LogWarning($"[TutorialPlayer] Không mở được video {st.video}"); yield break; }
+        _vidImg.texture = _vidRT;
+        _vidImg.color = Color.white;
+        _vidImg.enabled = true;
+        _vidImg.transform.SetAsLastSibling();
+        _curImage = null; // ảnh kế tiếp (kể cả ảnh cũ) phải hiện lại đè lên video
+        if (!_paused) _vp.Play();
+        yield return null;
+        if (st.loop) yield break; // video lặp: không chặn kịch bản
+        while (_vp != null && _vidImg.enabled && (_paused || _vp.isPlaying)) yield return null;
+    }
+
+    void StopVideo()
+    {
+        if (_vp != null) _vp.Stop();
+        if (_vidImg != null) _vidImg.enabled = false;
     }
 
     // ── Tiện ích ────────────────────────────────────────────────────────────
