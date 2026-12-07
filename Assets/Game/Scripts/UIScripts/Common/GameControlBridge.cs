@@ -169,6 +169,7 @@ public class GameControlBridge : Singleton<GameControlBridge>
         Debug.Log("[GameControlBridge] OnStartPlayRequested");
         GenericSumTutorial.RequestStart();
         TutorialPlayer.RequestStart();
+        TuyenSinhController.RequestStart();
     }
 
     /// <summary>Gọi từ ControlActivity khi bấm Stop — KHÔNG destroy/finish UnityPlayerActivity

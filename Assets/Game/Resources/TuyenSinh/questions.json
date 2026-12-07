@@ -1,0 +1,1097 @@
+{
+ "questions": [
+  {
+   "id": "mau_1",
+   "group": "Màu",
+   "say": "Chọn màu đỏ",
+   "audio": "mau_do",
+   "layout": "arc3",
+   "shuffle": "all",
+   "disc": 135,
+   "correct": 0,
+   "options": [
+    {
+     "img": "bong_do",
+     "size": 104
+    },
+    {
+     "img": "bong_vang",
+     "size": 104
+    },
+    {
+     "img": "bong_xanh",
+     "size": 104
+    }
+   ],
+   "prompt": [],
+   "mult": 1
+  },
+  {
+   "id": "mau_2",
+   "group": "Màu",
+   "say": "Chọn màu vàng",
+   "audio": "mau_vang",
+   "layout": "arc3",
+   "shuffle": "all",
+   "disc": 135,
+   "correct": 0,
+   "options": [
+    {
+     "img": "xe_vang",
+     "size": 104
+    },
+    {
+     "img": "xe_do",
+     "size": 104
+    },
+    {
+     "img": "xe_xanh",
+     "size": 104
+    }
+   ],
+   "prompt": [],
+   "mult": 1
+  },
+  {
+   "id": "mau_3",
+   "group": "Màu",
+   "say": "Chọn màu xanh dương",
+   "audio": "mau_xanh_duong",
+   "layout": "arc3",
+   "shuffle": "all",
+   "disc": 135,
+   "correct": 0,
+   "options": [
+    {
+     "img": "ao_xanh",
+     "size": 86
+    },
+    {
+     "img": "ao_vang",
+     "size": 86
+    },
+    {
+     "img": "ao_do",
+     "size": 86
+    }
+   ],
+   "prompt": [],
+   "mult": 1
+  },
+  {
+   "id": "hinh_1",
+   "group": "Hình",
+   "say": "Chọn hình tròn",
+   "audio": "hinh_tron",
+   "layout": "arc3",
+   "shuffle": "all",
+   "disc": 135,
+   "correct": 0,
+   "options": [
+    {
+     "img": "tron_xanh",
+     "size": 80
+    },
+    {
+     "img": "vuong_xanh",
+     "size": 80
+    },
+    {
+     "img": "tamgiac_xanh",
+     "size": 80
+    }
+   ],
+   "prompt": [],
+   "mult": 1
+  },
+  {
+   "id": "hinh_2",
+   "group": "Hình",
+   "say": "Chọn hình tam giác",
+   "audio": "hinh_tam_giac",
+   "layout": "arc3",
+   "shuffle": "all",
+   "disc": 135,
+   "correct": 0,
+   "options": [
+    {
+     "img": "tamgiac_vang",
+     "size": 80
+    },
+    {
+     "img": "tron_vang",
+     "size": 80
+    },
+    {
+     "img": "vuong_vang",
+     "size": 80
+    }
+   ],
+   "prompt": [],
+   "mult": 1
+  },
+  {
+   "id": "hinh_3",
+   "group": "Hình",
+   "say": "Chọn hình vuông",
+   "audio": "hinh_vuong",
+   "layout": "arc3",
+   "shuffle": "all",
+   "disc": 135,
+   "correct": 0,
+   "options": [
+    {
+     "img": "vuong_do",
+     "size": 80
+    },
+    {
+     "img": "tron_do",
+     "size": 80
+    },
+    {
+     "img": "tamgiac_do",
+     "size": 80
+    }
+   ],
+   "prompt": [],
+   "mult": 1
+  },
+  {
+   "id": "tonho_1",
+   "group": "To nhỏ",
+   "say": "Chọn quả táo to",
+   "audio": "tao_to_q",
+   "layout": "arc2",
+   "shuffle": "all",
+   "disc": 150,
+   "correct": 0,
+   "options": [
+    {
+     "img": "tao_to",
+     "size": 118
+    },
+    {
+     "img": "tao_nho",
+     "size": 118
+    }
+   ],
+   "prompt": [],
+   "mult": 1
+  },
+  {
+   "id": "tonho_2",
+   "group": "To nhỏ",
+   "say": "Chọn con gà nhỏ",
+   "audio": "ga_nho_q",
+   "layout": "arc2",
+   "shuffle": "all",
+   "disc": 150,
+   "correct": 0,
+   "options": [
+    {
+     "img": "ga_nho",
+     "size": 118
+    },
+    {
+     "img": "ga_to",
+     "size": 118
+    }
+   ],
+   "prompt": [],
+   "mult": 1
+  },
+  {
+   "id": "dem_1",
+   "group": "Đếm",
+   "say": "Có mấy con vịt?",
+   "audio": "dem",
+   "layout": "arc3",
+   "shuffle": "all",
+   "disc": 135,
+   "correct": 0,
+   "options": [
+    {
+     "text": "3"
+    },
+    {
+     "text": "2"
+    },
+    {
+     "text": "4"
+    }
+   ],
+   "prompt": [
+    {
+     "img": "panel",
+     "x": -8,
+     "y": 150,
+     "w": 335,
+     "h": 160
+    },
+    {
+     "img": "vit",
+     "x": -110,
+     "y": 143,
+     "w": 56,
+     "h": 56
+    },
+    {
+     "img": "vit",
+     "x": -10,
+     "y": 128,
+     "w": 56,
+     "h": 56
+    },
+    {
+     "img": "vit",
+     "x": 90,
+     "y": 153,
+     "w": 56,
+     "h": 56
+    }
+   ],
+   "mult": 1,
+   "other": "dem_2"
+  },
+  {
+   "id": "dem_2",
+   "group": "Đếm",
+   "say": "Có mấy con gà?",
+   "audio": "dem",
+   "layout": "arc3",
+   "shuffle": "all",
+   "disc": 135,
+   "correct": 0,
+   "options": [
+    {
+     "text": "5"
+    },
+    {
+     "text": "4"
+    },
+    {
+     "text": "6"
+    }
+   ],
+   "prompt": [
+    {
+     "img": "panel",
+     "x": -8,
+     "y": 150,
+     "w": 335,
+     "h": 160
+    },
+    {
+     "img": "dem_ga",
+     "x": -130,
+     "y": 118,
+     "w": 56,
+     "h": 56
+    },
+    {
+     "img": "dem_ga",
+     "x": -45,
+     "y": 178,
+     "w": 56,
+     "h": 56
+    },
+    {
+     "img": "dem_ga",
+     "x": 0,
+     "y": 108,
+     "w": 56,
+     "h": 56
+    },
+    {
+     "img": "dem_ga",
+     "x": 60,
+     "y": 183,
+     "w": 56,
+     "h": 56
+    },
+    {
+     "img": "dem_ga",
+     "x": 125,
+     "y": 120,
+     "w": 56,
+     "h": 56
+    }
+   ],
+   "mult": 1,
+   "other": "dem_1"
+  },
+  {
+   "id": "dem_3",
+   "group": "Đếm",
+   "say": "Có mấy quả táo?",
+   "audio": "dem",
+   "layout": "arc3",
+   "shuffle": "all",
+   "disc": 135,
+   "correct": 0,
+   "options": [
+    {
+     "text": "7"
+    },
+    {
+     "text": "6"
+    },
+    {
+     "text": "8"
+    }
+   ],
+   "prompt": [
+    {
+     "img": "panel",
+     "x": -8,
+     "y": 150,
+     "w": 335,
+     "h": 160
+    },
+    {
+     "img": "dem_tao",
+     "x": -135,
+     "y": 113,
+     "w": 56,
+     "h": 56
+    },
+    {
+     "img": "dem_tao",
+     "x": -70,
+     "y": 106,
+     "w": 56,
+     "h": 56
+    },
+    {
+     "img": "dem_tao",
+     "x": -5,
+     "y": 120,
+     "w": 56,
+     "h": 56
+    },
+    {
+     "img": "dem_tao",
+     "x": 62,
+     "y": 104,
+     "w": 56,
+     "h": 56
+    },
+    {
+     "img": "dem_tao",
+     "x": 122,
+     "y": 124,
+     "w": 56,
+     "h": 56
+    },
+    {
+     "img": "dem_tao",
+     "x": -100,
+     "y": 183,
+     "w": 56,
+     "h": 56
+    },
+    {
+     "img": "dem_tao",
+     "x": 32,
+     "y": 186,
+     "w": 56,
+     "h": 56
+    }
+   ],
+   "mult": 2,
+   "other": "dem_4"
+  },
+  {
+   "id": "dem_4",
+   "group": "Đếm",
+   "say": "Có mấy quả bóng?",
+   "audio": "dem",
+   "layout": "arc3",
+   "shuffle": "all",
+   "disc": 135,
+   "correct": 0,
+   "options": [
+    {
+     "text": "8"
+    },
+    {
+     "text": "7"
+    },
+    {
+     "text": "9"
+    }
+   ],
+   "prompt": [
+    {
+     "img": "panel",
+     "x": -8,
+     "y": 150,
+     "w": 335,
+     "h": 160
+    },
+    {
+     "img": "bong_do",
+     "x": -135,
+     "y": 110,
+     "w": 56,
+     "h": 56
+    },
+    {
+     "img": "bong_do",
+     "x": -65,
+     "y": 120,
+     "w": 56,
+     "h": 56
+    },
+    {
+     "img": "bong_do",
+     "x": 5,
+     "y": 106,
+     "w": 56,
+     "h": 56
+    },
+    {
+     "img": "bong_do",
+     "x": 75,
+     "y": 118,
+     "w": 56,
+     "h": 56
+    },
+    {
+     "img": "bong_do",
+     "x": -105,
+     "y": 180,
+     "w": 56,
+     "h": 56
+    },
+    {
+     "img": "bong_do",
+     "x": -35,
+     "y": 188,
+     "w": 56,
+     "h": 56
+    },
+    {
+     "img": "bong_do",
+     "x": 45,
+     "y": 176,
+     "w": 56,
+     "h": 56
+    },
+    {
+     "img": "bong_do",
+     "x": 118,
+     "y": 186,
+     "w": 56,
+     "h": 56
+    }
+   ],
+   "mult": 2,
+   "other": "dem_5"
+  },
+  {
+   "id": "dem_5",
+   "group": "Đếm",
+   "say": "Có mấy con mèo?",
+   "audio": "dem",
+   "layout": "arc3",
+   "shuffle": "all",
+   "disc": 135,
+   "correct": 0,
+   "options": [
+    {
+     "text": "10"
+    },
+    {
+     "text": "8"
+    },
+    {
+     "text": "9"
+    }
+   ],
+   "prompt": [
+    {
+     "img": "panel",
+     "x": -8,
+     "y": 150,
+     "w": 335,
+     "h": 160
+    },
+    {
+     "img": "meo",
+     "x": -140,
+     "y": 106,
+     "w": 56,
+     "h": 56
+    },
+    {
+     "img": "meo",
+     "x": -75,
+     "y": 120,
+     "w": 56,
+     "h": 56
+    },
+    {
+     "img": "meo",
+     "x": -10,
+     "y": 104,
+     "w": 56,
+     "h": 56
+    },
+    {
+     "img": "meo",
+     "x": 55,
+     "y": 118,
+     "w": 56,
+     "h": 56
+    },
+    {
+     "img": "meo",
+     "x": 120,
+     "y": 106,
+     "w": 56,
+     "h": 56
+    },
+    {
+     "img": "meo",
+     "x": -120,
+     "y": 180,
+     "w": 56,
+     "h": 56
+    },
+    {
+     "img": "meo",
+     "x": -55,
+     "y": 190,
+     "w": 56,
+     "h": 56
+    },
+    {
+     "img": "meo",
+     "x": 10,
+     "y": 176,
+     "w": 56,
+     "h": 56
+    },
+    {
+     "img": "meo",
+     "x": 75,
+     "y": 190,
+     "w": 56,
+     "h": 56
+    },
+    {
+     "img": "meo",
+     "x": 135,
+     "y": 173,
+     "w": 56,
+     "h": 56
+    }
+   ],
+   "mult": 2,
+   "other": "dem_3"
+  },
+  {
+   "id": "chu",
+   "group": "Chữ cái"
+  },
+  {
+   "id": "traiphai_1",
+   "group": "Trái phải",
+   "say": "Con vật bên trái cái cây",
+   "audio": "trai_cai_cay",
+   "layout": "arc2low",
+   "shuffle": "none",
+   "disc": 140,
+   "correct": 0,
+   "options": [
+    {
+     "img": "meo",
+     "size": 102
+    },
+    {
+     "img": "cun",
+     "size": 102
+    }
+   ],
+   "prompt": [
+    {
+     "img": "speaker",
+     "x": 0,
+     "y": 163,
+     "w": 104,
+     "h": 104
+    },
+    {
+     "img": "cay",
+     "x": 0,
+     "y": 370,
+     "w": 170,
+     "h": 170
+    }
+   ],
+   "mult": 1
+  },
+  {
+   "id": "traiphai_2",
+   "group": "Trái phải",
+   "say": "Con vật bên phải ngôi nhà",
+   "audio": "phai_ngoi_nha",
+   "layout": "arc2low",
+   "shuffle": "none",
+   "disc": 140,
+   "correct": 1,
+   "options": [
+    {
+     "img": "tho",
+     "size": 102
+    },
+    {
+     "img": "vit",
+     "size": 102
+    }
+   ],
+   "prompt": [
+    {
+     "img": "speaker",
+     "x": 0,
+     "y": 163,
+     "w": 104,
+     "h": 104
+    },
+    {
+     "img": "nha",
+     "x": 0,
+     "y": 370,
+     "w": 170,
+     "h": 170
+    }
+   ],
+   "mult": 1
+  },
+  {
+   "id": "mix_1",
+   "group": "Mix",
+   "say": "Hình tròn to màu đỏ bên phải",
+   "audio": "mix_1",
+   "layout": "u6",
+   "shuffle": "halves",
+   "disc": 100,
+   "correct": 4,
+   "options": [
+    {
+     "img": "tron_xanh",
+     "size": 60
+    },
+    {
+     "img": "tron_do",
+     "size": 60
+    },
+    {
+     "img": "vuong_do",
+     "size": 60
+    },
+    {
+     "img": "tron_do",
+     "size": 28
+    },
+    {
+     "img": "tron_do",
+     "size": 60
+    },
+    {
+     "img": "vuong_do",
+     "size": 60
+    }
+   ],
+   "prompt": [],
+   "mult": 2
+  },
+  {
+   "id": "mix_2",
+   "group": "Mix",
+   "say": "Hình vuông nhỏ màu vàng bên trái",
+   "audio": "mix_2",
+   "layout": "u6",
+   "shuffle": "halves",
+   "disc": 100,
+   "correct": 2,
+   "options": [
+    {
+     "img": "vuong_xanh",
+     "size": 28
+    },
+    {
+     "img": "vuong_vang",
+     "size": 60
+    },
+    {
+     "img": "vuong_vang",
+     "size": 28
+    },
+    {
+     "img": "vuong_vang",
+     "size": 28
+    },
+    {
+     "img": "tron_vang",
+     "size": 28
+    },
+    {
+     "img": "vuong_vang",
+     "size": 60
+    }
+   ],
+   "prompt": [],
+   "mult": 2
+  },
+  {
+   "id": "quyluat_1",
+   "group": "Quy luật",
+   "say": "Hình nào tiếp theo?",
+   "audio": "ql_day",
+   "layout": "arc3",
+   "shuffle": "all",
+   "disc": 135,
+   "correct": 0,
+   "options": [
+    {
+     "img": "tamgiac_do",
+     "size": 44
+    },
+    {
+     "img": "tamgiac_do",
+     "size": 82
+    },
+    {
+     "img": "tron_vang",
+     "size": 44
+    }
+   ],
+   "prompt": [
+    {
+     "img": "panel",
+     "x": 0,
+     "y": 187,
+     "w": 496,
+     "h": 74
+    },
+    {
+     "img": "tron_vang",
+     "x": -216,
+     "y": 187,
+     "w": 48,
+     "h": 48
+    },
+    {
+     "img": "vuong_xanh",
+     "x": -162,
+     "y": 187,
+     "w": 27,
+     "h": 27
+    },
+    {
+     "img": "tamgiac_do",
+     "x": -108,
+     "y": 187,
+     "w": 27,
+     "h": 27
+    },
+    {
+     "img": "tron_vang",
+     "x": -54,
+     "y": 187,
+     "w": 27,
+     "h": 27
+    },
+    {
+     "img": "vuong_xanh",
+     "x": 0,
+     "y": 187,
+     "w": 48,
+     "h": 48
+    },
+    {
+     "img": "tamgiac_do",
+     "x": 54,
+     "y": 187,
+     "w": 48,
+     "h": 48
+    },
+    {
+     "img": "tron_vang",
+     "x": 108,
+     "y": 187,
+     "w": 48,
+     "h": 48
+    },
+    {
+     "img": "vuong_xanh",
+     "x": 162,
+     "y": 187,
+     "w": 27,
+     "h": 27
+    },
+    {
+     "img": "?",
+     "x": 216,
+     "y": 187,
+     "w": 54,
+     "h": 60
+    }
+   ],
+   "mult": 4
+  },
+  {
+   "id": "quyluat_2",
+   "group": "Quy luật",
+   "say": "Mảnh nào còn thiếu?",
+   "audio": "ql_khoi",
+   "layout": "arc3",
+   "shuffle": "all",
+   "disc": 140,
+   "correct": 0,
+   "options": [
+    {
+     "img": "khoi_dung",
+     "size": 94
+    },
+    {
+     "img": "khoi_sai_canh",
+     "size": 94
+    },
+    {
+     "img": "khoi_sai_mat",
+     "size": 94
+    }
+   ],
+   "prompt": [
+    {
+     "img": "khoi_de",
+     "x": 0,
+     "y": 150,
+     "w": 168,
+     "h": 168
+    }
+   ],
+   "mult": 4
+  }
+ ],
+ "tutorial": [
+  {
+   "id": "tap_meo",
+   "group": "Tập",
+   "say": "Con dẫm vào con mèo",
+   "audio": "tap_meo",
+   "layout": "arc3",
+   "shuffle": "all",
+   "disc": 135,
+   "correct": 0,
+   "options": [
+    {
+     "img": "meo",
+     "size": 98
+    },
+    {
+     "img": "cun",
+     "size": 98
+    },
+    {
+     "img": "tho",
+     "size": 98
+    }
+   ],
+   "prompt": [],
+   "mult": 1
+  },
+  {
+   "id": "tap_tho",
+   "group": "Tập",
+   "say": "Con dẫm vào con thỏ",
+   "audio": "tap_tho",
+   "layout": "arc3",
+   "shuffle": "all",
+   "disc": 135,
+   "correct": 0,
+   "options": [
+    {
+     "img": "tho",
+     "size": 98
+    },
+    {
+     "img": "cun",
+     "size": 98
+    },
+    {
+     "img": "meo",
+     "size": 98
+    }
+   ],
+   "prompt": [],
+   "mult": 1
+  },
+  {
+   "id": "tap_so2",
+   "group": "Tập",
+   "say": "Con dẫm vào số 2",
+   "audio": "tap_so2",
+   "layout": "arc3",
+   "shuffle": "all",
+   "disc": 135,
+   "correct": 0,
+   "options": [
+    {
+     "text": "2"
+    },
+    {
+     "text": "1"
+    },
+    {
+     "text": "4"
+    }
+   ],
+   "prompt": [],
+   "mult": 1
+  },
+  {
+   "id": "tap_cun",
+   "group": "Tập",
+   "say": "Con dẫm vào con cún",
+   "audio": "tap_cun",
+   "layout": "arc3",
+   "shuffle": "all",
+   "disc": 135,
+   "correct": 0,
+   "options": [
+    {
+     "img": "cun",
+     "size": 98
+    },
+    {
+     "img": "tho",
+     "size": 98
+    },
+    {
+     "img": "meo",
+     "size": 98
+    }
+   ],
+   "prompt": [],
+   "mult": 1
+  },
+  {
+   "id": "tap_so4",
+   "group": "Tập",
+   "say": "Con dẫm vào số 4",
+   "audio": "tap_so4",
+   "layout": "arc3",
+   "shuffle": "all",
+   "disc": 135,
+   "correct": 0,
+   "options": [
+    {
+     "text": "4"
+    },
+    {
+     "text": "2"
+    },
+    {
+     "text": "1"
+    }
+   ],
+   "prompt": [],
+   "mult": 1
+  },
+  {
+   "id": "tap_so1",
+   "group": "Tập",
+   "say": "Con dẫm vào số 1",
+   "audio": "tap_so1",
+   "layout": "arc3",
+   "shuffle": "all",
+   "disc": 135,
+   "correct": 0,
+   "options": [
+    {
+     "text": "1"
+    },
+    {
+     "text": "4"
+    },
+    {
+     "text": "2"
+    }
+   ],
+   "prompt": [],
+   "mult": 1
+  }
+ ],
+ "letters": {
+  "count_each": 5,
+  "vowels": [
+   "a",
+   "ă",
+   "â",
+   "e",
+   "ê",
+   "i"
+  ],
+  "consonants": [
+   "b",
+   "c",
+   "d",
+   "đ",
+   "g",
+   "h",
+   "k",
+   "l",
+   "m",
+   "n"
+  ],
+  "audio": [
+   "chu_a",
+   "chu_aw",
+   "chu_aa",
+   "chu_e",
+   "chu_ee",
+   "chu_i",
+   "chu_b",
+   "chu_c",
+   "chu_d",
+   "chu_dd",
+   "chu_g",
+   "chu_h",
+   "chu_k",
+   "chu_l",
+   "chu_m",
+   "chu_n"
+  ],
+  "chars": [
+   "a",
+   "ă",
+   "â",
+   "e",
+   "ê",
+   "i",
+   "b",
+   "c",
+   "d",
+   "đ",
+   "g",
+   "h",
+   "k",
+   "l",
+   "m",
+   "n"
+  ],
+  "similar": [
+   "a ă â",
+   "e ê",
+   "b d đ"
+  ],
+  "never_together": [
+   "l n"
+  ],
+  "mult": 1
+ }
+}

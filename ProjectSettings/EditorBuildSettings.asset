@@ -371,5 +371,8 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Game/Scenes/Tangram/Tangram3.unity
     guid: 408e418e33de43fbb2879ae4a47c5fe6
+  - enabled: 1
+    path: Assets/Game/Scenes/TuyenSinhGame/TuyenSinhGame.unity
+    guid: 50df2c01a0e437345b47c1c147ca9012
   m_configObjects: {}
   m_UseUCBPForAssetBundles: 0

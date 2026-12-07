@@ -299,6 +299,19 @@ GAMES['Tangram'] = Tangram
 GAMES['Tangram2'] = Tangram
 GAMES['Tangram3'] = Tangram
 
+def TuyenSinhLop1():
+    d_ = os.path.join(root, 'Assets', 'Game', 'Resources', 'TuyenSinh', 'images')
+    load = lambda n: Image.open(os.path.join(d_, n + '.png')).convert('RGBA')
+    c = cover(load('nen'), W * S, H * S)
+    for cx, cy, kind in [(90, 150, 'ă'), (240, 100, 'tron_do'), (390, 150, '7')]:
+        shadow(c, cx, cy + 56, 110, 24)
+        paste(c, load('disc'), cx, cy, 120)
+        if len(kind) == 1: ImageDraw.Draw(c).text((cx * S, cy * S), kind, font=font(70), fill=(30, 40, 60), anchor='mm')
+        else: paste(c, load(kind), cx, cy, 78)
+    ImageDraw.Draw(c).text((240 * S, 245 * S), 'Vào lớp 1', font=font(38), fill=(255, 255, 255), anchor='mm', stroke_width=3 * S, stroke_fill=(30, 90, 30))
+    return c
+GAMES['TuyenSinhLop1'] = TuyenSinhLop1
+
 if __name__ == '__main__':
     for gid in (sys.argv[1:] or GAMES):
         im = GAMES[gid]().convert('RGB').resize((W, H), Image.LANCZOS)

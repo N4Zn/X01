@@ -20,11 +20,17 @@ public final class SettingsStore {
     public float roundEndDelay = 2.0f;
     public float questionAudioRepeat = 4.0f; // nghỉ giữa 2 lần đọc câu hỏi (giây, 0–10)
     public float flowSpeed = 1.0f;
+    public int testRoundSeconds = 5; // game Tuyển sinh: giây cơ bản mỗi câu (đếm đến 10 và mix x2, quy luật x4)
     public int waitForClear = 1; // 1: bật, 0: tắt, -1: không đổi
     public int showTutorial = 1; // 1: chạy hướng dẫn trước khi chơi (mặc định), 0: vào thẳng game
     public int showRealName = 0; // 0: tên thường gọi (mặc định), 1: tên thật (cả 2 chỉ hiện 2 tiếng cuối)
     public int callNames = 1;    // 1: bấm Start thì máy gọi tên 2 bạn vào vị trí theo tổ (chỉ khi lớp đã chia tổ); 0: tắt, vào thẳng game
     public int teamPlay = 1;    // 1: chơi theo đội (mặc định), 0: 1 vs 1 (mỗi bên 1 người cả ván, tên theo số lần nhận diện)
+    public int recordVideo = 1;    // 1: ghi video camera trong lúc chơi
+    public int recordInTest = 0;   // 1: ghi cả khi chơi thử (chế độ TEST)
+    public int recordQuality = 1;  // 0: 360p, 1: 720p, 2: 1080p (record/CameraStreamSetup.QUALITY)
+    public int recordMaxMin = 0;   // phút ghi tối đa mỗi ván, 0 = hết ván
+    public int recordQuotaGb = 10; // tổng dung lượng video giữ lại
 
     private final File primary;
     private final File fallback;
@@ -50,11 +56,17 @@ public final class SettingsStore {
             roundEndDelay = (float) o.optDouble("roundEndDelay", roundEndDelay);
             questionAudioRepeat = (float) o.optDouble("questionAudioRepeat", questionAudioRepeat);
             flowSpeed = (float) o.optDouble("flowSpeed", flowSpeed);
+            testRoundSeconds = o.optInt("testRoundSeconds", testRoundSeconds);
             waitForClear = o.optInt("waitForClear", waitForClear);
             showTutorial = o.optInt("showTutorial", showTutorial);
             showRealName = o.optInt("showRealName", showRealName);
             teamPlay = o.optInt("teamPlay", teamPlay);
             callNames = o.optInt("callNames", callNames);
+            recordVideo = o.optInt("recordVideo", recordVideo);
+            recordInTest = o.optInt("recordInTest", recordInTest);
+            recordQuality = o.optInt("recordQuality", recordQuality);
+            recordMaxMin = o.optInt("recordMaxMin", recordMaxMin);
+            recordQuotaGb = o.optInt("recordQuotaGb", recordQuotaGb);
         } catch (Exception e) {
             Log.e(TAG, "đọc " + f + " lỗi: " + e);
         }
@@ -80,11 +92,17 @@ public final class SettingsStore {
         o.put("roundEndDelay", roundEndDelay);
         o.put("questionAudioRepeat", questionAudioRepeat);
         o.put("flowSpeed", flowSpeed);
+        o.put("testRoundSeconds", testRoundSeconds);
         o.put("waitForClear", waitForClear);
         o.put("showTutorial", showTutorial);
         o.put("showRealName", showRealName);
         o.put("teamPlay", teamPlay);
         o.put("callNames", callNames);
+        o.put("recordVideo", recordVideo);
+        o.put("recordInTest", recordInTest);
+        o.put("recordQuality", recordQuality);
+        o.put("recordMaxMin", recordMaxMin);
+        o.put("recordQuotaGb", recordQuotaGb);
         return o;
     }
 

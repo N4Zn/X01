@@ -198,6 +198,7 @@ public static class GameRegistry
         Set(8, 1, "TestTongHop", "Tổng hợp (thử nghiệm)", "TestTongHopGame", Engine.TongHopGame, bg: "Background/Counting_DongCo");
         Set(8, 2, "FRTest",      "Test nhận diện mặt",    "FRTestGame",      Engine.MiniGameKit);
         Set(8, 3, "PoseTest",    "Test khung xương",      "PoseTestGame",    Engine.MiniGameKit);
+        Set(8, 4, "TuyenSinhLop1", "Tuyển sinh lớp 1",    "TuyenSinhGame",   Engine.MiniGameKit);
 
         // ── Game import từ .zip (Tools/GenericGame/Import Zip) — importer tự chèn Set(...) vào ngay phía trên dòng marker, KHÔNG xoá marker ──
         Set(0, 9, "CuaHangKemTruocSau", "cửa hàng kem ( trước , sau)", "CuaHangKemTruocSau", Engine.MiniGameKit, group: "Vị trí, định hướng");

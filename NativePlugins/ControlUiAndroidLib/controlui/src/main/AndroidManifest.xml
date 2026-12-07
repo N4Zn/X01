@@ -25,6 +25,12 @@
             android:exported="false"
             android:process=":watchdog" />
 
+        <!-- Ghi video camera lúc chơi, process riêng để lỗi ghi hình không làm sập game. -->
+        <service
+            android:name=".record.RecorderService"
+            android:exported="false"
+            android:process=":recorder" />
+
         <!-- ControlActivity là entry point mới (launcher thường) — thay UnityPlayerActivity.
              Xem Assets/Plugins/Android/AndroidManifest.xml: đã bỏ MAIN/LAUNCHER khỏi
              UnityPlayerActivity để tránh 2 icon/2 launcher candidate cùng lúc. -->

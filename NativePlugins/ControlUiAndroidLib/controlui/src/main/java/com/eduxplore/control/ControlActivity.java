@@ -31,6 +31,7 @@ import com.eduxplore.control.ui.CallVoice;
 import com.eduxplore.control.ui.ClassRepo;
 import com.eduxplore.control.ui.LidarConfigStore;
 import com.eduxplore.control.ui.ScoreStore;
+import com.eduxplore.control.record.RecorderService;
 import com.eduxplore.control.ui.SettingsStore;
 import com.eduxplore.control.ui.UiUtil;
 
@@ -1799,7 +1800,38 @@ public class ControlActivity extends Activity {
         liveLeftScore = liveRightScore = "0";
         liveTime = "—";
         scene = "playing";
+        startRecording();
         renderAll();
+    }
+
+    // ── Ghi video lúc chơi (record/RecorderService, process riêng) ──────────────────────────────
+    private boolean recording = false;
+
+    private void startRecording() {
+        if (settingsStore.recordVideo != 1 || (testMode && settingsStore.recordInTest != 1)) {
+            stopRecording();
+            return;
+        }
+        String label = selectedGameName != null ? selectedGameName : selectedScene;
+        try {
+            JSONObject p = new JSONObject(pendingPlayersJson);
+            String left = p.optString("left"), right = p.optString("right");
+            if (!left.isEmpty() || !right.isEmpty()) label += "_" + left + "-" + right;
+        } catch (org.json.JSONException ignored) {} // không gọi tên: chỉ có tên game
+        try {
+            RecorderService.start(this, label, settingsStore.recordQuality,
+                    settingsStore.recordMaxMin * 60, settingsStore.recordQuotaGb);
+            recording = true;
+        } catch (Exception e) {
+            Log.e(TAG, "không khởi động được ghi hình: " + e);
+        }
+    }
+
+    private void stopRecording() {
+        if (!recording) return;
+        recording = false;
+        try { RecorderService.stop(this); }
+        catch (Exception e) { Log.e(TAG, "không dừng được ghi hình: " + e); }
     }
 
     private void onPauseClicked() {
@@ -1835,6 +1867,7 @@ public class ControlActivity extends Activity {
             gameEndMs = now;
         }
         scene = "ended";
+        stopRecording();
         // Các round cuối có thể còn nằm trong hàng đợi ghi — vẽ lại thêm 1 lần sau khi hàng đợi xong.
         scoreExec.execute(() -> runOnUiThread(() -> { if (!"playing".equals(scene)) renderReportZone(); }));
         Log.i(TAG, "backToMenu: scene=ended, renderAll()");
@@ -1858,6 +1891,13 @@ public class ControlActivity extends Activity {
         // 2b. Nghỉ giữa 2 lần đọc câu hỏi (đọc xong → nghỉ chừng này → đọc lại)
         settingsBody.addView(buildSeekBarSetting("Nghỉ giữa 2 lần đọc câu hỏi (giây)", 0, 10, Math.max(0, Math.min(10, Math.round(settingsStore.questionAudioRepeat))), val -> {
             settingsStore.questionAudioRepeat = (float)val;
+            settingsStore.save();
+            syncSettingsToUnity();
+        }));
+
+        // 2c. Game Tuyển sinh lớp 1: thời gian cơ bản mỗi câu
+        settingsBody.addView(buildSeekBarSetting("Tuyển sinh: giây mỗi câu (đếm đến 10 và mix x2, quy luật x4)", 3, 15, Math.max(3, Math.min(15, settingsStore.testRoundSeconds)), val -> {
+            settingsStore.testRoundSeconds = Math.round(val);
             settingsStore.save();
             syncSettingsToUnity();
         }));
@@ -1929,8 +1969,82 @@ public class ControlActivity extends Activity {
             }
         }));
 
+        addRecordSection();
+
         // 10. Calib LiDAR (thu gọn mặc định).
         addLidarSection();
+    }
+
+    /** Mục "Ghi video" trong tab Cài đặt. Đổi thì áp từ ván sau. */
+    private void addRecordSection() {
+        settingsBody.addView(buildCheckboxSetting("Ghi lại video khi vào chơi (camera, không có tiếng)", settingsStore.recordVideo == 1, checked -> {
+            settingsStore.recordVideo = checked ? 1 : 0;
+            settingsStore.save();
+            renderSettings();
+        }));
+        if (settingsStore.recordVideo != 1) return;
+        settingsBody.addView(buildCheckboxSetting("Ghi lại video cả khi chơi thử (TEST)", settingsStore.recordInTest == 1, checked -> {
+            settingsStore.recordInTest = checked ? 1 : 0;
+            settingsStore.save();
+        }));
+        addQualityRow();
+        addChoiceRow("Thời gian ghi mỗi ván",
+                new String[]{"Hết ván", "1 phút", "3 phút", "5 phút", "10 phút"}, new int[]{0, 1, 3, 5, 10},
+                settingsStore.recordMaxMin, v -> settingsStore.recordMaxMin = v);
+        addChoiceRow("Dung lượng video giữ lại (đầy thì xoá file cũ nhất)",
+                new String[]{"5 GB", "10 GB", "20 GB", "40 GB"}, new int[]{5, 10, 20, 40},
+                settingsStore.recordQuotaGb, v -> settingsStore.recordQuotaGb = v);
+        String status = RecorderService.lastStatus();
+        settingsBody.addView(UiUtil.label(this, String.format(java.util.Locale.US, "Đang dùng %.1f GB · Lần ghi gần nhất: %s",
+                RecorderService.usedBytes() / 1e9, status.isEmpty() ? "chưa có" : status), 12f, R.color.text_dim, false));
+    }
+
+    /** 3 ô tick hàng ngang, luôn đúng 1 ô được chọn. */
+    private void addQualityRow() {
+        settingsBody.addView(UiUtil.label(this, "Chất lượng video (dung lượng mỗi giờ)", 13f, R.color.text_dim, false));
+        LinearLayout row = new LinearLayout(this);
+        row.setOrientation(LinearLayout.HORIZONTAL);
+        String[] labels = {"360p · 230 MB", "720p · 460 MB", "1080p · 920 MB"};
+        for (int i = 0; i < labels.length; i++) {
+            final int value = i;
+            CheckBox box = (CheckBox) buildCheckboxSetting(labels[i], settingsStore.recordQuality == i, checked -> {
+                settingsStore.recordQuality = value; // bỏ tick ô đang chọn = vẫn chọn ô đó
+                settingsStore.save();
+                renderSettings();
+            });
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            lp.rightMargin = UiUtil.dp(this, 24);
+            row.addView(box, lp);
+        }
+        settingsBody.addView(row);
+    }
+
+    private interface IntPick { void pick(int value); } // java.util.function cần API 24, minSdk 22
+
+    private void addChoiceRow(String title, String[] labels, final int[] values, int current,
+                              final IntPick onPick) {
+        TextView head = UiUtil.label(this, title, 13f, R.color.text_dim, false);
+        head.setPadding(0, UiUtil.dp(this, 8), 0, UiUtil.dp(this, 4));
+        settingsBody.addView(head);
+        LinearLayout row = new LinearLayout(this);
+        row.setOrientation(LinearLayout.HORIZONTAL);
+        for (int i = 0; i < labels.length; i++) {
+            final int value = values[i];
+            boolean on = value == current;
+            TextView chip = UiUtil.label(this, labels[i], 13f, on ? R.color.accent : R.color.text, on);
+            chip.setPadding(UiUtil.dp(this, 14), UiUtil.dp(this, 8), UiUtil.dp(this, 14), UiUtil.dp(this, 8));
+            chip.setBackground(UiUtil.pill(UiUtil.ContextColor(this, on ? R.color.accent_dim : R.color.panel),
+                    UiUtil.ContextColor(this, on ? R.color.accent : R.color.text_dim), 1, this));
+            chip.setOnClickListener(v -> {
+                onPick.pick(value);
+                settingsStore.save();
+                renderSettings();
+            });
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            lp.rightMargin = UiUtil.dp(this, 8);
+            row.addView(chip, lp);
+        }
+        settingsBody.addView(row);
     }
 
     // ── Mục "Calib LiDAR" trong tab Cài đặt (thu gọn mặc định) ─────────────────────────────────
@@ -2513,6 +2627,7 @@ public class ControlActivity extends Activity {
     protected void onDestroy() {
         if (sInstance == this) sInstance = null;
         if (callVoice != null) callVoice.release();
+        stopRecording();
         super.onDestroy();
     }
 }

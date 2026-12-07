@@ -230,6 +230,15 @@ public class GameHUD : MonoBehaviour
         transform.Find("LeftStarIcon")?.gameObject.SetActive(false);
     }
 
+    /// <summary>Chỉ giữ tên + đồng hồ: ẩn điểm, thanh điểm, sao (bài kiểm tra không cho bé thấy điểm).</summary>
+    public void HideScores()
+    {
+        HideScoreBars();
+        if (leftScoreText)  leftScoreText.gameObject.SetActive(false);
+        if (rightScoreText) rightScoreText.gameObject.SetActive(false);
+        transform.Find("RightStarIcon")?.gameObject.SetActive(false);
+    }
+
     /// <summary>Ẩn tên/điểm/thanh điểm của 1 bên (bên đó không chơi, chỉ còn nền).</summary>
     public void HideSide(Team team)
     {

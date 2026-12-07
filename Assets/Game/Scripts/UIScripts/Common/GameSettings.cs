@@ -19,6 +19,10 @@ public class GameSettings : Singleton<GameSettings>
     private const string KeyShowTutorial = "setting_show_tutorial";
     private const string KeyShowRealName = "setting_show_real_name";
     private const string KeyTeamPlay = "setting_team_play";
+    private const string KeyTestRoundSeconds = "setting_test_round_seconds";
+
+    /// <summary>Game Tuyển sinh lớp 1: giây cơ bản mỗi câu (3–15, mặc định 5); câu khó nhân hệ số trong questions.json.</summary>
+    public int TestRoundSeconds { get; set; } = 5;
 
     // Values
     public float SfxVolume { get; set; }
@@ -77,6 +81,7 @@ public class GameSettings : Singleton<GameSettings>
         ShowTutorial = PlayerPrefs.GetInt(KeyShowTutorial, 1) != 0;
         ShowRealName = PlayerPrefs.GetInt(KeyShowRealName, 0) != 0;
         TeamPlay = PlayerPrefs.GetInt(KeyTeamPlay, 1) != 0;
+        TestRoundSeconds = PlayerPrefs.GetInt(KeyTestRoundSeconds, 5);
     }
 
     // JSON do ControlActivity (Java) gửi sang — tên field PHẢI khớp SettingsStore.java.
@@ -85,6 +90,7 @@ public class GameSettings : Singleton<GameSettings>
     {
         public float musicVolume = -1f, sfxVolume = -1f, roundEndDelay = -1f, flowSpeed = -1f, questionAudioRepeat = -1f;
         public int gameTime = -1;
+        public int testRoundSeconds = -1;
         public int waitForClear = -1; // -1 = không đổi, 0/1 = tắt/bật
         public int showTutorial = -1; // -1 = không đổi, 0/1 = tắt/bật (mặc định bật)
         public int showRealName = -1; // -1 = không đổi, 0/1 = tên thường gọi/tên thật (mặc định 0)
@@ -103,6 +109,7 @@ public class GameSettings : Singleton<GameSettings>
         if (d.musicVolume >= 0f) MusicVolume = Mathf.Clamp01(d.musicVolume);
         if (d.sfxVolume >= 0f) SfxVolume = Mathf.Clamp01(d.sfxVolume);
         if (d.gameTime > 0) GameTime = d.gameTime;
+        if (d.testRoundSeconds > 0) TestRoundSeconds = d.testRoundSeconds;
         if (d.roundEndDelay >= 0f) RoundEndDelay = Mathf.Clamp(d.roundEndDelay, RoundEndDelayMin, RoundEndDelayMax);
         if (d.questionAudioRepeat >= 0f) QuestionAudioRepeat = Mathf.Clamp(d.questionAudioRepeat, QuestionAudioRepeatMin, QuestionAudioRepeatMax);
         if (d.flowSpeed > 0f) FlowSpeed = Mathf.Max(FlowSpeedMin, d.flowSpeed);
@@ -127,6 +134,7 @@ public class GameSettings : Singleton<GameSettings>
         PlayerPrefs.SetInt(KeyShowTutorial, ShowTutorial ? 1 : 0);
         PlayerPrefs.SetInt(KeyShowRealName, ShowRealName ? 1 : 0);
         PlayerPrefs.SetInt(KeyTeamPlay, TeamPlay ? 1 : 0);
+        PlayerPrefs.SetInt(KeyTestRoundSeconds, TestRoundSeconds);
         PlayerPrefs.Save();
         Debug.Log("GameSettings: saved");
     }
