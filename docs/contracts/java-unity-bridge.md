@@ -2,7 +2,7 @@
 
 > **TL;DR**: mọi thay đổi ở đây phải sửa CẢ Java và C# cùng lúc, rồi `sh Tools/build-aar.sh controlui` + build lại APK.
 > **Đọc khi**: thêm/đổi message, Intent extra, hoặc field settings.
-> **Cập nhật**: 2026-10-05 (khoảng giá trị + mặc định nhạc; trước đó 2026-10-04 đối chiếu `GameControlBridge.cs`, `ControlBridge.cs`, `SettingsStore.java`, `GameSettings.cs`)
+> **Cập nhật**: 2026-12-07 (`OnPlayersAssigned` solo/test; 2026-10-05: khoảng giá trị + mặc định nhạc; trước đó 2026-10-04 đối chiếu `GameControlBridge.cs`, `ControlBridge.cs`, `SettingsStore.java`, `GameSettings.cs`)
 
 ## Java → Unity: `UnitySendMessage(gameObject, method, string)`
 GameObject `GameControlBridge` (`Assets/Game/Scripts/UIScripts/Common/GameControlBridge.cs`):
@@ -14,7 +14,7 @@ GameObject `GameControlBridge` (`Assets/Game/Scripts/UIScripts/Common/GameContro
 | `OnStopRequested` | bỏ qua | Pause + che đen máy chiếu. **Không** destroy Activity |
 | `OnSettingsChanged` | JSON settings (dưới) | Áp + lưu settings ngay, không load lại scene |
 | `OnLoadGameRequested` | `"sceneName\|gameName"` | Start lần 2 trở đi, load game mới trong Unity đang sống |
-| `OnPlayersAssigned` | `{"left":"Tên thật","right":"Tên thật"}` hoặc `""` | Người chơi do máy đã gọi tên (đội xanh = slot 0, đỏ = slot 1). Gửi TRƯỚC `OnLoadGameRequested`; cold-boot qua Intent extra `com.eduxplore.control.PLAYERS_JSON`. Slot có tên → `PlayerRecognitionService.RecognizeSlot` bỏ nhận diện mặt, dùng luôn tên đó. `""`/thiếu = nhận diện mặt như cũ |
+| `OnPlayersAssigned` | `{"left","right","solo"?,"test"?}` hoặc `""` | Người chơi đã chọn/gọi tên (đội xanh = left = slot 0, đỏ = slot 1). Gửi TRƯỚC `OnLoadGameRequested`; cold-boot qua Intent extra `com.eduxplore.control.PLAYERS_JSON`. Slot có tên → `RecognizeSlot` bỏ nhận diện mặt. `test:true` (chế độ TEST) = không nhận diện mặt, slot trống = Blue_1/Red_1. `solo:"left"/"right"` → `PlayerRecognitionService.SoloSide`. `""` = nhận diện mặt như cũ |
 
 GameObject `CalibControlBridge` (`UIScripts/Calib/CalibControlBridge.cs`): `OnStartCalibRequested`, `OnStartSequentialRequested`, `OnCaptureStepRequested`, `OnStepBackRequested`, `OnCandidateChosen` (payload = chỉ số ứng viên), `OnSaveRequested`, `OnExitRequested`.
 

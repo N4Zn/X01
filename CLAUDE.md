@@ -98,7 +98,7 @@ Deployment K02 song song luồng MenuScene: tablet xuất HDMI ra máy chiếu, 
 | Web báo cáo kết quả theo khối/lớp/học sinh cho máy chiếu sàn, nhúng vào web khác | `docs/danh-gia-nang-luc/web/INTEGRATION.md` |
 | Game FloorStory (Ngày của bé, Hình học, Bé khỏe mạnh, Vỡ bóng bay, Sàn kỳ diệu, Dài-ngắn, Trên-dưới, Đồng hồ khổng lồ) | `docs/floor-story-game.md`, `docs/floor-story-mechanics.md` (web builder "flow") |
 | 14 game mầm non Casa tuần 5 Halloween (Mgb*, bé 2-3 tuổi, thu giọng, import Unity) | `docs/mam-non-mgb-tuan5-halloween.md` |
-| Game Ghép hình (tangram, web builder v4.36, scene Tangram riêng) | `docs/tangram-game.md` |
+| Game Ghép hình (tangram, web builder v4.37, scene Tangram riêng) | `docs/tangram-game.md` |
 | Import zip GenericGame, scene riêng | `docs/generic-game-import.md`, `WebTools/GenericGameBuilder/CLAUDE.md` |
 | Thiết kế lại web game builder (8 lớp, thời gian thực, giao diện kiểu PowerPoint) — bản nháp | `docs/game-builder-design.md` |
 | Kiến trúc tổng quát hoá game builder (đối tượng v2 + ổ cắm Kiểu hiển thị / Kiểu chấm / Hiệu ứng) — đang phân tích | `docs/game-builder-architecture.md`; khảo sát các họ game: `docs/game-builder-generalization.md` |
@@ -116,6 +116,7 @@ Nhiều doc có thể lỗi thời so với code: kiểm tra dòng "Cập nhật
 - **Một tham số / một dữ liệu chỉ lưu ở MỘT nguồn** (tối đa 2 chỗ: 1 bản Unity + 1 bản web). Không nhân bản setting qua nhiều file/script sinh → nhiều phiên bản, khó maintain. Game FloorStory: **zip trong `WebTools/FloorStoryFlows/` là nguồn duy nhất**; luồng: zip → mở web builder → sửa → xuất zip → import Unity. Bản Resources/StoryData và mẫu nhúng trong HTML chỉ là sản phẩm SINH từ zip (`sync_storydata.py`, `inline_web.py`), không sửa tay.
 - **Định hướng game builder**: là tool dựng game CHUNG, luồng duy nhất zip → web builder → sửa → xuất zip → import Unity. Tạm chấp nhận tính năng đặc thù của game gắn thành code kèm trong zip; dài hạn không có đặc thù nào thiếu option tương ứng trên web (`docs/game-builder-architecture.md` §1).
 - **LiDAR: 1 lần dẫm = NHIỀU chạm liên tiếp tại cùng vùng/điểm.** Chạm 1 lần là đổi trạng thái, KHÔNG tính chạm lại, KHÔNG dùng timeout chống lặp. 3 kiểu: (1) ô đáp án: chạm đầu đổi đúng/sai và khoá ô; (2) chạm-đâu-cũng-ra-hiệu-ứng: nhận mọi chạm, lượt hết theo giờ/điều kiện (`seconds`/`endWhen`), không đếm số chạm; (3) ghép cặp: thẻ sai úp lại rồi khoá `lockSec` (1s). Chi tiết `docs/floor-story-mechanics.md` mục "LiDAR".
+- **UX chọn trong danh sách dài (vd học sinh 1 lớp): KHÔNG dùng dropdown/xổ xuống.** Dùng nút → màn danh sách TOÀN MÀN HÌNH (bảng/list như Quản lý lớp, hiện cả tên thường gọi + tên đầy đủ, sắp được theo từng loại) → chạm 1 bạn → OK quay về.
 - **Mặc định 2 đội có thứ tự câu khác nhau** (seed riêng); chỉ chế độ chơi chung (`sync`) mới cùng câu.
 
 ## Phase roadmap

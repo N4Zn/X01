@@ -108,6 +108,13 @@ Thay "các bạn lên tự do + nhận diện mặt": cô bấm Start → hộp 
 - **Unity**: `OnPlayersAssigned` (xem `docs/contracts/java-unity-bridge.md`) → `PlayerRecognitionService.SetPresetFromJson`; slot có tên thì `RecognizeSlot` bỏ nhận diện mặt. Áp ở cả chế độ đội lẫn 1 vs 1.
 - **Chưa làm**: nút "Chơi lại" trên ScoreScene (Unity tự nạp) giữ nguyên 2 bạn vừa chơi, chưa tự sang cặp kế; tên chưa hiện trên màn máy chiếu lúc gọi (chỉ tablet + tiếng); bước nói "vắng" bằng giọng; thử trên thiết bị thật cần build lại APK Unity.
 
+### Chế độ TEST — chọn người chơi cố định (2026-12-07; mock đã duyệt: `WebTools/TestModeMock/index.html`)
+
+- Nút **TEST** → thanh dưới: THOÁT TEST / CHỌN NGƯỜI CHƠI / BẮT ĐẦU CHƠI (mờ khi chưa có tên đội nào). Tên 2 bạn GIỮ qua các game đến khi THOÁT TEST hoặc đổi lớp; hiện ở giữa dải trên (`renderTopPlayers`: ĐỎ VS XANH, tối đa 2 dòng).
+- Hộp (`showTestDialog`, lớp phủ trong activity — Dialog/AutoCompleteTextView làm bàn phím K02 không hiện): mỗi đội 1 ô (hiện sẵn tên, chạm để sửa) + "Chọn trong lớp ›" (`showClassList`: danh sách TOÀN MÀN HÌNH 2 cột, tên thường gọi + tên đầy đủ, sắp theo 1 trong 2, chạm 1 bạn → OK; KHÔNG dùng dropdown vì lớp đông khó chọn); HUỶ / HOÀN TẤT ở hàng đầu (bàn phím cao ~305/600px). Enter/chạm ngoài ô = giữ chữ; chạm ngoài hộp = lưu và đóng. Giữ nguyên hoa/thường đã nhập (CAP_WORDS chỉ gợi ý). Cột trái tablet = ĐỎ, phải = XANH.
+- Gửi Unity `{"left","right","solo"?,"test":true}`: KHÔNG nhận diện mặt, slot trống = Blue_1/Red_1; `solo` (chỉ 1 đội có tên) → hiện mới có TongHopToan2 tắt bên kia.
+- **Tên mới** ghi vào `/sdcard/EduXplore/roster.json` (`ClassRepo.addStudent`); FaceEnroll nạp ở lần mở Quản lý lớp kế tiếp. Chưa chạy bản này trên thiết bị.
+
 ## Tutorial đang chạy — 3 nút điều khiển (2026-10-22)
 Khi Unity chạy tutorial (`TutorialPlayer`/`GenericSumTutorial`) nó gọi `ControlActivity.SetTutorialRunning(true)` (`TutorialPlayer` đẩy lại mỗi 2s để không lỡ), thanh nút dưới cùng thành:
 - **VÀO CHƠI** → `OnStartPlayRequested` (nếu đang tạm dừng thì gửi `OnResumeRequested` trước) = bỏ qua tutorial như chạm nút BẮT ĐẦU trên sàn.

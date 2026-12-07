@@ -220,3 +220,8 @@ Code đã sửa, aar `faceenroll`/`controlui`/`unityplugin` đã build — CHƯA
 - [ ] Chốt nền rồi xoá ảnh thử `Counting_Home`, `Counting_Rainbow`, `Counting_Nen1..8` trong `Assets/Resources/Background/` — (2026-11-17)
 - [ ] Nghe thử TongHopToan: round Đếm đọc "có bao nhiêu con vật", round Cộng/Trừ đọc "tìm số điền vào dấu hỏi", lặp sau `QuestionAudioRepeat`, tắt khi trả lời — (2026-11-17)
 - [ ] Quyết định có áp nền chung cho Fruit/Animal/WaterAnimal/Things/SaveEnvironment (cùng scene `TestTongHopGame`) hay không — (2026-11-17)
+
+## Chế độ TEST + game mới (2026-12-07) — cần build APK trong Unity rồi test K02
+- [ ] Test TEST mode: bàn phím, hộp chọn người chơi, danh sách lớp toàn màn hình, dải tên ĐỎ VS XANH (tên dài), tên giữ qua game/chơi lại, không nhận diện mặt — (2026-12-07)
+- [ ] Mở Unity compile + chơi thử `TongHopToan2` (1 đội = bên kia chỉ nền; 2 đội cùng loại câu, chờ nhau) và `Tangram2`/`Tangram3` — (2026-12-07)
+- [ ] Tuỳ chọn đang để ngỏ: tạo "+ Lớp mới" trong ControlActivity; ảnh thẻ riêng nét hơn cho Tangram2/3, TongHopToan2; dấu hiệu bên nào khi 2 đội chung âm — (2026-12-07)
