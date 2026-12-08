@@ -10,7 +10,8 @@ import java.util.regex.Pattern;
 
 /**
  * Đặt luồng video của camera Hikvision theo mức chất lượng đã chọn (ISAPI GET rồi PUT cấu hình kênh).
- * Chỉ đổi đúng kênh dùng để ghi: 102 (luồng phụ) hoặc 101 (luồng chính; ảnh chụp JPEG nhận diện mặt không phụ thuộc).
+ * Chỉ đổi đúng kênh dùng để ghi: 102 (luồng phụ, tối đa 640x480) hoặc 101 (luồng chính, 720p/1080p; ảnh chụp JPEG của
+ * FaceEnroll lấy từ kênh này nên có thể đổi độ phân giải theo). Kênh 103 trên camera này ngắt kết nối ngay sau PLAY.
  */
 final class CameraStreamSetup {
 
@@ -18,7 +19,7 @@ final class CameraStreamSetup {
     static final int[][] QUALITY = {
             // kênh, rộng, cao, kbps
             {102, 640, 360, 512},
-            {102, 1280, 720, 1024},
+            {101, 1280, 720, 1024},
             {101, 1920, 1080, 2048},
     };
 

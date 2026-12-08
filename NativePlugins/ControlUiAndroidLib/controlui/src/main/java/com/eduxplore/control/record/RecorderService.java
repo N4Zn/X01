@@ -22,6 +22,7 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.Date;
@@ -30,8 +31,9 @@ import java.util.Locale;
 
 /**
  * Ghi video camera IP trong lúc chơi (chỉ hình), chạy ở process riêng ":recorder" để lỗi ghi hình không làm sập game.
- * ControlActivity gọi {@link #start}/{@link #stop}. File: /sdcard/EduXplore/video/yyyy-MM-dd/HHmmss_game_ten_NN.mp4,
- * cắt đoạn 5 phút (mất điện chỉ hỏng đoạn đang ghi, còn đuôi .part). Vượt hạn mức thì xoá file cũ nhất.
+ * ControlActivity gọi {@link #start}/{@link #stop}. Mỗi ván 1 file /sdcard/EduXplore/video/yyyy-MM-dd/HHmmss_game_ten.mp4
+ * (mất điện giữa ván thì mất video ván đó, còn đuôi .part). Mất kết nối camera rồi nối lại vẫn ghi tiếp vào file cũ.
+ * Vượt hạn mức thì xoá file cũ nhất.
  */
 public class RecorderService extends Service {
     private static final String TAG = "VideoRecorder";
@@ -40,7 +42,6 @@ public class RecorderService extends Service {
     private static final File STATUS_FILE = new File(VIDEO_DIR, "status.txt");
     private static final File CAMERA_CONFIG = new File("/sdcard/EduXplore/ipcamera.json");
 
-    private static final long SEGMENT_US = 5 * 60 * 1000000L;
     private static final long MIN_FREE_BYTES = 1000000000L;
     private static final int HARD_LIMIT_SEC = 3600; // chặn quên dừng
     private static final int MAX_FAILURES = 5;
@@ -141,8 +142,11 @@ public class RecorderService extends Service {
         private long deadline;
         private File dir;
         private String baseName;
-        private int segment, saved;
+        private int files, saved;
         private Mp4Segment mp4;
+        private byte[] fileSps;
+        private long fileStartMs, shiftUs;
+        private boolean newConnection; // chờ I-frame đầu của kết nối mới rồi mới ghi
         private int rotate;
         private String error;
 
@@ -171,9 +175,9 @@ public class RecorderService extends Service {
                 error = e.getMessage() != null ? e.getMessage() : e.toString();
                 Log.e(TAG, "ghi hình lỗi", e);
             } finally {
-                closeSegment();
-                writeStatus(error != null ? "LỖI: " + error + (saved > 0 ? " (đã lưu " + saved + " đoạn)" : "")
-                        : saved > 0 ? "Đã lưu " + saved + " đoạn" : "Không có hình nào được ghi");
+                closeFile();
+                writeStatus(error != null ? "LỖI: " + error + (saved > 0 ? " (phần đã ghi vẫn được lưu)" : "")
+                        : saved > 0 ? "Đã lưu video" : "Không có hình nào được ghi");
                 main.post(() -> {
                     if (current == Session.this) {
                         current = null;
@@ -200,22 +204,24 @@ public class RecorderService extends Service {
             deadline = System.currentTimeMillis() + maxSec * 1000L;
             removeBrokenParts();
 
+            int channel = CameraStreamSetup.QUALITY[Math.max(0, Math.min(CameraStreamSetup.QUALITY.length - 1, quality))][0];
             try {
                 if (new CameraStreamSetup(localIp, host, cfg.optInt("port", 80), user, pass, timeout).apply(quality))
                     Thread.sleep(1500);
             } catch (DigestAuth.AuthException e) {
                 throw e;
             } catch (IOException e) {
-                Log.w(TAG, "không đặt được chất lượng, ghi theo cấu hình đang có: " + e.getMessage());
+                // Camera không nhận mức này (vd chưa bật luồng thứ ba): vẫn ghi, bằng luồng phụ đang có.
+                Log.w(TAG, "không đặt được chất lượng, ghi luồng phụ: " + e.getMessage());
+                channel = 102;
             }
 
-            int channel = CameraStreamSetup.QUALITY[Math.max(0, Math.min(CameraStreamSetup.QUALITY.length - 1, quality))][0];
             int failures = 0;
             while (!cancelled && System.currentTimeMillis() < deadline) {
                 client = new RtspH264Client(localIp, host, cfg.optInt("rtspPort", 554), "/Streaming/Channels/" + channel,
                         user, pass, timeout);
                 if (cancelled) break;
-                int before = segment;
+                newConnection = true;
                 try {
                     writeStatus("Đang ghi…");
                     client.run(this);
@@ -224,8 +230,7 @@ public class RecorderService extends Service {
                     throw e;
                 } catch (IOException e) {
                     Log.w(TAG, "mất luồng camera: " + e.getMessage());
-                    closeSegment();
-                    failures = segment > before ? 1 : failures + 1;
+                    failures = newConnection ? failures + 1 : 1; // đã nhận được hình thì đếm lại
                     if (failures >= MAX_FAILURES) throw e;
                     Thread.sleep(2000);
                 }
@@ -235,27 +240,35 @@ public class RecorderService extends Service {
         @Override
         public boolean onFrame(byte[] frame, boolean keyFrame, long ptsUs, byte[] sps, byte[] pps) throws IOException {
             if (cancelled || System.currentTimeMillis() >= deadline) return false;
-            if (keyFrame && (mp4 == null || ptsUs - mp4.startUs >= SEGMENT_US)) {
-                closeSegment();
-                openSegment(ptsUs, sps, pps);
+            if (newConnection) {
+                if (!keyFrame) return true;
+                // Camera đổi độ phân giải giữa ván thì buộc phải sang file mới.
+                if (mp4 != null && !Arrays.equals(sps, fileSps)) closeFile();
+                if (mp4 == null) openFile(sps, pps);
+                // Giờ của luồng mới bắt đầu lại từ 0: dời cho khớp thời gian đã trôi trong file.
+                shiftUs = (System.currentTimeMillis() - fileStartMs) * 1000 - ptsUs;
+                newConnection = false;
             }
-            if (mp4 != null) mp4.write(frame, keyFrame, ptsUs); // null = còn chờ I-frame đầu
+            mp4.write(frame, keyFrame, ptsUs + shiftUs);
             return true;
         }
 
-        private void openSegment(long ptsUs, byte[] sps, byte[] pps) throws IOException {
+        private void openFile(byte[] sps, byte[] pps) throws IOException {
             cleanup(quotaGb * 1000000000L);
             if (!dir.exists() && !dir.mkdirs()) throw new IllegalStateException("Không tạo được " + dir);
             if (dir.getUsableSpace() < MIN_FREE_BYTES) throw new IllegalStateException("Máy sắp đầy bộ nhớ, không ghi");
-            File file = new File(dir, String.format(Locale.US, "%s_%02d.mp4", baseName, ++segment));
-            mp4 = new Mp4Segment(file, ptsUs, sps, pps, rotate);
+            String suffix = ++files > 1 ? "_" + files : "";
+            mp4 = new Mp4Segment(new File(dir, baseName + suffix + ".mp4"), 0, sps, pps, rotate);
+            fileSps = sps;
+            fileStartMs = System.currentTimeMillis();
         }
 
-        private void closeSegment() {
+        private void closeFile() {
             if (mp4 == null) return;
             if (mp4.close()) saved++;
             else Log.e(TAG, "đóng file lỗi");
             mp4 = null;
+            cleanup(quotaGb * 1000000000L); // ván dài có thể vừa vượt hạn mức
         }
     }
 
@@ -283,7 +296,7 @@ public class RecorderService extends Service {
         return out;
     }
 
-    /** Xoá file cũ nhất tới khi còn chỗ cho 1 đoạn mới trong hạn mức. */
+    /** Xoá file cũ nhất tới khi dưới hạn mức (chừa 100 MB). */
     private static void cleanup(long quotaBytes) {
         List<File> files = videoFiles();
         // Tên thư mục ngày + giờ đầu tên file = thứ tự thời gian.

@@ -126,8 +126,8 @@ Khi Unity chạy tutorial (`TutorialPlayer`/`GenericSumTutorial`) nó gọi `Con
 ## Ghi video lúc chơi (2026-12-07, chưa chạy với camera thật)
 
 - `record/RecorderService` (process `:recorder`, service thường): lấy RTSP H.264 của camera IP, đóng thẳng vào MP4, không mã hoá lại, không tiếng. Bắt đầu ở `startGame()` (kể cả Unity "Chơi lại"), dừng ở `backToMenu()`; Tạm dừng vẫn ghi.
-- File `/sdcard/EduXplore/video/yyyy-MM-dd/HHmmss_game_trái-phải_NN.mp4`, đoạn 5 phút; vượt hạn mức xoá cũ nhất; trạng thái lần ghi gần nhất ở `video/status.txt` (hiện trong tab Cài đặt). Log tag `VideoRecorder`.
+- File `/sdcard/EduXplore/video/yyyy-MM-dd/HHmmss_game_trái-phải.mp4`, mỗi ván 1 file (mất điện giữa ván là mất video ván đó); vượt hạn mức xoá cũ nhất; trạng thái lần ghi gần nhất ở `video/status.txt` (hiện trong tab Cài đặt). Log tag `VideoRecorder`.
 - Cài đặt (`game_settings.json`): `recordVideo`, `recordInTest` (chế độ TEST, mặc định tắt), `recordQuality` (360p/720p/1080p), `recordMaxMin` (0 = hết ván, trần cứng 60 phút), `recordQuotaGb`.
-- **App tự ghi cấu hình camera** qua ISAPI trước khi ghi: H.264, độ phân giải/bitrate theo mức chọn, I-frame 2 s, tắt H.264+ (360p/720p đổi kênh 102, 1080p đổi kênh 101). Kết nối lấy từ `ipcamera.json` (thêm `rtspPort` nếu khác 554).
+- **App tự ghi cấu hình camera** qua ISAPI trước khi ghi: H.264, độ phân giải/bitrate theo mức chọn, I-frame 2 s, tắt H.264+ (360p = kênh 102; 720p/1080p = kênh 101, ảnh chụp mặt có thể đổi độ phân giải theo. Camera này luồng phụ tối đa 640×480, luồng thứ ba 103 ngắt ngay sau PLAY). Kết nối lấy từ `ipcamera.json` (thêm `rtspPort` nếu khác 554).
 - Test PC với camera giả: `python Tools/rtsp_record_test/run_test.py`.
 - Ghi thử trên máy không cần APK: `Tools/rtsp_record_test/RecordCli.java` (đóng jar bằng d8, chạy `app_process`). Đã chạy trên K02 với camera giả: MP4 đọc được. K02 này `mediaswcodec` crash lặp (thiếu `libdirect-coredump.so`, lỗi ROM); đường ghi không dùng codec nên không ảnh hưởng.

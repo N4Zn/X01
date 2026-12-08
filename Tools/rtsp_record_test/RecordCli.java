@@ -9,7 +9,7 @@ import java.nio.file.Files;
 
 /**
  * Ghi thử trên K02 bằng đúng code của RecorderService, không cần APK:
- *   app_process /system/bin com.eduxplore.control.record.RecordCli <ipcamera.json> <giây> <chất lượng 0-2> <ra.mp4>
+ *   app_process /system/bin com.eduxplore.control.record.RecordCli <ipcamera.json> <giây> <chất lượng 0-2> <ra.mp4> [kênh: chỉ ghi kênh đó, không đổi cấu hình]
  * Lưu cấu hình kênh camera trước khi đổi vào <ra.mp4>.channel.xml.
  */
 public class RecordCli {
@@ -21,13 +21,14 @@ public class RecordCli {
         final int rotate = cfg.optBoolean("rotate180", false) ? 180 : 0;
         String localIp = cfg.optString("localIp", ""), host = cfg.optString("host", "192.168.2.64");
         String user = cfg.optString("user", "admin"), pass = cfg.optString("password", "");
-        int timeout = cfg.optInt("timeoutMs", 5000), channel = CameraStreamSetup.QUALITY[quality][0];
+        int timeout = cfg.optInt("timeoutMs", 5000);
+        int channel = args.length > 4 ? Integer.parseInt(args[4]) : CameraStreamSetup.QUALITY[quality][0];
 
         CameraStreamSetup setup = new CameraStreamSetup(localIp, host, cfg.optInt("port", 80), user, pass, timeout);
         try (FileOutputStream os = new FileOutputStream(out.getPath() + ".channel.xml")) {
             os.write(setup.read(channel).getBytes("UTF-8"));
         }
-        boolean changed = setup.apply(quality);
+        boolean changed = args.length <= 4 && setup.apply(quality);
         System.out.println("kênh " + channel + (changed ? " đã đổi cấu hình" : " giữ nguyên"));
         if (changed) Thread.sleep(1500);
 
