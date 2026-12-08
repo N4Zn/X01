@@ -32,12 +32,15 @@ public final class ClassRepo {
         public final String name;
         /** Tên thường gọi hiện trên UI (alias nếu có, không thì tên thật — giống AttendanceStore.aliasOf). */
         public final String display;
+        /** Tên thật để HIỆN: bỏ phần " · lớp" (chỉ là mã chống trùng giữa các lớp). */
+        public final String full;
         public final String className;
         /** Tổ 1-4, 0 = chưa chia tổ. */
         public final int group;
         Student(String name, String alias, String className, int group) {
             this.name = name;
-            this.display = alias != null && !alias.trim().isEmpty() ? alias.trim() : name;
+            this.full = shownName(name);
+            this.display = alias != null && !alias.trim().isEmpty() ? alias.trim() : full;
             this.className = className;
             this.group = group;
         }
@@ -148,12 +151,45 @@ public final class ClassRepo {
         }
     }
 
+    // Tên lưu (khoá) KHÔNG trùng trong toàn hệ thống: "Tên", "Tên (B)" (trùng cùng lớp), "Tên · Lớp" (trùng lớp khác), "Tên (B) · Lớp".
+    public static String shownName(String key) { return key.replaceFirst(" · .*$", ""); }
+
+    /** Tên gốc, bỏ cả " · lớp" và " (B)" — để so trùng và sắp xếp. */
+    public static String baseName(String key) { return shownName(key).replaceFirst(" \\([B-Z]\\)$", ""); }
+
+    private static String norm(String name) {
+        return java.text.Normalizer.normalize(name.trim().replaceAll("\\s+", " "), java.text.Normalizer.Form.NFC)
+                .toLowerCase(java.util.Locale.forLanguageTag("vi"));
+    }
+
+    /** Bạn trong lớp đã mang tên này (không phân biệt hoa thường), null = chưa có. */
+    public static Student findInClass(Snapshot snap, String className, String name) {
+        for (Student st : snap.inClass(className)) if (norm(baseName(st.name)).equals(norm(name))) return st;
+        return null;
+    }
+
+    private static String newKey(Snapshot snap, String className, String name) {
+        int same = 0;
+        boolean elsewhere = false;
+        Set<String> used = new java.util.HashSet<>();
+        for (Student st : snap.students) {
+            used.add(norm(st.name));
+            if (!norm(baseName(st.name)).equals(norm(name))) continue;
+            if (className.equals(st.className)) same++; else elsewhere = true;
+        }
+        String key;
+        do {
+            key = name + (same > 0 ? " (" + (char) ('A' + same) + ")" : "") + (elsewhere ? " · " + className : "");
+            same++;
+        } while (used.contains(norm(key)));
+        return key;
+    }
+
     /** Thêm học sinh MỚI vào lớp (ghi roster.json, giữ nguyên phần còn lại của file) và vào snapshot đang dùng.
-     *  FaceEnroll nạp file này ở lần mở Quản lý lớp kế tiếp (thêm học sinh "Cần ảnh"). Trả null nếu ghi lỗi (vd roster.json đang hỏng cú pháp). */
+     *  Luôn tạo bạn MỚI với tên lưu không trùng ai (không dính điểm/lịch sử của người trùng tên). FaceEnroll nạp file này ở lần mở Quản lý lớp kế tiếp (thêm học sinh "Cần ảnh"). Trả null nếu ghi lỗi (vd roster.json đang hỏng cú pháp). */
     public static Student addStudent(Snapshot snap, String className, String name) {
         if (className == null || name == null || name.trim().isEmpty()) return null;
-        name = name.trim();
-        for (Student st : snap.students) if (st.name.equalsIgnoreCase(name) && className.equals(st.className)) return st;
+        name = newKey(snap, className, name.trim().replaceAll("\\s+", " "));
         try {
             File f = rosterFile();
             org.json.JSONObject root = f.exists() ? new org.json.JSONObject(readAll(f)) : new org.json.JSONObject().put("version", 1);
@@ -164,11 +200,15 @@ public final class ClassRepo {
             if (target == null) { target = new org.json.JSONObject().put("name", className).put("students", new org.json.JSONArray()); cs.put(target); }
             org.json.JSONArray ss = target.optJSONArray("students");
             if (ss == null) { ss = new org.json.JSONArray(); target.put("students", ss); }
-            ss.put(new org.json.JSONObject().put("name", name).put("gender", "nam"));
+            org.json.JSONObject added = new org.json.JSONObject().put("name", name).put("gender", "nam");
+            // Tên có hậu tố thì ghi sẵn tên gọi, kẻo Quản lý lớp tự lấy 2 tiếng cuối ("· CGDA1", "Anh (B)").
+            String alias = baseName(name).equals(name) ? null : shownName(name);
+            if (alias != null) added.put("alias", alias);
+            ss.put(added);
             File parent = f.getParentFile(); if (parent != null) parent.mkdirs();
             java.io.FileOutputStream out = new java.io.FileOutputStream(f);
             try { out.write(root.toString(2).getBytes(StandardCharsets.UTF_8)); } finally { out.close(); }
-            Student st = new Student(name, null, className, 0);
+            Student st = new Student(name, alias, className, 0);
             snap.students.add(st);
             if (!snap.classes.contains(className)) snap.classes.add(className);
             return st;

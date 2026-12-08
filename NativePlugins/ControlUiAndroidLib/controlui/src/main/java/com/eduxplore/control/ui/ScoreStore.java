@@ -209,6 +209,20 @@ public final class ScoreStore {
         return sessions.size();
     }
 
+    /** Số ván (phiên chơi) từ mốc `fromMs` của từng học sinh. */
+    public synchronized Map<String, Integer> playsSince(long fromMs) {
+        Map<String, java.util.Set<Long>> sessions = new HashMap<>();
+        for (Record r : records) {
+            if (r.time < fromMs) continue;
+            java.util.Set<Long> set = sessions.get(r.name);
+            if (set == null) { set = new java.util.HashSet<>(); sessions.put(r.name, set); }
+            set.add(r.session);
+        }
+        Map<String, Integer> out = new HashMap<>();
+        for (Map.Entry<String, java.util.Set<Long>> e : sessions.entrySet()) out.put(e.getKey(), e.getValue().size());
+        return out;
+    }
+
     /** Mọi round của 1 học sinh, MỚI trước. */
     public synchronized List<Record> roundsOf(String studentName) {
         List<Record> out = new ArrayList<>();

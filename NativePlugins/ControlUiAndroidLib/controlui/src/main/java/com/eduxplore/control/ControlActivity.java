@@ -91,6 +91,7 @@ public class ControlActivity extends Activity {
     }
 
     private String[] categoryNames = new String[0];
+    private final List<Integer> categoryOrder = new ArrayList<>(); // thứ tự môn trong danh sách chọn (chỉ số môn)
     private final Map<Integer, List<GameItem>> gamesByCategory = new LinkedHashMap<>();
     private final List<String> allGameNames = new ArrayList<>();
     // name (định danh nội bộ, dùng để chọn/gửi Unity) -> displayName (tiếng Việt hiện lên UI).
@@ -222,6 +223,9 @@ public class ControlActivity extends Activity {
         summaryCard = findViewById(R.id.summary_card);
 
         loadGameRegistry();
+        // Mở lại đúng môn lần trước; chưa chọn lần nào thì môn đầu danh sách
+        domain = getSharedPreferences("control_ui", MODE_PRIVATE).getInt("domain", categoryOrder.isEmpty() ? 0 : categoryOrder.get(0));
+        if (domain < 0 || domain >= categoryNames.length) domain = 0;
         scoreStore = new ScoreStore(getExternalFilesDir(null));
         settingsStore = new SettingsStore(getExternalFilesDir(null));
         settingsStore.load();
@@ -270,6 +274,15 @@ public class ControlActivity extends Activity {
             JSONArray catArr = root.getJSONArray("categoryNames");
             categoryNames = new String[catArr.length()];
             for (int i = 0; i < catArr.length(); i++) categoryNames[i] = catArr.getString(i);
+            JSONArray orderArr = root.optJSONArray("categoryOrder");
+            categoryOrder.clear();
+            if (orderArr != null)
+                for (int i = 0; i < orderArr.length(); i++) {
+                    int c = orderArr.getInt(i);
+                    if (c >= 0 && c < categoryNames.length && !categoryOrder.contains(c)) categoryOrder.add(c);
+                }
+            for (int i = 0; i < categoryNames.length; i++)
+                if (!categoryOrder.contains(i)) categoryOrder.add(i); // môn thiếu trong categoryOrder xếp cuối
 
             JSONArray gamesArr = root.getJSONArray("games");
             for (int i = 0; i < gamesArr.length(); i++) {
@@ -358,10 +371,12 @@ public class ControlActivity extends Activity {
     private void renderTopBar() {
         categoryTrigger.setText(categoryNames.length > domain ? categoryNames[domain] : "—");
         categoryTrigger.setOnClickListener(v -> {
-            List<String> labels = java.util.Arrays.asList(categoryNames);
-            UiUtil.showDropdown(this, categoryTrigger, labels, domain,
+            List<String> labels = new ArrayList<>();
+            for (int c : categoryOrder) labels.add(categoryNames[c]);
+            UiUtil.showDropdown(this, categoryTrigger, labels, categoryOrder.indexOf(domain),
                     UiUtil.ContextColor(this, R.color.accent_dim), idx -> {
-                        domain = idx; selectedGameName = null; selectedScene = null;
+                        domain = categoryOrder.get(idx);
+                        getSharedPreferences("control_ui", MODE_PRIVATE).edit().putInt("domain", domain).apply(); selectedGameName = null; selectedScene = null;
                         selectedPhan = null; gamesScrollReset = true;
                         renderAll();
                     });
@@ -475,7 +490,7 @@ public class ControlActivity extends Activity {
             // "Đội trái/phải" chứ không phải liveLeftName/liveRightName — đó là tên NGƯỜI CUỐI
             // CÙNG được nhận diện, không đại diện được cho cả đội (đã sửa cùng lý do ở
             // renderSummary() — xem breakdown đầy đủ từng người ở nút "TỔNG KẾT" bên dưới).
-            banner.addView(UiUtil.label(this, "Đội trái " + liveLeftScore + " – " + liveRightScore + " Đội phải", 11.5f, R.color.text_dim, false));
+            banner.addView(UiUtil.label(this, "Đội đỏ " + liveRightScore + " – " + liveLeftScore + " Đội xanh", 11.5f, R.color.text_dim, false));
             col.addView(banner);
         }
     }
@@ -651,13 +666,13 @@ public class ControlActivity extends Activity {
             startBtn.setOnClickListener(v -> { if (canStart) onStartClicked(); });
             if (!testMode) {
                 TextView testBtn = bigButton("TEST", R.color.live, 0xFFFFFFFF, 160, 20f, 20);
-                testBtn.setOnClickListener(v -> { testMode = true; renderAll(); showTestDialog(); }); // vào TEST → mở luôn hộp chọn người chơi
+                testBtn.setOnClickListener(v -> { testMode = true; renderAll(); openPlayerPicker(); }); // vào TEST → mở luôn danh sách chọn người chơi
                 bottomBar.addView(testBtn);
             } else {
                 TextView exitBtn = bigButton("THOÁT TEST", R.color.idle, 0xFFFFFFFF, 190, 20f, 20);
                 exitBtn.setOnClickListener(v -> { testMode = false; testLeft = testRight = null; renderAll(); });
                 TextView pickBtn = bigButton(hasTest ? "CHỌN NGƯỜI CHƠI ✓" : "CHỌN NGƯỜI CHƠI", hasTest ? R.color.good : R.color.live, hasTest ? 0xFF0B1710 : 0xFFFFFFFF, 290, 20f, 20);
-                pickBtn.setOnClickListener(v -> showTestDialog());
+                pickBtn.setOnClickListener(v -> openPlayerPicker());
                 bottomBar.addView(exitBtn);
                 bottomBar.addView(pickBtn);
             }
@@ -1189,7 +1204,7 @@ public class ControlActivity extends Activity {
 
         String[][] rows = {
                 {"Thời lượng", durationText()},
-                {"Điểm Đội trái / Đội phải", liveLeftScore + " – " + liveRightScore},
+                {"Điểm Đội đỏ / Đội xanh", liveRightScore + " – " + liveLeftScore},
         };
         for (String[] r : rows) {
             LinearLayout row = new LinearLayout(this);
@@ -1215,11 +1230,11 @@ public class ControlActivity extends Activity {
         LinearLayout.LayoutParams breakdownLp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         breakdownLp.topMargin = UiUtil.dp(this, 4);
         breakdownRow.setLayoutParams(breakdownLp);
-        breakdownRow.addView(buildSummaryPlayerColumn("Đội trái", liveLeftPlayers, R.color.live));
+        breakdownRow.addView(buildSummaryPlayerColumn("Đội đỏ", liveRightPlayers, R.color.bad));
         View colGap = new View(this);
         colGap.setLayoutParams(new LinearLayout.LayoutParams(UiUtil.dp(this, 16), 1));
         breakdownRow.addView(colGap);
-        breakdownRow.addView(buildSummaryPlayerColumn("Đội phải", liveRightPlayers, R.color.bad));
+        breakdownRow.addView(buildSummaryPlayerColumn("Đội xanh", liveLeftPlayers, R.color.live));
         summaryCard.addView(breakdownRow);
     }
 
@@ -1267,8 +1282,9 @@ public class ControlActivity extends Activity {
     // ── Scene "playing": live team view — tên/điểm/breakdown từng người ĐỀU THẬT, từ
     //    UpdateReport()/UpdateLivePlayers() (GameControlBridge bên Unity, cùng nhịp 1s) ────────
     private void renderLive() {
-        buildLiveSide(liveSideLeft, "Team Trái", liveLeftName, liveLeftScore, liveLeftPlayers, R.color.live);
-        buildLiveSide(liveSideRight, "Team Phải", liveRightName, liveRightScore, liveRightPlayers, R.color.bad);
+        // Cùng quy ước với thanh trên: đội đỏ (bên phải trong game) ở cột trái, đội xanh ở cột phải.
+        buildLiveSide(liveSideLeft, "Đội đỏ", liveRightName, liveRightScore, liveRightPlayers, R.color.bad);
+        buildLiveSide(liveSideRight, "Đội xanh", liveLeftName, liveLeftScore, liveLeftPlayers, R.color.live);
     }
 
     private void buildLiveSide(LinearLayout side, String teamLabel, String playingName, String scoreText,
@@ -1382,209 +1398,59 @@ public class ControlActivity extends Activity {
         startGame(false);
     }
 
-    /** Hộp "Chọn người chơi": mỗi đội 1 ô (hiện sẵn tên đã nhập, chạm để sửa) + chọn trong lớp; tên mới được thêm vào lớp (roster.json).
-     *  Enter / chạm ngoài ô = giữ chữ; chạm ra ngoài hộp hoặc HOÀN TẤT = lưu cả 2 đội; HUỶ = bỏ thay đổi. */
-    private void showTestDialog() {
-        if (classKey == null) { android.widget.Toast.makeText(this, "Chọn lớp trước khi chọn người chơi", android.widget.Toast.LENGTH_SHORT).show(); return; }
-        // Lớp phủ NGAY TRONG activity (không dùng Dialog/AutoCompleteTextView: trên K02 bàn phím không hiện).
-        // Mỗi đội 1 khung viền màu đội, chọn ĐỘC LẬP; khung đang chọn sáng + hiện nút, khung kia tối. Mặc định chọn ĐỎ trước.
-        // Mỗi khung: (1) ô tên → bàn phím, KHÔNG xổ danh sách; (2) nút "Chọn trong lớp" → xổ danh sách, KHÔNG bàn phím.
-        final ViewGroup content = findViewById(android.R.id.content);
-        // Chạm RA NGOÀI ô đang gõ (khung đội kia, vùng trống, tiêu đề...) → ẩn bàn phím + bỏ focus; cú chạm vẫn đi tiếp tới nơi được chạm (vd chọn khung đội kia).
-        final android.widget.FrameLayout overlay = new android.widget.FrameLayout(this) {
-            @Override public boolean dispatchTouchEvent(android.view.MotionEvent ev) {
-                if (ev.getActionMasked() == android.view.MotionEvent.ACTION_DOWN) {
-                    View f = findFocus();
-                    if (f instanceof EditText) {
-                        int[] loc = new int[2]; f.getLocationOnScreen(loc);
-                        float x = ev.getRawX(), y = ev.getRawY();
-                        boolean inside = x >= loc[0] && x <= loc[0] + f.getWidth() && y >= loc[1] && y <= loc[1] + f.getHeight();
-                        if (!inside) {
-                            android.view.inputmethod.InputMethodManager m = (android.view.inputmethod.InputMethodManager) getSystemService(INPUT_METHOD_SERVICE);
-                            if (m != null) m.hideSoftInputFromWindow(getWindowToken(), 0);
-                            f.clearFocus();
-                            requestFocus();
-                        }
-                    }
-                }
-                return super.dispatchTouchEvent(ev);
-            }
-        };
-        overlay.setBackgroundColor(0xAA000000);
-        overlay.setClickable(true);
-        overlay.setFocusableInTouchMode(true); // focus nằm ở lớp phủ, không dồn vào ô gõ → bàn phím chỉ hiện khi chạm ô gõ
-
-        LinearLayout box = new LinearLayout(this);
-        box.setOrientation(LinearLayout.VERTICAL);
-        int pad = UiUtil.dp(this, 14);
-        box.setPadding(pad, pad, pad, pad);
-        box.setBackground(UiUtil.roundedRect(UiUtil.ContextColor(this, R.color.panel), 16, UiUtil.ContextColor(this, R.color.border), 1, this));
-        // Hàng đầu: tiêu đề + "?" bên trái, HUỶ / HOÀN TẤT bên phải — nằm TRÊN CÙNG nên bàn phím (cao ~305/600px) không bao giờ che.
-        LinearLayout header = new LinearLayout(this);
-        header.setOrientation(LinearLayout.HORIZONTAL);
-        header.setGravity(Gravity.CENTER_VERTICAL);
-        header.addView(UiUtil.label(this, "Chọn người chơi", 20f, R.color.text, true));
-        TextView help = UiUtil.label(this, "?", 16f, R.color.text_dim, true);
-        help.setGravity(Gravity.CENTER);
-        help.setBackground(UiUtil.roundedRect(0, 15, UiUtil.ContextColor(this, R.color.text_dim), 1, this));
-        LinearLayout.LayoutParams hlp = new LinearLayout.LayoutParams(UiUtil.dp(this, 30), UiUtil.dp(this, 30));
-        hlp.leftMargin = UiUtil.dp(this, 10);
-        header.addView(help, hlp);
-        header.addView(new View(this), new LinearLayout.LayoutParams(0, 1, 1f));
-        final LinearLayout btns = new LinearLayout(this);
-        btns.setOrientation(LinearLayout.HORIZONTAL);
-        header.addView(btns);
-        box.addView(header, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-        // Hướng dẫn nằm trong popover của nút "?" (không chiếm chỗ)
-        final TextView pop = UiUtil.label(this, "Lớp: " + classKey + ". Chạm khung đội để chọn; nhập tên mới hoặc chọn trong lớp (tên mới được thêm vào lớp). Phải có tên ít nhất 1 đội mới chơi được; đội để trống thì không chơi. Enter hoặc chạm ra ngoài ô = giữ tên; chạm ra ngoài hộp = lưu và đóng.", 13f, R.color.text, false);
-        pop.setPadding(UiUtil.dp(this, 12), UiUtil.dp(this, 10), UiUtil.dp(this, 12), UiUtil.dp(this, 10));
-        pop.setBackground(UiUtil.roundedRect(UiUtil.ContextColor(this, R.color.bg), 10, UiUtil.ContextColor(this, R.color.border), 1, this));
-        pop.setElevation(UiUtil.dp(this, 8));
-        pop.setVisibility(View.GONE);
-        pop.setOnClickListener(v -> pop.setVisibility(View.GONE));
-        box.setClickable(true);
-        box.setOnClickListener(v -> pop.setVisibility(View.GONE));
-
-        // Chỉ số đội: 0 = XANH (left máy chiếu), 1 = ĐỎ. Cột trái tablet = ĐỎ, cột phải = XANH (đảo so với máy chiếu).
-        final String[] labels = {"ĐỘI XANH", "ĐỘI ĐỎ"};
-        final int[] colors = {R.color.live, R.color.bad};
-        final String[] cur = {testLeft, testRight};
-        final LinearLayout[] frame = new LinearLayout[2], body = new LinearLayout[2];
-        // Bạn chọn từ danh sách: nhớ khoá (tên thật) kèm chữ đã điền — 2 bạn trùng tên thường gọi không bị lẫn.
-        final String[] chosenKey = {testLeft, testRight};
-        final String[] chosenText = {testLeft == null ? null : displayNameOfStudent(testLeft), testRight == null ? null : displayNameOfStudent(testRight)};
-        final TextView[] status = new TextView[2];           // tên hiện trên khung đang tối
-        final EditText[] ed = new EditText[2];               // chữ trong ô = tên được lưu
-        final int[] active = {1};                            // mặc định ĐỎ
-
-        final Runnable[] applyActive = new Runnable[1];
+    /** Sau 1 ván, quyền nhận bàn phím có thể còn nằm ở UnityPlayerActivity (màn chiếu) → showSoftInput bị bỏ qua.
+     *  Đưa task của tablet lên đầu để lấy lại focus rồi mới gọi bàn phím. */
+    private void showKeyboard(final EditText et) {
         final android.view.inputmethod.InputMethodManager imm = (android.view.inputmethod.InputMethodManager) getSystemService(INPUT_METHOD_SERVICE);
-
-        LinearLayout cols = new LinearLayout(this);
-        cols.setOrientation(LinearLayout.HORIZONTAL);
-        cols.setPadding(0, UiUtil.dp(this, 12), 0, 0);
-        box.addView(cols, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-        for (int k = 0; k < 2; k++) {
-            final int i = 1 - k; // k=0 (cột trái) → i=1 (ĐỎ); k=1 (cột phải) → i=0 (XANH)
-            LinearLayout f = new LinearLayout(this);
-            f.setOrientation(LinearLayout.VERTICAL);
-            f.setPadding(UiUtil.dp(this, 12), UiUtil.dp(this, 8), UiUtil.dp(this, 12), UiUtil.dp(this, 10));
-            frame[i] = f;
-            f.addView(UiUtil.label(this, labels[i], 16f, colors[i], true));
-            status[i] = UiUtil.label(this, "", 22f, R.color.text, true);
-            status[i].setPadding(0, UiUtil.dp(this, 14), 0, UiUtil.dp(this, 4));
-            status[i].setMinHeight(UiUtil.dp(this, 70));
-            f.addView(status[i]);
-
-            LinearLayout bd = new LinearLayout(this);
-            bd.setOrientation(LinearLayout.VERTICAL);
-            body[i] = bd;
-            // Chọn trong lớp — mở danh sách TOÀN MÀN HÌNH, không bàn phím (nút nằm DƯỚI ô tên)
-            TextView drop = UiUtil.label(this, "Chọn trong lớp  ›", 18f, R.color.text, true);
-            drop.setGravity(Gravity.CENTER_VERTICAL);
-            drop.setPadding(UiUtil.dp(this, 12), UiUtil.dp(this, 12), UiUtil.dp(this, 12), UiUtil.dp(this, 12));
-            drop.setBackground(UiUtil.roundedRect(UiUtil.ContextColor(this, R.color.bg), 10, UiUtil.ContextColor(this, colors[i]), 1, this));
-            bd.addView(drop,new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-            drop.setOnClickListener(v -> {
-                if (imm != null) imm.hideSoftInputFromWindow(overlay.getWindowToken(), 0);
-                overlay.requestFocus();
-                pop.setVisibility(View.GONE);
-                String selected = ed[i].getText().toString().equals(chosenText[i]) ? chosenKey[i] : null;
-                showClassList(labels[i], colors[i], selected, st -> {
-                    chosenKey[i] = st.name; chosenText[i] = st.display;
-                    ed[i].setText(st.display);
-                });
-            });
-            // Ô tên — chạm là bàn phím, tuyệt đối không xổ danh sách. CAP_WORDS chỉ là gợi ý viết hoa, lúc lưu giữ nguyên chữ đã nhập.
-            final EditText et = new EditText(this);
-            et.setSingleLine(true);
-            et.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_CAP_WORDS);
-            et.setImeOptions(android.view.inputmethod.EditorInfo.IME_ACTION_DONE | android.view.inputmethod.EditorInfo.IME_FLAG_NO_EXTRACT_UI);
-            et.setTextSize(20f);
-            et.setHint("Nhập tên mới");
-            if (cur[i] != null) et.setText(displayNameOfStudent(cur[i]));
-            et.setTextColor(UiUtil.ContextColor(this, R.color.text));
-            et.setHintTextColor(UiUtil.ContextColor(this, R.color.text_dim));
-            et.setOnClickListener(v -> { if (imm != null) imm.showSoftInput(et, android.view.inputmethod.InputMethodManager.SHOW_IMPLICIT); });
-            et.setOnFocusChangeListener((v, has) -> { if (has) pop.setVisibility(View.GONE); });
-            ed[i] = et;
-            bd.addView(et, 0, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT)); // ô tên TRÊN, chọn trong lớp DƯỚI
-            f.addView(bd);
-            // Chạm vào khung đang tối → chọn đội đó
-            f.setOnClickListener(v -> { pop.setVisibility(View.GONE); if (active[0] != i) { active[0] = i; applyActive[0].run(); } });
-            LinearLayout.LayoutParams flp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
-            flp.setMargins(k == 0 ? 0 : UiUtil.dp(this, 8), 0, k == 0 ? UiUtil.dp(this, 8) : 0, 0);
-            cols.addView(f, flp);
+        if (imm == null) return;
+        Log.i(TAG, "showKeyboard: windowFocus=" + hasWindowFocus() + " imeActive=" + imm.isActive(et));
+        try {
+            ((android.app.ActivityManager) getSystemService(ACTIVITY_SERVICE)).moveTaskToFront(getTaskId(), 0);
+        } catch (SecurityException e) {
+            Log.w(TAG, "moveTaskToFront: " + e);
         }
-        applyActive[0] = () -> {
-            if (imm != null) imm.hideSoftInputFromWindow(overlay.getWindowToken(), 0);
-            overlay.requestFocus();
-            for (int t = 0; t < 2; t++) {
-                boolean on = active[0] == t;
-                int fill = UiUtil.ContextColor(this, on ? R.color.panel : R.color.bg);
-                frame[t].setBackground(UiUtil.roundedRect(fill, 14, UiUtil.ContextColor(this, colors[t]), on ? 4 : 2, this));
-                frame[t].setAlpha(on ? 1f : 0.65f);
-                body[t].setVisibility(on ? View.VISIBLE : View.GONE);
-                // Đội đang tối vẫn hiện tên đã nhập để kiểm tra nhanh
-                String v = ed[t].getText().toString().trim();
-                status[t].setText(v.isEmpty() ? "Chưa chọn" : v);
-                status[t].setAlpha(v.isEmpty() ? 0.55f : 1f);
-                status[t].setVisibility(on ? View.GONE : View.VISIBLE);
-            }
-        };
-
-        TextView cancel = bigButton("HUỶ", R.color.idle, 0xFFFFFFFF, 90, 13f, 10);
-        TextView done = bigButton("HOÀN TẤT", R.color.good, 0xFF0B1710, 140, 13f, 10);
-        for (TextView b : new TextView[]{cancel, done}) {
-            LinearLayout.LayoutParams blp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-            blp.leftMargin = UiUtil.dp(this, 6);
-            btns.addView(b, blp);
-        }
-
-        final Runnable close = () -> {
-            if (imm != null) imm.hideSoftInputFromWindow(overlay.getWindowToken(), 0);
-            content.removeView(overlay);
-            setImmersive();
-        };
-        cancel.setOnClickListener(v -> close.run());
-        final Runnable finishAll = () -> {
-            String[] out = new String[2];
-            for (int t = 0; t < 2; t++) {
-                String typed = ed[t].getText().toString();
-                out[t] = typed.equals(chosenText[t]) ? chosenKey[t] : resolveTestName(typed);
-            }
-            testLeft = out[0]; testRight = out[1];
-            close.run();
-            renderAll();
-        };
-        done.setOnClickListener(v -> finishAll.run());
-        help.setOnClickListener(v -> {
-            if (imm != null) imm.hideSoftInputFromWindow(overlay.getWindowToken(), 0);
-            overlay.requestFocus();
-            pop.setVisibility(pop.getVisibility() == View.VISIBLE ? View.GONE : View.VISIBLE);
-        });
-        for (EditText e : ed) e.setOnEditorActionListener((v, actionId, ev) -> {
-            if (actionId == android.view.inputmethod.EditorInfo.IME_ACTION_DONE) { if (imm != null) imm.hideSoftInputFromWindow(overlay.getWindowToken(), 0); overlay.requestFocus(); return true; }
-            return false;
-        });
-
-        android.widget.FrameLayout.LayoutParams lp = new android.widget.FrameLayout.LayoutParams(UiUtil.dp(this, 780), ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.TOP | Gravity.CENTER_HORIZONTAL);
-        lp.topMargin = UiUtil.dp(this, 10);
-        // Nền tối là View riêng (không đặt click lên overlay: overlay focusableInTouchMode sẽ nuốt cú chạm đầu). Chạm ra ngoài hộp = lưu và đóng.
-        View scrim = new View(this);
-        scrim.setOnClickListener(v -> finishAll.run());
-        overlay.addView(scrim, new android.widget.FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
-        overlay.addView(box, lp);
-        android.widget.FrameLayout.LayoutParams plp = new android.widget.FrameLayout.LayoutParams(UiUtil.dp(this, 520), ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.TOP | Gravity.CENTER_HORIZONTAL);
-        plp.topMargin = UiUtil.dp(this, 68);
-        overlay.addView(pop, plp);
-        getWindow().setSoftInputMode(android.view.WindowManager.LayoutParams.SOFT_INPUT_ADJUST_PAN | android.view.WindowManager.LayoutParams.SOFT_INPUT_STATE_HIDDEN);
-        content.addView(overlay, new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
-        applyActive[0].run();
+        et.postDelayed(() -> {
+            if (!et.isAttachedToWindow() || !et.hasFocus()) return;
+            imm.restartInput(et);
+            imm.showSoftInput(et, 0);
+        }, 150);
     }
 
-    /** Danh sách học sinh của lớp, TOÀN MÀN HÌNH (như Quản lý lớp): tên thường gọi + tên đầy đủ, sắp theo 1 trong 2; chạm 1 bạn → OK. */
-    private void showClassList(String teamLabel, int colorRes, String selectedKey, java.util.function.Consumer<ClassRepo.Student> onOk) {
+    /** CHỌN NGƯỜI CHƠI: mở THẲNG danh sách lớp. Bạn chưa có tên thì bấm "+ Học sinh". */
+    private void openPlayerPicker() {
+        if (classKey == null) { android.widget.Toast.makeText(this, "Chọn lớp trước khi chọn người chơi", android.widget.Toast.LENGTH_SHORT).show(); return; }
+        final String[] before = {testLeft, testRight}; // 0 = XANH, 1 = ĐỎ
+        for (int t = 0; t < 2; t++) {
+            boolean inClass = false;
+            for (ClassRepo.Student st : roster.inClass(classKey)) if (st.name.equals(before[t])) inClass = true;
+            if (!inClass) before[t] = null;
+        }
+        java.util.function.BiConsumer<ClassRepo.Student, ClassRepo.Student> apply = (red, blue) -> {
+            // Ô trống: chỉ xoá bạn vừa bỏ chọn trong danh sách, tên ngoài danh sách thì giữ.
+            if (blue != null) testLeft = blue.name; else if (before[0] != null) testLeft = null;
+            if (red != null) testRight = red.name; else if (before[1] != null) testRight = null;
+            renderAll();
+        };
+        showClassList(before[1], before[0], apply);
+    }
+
+    private boolean listByFullName = false, listAscending = true, listFewFirst = false; // nhớ cách sắp giữa các lần mở
+
+    /** So tên tiếng Việt như Quản lý lớp: TÊN trước, rồi tên đệm, rồi họ (so từng tiếng từ cuối lên). */
+    private static int compareVnName(String a, String b) {
+        java.text.Collator vi = java.text.Collator.getInstance(java.util.Locale.forLanguageTag("vi"));
+        vi.setStrength(java.text.Collator.PRIMARY);
+        String[] x = a.trim().split("\\s+"), y = b.trim().split("\\s+");
+        for (int i = 1; i <= Math.min(x.length, y.length); i++) {
+            int r = vi.compare(x[x.length - i], y[y.length - i]);
+            if (r != 0) return r;
+        }
+        return x.length - y.length;
+    }
+
+    /** Danh sách học sinh TOÀN MÀN HÌNH, chọn luôn 2 bạn (bạn đầu = ĐỎ, bạn sau = XANH). Đủ 2 bạn mà chạm bạn khác thì
+     *  thay người được chọn LÂU NHẤT; chạm lại tên đang chọn = bỏ. OK trả về (đỏ, xanh), ô trống = null. */
+    private void showClassList(String redKey, String blueKey, java.util.function.BiConsumer<ClassRepo.Student, ClassRepo.Student> onOk) {
         final ViewGroup content = findViewById(android.R.id.content);
         final LinearLayout screen = new LinearLayout(this);
         screen.setOrientation(LinearLayout.VERTICAL);
@@ -1592,84 +1458,271 @@ public class ControlActivity extends Activity {
         screen.setClickable(true);
         screen.setElevation(UiUtil.dp(this, 12));
         int pad = UiUtil.dp(this, 14);
-        screen.setPadding(pad, pad, pad, 0);
+        screen.setPadding(pad, UiUtil.dp(this, 10), pad, 0);
 
         final List<ClassRepo.Student> students = new ArrayList<>(roster.inClass(classKey));
-        final String[] selected = {selectedKey};
-        final boolean[] byFullName = {false};
+        java.util.Calendar day = java.util.Calendar.getInstance();
+        day.set(java.util.Calendar.HOUR_OF_DAY, 0);
+        day.set(java.util.Calendar.MINUTE, 0);
+        day.set(java.util.Calendar.SECOND, 0);
+        day.set(java.util.Calendar.MILLISECOND, 0);
+        final java.util.Map<String, Integer> today = scoreStore.playsSince(day.getTimeInMillis());
+
+        final int RED = 0, BLUE = 1;
+        final int[] colors = {R.color.bad, R.color.live};
+        final String[] picked = {redKey, blueKey};
+        final java.util.ArrayList<Integer> order = new java.util.ArrayList<>(); // ô được chọn trước đứng đầu
+        for (int k = 0; k < 2; k++) if (picked[k] != null) order.add(k);
+        final Runnable[] fill = new Runnable[1];
+        final java.util.function.Consumer<String> tap = key -> {
+            int slot = key.equals(picked[RED]) ? RED : key.equals(picked[BLUE]) ? BLUE : -1;
+            if (slot >= 0) {
+                picked[slot] = null;
+                order.remove(Integer.valueOf(slot));
+            } else {
+                int target = picked[RED] == null ? RED : picked[BLUE] == null ? BLUE : order.get(0);
+                picked[target] = key;
+                order.remove(Integer.valueOf(target));
+                order.add(target);
+            }
+            fill[0].run();
+        };
 
         LinearLayout header = new LinearLayout(this);
         header.setOrientation(LinearLayout.HORIZONTAL);
         header.setGravity(Gravity.CENTER_VERTICAL);
-        header.addView(UiUtil.label(this, teamLabel + " · Lớp " + classKey + " (" + students.size() + ")", 18f, colorRes, true),
-                new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-        final TextView sortAlias = bigButton("Tên thường gọi", R.color.idle, 0xFFFFFFFF, 140, 13f, 10);
-        final TextView sortFull = bigButton("Tên đầy đủ", R.color.idle, 0xFFFFFFFF, 120, 13f, 10);
-        TextView cancel = bigButton("HUỶ", R.color.idle, 0xFFFFFFFF, 90, 13f, 10);
-        final TextView ok = bigButton("OK", R.color.good, 0xFF0B1710, 120, 13f, 10);
-        header.addView(sortAlias); header.addView(sortFull); header.addView(cancel); header.addView(ok);
+        final TextView[] chip = {bigButton("", R.color.bad, 0xFFFFFFFF, 150, 15f, 9), bigButton("", R.color.live, 0xFFFFFFFF, 150, 15f, 9)};
+        TextView swap = bigButton("⇄", R.color.idle, 0xFFFFFFFF, 44, 15f, 9);
+        final TextView few = bigButton("Ít chơi lên trước", R.color.idle, 0xFFFFFFFF, 120, 13f, 10);
+        final TextView sortAlias = bigButton("Tên gọi", R.color.idle, 0xFFFFFFFF, 104, 13f, 10);
+        final TextView sortFull = bigButton("Tên đầy đủ", R.color.idle, 0xFFFFFFFF, 128, 13f, 10);
+        TextView add = bigButton("+ Học sinh", R.color.live, 0xFFFFFFFF, 100, 13f, 10);
+        TextView cancel = bigButton("HUỶ", R.color.idle, 0xFFFFFFFF, 54, 13f, 10);
+        final TextView ok = bigButton("OK", R.color.good, 0xFF0B1710, 66, 13f, 10);
+        View space = new View(this);
+        for (View v : new View[]{chip[RED], swap, chip[BLUE], add, space, few, sortAlias, sortFull, cancel, ok}) {
+            if (v == space) { header.addView(v, new LinearLayout.LayoutParams(0, 1, 1f)); continue; }
+            LinearLayout.LayoutParams lp = (LinearLayout.LayoutParams) v.getLayoutParams();
+            lp.leftMargin = lp.rightMargin = UiUtil.dp(this, 3);
+            header.addView(v);
+        }
+        for (TextView c : chip) {
+            c.setSingleLine(true);
+            c.setEllipsize(android.text.TextUtils.TruncateAt.END);
+        }
         screen.addView(header);
 
         android.widget.ScrollView sv = new android.widget.ScrollView(this);
         final LinearLayout table = new LinearLayout(this);
-        table.setOrientation(LinearLayout.VERTICAL);
-        table.setPadding(0, UiUtil.dp(this, 8), 0, UiUtil.dp(this, 14));
+        table.setOrientation(LinearLayout.HORIZONTAL);
+        table.setPadding(0, UiUtil.dp(this, 6), 0, UiUtil.dp(this, 6));
         sv.addView(table);
         screen.addView(sv, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
 
-        final Runnable[] fill = new Runnable[1];
         fill[0] = () -> {
-            java.text.Collator vi = java.text.Collator.getInstance(new java.util.Locale("vi", "VN"));
-            java.util.Collections.sort(students, (a, b) -> byFullName[0] ? vi.compare(a.name, b.name) : vi.compare(a.display, b.display));
-            sortAlias.setAlpha(byFullName[0] ? 0.5f : 1f);
-            sortFull.setAlpha(byFullName[0] ? 1f : 0.5f);
-            ok.setEnabled(selected[0] != null);
-            ok.setAlpha(selected[0] != null ? 1f : 0.4f);
+            final boolean full = listByFullName;
+            java.util.Collections.sort(students, (x, y) -> {
+                if (listFewFirst) {
+                    int d = Integer.compare(today.getOrDefault(x.name, 0), today.getOrDefault(y.name, 0));
+                    if (d != 0) return d;
+                }
+                String a = full ? x.full : x.display, b = full ? y.full : y.display;
+                int r = compareVnName(ClassRepo.baseName(a), ClassRepo.baseName(b));
+                if (r == 0) r = a.compareTo(b);
+                return listAscending ? r : -r;
+            });
+            String dir = listAscending ? " A→Z" : " Z→A";
+            sortAlias.setText("Tên gọi" + (full ? "" : dir));
+            sortFull.setText("Tên đầy đủ" + (full ? dir : ""));
+            sortAlias.setAlpha(full ? 0.5f : 1f);
+            sortFull.setAlpha(full ? 1f : 0.5f);
+            few.setAlpha(listFewFirst ? 1f : 0.5f);
+            for (int k = 0; k < 2; k++) {
+                String label = null;
+                for (ClassRepo.Student st : students) if (st.name.equals(picked[k])) label = full ? st.full : st.display;
+                chip[k].setText(label != null ? label + "  ✕" : (k == RED ? "Đỏ: chưa chọn" : "Xanh: chưa chọn"));
+                chip[k].setTextColor(label != null ? 0xFFFFFFFF : UiUtil.ContextColor(this, colors[k]));
+                chip[k].setBackground(UiUtil.roundedRect(UiUtil.ContextColor(this, label != null ? colors[k] : R.color.panel), 10,
+                        UiUtil.ContextColor(this, colors[k]), 2, this));
+            }
             table.removeAllViews();
-            LinearLayout line = null;
-            for (int n = 0; n < students.size(); n++) {
-                final ClassRepo.Student st = students.get(n);
-                if (n % 2 == 0) { line = new LinearLayout(this); line.setOrientation(LinearLayout.HORIZONTAL); table.addView(line); }
-                boolean on = st.name.equals(selected[0]);
+            if (students.isEmpty()) {
+                table.addView(UiUtil.label(this, "Lớp chưa có học sinh — bấm + Học sinh.", 16f, R.color.text_dim, false));
+                return;
+            }
+            // Ô TO cho ngón tay (2 dòng tên), chấp nhận cuộn. Đến 30 bạn: 2 cột; đông hơn: 3 cột. Đầy cột trái mới sang phải.
+            int n = students.size();
+            int cols = n > 30 ? 3 : 2;
+            int perColumn = (n + cols - 1) / cols;
+            int margin = UiUtil.dp(this, 3);
+            int rowHeight = UiUtil.dp(this, 62);
+            LinearLayout[] columns = new LinearLayout[cols];
+            for (int c = 0; c < cols; c++) {
+                columns[c] = new LinearLayout(this);
+                columns[c].setOrientation(LinearLayout.VERTICAL);
+                table.addView(columns[c], new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+            }
+            for (int i = 0; i < n; i++) {
+                final ClassRepo.Student st = students.get(i);
+                int slot = st.name.equals(picked[RED]) ? RED : st.name.equals(picked[BLUE]) ? BLUE : -1;
+                int played = today.getOrDefault(st.name, 0);
+                boolean on = slot >= 0;
                 LinearLayout cell = new LinearLayout(this);
                 cell.setOrientation(LinearLayout.HORIZONTAL);
                 cell.setGravity(Gravity.CENTER_VERTICAL);
-                cell.setPadding(UiUtil.dp(this, 10), UiUtil.dp(this, 8), UiUtil.dp(this, 10), UiUtil.dp(this, 8));
-                cell.setBackground(UiUtil.roundedRect(UiUtil.ContextColor(this, R.color.panel), 10,
-                        UiUtil.ContextColor(this, on ? colorRes : R.color.border), on ? 3 : 1, this));
-                cell.addView(UiUtil.label(this, String.valueOf(n + 1), 14f, R.color.text_dim, false),
-                        new LinearLayout.LayoutParams(UiUtil.dp(this, 32), ViewGroup.LayoutParams.WRAP_CONTENT));
-                cell.addView(UiUtil.label(this, st.display, 18f, R.color.text, true),
-                        new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-                cell.addView(UiUtil.label(this, st.name, 15f, R.color.text_dim, false),
-                        new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1.4f));
-                cell.setOnClickListener(v -> { selected[0] = st.name; fill[0].run(); });
-                LinearLayout.LayoutParams clp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1f);
-                clp.setMargins(UiUtil.dp(this, 3), UiUtil.dp(this, 3), UiUtil.dp(this, 3), UiUtil.dp(this, 3));
-                line.addView(cell, clp);
+                cell.setPadding(UiUtil.dp(this, 7), 0, UiUtil.dp(this, 7), 0);
+                // Được chọn: nền màu đội; đã chơi hôm nay: nền xám; chưa chơi: nền trắng.
+                int bg = on ? UiUtil.ContextColor(this, colors[slot]) : played > 0 ? 0xFFE2DFD8 : UiUtil.ContextColor(this, R.color.panel);
+                cell.setBackground(UiUtil.roundedRect(bg, 7, on ? bg : UiUtil.ContextColor(this, R.color.border), 1, this));
+                TextView number = UiUtil.label(this, String.valueOf(i + 1), 12f, R.color.text_dim, false);
+                // Tên đang sắp xếp theo = tên chính (đứng trước, in đậm), tên còn lại đứng sau và nhạt.
+                TextView main = UiUtil.label(this, full ? st.full : st.display, 19f, R.color.text, true);
+                TextView sub = UiUtil.label(this, full ? st.display : st.full, 13f, R.color.text_dim, false);
+                LinearLayout names = new LinearLayout(this);
+                names.setOrientation(LinearLayout.VERTICAL);
+                for (TextView t : new TextView[]{main, sub}) {
+                    t.setSingleLine(true);
+                    t.setEllipsize(android.text.TextUtils.TruncateAt.END);
+                    names.addView(t);
+                }
+                cell.addView(number, new LinearLayout.LayoutParams(UiUtil.dp(this, 26), ViewGroup.LayoutParams.WRAP_CONTENT));
+                cell.addView(names, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+                if (played > 0) cell.addView(UiUtil.label(this, "✓" + played, 15f, R.color.text, true));
+                if (on) {
+                    for (TextView t : new TextView[]{number, main, sub}) t.setTextColor(0xFFFFFFFF);
+                    if (played > 0) ((TextView) cell.getChildAt(cell.getChildCount() - 1)).setTextColor(0xFFFFFFFF);
+                }
+                cell.setOnClickListener(v -> tap.accept(st.name));
+                LinearLayout.LayoutParams clp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, rowHeight);
+                clp.setMargins(margin + 2, margin, margin + 2, margin);
+                columns[i / perColumn].addView(cell, clp);
             }
-            if (students.size() % 2 == 1) line.addView(new View(this), new LinearLayout.LayoutParams(0, 1, 1f));
-            if (students.isEmpty()) table.addView(UiUtil.label(this, "Lớp chưa có học sinh — gõ tên mới ở ô tên.", 16f, R.color.text_dim, false));
         };
 
-        sortAlias.setOnClickListener(v -> { byFullName[0] = false; fill[0].run(); });
-        sortFull.setOnClickListener(v -> { byFullName[0] = true; fill[0].run(); });
+        for (int k = 0; k < 2; k++) {
+            final int slot = k;
+            chip[k].setOnClickListener(v -> { if (picked[slot] != null) tap.accept(picked[slot]); });
+        }
+        swap.setOnClickListener(v -> {
+            String red = picked[RED];
+            picked[RED] = picked[BLUE];
+            picked[BLUE] = red;
+            for (int i = 0; i < order.size(); i++) order.set(i, 1 - order.get(i));
+            fill[0].run();
+        });
+        few.setOnClickListener(v -> { listFewFirst = !listFewFirst; fill[0].run(); });
+        // Giống Quản lý lớp: bấm lại nút đang chọn thì đảo chiều, bấm sang nút kia thì về A→Z.
+        sortAlias.setOnClickListener(v -> { listAscending = listByFullName || !listAscending; listByFullName = false; fill[0].run(); });
+        sortFull.setOnClickListener(v -> { listAscending = !listByFullName || !listAscending; listByFullName = true; fill[0].run(); });
         cancel.setOnClickListener(v -> content.removeView(screen));
         ok.setOnClickListener(v -> {
-            for (ClassRepo.Student st : students) if (st.name.equals(selected[0])) { content.removeView(screen); onOk.accept(st); return; }
+            ClassRepo.Student red = null, blue = null;
+            for (ClassRepo.Student st : students) {
+                if (st.name.equals(picked[RED])) red = st;
+                if (st.name.equals(picked[BLUE])) blue = st;
+            }
+            content.removeView(screen);
+            onOk.accept(red, blue);
         });
+        // Thêm xong là chọn luôn: ô đỏ nếu trống, không thì ô xanh; đủ 2 thì thay bạn được chọn lâu nhất.
+        add.setOnClickListener(v -> showAddStudent(st -> {
+            boolean listed = false;
+            for (ClassRepo.Student s : students) if (s.name.equals(st.name)) listed = true;
+            if (!listed) students.add(st);
+            if (st.name.equals(picked[RED]) || st.name.equals(picked[BLUE])) fill[0].run(); else tap.accept(st.name);
+        }));
         content.addView(screen, new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
         fill[0].run();
     }
 
-    /** Chữ đã nhập/chọn → khoá tên học sinh: khớp tên gọi/tên thật trong lớp thì lấy tên thật; không khớp = học sinh mới, thêm vào lớp. Trống = null. */
-    private String resolveTestName(String typed) {
-        String t = typed == null ? "" : typed.trim();
-        if (t.isEmpty()) return null;
-        for (ClassRepo.Student st : roster.inClass(classKey)) if (st.display.equalsIgnoreCase(t) || st.name.equalsIgnoreCase(t)) return st.name;
-        ClassRepo.Student added = ClassRepo.addStudent(roster, classKey, t);
-        if (added == null) { android.widget.Toast.makeText(this, "Không thêm được \"" + t + "\" vào lớp (vẫn chơi với tên này)", android.widget.Toast.LENGTH_LONG).show(); return t; }
-        return added.name;
+    /** Hộp nhỏ "+ Học sinh" phủ trên danh sách (nằm sát trên để bàn phím không che). Trùng tên trong lớp thì hỏi lại. */
+    private void showAddStudent(java.util.function.Consumer<ClassRepo.Student> onAdded) {
+        final ViewGroup content = findViewById(android.R.id.content);
+        final android.widget.FrameLayout overlay = new android.widget.FrameLayout(this);
+        overlay.setBackgroundColor(0xAA000000);
+        overlay.setClickable(true);
+        overlay.setFocusableInTouchMode(true);
+        overlay.setElevation(UiUtil.dp(this, 16));
+        final android.view.inputmethod.InputMethodManager imm = (android.view.inputmethod.InputMethodManager) getSystemService(INPUT_METHOD_SERVICE);
+
+        LinearLayout box = new LinearLayout(this);
+        box.setOrientation(LinearLayout.VERTICAL);
+        int pad = UiUtil.dp(this, 14);
+        box.setPadding(pad, pad, pad, pad);
+        box.setBackground(UiUtil.roundedRect(UiUtil.ContextColor(this, R.color.panel), 16, UiUtil.ContextColor(this, R.color.border), 1, this));
+        box.addView(UiUtil.label(this, "Thêm học sinh vào lớp " + classKey, 20f, R.color.text, true));
+        final EditText et = new EditText(this);
+        et.setSingleLine(true);
+        et.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_CAP_WORDS);
+        et.setImeOptions(android.view.inputmethod.EditorInfo.IME_ACTION_DONE | android.view.inputmethod.EditorInfo.IME_FLAG_NO_EXTRACT_UI);
+        et.setTextSize(22f);
+        et.setHint("Họ và tên");
+        et.setTextColor(UiUtil.ContextColor(this, R.color.text));
+        et.setHintTextColor(UiUtil.ContextColor(this, R.color.text_dim));
+        box.addView(et, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        final TextView msg = UiUtil.label(this, "", 16f, R.color.text, false);
+        box.addView(msg);
+        final LinearLayout acts = new LinearLayout(this);
+        acts.setOrientation(LinearLayout.HORIZONTAL);
+        acts.setGravity(Gravity.END);
+        box.addView(acts, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+
+        final Runnable close = () -> {
+            if (imm != null) imm.hideSoftInputFromWindow(overlay.getWindowToken(), 0);
+            content.removeView(overlay);
+            setImmersive();
+        };
+        final java.util.function.Consumer<String> create = name -> {
+            ClassRepo.Student added = ClassRepo.addStudent(roster, classKey, name);
+            if (added == null) { android.widget.Toast.makeText(this, "Không thêm được \"" + name + "\" vào lớp", android.widget.Toast.LENGTH_LONG).show(); return; }
+            close.run();
+            onAdded.accept(added);
+        };
+        final Runnable submit = () -> {
+            final String name = et.getText().toString().trim();
+            if (name.isEmpty()) return;
+            final ClassRepo.Student same = ClassRepo.findInClass(roster, classKey, name);
+            if (same == null) { create.accept(name); return; }
+            msg.setText("Lớp đã có \"" + same.full + "\". Đây là bạn đó hay một bạn khác?");
+            TextView existing = bigButton("Chọn bạn đã có", R.color.good, 0xFF0B1710, 170, 14f, 10);
+            existing.setOnClickListener(v -> { close.run(); onAdded.accept(same); });
+            TextView other = bigButton("Thêm bạn khác", R.color.live, 0xFFFFFFFF, 160, 14f, 10);
+            other.setOnClickListener(v -> create.accept(name));
+            TextView cancel = bigButton("HUỶ", R.color.idle, 0xFFFFFFFF, 90, 14f, 10);
+            cancel.setOnClickListener(v -> close.run());
+            acts.removeAllViews();
+            for (TextView b : new TextView[]{cancel, existing, other}) acts.addView(b);
+        };
+        final Runnable form = () -> {
+            msg.setText("");
+            TextView cancel = bigButton("HUỶ", R.color.idle, 0xFFFFFFFF, 90, 14f, 10);
+            cancel.setOnClickListener(v -> close.run());
+            TextView ok = bigButton("THÊM", R.color.good, 0xFF0B1710, 130, 14f, 10);
+            ok.setOnClickListener(v -> submit.run());
+            acts.removeAllViews();
+            acts.addView(cancel);
+            acts.addView(ok);
+        };
+        form.run();
+        et.addTextChangedListener(new android.text.TextWatcher() {
+            @Override public void beforeTextChanged(CharSequence c, int start, int count, int after) {}
+            @Override public void onTextChanged(CharSequence c, int start, int before, int count) {}
+            @Override public void afterTextChanged(android.text.Editable e) { form.run(); }
+        });
+        et.setOnEditorActionListener((v, actionId, ev) -> {
+            if (actionId != android.view.inputmethod.EditorInfo.IME_ACTION_DONE) return false;
+            submit.run();
+            return true;
+        });
+        et.setOnClickListener(v -> showKeyboard(et));
+        et.setOnFocusChangeListener((v, has) -> { if (has) showKeyboard(et); });
+
+        android.widget.FrameLayout.LayoutParams blp = new android.widget.FrameLayout.LayoutParams(UiUtil.dp(this, 640), ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.TOP | Gravity.CENTER_HORIZONTAL);
+        blp.topMargin = UiUtil.dp(this, 20);
+        overlay.addView(box, blp);
+        getWindow().setSoftInputMode(android.view.WindowManager.LayoutParams.SOFT_INPUT_ADJUST_PAN | android.view.WindowManager.LayoutParams.SOFT_INPUT_STATE_HIDDEN);
+        content.addView(overlay, new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+        et.requestFocus();
     }
 
     private String displayNameOfStudent(String name) {

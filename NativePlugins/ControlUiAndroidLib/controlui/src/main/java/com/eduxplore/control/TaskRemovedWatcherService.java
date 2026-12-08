@@ -1,5 +1,6 @@
 package com.eduxplore.control;
 
+import android.app.ActivityManager;
 import android.app.Service;
 import android.content.Intent;
 import android.os.IBinder;
@@ -30,10 +31,20 @@ public class TaskRemovedWatcherService extends Service {
         return null;
     }
 
+    /** Mặc định service là STICKY: bị kill xong Android tự dựng lại process → app "tắt không hẳn". */
+    @Override
+    public int onStartCommand(Intent intent, int flags, int startId) {
+        return START_NOT_STICKY;
+    }
+
     @Override
     public void onTaskRemoved(Intent rootIntent) {
-        Log.i(TAG, "onTaskRemoved: 1 task bị tắt qua Recents — kill cả process để dọn sạch mọi display");
+        Log.i(TAG, "onTaskRemoved: 1 task bị tắt qua Recents — gỡ mọi task rồi kill process");
         super.onTaskRemoved(rootIntent);
+        // Gỡ task còn lại TRƯỚC khi kill: nếu activity của nó còn sống, Android coi là crash và mở lại.
+        ActivityManager am = (ActivityManager) getSystemService(ACTIVITY_SERVICE);
+        if (am != null) for (ActivityManager.AppTask task : am.getAppTasks()) task.finishAndRemoveTask();
+        stopSelf();
         Process.killProcess(Process.myPid());
     }
 }

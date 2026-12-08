@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
+    <!-- ControlActivity tự đưa task của mình lên đầu để lấy lại bàn phím sau 1 ván (showKeyboard). -->
+    <uses-permission android:name="android.permission.REORDER_TASKS" />
+
     <application>
         <!-- Dọn sạch cả 2 display khi user tắt app qua Recents — xem
              TaskRemovedWatcherService.java (ControlActivity/UnityPlayerActivity ở 2 task
