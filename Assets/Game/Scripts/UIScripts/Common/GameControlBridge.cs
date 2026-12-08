@@ -245,7 +245,8 @@ public class GameControlBridge : Singleton<GameControlBridge>
         if (freeze)
         {
             foreach (var a in FindObjectsByType<AudioSource>(FindObjectsSortMode.None))
-                if (a != null && a.ignoreListenerPause && a.isPlaying) { a.Pause(); _frozenSources.Add(a); }
+                // AudioKeepAlive (không nghe thấy) phải chạy cả lúc Pause/Stop, kẻo loa ngủ rồi cụt tiếng khi chơi lại
+                if (a != null && a.ignoreListenerPause && a.isPlaying && a.name != nameof(AudioKeepAlive)) { a.Pause(); _frozenSources.Add(a); }
         }
         else
         {

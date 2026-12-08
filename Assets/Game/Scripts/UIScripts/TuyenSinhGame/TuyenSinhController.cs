@@ -20,16 +20,21 @@ using UnityEngine.UI;
 /// </summary>
 public class TuyenSinhController : MonoBehaviour
 {
-    [Serializable] public class Opt { public string img; public string text; public float size; }
+    [Serializable] public class Opt { public string img; public string text; public float size; public string name; }   // name = tên ghi log khi đáp án là ảnh
     [Serializable] public class Deco { public string img; public float x, y, w, h; }
     [Serializable] public class Question
     {
         public string id, group, say, audio, layout, shuffle;
         public string other;               // id câu mà bé bên đỏ làm cùng lúc (khác đề, không nhìn theo được)
+        public bool bare;                  // true = ảnh đáp án tự là ô (ô vuông trong suốt / mảnh khối), không lót ô tròn trắng
         public float mult, disc;           // mult = hệ số nhân thời gian cơ bản
         public int correct;
         public Opt[] options;
         public Deco[] prompt;
+        public string pool;                // trong đề: rút 1 câu của nhóm này từ "bank"; trong bank: thuộc nhóm nào
+        public bool perSide;               // 2 bé nhận 2 biến thể khác nhau (chỉ khi câu đọc không nêu đáp án)
+        public string subject;             // con/vật được hỏi — 1 đề không hỏi lại cùng subject
+        [NonSerialized] public Question alt;   // câu của bé bên đỏ, gán lúc dựng đề
     }
     [Serializable] public class LetterSet
     {
@@ -37,7 +42,7 @@ public class TuyenSinhController : MonoBehaviour
         public float mult;
         public string[] vowels, consonants, chars, audio, similar, never_together;
     }
-    [Serializable] public class Data { public Question[] questions; public Question[] tutorial; public LetterSet letters; }
+    [Serializable] public class Data { public Question[] questions; public Question[] tutorial; public LetterSet letters; public Question[] bank; }
 
     class Side
     {
@@ -46,7 +51,7 @@ public class TuyenSinhController : MonoBehaviour
         public bool active = true;
         public RectTransform layer;          // nội dung của câu hiện tại
         public readonly List<TuyenSinhTile> tiles = new List<TuyenSinhTile>();
-        public Image startZone;
+        public Image startZone, startRing, feet;
         public float lastAnswerAreaTap = -99f, lastStartTap = -99f;
         public bool done;
         public int chosen = -1;              // chỉ số đáp án GỐC (trước khi xáo)
@@ -66,6 +71,11 @@ public class TuyenSinhController : MonoBehaviour
         { "arc3",    new[] { new Vector2(-170, 415), new Vector2(0, 345), new Vector2(170, 415) } },
         { "arc2",    new[] { new Vector2(-170, 415), new Vector2(170, 415) } },
         { "arc2low", new[] { new Vector2(-170, 425), new Vector2(170, 425) } },
+        // to và nhỏ (theo bản web): ảnh trần, cỡ = "size" của từng đáp án, CHUNG đáy — y ở đây là mép dưới
+        { "tonho",   new[] { new Vector2(-133, 480), new Vector2(133, 480) } },
+        // câu quy luật: các ô đều nhau trên cung tròn quanh bàn chân (tâm y=553). Ô nhỏ hơn nên bán kính 190 / 200 để MÉP ô cách chân ≈145 như các câu khác
+        { "u4",      new[] { new Vector2(-174, 476), new Vector2(-71, 377), new Vector2(71, 377), new Vector2(174, 476) } },
+        { "arc3low", new[] { new Vector2(-176, 459), new Vector2(0, 353), new Vector2(176, 459) } },
         { "u6",      new[] { new Vector2(-185, 515), new Vector2(-155, 405), new Vector2(-68, 320),
                              new Vector2(68, 320), new Vector2(155, 405), new Vector2(185, 515) } },
     };
@@ -107,7 +117,7 @@ public class TuyenSinhController : MonoBehaviour
             s.active = solo < 0 || solo == s.slot;
             if (s.active) PlayerRecognitionService.Instance.RecognizeSlot(s.slot);
         }
-        MusicManager.Instance?.SetMusicVolumeMultiplier(0.15f);
+        MusicManager.Instance?.PlayGameplayMusic();   // âm lượng theo đúng thanh Nhạc nền trong Cài đặt
 
         var session = GameSessionManager.Instance;
         hud.Initialize(null, session.GetDisplayName1(), session.GetDisplayName2());
@@ -128,7 +138,6 @@ public class TuyenSinhController : MonoBehaviour
     {
         if (Current == this) Current = null;
         if (!Application.isPlaying) return;
-        MusicManager.Instance?.SetMusicVolumeMultiplier(1f);
         if (_inTutorial) GameControlBridge.PushTutorialRunning(false);
     }
 
@@ -143,7 +152,7 @@ public class TuyenSinhController : MonoBehaviour
 
     IEnumerator Run()
     {
-        yield return null;
+        yield return new WaitForSeconds(0.8f);   // chờ loa bật hẳn trước câu đọc đầu tiên
         if (GameSettings.Instance == null || GameSettings.Instance.ShowTutorial) yield return Tutorial();
 
         ClearQuestion();
@@ -219,7 +228,7 @@ public class TuyenSinhController : MonoBehaviour
         Destroy(host.gameObject, 2f);
     }
 
-    /// <summary>Đếm ngược trên HUD. Đọc đề xong ReplayAfter giây thì đọc lại 1 lần, đang đọc lại thì đồng hồ đứng.
+    /// <summary>Đếm ngược trên HUD. Cứ đếm ReplayAfter giây thì dừng để đọc lại đề (đồng hồ đứng, vẫn chọn được).
     /// Kết thúc sớm khi mọi bé đã chọn.</summary>
     IEnumerator Countdown(float seconds, bool skippable)
     {
@@ -233,9 +242,10 @@ public class TuyenSinhController : MonoBehaviour
             if (_replaying > 0f) { _replaying -= Time.deltaTime; continue; }
             left -= Time.deltaTime;
             foreach (var s in Active) if (!s.done) s.answerTime = seconds - left;
-            if (_canReplay && left > 0f && (_replayWait += Time.deltaTime) >= ReplayAfter)
+            // câu dài giãn nhịp đọc lại theo hệ số thời gian: x1 = 2s, x2 = 4s, x4 = 8s
+            if (_canReplay && left > 0f && (_replayWait += Time.deltaTime) >= ReplayAfter * Mathf.Max(1f, _question.mult))
             {
-                _replayWait = 0f;   // lặp: đếm 2s → dừng đọc lại → đếm tiếp 2s → …
+                _replayWait = 0f;   // lặp: đếm → dừng đọc lại → đếm tiếp → …
                 _replaying = PlayClip(_question.audio);
             }
         }
@@ -288,24 +298,42 @@ public class TuyenSinhController : MonoBehaviour
         ClearQuestion();
         float since = Time.time;
         float len = PlayClip("tap_dung");
-        foreach (var s in Active) Label(s.layer, "Con đứng vào ô bàn chân", s.cx, 280, 28, Color.white, true);
-        float next = len > 0f ? len + ReplayAfter : float.MaxValue;
-        for (float t = 0f; !_startRequested && (t < len || (t < 20f && Active.Any(s => s.lastStartTap < since))); t += Time.deltaTime)
+        // Sang bước sau khi CẢ 2 bên đã đứng vào, hoặc hết giờ (gấp đôi thời gian cơ bản). Đọc lại như câu hỏi: đồng hồ đứng.
+        float left = RoundSeconds * 2f, playing = len, quiet = 0f;
+        bool intro = len > 0f;
+        while (!_startRequested && (intro || (left > 0f && Active.Any(s => s.lastStartTap < since))))
         {
-            if (t >= next) { PlayClip("tap_dung"); next += len + ReplayAfter; }
-            foreach (var s in Active)
-                s.startZone.color = s.lastStartTap >= since ? new Color(1f, 0.95f, 0.4f, 0.55f)
-                                  : new Color(0.1f, 0.2f, 0.1f, 0.25f + 0.2f * Mathf.PingPong(Time.time * 2f, 1f));
+            hud.UpdateTimer(left);
+            foreach (var s in Active) LightStartZone(s, s.lastStartTap >= since);
             yield return null;
+            if (playing > 0f)
+            {
+                playing -= Time.deltaTime;
+                if (playing <= 0f) intro = false;
+                continue;
+            }
+            left -= Time.deltaTime;
+            if (len > 0f && left > 0f && (quiet += Time.deltaTime) >= ReplayAfter)
+            {
+                quiet = 0f;
+                playing = PlayClip("tap_dung");
+            }
         }
-        foreach (var s in _sides) s.startZone.color = StartShade;
+        hud.UpdateTimer(Mathf.Max(0f, left));
+        _voice.Stop();
+        foreach (var s in _sides)
+        {
+            s.startZone.color = StartShade;
+            s.startRing.enabled = false;
+            s.feet.rectTransform.localScale = Vector3.one;
+        }
 
         for (int i = 0; !_startRequested; i++)
         {
             yield return WaitAnswerAreaClear();
             if (_startRequested) break;
             var q = _data.tutorial[i % _data.tutorial.Length];
-            yield return Practice(q, hint: i == 0, timed: i == 2);
+            yield return Practice(q, hint: i == 0);
         }
 
         _inTutorial = false;
@@ -313,8 +341,19 @@ public class TuyenSinhController : MonoBehaviour
         GameControlBridge.PushTutorialRunning(false);
     }
 
-    /// <param name="timed">true = tập đúng như lúc thi: đồng hồ, chạm đầu là chốt, chỉ kêu "tách".</param>
-    IEnumerator Practice(Question q, bool hint, bool timed)
+    /// <summary>Làm nổi vùng đứng: nền + viền sáng cả bán nguyệt; chưa đứng thì sáng nhịp chậm và bàn chân "thở",
+    /// đã đứng thì sáng đều, bàn chân đứng yên.</summary>
+    static void LightStartZone(Side s, bool stood)
+    {
+        float breath = stood ? 1f : 0.5f - 0.5f * Mathf.Cos(Time.time * Mathf.PI);   // chu kỳ 2s
+        s.startZone.color = new Color(1f, 0.95f, 0.45f, stood ? 0.65f : 0.25f + 0.25f * breath);
+        s.startRing.enabled = true;
+        s.startRing.color = new Color(1f, 0.92f, 0.2f, 0.6f + 0.4f * breath);
+        s.feet.rectTransform.localScale = Vector3.one * (stood ? 1f : 1f + 0.12f * breath);
+    }
+
+    /// <summary>1 câu tập: chỉ nhận đáp án ĐÚNG (sai thì ô lắc, dẫm lại được). hint = câu đầu chỉ sẵn ô đúng.</summary>
+    IEnumerator Practice(Question q, bool hint)
     {
         Show(q);
         RefreshNames();
@@ -327,7 +366,6 @@ public class TuyenSinhController : MonoBehaviour
         Open(q, (side, tile) =>
         {
             if (side.done) return;
-            if (timed) { Choose(side, tile); return; }
             if (tile.option == q.correct)
             {
                 side.done = true;
@@ -361,19 +399,36 @@ public class TuyenSinhController : MonoBehaviour
         foreach (var q in _data.questions)
         {
             if (q.id == "chu") list.AddRange(BuildLetters());
+            else if (!string.IsNullOrEmpty(q.pool)) list.Add(Draw(q.pool, list));
             else list.Add(q);
         }
+        // 2 câu trái / phải: không cố định câu nào hỏi trước
+        int left = list.FindIndex(q => q.pool == "tp_trai"), right = list.FindIndex(q => q.pool == "tp_phai");
+        if (left >= 0 && right >= 0 && UnityEngine.Random.value < 0.5f) (list[left], list[right]) = (list[right], list[left]);
         return list;
+    }
+
+    /// <summary>Rút ngẫu nhiên 1 câu của nhóm trong bank; nhóm perSide thì rút thêm 1 câu khác cho bé bên đỏ.</summary>
+    Question Draw(string pool, List<Question> drawn = null)
+    {
+        var all = _data.bank.Where(b => b.pool == pool).ToList();
+        if (drawn != null) all.RemoveAll(b => !string.IsNullOrEmpty(b.subject) && drawn.Any(d => d.subject == b.subject));
+        Shuffle(all);
+        var q = all[0];
+        if (q.perSide && all.Count > 1) q.alt = all[1];
+        return q;
     }
 
     List<Question> BuildLetters()
     {
         var set = _data.letters;
         string AudioOf(string c) => set.audio[Array.IndexOf(set.chars, c)];
+        string CardOf(string c) => "the_" + AudioOf(c).Substring("chu_".Length);   // chu_aw → the_aw
+        bool HasCard(string c) => Resources.Load<Sprite>(Root + "images/" + CardOf(c)) != null;
         List<string> Pick(string[] pool)
         {
-            // Ưu tiên chữ đã có giọng đọc; thiếu (vd "ă" chưa thu) thì chữ đó không bị hỏi.
-            var have = pool.Where(c => LoadClip(AudioOf(c)) != null).ToList();
+            // Chỉ dùng chữ đủ giọng đọc + thẻ chữ (thiếu thẻ i, g, k thì chưa hỏi; thêm file là tự có).
+            var have = pool.Where(c => LoadClip(AudioOf(c)) != null && HasCard(c)).ToList();
             Shuffle(have);
             return have.Take(set.count_each).ToList();
         }
@@ -381,12 +436,12 @@ public class TuyenSinhController : MonoBehaviour
         var targets = Pick(set.vowels).Concat(Pick(set.consonants)).ToList();
         Shuffle(targets);
 
-        var all = set.vowels.Concat(set.consonants).ToList();
+        var all = set.vowels.Concat(set.consonants).Where(HasCard).ToList();
         return targets.Select((target, i) =>
         {
             var similar = set.similar.Select(g => g.Split(' ')).FirstOrDefault(g => g.Contains(target)) ?? new string[0];
             var options = new List<string> { target };
-            bool Allowed(string c) => !options.Contains(c) &&
+            bool Allowed(string c) => !options.Contains(c) && HasCard(c) &&
                 !set.never_together.Select(p => p.Split(' ')).Any(p => p.Contains(c) && p.Any(o => o != c && options.Contains(o)));
             var close = similar.Where(Allowed).ToList();
             if (close.Count > 0 && UnityEngine.Random.value < 0.6f) options.Add(close[UnityEngine.Random.Range(0, close.Count)]);
@@ -399,7 +454,7 @@ public class TuyenSinhController : MonoBehaviour
             {
                 id = "chu_" + (i + 1), group = "Chữ cái", say = "Chữ " + target, audio = AudioOf(target),
                 mult = set.mult, layout = "arc3", shuffle = "all", disc = 135, correct = 0,
-                options = options.Select(c => new Opt { text = c }).ToArray(), prompt = new Deco[0],
+                options = options.Select(c => new Opt { img = CardOf(c), size = 135, name = c }).ToArray(), prompt = new Deco[0],
             };
         }).ToList();
     }
@@ -408,6 +463,7 @@ public class TuyenSinhController : MonoBehaviour
     {
         var o = q.options[index];
         if (!string.IsNullOrEmpty(o.text)) return o.text;
+        if (!string.IsNullOrEmpty(o.name)) return o.name;
         string small = q.layout == "u6" && o.size < 40 ? "_nho" : "";
         string where = q.layout == "u6" ? (index < 3 ? " (trái)" : " (phải)") : "";
         return o.img + small + where;
@@ -442,7 +498,9 @@ public class TuyenSinhController : MonoBehaviour
             s.startZone.color = StartShade;
             s.startZone.raycastTarget = true;
             s.startZone.gameObject.AddComponent<TuyenSinhTile>().onTap = _ => side.lastStartTap = Time.time;
-            NewImage(canvasRoot, s.slot == 0 ? "chan_xanh" : "chan_do", s.cx, 553, 130, 78);
+            s.startRing = NewImage(canvasRoot, "start_ring", s.cx, 544, 224, 112);
+            s.startRing.enabled = false;
+            s.feet = NewImage(canvasRoot, s.slot == 0 ? "chan_xanh" : "chan_do", s.cx, 553, 130, 78);
         }
         foreach (var s in _sides)
         {
@@ -470,7 +528,8 @@ public class TuyenSinhController : MonoBehaviour
     }
 
     Question QuestionFor(Question q, Side s) =>
-        s.slot == 1 && !string.IsNullOrEmpty(q.other) ? _data.questions.First(x => x.id == q.other) : q;
+        s.slot != 1 ? q
+        : q.alt ?? (string.IsNullOrEmpty(q.other) ? q : _data.questions.First(x => x.id == q.other));
 
     /// <summary>Hiện đề + đáp án ở trạng thái MỜ (chưa nhận chạm) — mở bằng Open() sau khi đọc xong.</summary>
     void Show(Question shared)
@@ -506,7 +565,10 @@ public class TuyenSinhController : MonoBehaviour
             {
                 var o = q.options[order[slot]];
                 float x = s.cx + pos[slot].x, y = pos[slot].y;
-                var disc = NewImage(s.layer, "disc", x, y, q.disc, q.disc);
+                float box = q.disc;
+                if (q.layout == "tonho") { box = o.size; y -= box * 0.5f; }
+                var disc = NewImage(s.layer, q.bare ? o.img : "disc", x, y, box, box);
+                disc.preserveAspect = q.bare;
                 disc.raycastTarget = true;
                 var tile = disc.gameObject.AddComponent<TuyenSinhTile>();
                 tile.option = order[slot];
@@ -514,12 +576,12 @@ public class TuyenSinhController : MonoBehaviour
                 tile.group.alpha = 0.45f;
 
                 if (!string.IsNullOrEmpty(o.text)) Label(disc.rectTransform, o.text, 0, 0, 82, Navy, false, true);
-                else
+                else if (!q.bare)
                 {
                     var pic = NewImage(disc.rectTransform, o.img, 0, 0, o.size, o.size, true);
                     pic.preserveAspect = true;
                 }
-                tile.ring = NewImage(disc.rectTransform, "ring", 0, 0, q.disc, q.disc, true);
+                tile.ring = NewImage(disc.rectTransform, q.bare ? "ring_o" : "ring", 0, 0, box, box, true);
                 tile.ring.enabled = false;
                 tile.StartBreathing();
                 s.tiles.Add(tile);
@@ -590,7 +652,48 @@ public class TuyenSinhController : MonoBehaviour
         return clip.length;
     }
 
-    static AudioClip LoadClip(string key) => Resources.Load<AudioClip>(Root + "audio/" + key);
+    const float LeadIn = 0.3f;   // đệm lặng đầu câu đọc: loa/HDMI có nuốt đoạn đầu thì chỉ nuốt vào đệm
+    static readonly Dictionary<string, AudioClip> Padded = new Dictionary<string, AudioClip>();
+
+    static AudioClip LoadClip(string key)
+    {
+        if (Padded.TryGetValue(key, out var ready) && ready != null) return ready;
+        var raw = Resources.Load<AudioClip>(Root + "audio/" + key);
+        if (raw == null) return null;
+        raw.LoadAudioData();
+        var data = new float[raw.samples * raw.channels];
+        if (!raw.GetData(data, 0)) return raw;   // không đọc được dữ liệu thì phát nguyên bản
+        Level(data, raw.frequency / 50 * raw.channels);
+        int lead = (int)(raw.frequency * LeadIn);
+        var padded = AudioClip.Create(key, lead + raw.samples, raw.channels, raw.frequency, false);
+        padded.SetData(data, lead);
+        return Padded[key] = padded;
+    }
+
+    const float VoiceRms = 0.15f;   // ≈ -16,5 dB: mức của các câu hướng dẫn; file thu nhỏ (chữ cái ≈ -23 dB) được kéo lên
+
+    /// <summary>Đưa mọi câu đọc về cùng độ to: đo RMS trên các khung có tiếng (20 ms), không để đỉnh vượt 0,98.</summary>
+    static void Level(float[] data, int frame)
+    {
+        var power = new List<float>();
+        float peak = 0f;
+        for (int i = 0; i + frame <= data.Length; i += frame)
+        {
+            float sum = 0f;
+            for (int j = i; j < i + frame; j++)
+            {
+                sum += data[j] * data[j];
+                peak = Mathf.Max(peak, Mathf.Abs(data[j]));
+            }
+            power.Add(sum / frame);
+        }
+        if (peak <= 0f) return;
+        float gate = Mathf.Max(0.005f * 0.005f, power.Max() * 0.01f);   // bỏ khoảng lặng
+        var loud = power.Where(p => p > gate).ToList();
+        if (loud.Count == 0) return;
+        float gain = Mathf.Min(VoiceRms / Mathf.Sqrt(loud.Average()), 0.98f / peak);
+        for (int i = 0; i < data.Length; i++) data[i] = Mathf.Clamp(data[i] * gain, -1f, 1f);
+    }
 
     static AudioClip MakeClick()
     {
@@ -661,7 +764,8 @@ public class TuyenSinhController : MonoBehaviour
     {
         Setup();
         Question q = id == "chu" ? BuildLetters()[0]
-                   : _data.questions.Concat(_data.tutorial).First(x => x.id == id);
+                   : _data.questions.Concat(_data.tutorial).Concat(_data.bank).First(x => x.id == id);
+        if (q.options == null || q.options.Length == 0) q = Draw(q.pool);   // câu "chỗ giữ" trong đề
         Show(q);
         foreach (var s in _sides)
             foreach (var t in s.tiles) t.group.alpha = 1f;
@@ -676,7 +780,7 @@ public class TuyenSinhController : MonoBehaviour
 #endif
 }
 
-/// <summary>Ô tròn nhận chạm (đáp án / ô đứng / mặt sàn). Vùng chạm của ô tròn thu vào 8% mỗi phía để tránh dẫm mép.</summary>
+/// <summary>Ô tròn nhận chạm (đáp án / ô đứng / mặt sàn). Vùng chạm của ô đáp án đúng bằng hình tròn nhìn thấy (góc ô vuông không nhận).</summary>
 public class TuyenSinhTile : MonoBehaviour, IPointerDownHandler, ICanvasRaycastFilter
 {
     public int option;
@@ -692,7 +796,7 @@ public class TuyenSinhTile : MonoBehaviour, IPointerDownHandler, ICanvasRaycastF
         if (name != "disc") return true;
         var rt = (RectTransform)transform;
         if (!RectTransformUtility.ScreenPointToLocalPointInRectangle(rt, screenPoint, eventCamera, out var local)) return false;
-        return (local - rt.rect.center).magnitude <= rt.rect.width * 0.46f;
+        return (local - rt.rect.center).magnitude <= rt.rect.width * 0.5f;
     }
 
     public void Mark(Color color)

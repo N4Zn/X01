@@ -158,47 +158,11 @@
   },
   {
    "id": "tonho_1",
-   "group": "To nhỏ",
-   "say": "Chọn quả táo to",
-   "audio": "tao_to_q",
-   "layout": "arc2",
-   "shuffle": "all",
-   "disc": 150,
-   "correct": 0,
-   "options": [
-    {
-     "img": "tao_to",
-     "size": 118
-    },
-    {
-     "img": "tao_nho",
-     "size": 118
-    }
-   ],
-   "prompt": [],
-   "mult": 1
+   "pool": "tn_to"
   },
   {
    "id": "tonho_2",
-   "group": "To nhỏ",
-   "say": "Chọn con gà nhỏ",
-   "audio": "ga_nho_q",
-   "layout": "arc2",
-   "shuffle": "all",
-   "disc": 150,
-   "correct": 0,
-   "options": [
-    {
-     "img": "ga_nho",
-     "size": 118
-    },
-    {
-     "img": "ga_to",
-     "size": 118
-    }
-   ],
-   "prompt": [],
-   "mult": 1
+   "pool": "tn_nho"
   },
   {
    "id": "dem_1",
@@ -222,32 +186,25 @@
    ],
    "prompt": [
     {
-     "img": "panel",
-     "x": -8,
-     "y": 150,
-     "w": 335,
-     "h": 160
+     "img": "dem_vit",
+     "x": -184,
+     "y": 124,
+     "w": 88,
+     "h": 88
     },
     {
-     "img": "vit",
-     "x": -110,
-     "y": 143,
-     "w": 56,
-     "h": 56
+     "img": "dem_vit",
+     "x": -92,
+     "y": 124,
+     "w": 88,
+     "h": 88
     },
     {
-     "img": "vit",
-     "x": -10,
-     "y": 128,
-     "w": 56,
-     "h": 56
-    },
-    {
-     "img": "vit",
-     "x": 90,
-     "y": 153,
-     "w": 56,
-     "h": 56
+     "img": "dem_vit",
+     "x": 0,
+     "y": 124,
+     "w": 88,
+     "h": 88
     }
    ],
    "mult": 1,
@@ -275,46 +232,39 @@
    ],
    "prompt": [
     {
-     "img": "panel",
-     "x": -8,
-     "y": 150,
-     "w": 335,
-     "h": 160
+     "img": "dem_ga_v",
+     "x": -184,
+     "y": 124,
+     "w": 88,
+     "h": 88
     },
     {
-     "img": "dem_ga",
-     "x": -130,
-     "y": 118,
-     "w": 56,
-     "h": 56
+     "img": "dem_ga_v",
+     "x": -92,
+     "y": 124,
+     "w": 88,
+     "h": 88
     },
     {
-     "img": "dem_ga",
-     "x": -45,
-     "y": 178,
-     "w": 56,
-     "h": 56
-    },
-    {
-     "img": "dem_ga",
+     "img": "dem_ga_v",
      "x": 0,
-     "y": 108,
-     "w": 56,
-     "h": 56
+     "y": 124,
+     "w": 88,
+     "h": 88
     },
     {
-     "img": "dem_ga",
-     "x": 60,
-     "y": 183,
-     "w": 56,
-     "h": 56
+     "img": "dem_ga_v",
+     "x": 92,
+     "y": 124,
+     "w": 88,
+     "h": 88
     },
     {
-     "img": "dem_ga",
-     "x": 125,
-     "y": 120,
-     "w": 56,
-     "h": 56
+     "img": "dem_ga_v",
+     "x": 184,
+     "y": 124,
+     "w": 88,
+     "h": 88
     }
    ],
    "mult": 1,
@@ -323,7 +273,7 @@
   {
    "id": "dem_3",
    "group": "Đếm",
-   "say": "Có mấy quả táo?",
+   "say": "Có mấy con cún?",
    "audio": "dem",
    "layout": "arc3",
    "shuffle": "all",
@@ -342,60 +292,53 @@
    ],
    "prompt": [
     {
-     "img": "panel",
-     "x": -8,
-     "y": 150,
-     "w": 335,
-     "h": 160
-    },
-    {
-     "img": "dem_tao",
-     "x": -135,
-     "y": 113,
-     "w": 56,
-     "h": 56
-    },
-    {
-     "img": "dem_tao",
-     "x": -70,
-     "y": 106,
-     "w": 56,
-     "h": 56
-    },
-    {
-     "img": "dem_tao",
-     "x": -5,
-     "y": 120,
-     "w": 56,
-     "h": 56
-    },
-    {
-     "img": "dem_tao",
-     "x": 62,
-     "y": 104,
-     "w": 56,
-     "h": 56
-    },
-    {
-     "img": "dem_tao",
-     "x": 122,
+     "img": "dem_cun",
+     "x": -184,
      "y": 124,
-     "w": 56,
-     "h": 56
+     "w": 88,
+     "h": 88
     },
     {
-     "img": "dem_tao",
-     "x": -100,
-     "y": 183,
-     "w": 56,
-     "h": 56
+     "img": "dem_cun",
+     "x": -92,
+     "y": 124,
+     "w": 88,
+     "h": 88
     },
     {
-     "img": "dem_tao",
-     "x": 32,
-     "y": 186,
-     "w": 56,
-     "h": 56
+     "img": "dem_cun",
+     "x": 0,
+     "y": 124,
+     "w": 88,
+     "h": 88
+    },
+    {
+     "img": "dem_cun",
+     "x": 92,
+     "y": 124,
+     "w": 88,
+     "h": 88
+    },
+    {
+     "img": "dem_cun",
+     "x": 184,
+     "y": 124,
+     "w": 88,
+     "h": 88
+    },
+    {
+     "img": "dem_cun",
+     "x": -184,
+     "y": 214,
+     "w": 88,
+     "h": 88
+    },
+    {
+     "img": "dem_cun",
+     "x": -92,
+     "y": 214,
+     "w": 88,
+     "h": 88
     }
    ],
    "mult": 2,
@@ -404,7 +347,7 @@
   {
    "id": "dem_4",
    "group": "Đếm",
-   "say": "Có mấy quả bóng?",
+   "say": "Có mấy con rùa?",
    "audio": "dem",
    "layout": "arc3",
    "shuffle": "all",
@@ -423,67 +366,60 @@
    ],
    "prompt": [
     {
-     "img": "panel",
-     "x": -8,
-     "y": 150,
-     "w": 335,
-     "h": 160
+     "img": "dem_rua",
+     "x": -184,
+     "y": 124,
+     "w": 88,
+     "h": 88
     },
     {
-     "img": "bong_do",
-     "x": -135,
-     "y": 110,
-     "w": 56,
-     "h": 56
+     "img": "dem_rua",
+     "x": -92,
+     "y": 124,
+     "w": 88,
+     "h": 88
     },
     {
-     "img": "bong_do",
-     "x": -65,
-     "y": 120,
-     "w": 56,
-     "h": 56
+     "img": "dem_rua",
+     "x": 0,
+     "y": 124,
+     "w": 88,
+     "h": 88
     },
     {
-     "img": "bong_do",
-     "x": 5,
-     "y": 106,
-     "w": 56,
-     "h": 56
+     "img": "dem_rua",
+     "x": 92,
+     "y": 124,
+     "w": 88,
+     "h": 88
     },
     {
-     "img": "bong_do",
-     "x": 75,
-     "y": 118,
-     "w": 56,
-     "h": 56
+     "img": "dem_rua",
+     "x": 184,
+     "y": 124,
+     "w": 88,
+     "h": 88
     },
     {
-     "img": "bong_do",
-     "x": -105,
-     "y": 180,
-     "w": 56,
-     "h": 56
+     "img": "dem_rua",
+     "x": -184,
+     "y": 214,
+     "w": 88,
+     "h": 88
     },
     {
-     "img": "bong_do",
-     "x": -35,
-     "y": 188,
-     "w": 56,
-     "h": 56
+     "img": "dem_rua",
+     "x": -92,
+     "y": 214,
+     "w": 88,
+     "h": 88
     },
     {
-     "img": "bong_do",
-     "x": 45,
-     "y": 176,
-     "w": 56,
-     "h": 56
-    },
-    {
-     "img": "bong_do",
-     "x": 118,
-     "y": 186,
-     "w": 56,
-     "h": 56
+     "img": "dem_rua",
+     "x": 0,
+     "y": 214,
+     "w": 88,
+     "h": 88
     }
    ],
    "mult": 2,
@@ -492,7 +428,7 @@
   {
    "id": "dem_5",
    "group": "Đếm",
-   "say": "Có mấy con mèo?",
+   "say": "Có mấy con bướm?",
    "audio": "dem",
    "layout": "arc3",
    "shuffle": "all",
@@ -511,81 +447,74 @@
    ],
    "prompt": [
     {
-     "img": "panel",
-     "x": -8,
-     "y": 150,
-     "w": 335,
-     "h": 160
+     "img": "dem_buom",
+     "x": -184,
+     "y": 124,
+     "w": 88,
+     "h": 88
     },
     {
-     "img": "meo",
-     "x": -140,
-     "y": 106,
-     "w": 56,
-     "h": 56
+     "img": "dem_buom",
+     "x": -92,
+     "y": 124,
+     "w": 88,
+     "h": 88
     },
     {
-     "img": "meo",
-     "x": -75,
-     "y": 120,
-     "w": 56,
-     "h": 56
+     "img": "dem_buom",
+     "x": 0,
+     "y": 124,
+     "w": 88,
+     "h": 88
     },
     {
-     "img": "meo",
-     "x": -10,
-     "y": 104,
-     "w": 56,
-     "h": 56
+     "img": "dem_buom",
+     "x": 92,
+     "y": 124,
+     "w": 88,
+     "h": 88
     },
     {
-     "img": "meo",
-     "x": 55,
-     "y": 118,
-     "w": 56,
-     "h": 56
+     "img": "dem_buom",
+     "x": 184,
+     "y": 124,
+     "w": 88,
+     "h": 88
     },
     {
-     "img": "meo",
-     "x": 120,
-     "y": 106,
-     "w": 56,
-     "h": 56
+     "img": "dem_buom",
+     "x": -184,
+     "y": 214,
+     "w": 88,
+     "h": 88
     },
     {
-     "img": "meo",
-     "x": -120,
-     "y": 180,
-     "w": 56,
-     "h": 56
+     "img": "dem_buom",
+     "x": -92,
+     "y": 214,
+     "w": 88,
+     "h": 88
     },
     {
-     "img": "meo",
-     "x": -55,
-     "y": 190,
-     "w": 56,
-     "h": 56
+     "img": "dem_buom",
+     "x": 0,
+     "y": 214,
+     "w": 88,
+     "h": 88
     },
     {
-     "img": "meo",
-     "x": 10,
-     "y": 176,
-     "w": 56,
-     "h": 56
+     "img": "dem_buom",
+     "x": 92,
+     "y": 214,
+     "w": 88,
+     "h": 88
     },
     {
-     "img": "meo",
-     "x": 75,
-     "y": 190,
-     "w": 56,
-     "h": 56
-    },
-    {
-     "img": "meo",
-     "x": 135,
-     "y": 173,
-     "w": 56,
-     "h": 56
+     "img": "dem_buom",
+     "x": 184,
+     "y": 214,
+     "w": 88,
+     "h": 88
     }
    ],
    "mult": 2,
@@ -597,284 +526,66 @@
   },
   {
    "id": "traiphai_1",
-   "group": "Trái phải",
-   "say": "Con vật bên trái cái cây",
-   "audio": "trai_cai_cay",
-   "layout": "arc2low",
-   "shuffle": "none",
-   "disc": 140,
-   "correct": 0,
-   "options": [
-    {
-     "img": "meo",
-     "size": 102
-    },
-    {
-     "img": "cun",
-     "size": 102
-    }
-   ],
-   "prompt": [
-    {
-     "img": "speaker",
-     "x": 0,
-     "y": 163,
-     "w": 104,
-     "h": 104
-    },
-    {
-     "img": "cay",
-     "x": 0,
-     "y": 370,
-     "w": 170,
-     "h": 170
-    }
-   ],
-   "mult": 1
+   "pool": "tp_trai"
   },
   {
    "id": "traiphai_2",
-   "group": "Trái phải",
-   "say": "Con vật bên phải ngôi nhà",
-   "audio": "phai_ngoi_nha",
-   "layout": "arc2low",
-   "shuffle": "none",
-   "disc": 140,
-   "correct": 1,
-   "options": [
-    {
-     "img": "tho",
-     "size": 102
-    },
-    {
-     "img": "vit",
-     "size": 102
-    }
-   ],
-   "prompt": [
-    {
-     "img": "speaker",
-     "x": 0,
-     "y": 163,
-     "w": 104,
-     "h": 104
-    },
-    {
-     "img": "nha",
-     "x": 0,
-     "y": 370,
-     "w": 170,
-     "h": 170
-    }
-   ],
-   "mult": 1
+   "pool": "tp_phai"
   },
   {
    "id": "mix_1",
-   "group": "Mix",
-   "say": "Hình tròn to màu đỏ bên phải",
-   "audio": "mix_1",
-   "layout": "u6",
-   "shuffle": "halves",
-   "disc": 100,
-   "correct": 4,
-   "options": [
-    {
-     "img": "tron_xanh",
-     "size": 60
-    },
-    {
-     "img": "tron_do",
-     "size": 60
-    },
-    {
-     "img": "vuong_do",
-     "size": 60
-    },
-    {
-     "img": "tron_do",
-     "size": 28
-    },
-    {
-     "img": "tron_do",
-     "size": 60
-    },
-    {
-     "img": "vuong_do",
-     "size": 60
-    }
-   ],
-   "prompt": [],
-   "mult": 2
+   "pool": "mix1"
   },
   {
    "id": "mix_2",
-   "group": "Mix",
-   "say": "Hình vuông nhỏ màu vàng bên trái",
-   "audio": "mix_2",
-   "layout": "u6",
-   "shuffle": "halves",
-   "disc": 100,
-   "correct": 2,
-   "options": [
-    {
-     "img": "vuong_xanh",
-     "size": 28
-    },
-    {
-     "img": "vuong_vang",
-     "size": 60
-    },
-    {
-     "img": "vuong_vang",
-     "size": 28
-    },
-    {
-     "img": "vuong_vang",
-     "size": 28
-    },
-    {
-     "img": "tron_vang",
-     "size": 28
-    },
-    {
-     "img": "vuong_vang",
-     "size": 60
-    }
-   ],
-   "prompt": [],
-   "mult": 2
+   "pool": "mix2"
   },
   {
    "id": "quyluat_1",
-   "group": "Quy luật",
-   "say": "Hình nào tiếp theo?",
-   "audio": "ql_day",
-   "layout": "arc3",
-   "shuffle": "all",
-   "disc": 135,
-   "correct": 0,
-   "options": [
-    {
-     "img": "tamgiac_do",
-     "size": 44
-    },
-    {
-     "img": "tamgiac_do",
-     "size": 82
-    },
-    {
-     "img": "tron_vang",
-     "size": 44
-    }
-   ],
-   "prompt": [
-    {
-     "img": "panel",
-     "x": 0,
-     "y": 187,
-     "w": 496,
-     "h": 74
-    },
-    {
-     "img": "tron_vang",
-     "x": -216,
-     "y": 187,
-     "w": 48,
-     "h": 48
-    },
-    {
-     "img": "vuong_xanh",
-     "x": -162,
-     "y": 187,
-     "w": 27,
-     "h": 27
-    },
-    {
-     "img": "tamgiac_do",
-     "x": -108,
-     "y": 187,
-     "w": 27,
-     "h": 27
-    },
-    {
-     "img": "tron_vang",
-     "x": -54,
-     "y": 187,
-     "w": 27,
-     "h": 27
-    },
-    {
-     "img": "vuong_xanh",
-     "x": 0,
-     "y": 187,
-     "w": 48,
-     "h": 48
-    },
-    {
-     "img": "tamgiac_do",
-     "x": 54,
-     "y": 187,
-     "w": 48,
-     "h": 48
-    },
-    {
-     "img": "tron_vang",
-     "x": 108,
-     "y": 187,
-     "w": 48,
-     "h": 48
-    },
-    {
-     "img": "vuong_xanh",
-     "x": 162,
-     "y": 187,
-     "w": 27,
-     "h": 27
-    },
-    {
-     "img": "?",
-     "x": 216,
-     "y": 187,
-     "w": 54,
-     "h": 60
-    }
-   ],
-   "mult": 4
+   "pool": "ql1"
   },
   {
    "id": "quyluat_2",
+   "pool": "ql2"
+  },
+  {
+   "id": "quyluat_3",
+   "pool": "ql3"
+  },
+  {
+   "id": "quyluat_4",
    "group": "Quy luật",
    "say": "Mảnh nào còn thiếu?",
    "audio": "ql_khoi",
-   "layout": "arc3",
+   "layout": "arc3low",
    "shuffle": "all",
-   "disc": 140,
+   "disc": 110,
    "correct": 0,
    "options": [
     {
      "img": "khoi_dung",
-     "size": 94
+     "size": 110
     },
     {
      "img": "khoi_sai_canh",
-     "size": 94
+     "size": 110
     },
     {
      "img": "khoi_sai_mat",
-     "size": 94
+     "size": 110
     }
    ],
    "prompt": [
     {
      "img": "khoi_de",
      "x": 0,
-     "y": 150,
-     "w": 168,
-     "h": 168
+     "y": 180,
+     "w": 220,
+     "h": 197
     }
    ],
-   "mult": 4
+   "mult": 4,
+   "bare": true
   }
  ],
  "tutorial": [
@@ -1093,5 +804,1637 @@
    "l n"
   ],
   "mult": 1
- }
+ },
+ "bank": [
+  {
+   "id": "ql1_1",
+   "pool": "ql1",
+   "perSide": true,
+   "group": "Quy luật",
+   "say": "Hình nào tiếp theo?",
+   "audio": "ql_day",
+   "layout": "u4",
+   "shuffle": "all",
+   "disc": 90,
+   "mult": 4,
+   "bare": true,
+   "correct": 3,
+   "options": [
+    {
+     "img": "dh_tron_do",
+     "name": "tron_do"
+    },
+    {
+     "img": "dh_vuong_duong",
+     "name": "vuong_duong"
+    },
+    {
+     "img": "dh_tamgiac_tim_nho",
+     "name": "tamgiac_tim_nho"
+    },
+    {
+     "img": "dh_tamgiac_tim",
+     "name": "tamgiac_tim"
+    }
+   ],
+   "prompt": [
+    {
+     "img": "ql_de_m1_1",
+     "x": 0,
+     "y": 240,
+     "w": 492,
+     "h": 328
+    }
+   ]
+  },
+  {
+   "id": "ql1_2",
+   "pool": "ql1",
+   "perSide": true,
+   "group": "Quy luật",
+   "say": "Hình nào tiếp theo?",
+   "audio": "ql_day",
+   "layout": "u4",
+   "shuffle": "all",
+   "disc": 90,
+   "mult": 4,
+   "bare": true,
+   "correct": 2,
+   "options": [
+    {
+     "img": "dh_tron_tim_nho",
+     "name": "tron_tim_nho"
+    },
+    {
+     "img": "dh_tamgiac_do",
+     "name": "tamgiac_do"
+    },
+    {
+     "img": "dh_tron_tim",
+     "name": "tron_tim"
+    },
+    {
+     "img": "dh_vuong_duong",
+     "name": "vuong_duong"
+    }
+   ],
+   "prompt": [
+    {
+     "img": "ql_de_m1_2",
+     "x": 0,
+     "y": 240,
+     "w": 492,
+     "h": 328
+    }
+   ]
+  },
+  {
+   "id": "ql1_3",
+   "pool": "ql1",
+   "perSide": true,
+   "group": "Quy luật",
+   "say": "Hình nào tiếp theo?",
+   "audio": "ql_day",
+   "layout": "u4",
+   "shuffle": "all",
+   "disc": 90,
+   "mult": 4,
+   "bare": true,
+   "correct": 3,
+   "options": [
+    {
+     "img": "dh_tamgiac_do_nho",
+     "name": "tamgiac_do_nho"
+    },
+    {
+     "img": "dh_tron_la",
+     "name": "tron_la"
+    },
+    {
+     "img": "dh_vuong_duong",
+     "name": "vuong_duong"
+    },
+    {
+     "img": "dh_tamgiac_do",
+     "name": "tamgiac_do"
+    }
+   ],
+   "prompt": [
+    {
+     "img": "ql_de_m1_3",
+     "x": 0,
+     "y": 240,
+     "w": 492,
+     "h": 328
+    }
+   ]
+  },
+  {
+   "id": "ql1_4",
+   "pool": "ql1",
+   "perSide": true,
+   "group": "Quy luật",
+   "say": "Hình nào tiếp theo?",
+   "audio": "ql_day",
+   "layout": "u4",
+   "shuffle": "all",
+   "disc": 90,
+   "mult": 4,
+   "bare": true,
+   "correct": 1,
+   "options": [
+    {
+     "img": "dh_tamgiac_do",
+     "name": "tamgiac_do"
+    },
+    {
+     "img": "dh_vuong_vang",
+     "name": "vuong_vang"
+    },
+    {
+     "img": "dh_vuong_vang_nho",
+     "name": "vuong_vang_nho"
+    },
+    {
+     "img": "dh_tron_tim",
+     "name": "tron_tim"
+    }
+   ],
+   "prompt": [
+    {
+     "img": "ql_de_m1_4",
+     "x": 0,
+     "y": 240,
+     "w": 492,
+     "h": 328
+    }
+   ]
+  },
+  {
+   "id": "ql1_5",
+   "pool": "ql1",
+   "perSide": true,
+   "group": "Quy luật",
+   "say": "Hình nào tiếp theo?",
+   "audio": "ql_day",
+   "layout": "u4",
+   "shuffle": "all",
+   "disc": 90,
+   "mult": 4,
+   "bare": true,
+   "correct": 3,
+   "options": [
+    {
+     "img": "dh_vuong_do",
+     "name": "vuong_do"
+    },
+    {
+     "img": "dh_tron_tim_nho",
+     "name": "tron_tim_nho"
+    },
+    {
+     "img": "dh_tamgiac_la",
+     "name": "tamgiac_la"
+    },
+    {
+     "img": "dh_tron_tim",
+     "name": "tron_tim"
+    }
+   ],
+   "prompt": [
+    {
+     "img": "ql_de_m1_5",
+     "x": 0,
+     "y": 240,
+     "w": 492,
+     "h": 328
+    }
+   ]
+  },
+  {
+   "id": "ql1_6",
+   "pool": "ql1",
+   "perSide": true,
+   "group": "Quy luật",
+   "say": "Hình nào tiếp theo?",
+   "audio": "ql_day",
+   "layout": "u4",
+   "shuffle": "all",
+   "disc": 90,
+   "mult": 4,
+   "bare": true,
+   "correct": 0,
+   "options": [
+    {
+     "img": "dh_vuong_tim",
+     "name": "vuong_tim"
+    },
+    {
+     "img": "dh_tron_duong",
+     "name": "tron_duong"
+    },
+    {
+     "img": "dh_tamgiac_vang",
+     "name": "tamgiac_vang"
+    },
+    {
+     "img": "dh_vuong_tim_nho",
+     "name": "vuong_tim_nho"
+    }
+   ],
+   "prompt": [
+    {
+     "img": "ql_de_m1_6",
+     "x": 0,
+     "y": 240,
+     "w": 492,
+     "h": 328
+    }
+   ]
+  },
+  {
+   "id": "ql2_1",
+   "pool": "ql2",
+   "perSide": true,
+   "group": "Quy luật",
+   "say": "Hình nào tiếp theo?",
+   "audio": "ql_day",
+   "layout": "u4",
+   "shuffle": "all",
+   "disc": 90,
+   "mult": 4,
+   "bare": true,
+   "correct": 2,
+   "options": [
+    {
+     "img": "dh_tamgiac_vang",
+     "name": "tamgiac_vang"
+    },
+    {
+     "img": "dh_vuong_tim",
+     "name": "vuong_tim"
+    },
+    {
+     "img": "dh_vuong_tim_nho",
+     "name": "vuong_tim_nho"
+    },
+    {
+     "img": "dh_tamgiac_vang_nho",
+     "name": "tamgiac_vang_nho"
+    }
+   ],
+   "prompt": [
+    {
+     "img": "ql_de_m2_1",
+     "x": 0,
+     "y": 240,
+     "w": 492,
+     "h": 328
+    }
+   ]
+  },
+  {
+   "id": "ql2_2",
+   "pool": "ql2",
+   "perSide": true,
+   "group": "Quy luật",
+   "say": "Hình nào tiếp theo?",
+   "audio": "ql_day",
+   "layout": "u4",
+   "shuffle": "all",
+   "disc": 90,
+   "mult": 4,
+   "bare": true,
+   "correct": 2,
+   "options": [
+    {
+     "img": "dh_vuong_la",
+     "name": "vuong_la"
+    },
+    {
+     "img": "dh_vuong_la_nho",
+     "name": "vuong_la_nho"
+    },
+    {
+     "img": "dh_tamgiac_duong",
+     "name": "tamgiac_duong"
+    },
+    {
+     "img": "dh_tamgiac_duong_nho",
+     "name": "tamgiac_duong_nho"
+    }
+   ],
+   "prompt": [
+    {
+     "img": "ql_de_m2_2",
+     "x": 0,
+     "y": 240,
+     "w": 492,
+     "h": 328
+    }
+   ]
+  },
+  {
+   "id": "ql2_3",
+   "pool": "ql2",
+   "perSide": true,
+   "group": "Quy luật",
+   "say": "Hình nào tiếp theo?",
+   "audio": "ql_day",
+   "layout": "u4",
+   "shuffle": "all",
+   "disc": 90,
+   "mult": 4,
+   "bare": true,
+   "correct": 0,
+   "options": [
+    {
+     "img": "dh_vuong_do",
+     "name": "vuong_do"
+    },
+    {
+     "img": "dh_vuong_do_nho",
+     "name": "vuong_do_nho"
+    },
+    {
+     "img": "dh_tron_la",
+     "name": "tron_la"
+    },
+    {
+     "img": "dh_tron_la_nho",
+     "name": "tron_la_nho"
+    }
+   ],
+   "prompt": [
+    {
+     "img": "ql_de_m2_3",
+     "x": 0,
+     "y": 240,
+     "w": 492,
+     "h": 328
+    }
+   ]
+  },
+  {
+   "id": "ql2_4",
+   "pool": "ql2",
+   "perSide": true,
+   "group": "Quy luật",
+   "say": "Hình nào tiếp theo?",
+   "audio": "ql_day",
+   "layout": "u4",
+   "shuffle": "all",
+   "disc": 90,
+   "mult": 4,
+   "bare": true,
+   "correct": 3,
+   "options": [
+    {
+     "img": "dh_tamgiac_tim",
+     "name": "tamgiac_tim"
+    },
+    {
+     "img": "dh_tamgiac_tim_nho",
+     "name": "tamgiac_tim_nho"
+    },
+    {
+     "img": "dh_vuong_do",
+     "name": "vuong_do"
+    },
+    {
+     "img": "dh_vuong_do_nho",
+     "name": "vuong_do_nho"
+    }
+   ],
+   "prompt": [
+    {
+     "img": "ql_de_m2_4",
+     "x": 0,
+     "y": 240,
+     "w": 492,
+     "h": 328
+    }
+   ]
+  },
+  {
+   "id": "ql2_5",
+   "pool": "ql2",
+   "perSide": true,
+   "group": "Quy luật",
+   "say": "Hình nào tiếp theo?",
+   "audio": "ql_day",
+   "layout": "u4",
+   "shuffle": "all",
+   "disc": 90,
+   "mult": 4,
+   "bare": true,
+   "correct": 0,
+   "options": [
+    {
+     "img": "dh_tron_duong_nho",
+     "name": "tron_duong_nho"
+    },
+    {
+     "img": "dh_vuong_tim",
+     "name": "vuong_tim"
+    },
+    {
+     "img": "dh_vuong_tim_nho",
+     "name": "vuong_tim_nho"
+    },
+    {
+     "img": "dh_tron_duong",
+     "name": "tron_duong"
+    }
+   ],
+   "prompt": [
+    {
+     "img": "ql_de_m2_5",
+     "x": 0,
+     "y": 240,
+     "w": 492,
+     "h": 328
+    }
+   ]
+  },
+  {
+   "id": "ql2_6",
+   "pool": "ql2",
+   "perSide": true,
+   "group": "Quy luật",
+   "say": "Hình nào tiếp theo?",
+   "audio": "ql_day",
+   "layout": "u4",
+   "shuffle": "all",
+   "disc": 90,
+   "mult": 4,
+   "bare": true,
+   "correct": 2,
+   "options": [
+    {
+     "img": "dh_tron_duong",
+     "name": "tron_duong"
+    },
+    {
+     "img": "dh_tamgiac_do",
+     "name": "tamgiac_do"
+    },
+    {
+     "img": "dh_tron_duong_nho",
+     "name": "tron_duong_nho"
+    },
+    {
+     "img": "dh_tamgiac_do_nho",
+     "name": "tamgiac_do_nho"
+    }
+   ],
+   "prompt": [
+    {
+     "img": "ql_de_m2_6",
+     "x": 0,
+     "y": 240,
+     "w": 492,
+     "h": 328
+    }
+   ]
+  },
+  {
+   "id": "ql3_1",
+   "pool": "ql3",
+   "perSide": true,
+   "group": "Quy luật",
+   "say": "Hình nào tiếp theo?",
+   "audio": "ql_day",
+   "layout": "u4",
+   "shuffle": "all",
+   "disc": 90,
+   "mult": 4,
+   "bare": true,
+   "correct": 2,
+   "options": [
+    {
+     "img": "dh_vuong_do_nho",
+     "name": "vuong_do_nho"
+    },
+    {
+     "img": "dh_tamgiac_vang_nho",
+     "name": "tamgiac_vang_nho"
+    },
+    {
+     "img": "dh_tron_duong_nho",
+     "name": "tron_duong_nho"
+    },
+    {
+     "img": "dh_tron_duong",
+     "name": "tron_duong"
+    }
+   ],
+   "prompt": [
+    {
+     "img": "ql_de_m3_1",
+     "x": 0,
+     "y": 240,
+     "w": 492,
+     "h": 328
+    }
+   ]
+  },
+  {
+   "id": "ql3_2",
+   "pool": "ql3",
+   "perSide": true,
+   "group": "Quy luật",
+   "say": "Hình nào tiếp theo?",
+   "audio": "ql_day",
+   "layout": "u4",
+   "shuffle": "all",
+   "disc": 90,
+   "mult": 4,
+   "bare": true,
+   "correct": 2,
+   "options": [
+    {
+     "img": "dh_vuong_vang",
+     "name": "vuong_vang"
+    },
+    {
+     "img": "dh_tamgiac_duong_nho",
+     "name": "tamgiac_duong_nho"
+    },
+    {
+     "img": "dh_tamgiac_duong",
+     "name": "tamgiac_duong"
+    },
+    {
+     "img": "dh_tron_do",
+     "name": "tron_do"
+    }
+   ],
+   "prompt": [
+    {
+     "img": "ql_de_m3_2",
+     "x": 0,
+     "y": 240,
+     "w": 492,
+     "h": 328
+    }
+   ]
+  },
+  {
+   "id": "ql3_3",
+   "pool": "ql3",
+   "perSide": true,
+   "group": "Quy luật",
+   "say": "Hình nào tiếp theo?",
+   "audio": "ql_day",
+   "layout": "u4",
+   "shuffle": "all",
+   "disc": 90,
+   "mult": 4,
+   "bare": true,
+   "correct": 3,
+   "options": [
+    {
+     "img": "dh_vuong_do",
+     "name": "vuong_do"
+    },
+    {
+     "img": "dh_tron_tim_nho",
+     "name": "tron_tim_nho"
+    },
+    {
+     "img": "dh_tamgiac_duong",
+     "name": "tamgiac_duong"
+    },
+    {
+     "img": "dh_tron_tim",
+     "name": "tron_tim"
+    }
+   ],
+   "prompt": [
+    {
+     "img": "ql_de_m3_3",
+     "x": 0,
+     "y": 240,
+     "w": 492,
+     "h": 328
+    }
+   ]
+  },
+  {
+   "id": "ql3_4",
+   "pool": "ql3",
+   "perSide": true,
+   "group": "Quy luật",
+   "say": "Hình nào tiếp theo?",
+   "audio": "ql_day",
+   "layout": "u4",
+   "shuffle": "all",
+   "disc": 90,
+   "mult": 4,
+   "bare": true,
+   "correct": 3,
+   "options": [
+    {
+     "img": "dh_tron_tim_nho",
+     "name": "tron_tim_nho"
+    },
+    {
+     "img": "dh_vuong_do_nho",
+     "name": "vuong_do_nho"
+    },
+    {
+     "img": "dh_tamgiac_vang",
+     "name": "tamgiac_vang"
+    },
+    {
+     "img": "dh_tamgiac_vang_nho",
+     "name": "tamgiac_vang_nho"
+    }
+   ],
+   "prompt": [
+    {
+     "img": "ql_de_m3_4",
+     "x": 0,
+     "y": 240,
+     "w": 492,
+     "h": 328
+    }
+   ]
+  },
+  {
+   "id": "ql3_5",
+   "pool": "ql3",
+   "perSide": true,
+   "group": "Quy luật",
+   "say": "Hình nào tiếp theo?",
+   "audio": "ql_day",
+   "layout": "u4",
+   "shuffle": "all",
+   "disc": 90,
+   "mult": 4,
+   "bare": true,
+   "correct": 0,
+   "options": [
+    {
+     "img": "dh_tron_tim",
+     "name": "tron_tim"
+    },
+    {
+     "img": "dh_tron_tim_nho",
+     "name": "tron_tim_nho"
+    },
+    {
+     "img": "dh_vuong_duong",
+     "name": "vuong_duong"
+    },
+    {
+     "img": "dh_tamgiac_do",
+     "name": "tamgiac_do"
+    }
+   ],
+   "prompt": [
+    {
+     "img": "ql_de_m3_5",
+     "x": 0,
+     "y": 240,
+     "w": 492,
+     "h": 328
+    }
+   ]
+  },
+  {
+   "id": "ql3_6",
+   "pool": "ql3",
+   "perSide": true,
+   "group": "Quy luật",
+   "say": "Hình nào tiếp theo?",
+   "audio": "ql_day",
+   "layout": "u4",
+   "shuffle": "all",
+   "disc": 90,
+   "mult": 4,
+   "bare": true,
+   "correct": 0,
+   "options": [
+    {
+     "img": "dh_tamgiac_tim",
+     "name": "tamgiac_tim"
+    },
+    {
+     "img": "dh_vuong_do",
+     "name": "vuong_do"
+    },
+    {
+     "img": "dh_tron_duong",
+     "name": "tron_duong"
+    },
+    {
+     "img": "dh_tamgiac_tim_nho",
+     "name": "tamgiac_tim_nho"
+    }
+   ],
+   "prompt": [
+    {
+     "img": "ql_de_m3_6",
+     "x": 0,
+     "y": 240,
+     "w": 492,
+     "h": 328
+    }
+   ]
+  },
+  {
+   "id": "mix1_xanh",
+   "pool": "mix1",
+   "group": "Mix",
+   "say": "Hình vuông nhỏ màu xanh bên trái",
+   "audio": "mix1_xanh",
+   "layout": "u6",
+   "shuffle": "halves",
+   "disc": 100,
+   "mult": 2,
+   "correct": 1,
+   "options": [
+    {
+     "img": "vuong_xanh",
+     "size": 60
+    },
+    {
+     "img": "vuong_xanh",
+     "size": 28
+    },
+    {
+     "img": "vuong_do",
+     "size": 60
+    },
+    {
+     "img": "vuong_xanh",
+     "size": 28
+    },
+    {
+     "img": "vuong_vang",
+     "size": 60
+    },
+    {
+     "img": "tamgiac_xanh",
+     "size": 28
+    }
+   ],
+   "prompt": []
+  },
+  {
+   "id": "mix1_do",
+   "pool": "mix1",
+   "group": "Mix",
+   "say": "Hình vuông nhỏ màu đỏ bên trái",
+   "audio": "mix1_do",
+   "layout": "u6",
+   "shuffle": "halves",
+   "disc": 100,
+   "mult": 2,
+   "correct": 1,
+   "options": [
+    {
+     "img": "vuong_do",
+     "size": 60
+    },
+    {
+     "img": "vuong_do",
+     "size": 28
+    },
+    {
+     "img": "vuong_xanh",
+     "size": 60
+    },
+    {
+     "img": "vuong_do",
+     "size": 28
+    },
+    {
+     "img": "vuong_tim",
+     "size": 60
+    },
+    {
+     "img": "tamgiac_do",
+     "size": 28
+    }
+   ],
+   "prompt": []
+  },
+  {
+   "id": "mix1_vang",
+   "pool": "mix1",
+   "group": "Mix",
+   "say": "Hình vuông nhỏ màu vàng bên trái",
+   "audio": "mix1_vang",
+   "layout": "u6",
+   "shuffle": "halves",
+   "disc": 100,
+   "mult": 2,
+   "correct": 1,
+   "options": [
+    {
+     "img": "vuong_vang",
+     "size": 60
+    },
+    {
+     "img": "vuong_vang",
+     "size": 28
+    },
+    {
+     "img": "vuong_tim",
+     "size": 60
+    },
+    {
+     "img": "vuong_vang",
+     "size": 28
+    },
+    {
+     "img": "vuong_do",
+     "size": 60
+    },
+    {
+     "img": "tamgiac_vang",
+     "size": 28
+    }
+   ],
+   "prompt": []
+  },
+  {
+   "id": "mix1_tim",
+   "pool": "mix1",
+   "group": "Mix",
+   "say": "Hình vuông nhỏ màu tím bên trái",
+   "audio": "mix1_tim",
+   "layout": "u6",
+   "shuffle": "halves",
+   "disc": 100,
+   "mult": 2,
+   "correct": 1,
+   "options": [
+    {
+     "img": "vuong_tim",
+     "size": 60
+    },
+    {
+     "img": "vuong_tim",
+     "size": 28
+    },
+    {
+     "img": "vuong_vang",
+     "size": 60
+    },
+    {
+     "img": "vuong_tim",
+     "size": 28
+    },
+    {
+     "img": "vuong_xanh",
+     "size": 60
+    },
+    {
+     "img": "tamgiac_tim",
+     "size": 28
+    }
+   ],
+   "prompt": []
+  },
+  {
+   "id": "mix2_do",
+   "pool": "mix2",
+   "group": "Mix",
+   "say": "Hình tròn to màu đỏ bên phải",
+   "audio": "mix2_do",
+   "layout": "u6",
+   "shuffle": "halves",
+   "disc": 100,
+   "mult": 2,
+   "correct": 3,
+   "options": [
+    {
+     "img": "tron_vang",
+     "size": 28
+    },
+    {
+     "img": "tron_do",
+     "size": 60
+    },
+    {
+     "img": "vuong_xanh",
+     "size": 28
+    },
+    {
+     "img": "tron_do",
+     "size": 60
+    },
+    {
+     "img": "tron_do",
+     "size": 28
+    },
+    {
+     "img": "tron_tim",
+     "size": 60
+    }
+   ],
+   "prompt": []
+  },
+  {
+   "id": "mix2_xanh",
+   "pool": "mix2",
+   "group": "Mix",
+   "say": "Hình tròn to màu xanh bên phải",
+   "audio": "mix2_xanh",
+   "layout": "u6",
+   "shuffle": "halves",
+   "disc": 100,
+   "mult": 2,
+   "correct": 3,
+   "options": [
+    {
+     "img": "tron_tim",
+     "size": 28
+    },
+    {
+     "img": "tron_xanh",
+     "size": 60
+    },
+    {
+     "img": "vuong_vang",
+     "size": 28
+    },
+    {
+     "img": "tron_xanh",
+     "size": 60
+    },
+    {
+     "img": "tron_xanh",
+     "size": 28
+    },
+    {
+     "img": "tron_do",
+     "size": 60
+    }
+   ],
+   "prompt": []
+  },
+  {
+   "id": "mix2_vang",
+   "pool": "mix2",
+   "group": "Mix",
+   "say": "Hình tròn to màu vàng bên phải",
+   "audio": "mix2_vang",
+   "layout": "u6",
+   "shuffle": "halves",
+   "disc": 100,
+   "mult": 2,
+   "correct": 3,
+   "options": [
+    {
+     "img": "tron_do",
+     "size": 28
+    },
+    {
+     "img": "tron_vang",
+     "size": 60
+    },
+    {
+     "img": "vuong_tim",
+     "size": 28
+    },
+    {
+     "img": "tron_vang",
+     "size": 60
+    },
+    {
+     "img": "tron_vang",
+     "size": 28
+    },
+    {
+     "img": "tron_xanh",
+     "size": 60
+    }
+   ],
+   "prompt": []
+  },
+  {
+   "id": "mix2_tim",
+   "pool": "mix2",
+   "group": "Mix",
+   "say": "Hình tròn to màu tím bên phải",
+   "audio": "mix2_tim",
+   "layout": "u6",
+   "shuffle": "halves",
+   "disc": 100,
+   "mult": 2,
+   "correct": 3,
+   "options": [
+    {
+     "img": "tron_xanh",
+     "size": 28
+    },
+    {
+     "img": "tron_tim",
+     "size": 60
+    },
+    {
+     "img": "vuong_do",
+     "size": 28
+    },
+    {
+     "img": "tron_tim",
+     "size": 60
+    },
+    {
+     "img": "tron_tim",
+     "size": 28
+    },
+    {
+     "img": "tron_vang",
+     "size": 60
+    }
+   ],
+   "prompt": []
+  },
+  {
+   "id": "tn_ga_to",
+   "pool": "tn_to",
+   "subject": "ga",
+   "group": "To nhỏ",
+   "say": "Chọn con gà to",
+   "audio": "tn_ga_to",
+   "layout": "tonho",
+   "shuffle": "all",
+   "bare": true,
+   "correct": 0,
+   "options": [
+    {
+     "img": "tn_ga",
+     "size": 215,
+     "name": "ga_to"
+    },
+    {
+     "img": "tn_ga",
+     "size": 113,
+     "name": "ga_nho"
+    }
+   ],
+   "prompt": [],
+   "mult": 1
+  },
+  {
+   "id": "tn_tao_to",
+   "pool": "tn_to",
+   "subject": "tao",
+   "group": "To nhỏ",
+   "say": "Chọn quả táo to",
+   "audio": "tn_tao_to",
+   "layout": "tonho",
+   "shuffle": "all",
+   "bare": true,
+   "correct": 0,
+   "options": [
+    {
+     "img": "tn_tao",
+     "size": 215,
+     "name": "tao_to"
+    },
+    {
+     "img": "tn_tao",
+     "size": 113,
+     "name": "tao_nho"
+    }
+   ],
+   "prompt": [],
+   "mult": 1
+  },
+  {
+   "id": "tn_meo_to",
+   "pool": "tn_to",
+   "subject": "meo",
+   "group": "To nhỏ",
+   "say": "Chọn con mèo to",
+   "audio": "tn_meo_to",
+   "layout": "tonho",
+   "shuffle": "all",
+   "bare": true,
+   "correct": 0,
+   "options": [
+    {
+     "img": "tn_meo",
+     "size": 215,
+     "name": "meo_to"
+    },
+    {
+     "img": "tn_meo",
+     "size": 113,
+     "name": "meo_nho"
+    }
+   ],
+   "prompt": [],
+   "mult": 1
+  },
+  {
+   "id": "tn_cho_to",
+   "pool": "tn_to",
+   "subject": "cho",
+   "group": "To nhỏ",
+   "say": "Chọn con chó to",
+   "audio": "tn_cho_to",
+   "layout": "tonho",
+   "shuffle": "all",
+   "bare": true,
+   "correct": 0,
+   "options": [
+    {
+     "img": "tn_cho",
+     "size": 215,
+     "name": "cho_to"
+    },
+    {
+     "img": "tn_cho",
+     "size": 113,
+     "name": "cho_nho"
+    }
+   ],
+   "prompt": [],
+   "mult": 1
+  },
+  {
+   "id": "tn_tho_to",
+   "pool": "tn_to",
+   "subject": "tho",
+   "group": "To nhỏ",
+   "say": "Chọn con thỏ to",
+   "audio": "tn_tho_to",
+   "layout": "tonho",
+   "shuffle": "all",
+   "bare": true,
+   "correct": 0,
+   "options": [
+    {
+     "img": "tn_tho",
+     "size": 215,
+     "name": "tho_to"
+    },
+    {
+     "img": "tn_tho",
+     "size": 113,
+     "name": "tho_nho"
+    }
+   ],
+   "prompt": [],
+   "mult": 1
+  },
+  {
+   "id": "tn_vit_to",
+   "pool": "tn_to",
+   "subject": "vit",
+   "group": "To nhỏ",
+   "say": "Chọn con vịt to",
+   "audio": "tn_vit_to",
+   "layout": "tonho",
+   "shuffle": "all",
+   "bare": true,
+   "correct": 0,
+   "options": [
+    {
+     "img": "tn_vit",
+     "size": 215,
+     "name": "vit_to"
+    },
+    {
+     "img": "tn_vit",
+     "size": 113,
+     "name": "vit_nho"
+    }
+   ],
+   "prompt": [],
+   "mult": 1
+  },
+  {
+   "id": "tn_bong_to",
+   "pool": "tn_to",
+   "subject": "bong",
+   "group": "To nhỏ",
+   "say": "Chọn quả bóng to",
+   "audio": "tn_bong_to",
+   "layout": "tonho",
+   "shuffle": "all",
+   "bare": true,
+   "correct": 0,
+   "options": [
+    {
+     "img": "tn_bong",
+     "size": 215,
+     "name": "bong_to"
+    },
+    {
+     "img": "tn_bong",
+     "size": 113,
+     "name": "bong_nho"
+    }
+   ],
+   "prompt": [],
+   "mult": 1
+  },
+  {
+   "id": "tn_xe_to",
+   "pool": "tn_to",
+   "subject": "xe",
+   "group": "To nhỏ",
+   "say": "Chọn xe ô tô to",
+   "audio": "tn_xe_to",
+   "layout": "tonho",
+   "shuffle": "all",
+   "bare": true,
+   "correct": 0,
+   "options": [
+    {
+     "img": "tn_xe",
+     "size": 215,
+     "name": "xe_to"
+    },
+    {
+     "img": "tn_xe",
+     "size": 113,
+     "name": "xe_nho"
+    }
+   ],
+   "prompt": [],
+   "mult": 1
+  },
+  {
+   "id": "tn_ga_nho",
+   "pool": "tn_nho",
+   "subject": "ga",
+   "group": "To nhỏ",
+   "say": "Chọn con gà nhỏ",
+   "audio": "tn_ga_nho",
+   "layout": "tonho",
+   "shuffle": "all",
+   "bare": true,
+   "correct": 0,
+   "options": [
+    {
+     "img": "tn_ga",
+     "size": 113,
+     "name": "ga_nho"
+    },
+    {
+     "img": "tn_ga",
+     "size": 215,
+     "name": "ga_to"
+    }
+   ],
+   "prompt": [],
+   "mult": 1
+  },
+  {
+   "id": "tn_tao_nho",
+   "pool": "tn_nho",
+   "subject": "tao",
+   "group": "To nhỏ",
+   "say": "Chọn quả táo nhỏ",
+   "audio": "tn_tao_nho",
+   "layout": "tonho",
+   "shuffle": "all",
+   "bare": true,
+   "correct": 0,
+   "options": [
+    {
+     "img": "tn_tao",
+     "size": 113,
+     "name": "tao_nho"
+    },
+    {
+     "img": "tn_tao",
+     "size": 215,
+     "name": "tao_to"
+    }
+   ],
+   "prompt": [],
+   "mult": 1
+  },
+  {
+   "id": "tn_meo_nho",
+   "pool": "tn_nho",
+   "subject": "meo",
+   "group": "To nhỏ",
+   "say": "Chọn con mèo nhỏ",
+   "audio": "tn_meo_nho",
+   "layout": "tonho",
+   "shuffle": "all",
+   "bare": true,
+   "correct": 0,
+   "options": [
+    {
+     "img": "tn_meo",
+     "size": 113,
+     "name": "meo_nho"
+    },
+    {
+     "img": "tn_meo",
+     "size": 215,
+     "name": "meo_to"
+    }
+   ],
+   "prompt": [],
+   "mult": 1
+  },
+  {
+   "id": "tn_cho_nho",
+   "pool": "tn_nho",
+   "subject": "cho",
+   "group": "To nhỏ",
+   "say": "Chọn con chó nhỏ",
+   "audio": "tn_cho_nho",
+   "layout": "tonho",
+   "shuffle": "all",
+   "bare": true,
+   "correct": 0,
+   "options": [
+    {
+     "img": "tn_cho",
+     "size": 113,
+     "name": "cho_nho"
+    },
+    {
+     "img": "tn_cho",
+     "size": 215,
+     "name": "cho_to"
+    }
+   ],
+   "prompt": [],
+   "mult": 1
+  },
+  {
+   "id": "tn_tho_nho",
+   "pool": "tn_nho",
+   "subject": "tho",
+   "group": "To nhỏ",
+   "say": "Chọn con thỏ nhỏ",
+   "audio": "tn_tho_nho",
+   "layout": "tonho",
+   "shuffle": "all",
+   "bare": true,
+   "correct": 0,
+   "options": [
+    {
+     "img": "tn_tho",
+     "size": 113,
+     "name": "tho_nho"
+    },
+    {
+     "img": "tn_tho",
+     "size": 215,
+     "name": "tho_to"
+    }
+   ],
+   "prompt": [],
+   "mult": 1
+  },
+  {
+   "id": "tn_vit_nho",
+   "pool": "tn_nho",
+   "subject": "vit",
+   "group": "To nhỏ",
+   "say": "Chọn con vịt nhỏ",
+   "audio": "tn_vit_nho",
+   "layout": "tonho",
+   "shuffle": "all",
+   "bare": true,
+   "correct": 0,
+   "options": [
+    {
+     "img": "tn_vit",
+     "size": 113,
+     "name": "vit_nho"
+    },
+    {
+     "img": "tn_vit",
+     "size": 215,
+     "name": "vit_to"
+    }
+   ],
+   "prompt": [],
+   "mult": 1
+  },
+  {
+   "id": "tn_bong_nho",
+   "pool": "tn_nho",
+   "subject": "bong",
+   "group": "To nhỏ",
+   "say": "Chọn quả bóng nhỏ",
+   "audio": "tn_bong_nho",
+   "layout": "tonho",
+   "shuffle": "all",
+   "bare": true,
+   "correct": 0,
+   "options": [
+    {
+     "img": "tn_bong",
+     "size": 113,
+     "name": "bong_nho"
+    },
+    {
+     "img": "tn_bong",
+     "size": 215,
+     "name": "bong_to"
+    }
+   ],
+   "prompt": [],
+   "mult": 1
+  },
+  {
+   "id": "tn_xe_nho",
+   "pool": "tn_nho",
+   "subject": "xe",
+   "group": "To nhỏ",
+   "say": "Chọn xe ô tô nhỏ",
+   "audio": "tn_xe_nho",
+   "layout": "tonho",
+   "shuffle": "all",
+   "bare": true,
+   "correct": 0,
+   "options": [
+    {
+     "img": "tn_xe",
+     "size": 113,
+     "name": "xe_nho"
+    },
+    {
+     "img": "tn_xe",
+     "size": 215,
+     "name": "xe_to"
+    }
+   ],
+   "prompt": [],
+   "mult": 1
+  },
+  {
+   "id": "tp_tho_trai",
+   "group": "Trái phải",
+   "say": "Bạn hãy chọn con thỏ bên trái",
+   "audio": "trai_tho",
+   "layout": "arc2low",
+   "shuffle": "none",
+   "disc": 140,
+   "correct": 0,
+   "options": [
+    {
+     "img": "tho",
+     "size": 102,
+     "name": "tho_trai"
+    },
+    {
+     "img": "tho",
+     "size": 102,
+     "name": "tho_phai"
+    }
+   ],
+   "prompt": [
+    {
+     "img": "speaker",
+     "x": 0,
+     "y": 163,
+     "w": 104,
+     "h": 104
+    },
+    {
+     "img": "cay",
+     "x": 0,
+     "y": 370,
+     "w": 170,
+     "h": 170
+    }
+   ],
+   "mult": 1,
+   "pool": "tp_trai",
+   "subject": "tp_tho"
+  },
+  {
+   "id": "tp_meo_trai",
+   "group": "Trái phải",
+   "say": "Bạn hãy chọn con mèo bên trái",
+   "audio": "trai_meo",
+   "layout": "arc2low",
+   "shuffle": "none",
+   "disc": 140,
+   "correct": 0,
+   "options": [
+    {
+     "img": "meo",
+     "size": 102,
+     "name": "meo_trai"
+    },
+    {
+     "img": "meo",
+     "size": 102,
+     "name": "meo_phai"
+    }
+   ],
+   "prompt": [
+    {
+     "img": "speaker",
+     "x": 0,
+     "y": 163,
+     "w": 104,
+     "h": 104
+    },
+    {
+     "img": "cay",
+     "x": 0,
+     "y": 370,
+     "w": 170,
+     "h": 170
+    }
+   ],
+   "mult": 1,
+   "pool": "tp_trai",
+   "subject": "tp_meo"
+  },
+  {
+   "id": "tp_tho_phai",
+   "group": "Trái phải",
+   "say": "Bạn hãy chọn con thỏ bên phải",
+   "audio": "phai_tho",
+   "layout": "arc2low",
+   "shuffle": "none",
+   "disc": 140,
+   "correct": 1,
+   "options": [
+    {
+     "img": "tho",
+     "size": 102,
+     "name": "tho_trai"
+    },
+    {
+     "img": "tho",
+     "size": 102,
+     "name": "tho_phai"
+    }
+   ],
+   "prompt": [
+    {
+     "img": "speaker",
+     "x": 0,
+     "y": 163,
+     "w": 104,
+     "h": 104
+    },
+    {
+     "img": "nha",
+     "x": 0,
+     "y": 370,
+     "w": 170,
+     "h": 170
+    }
+   ],
+   "mult": 1,
+   "pool": "tp_phai",
+   "subject": "tp_tho"
+  },
+  {
+   "id": "tp_meo_phai",
+   "group": "Trái phải",
+   "say": "Bạn hãy chọn con mèo bên phải",
+   "audio": "phai_meo",
+   "layout": "arc2low",
+   "shuffle": "none",
+   "disc": 140,
+   "correct": 1,
+   "options": [
+    {
+     "img": "meo",
+     "size": 102,
+     "name": "meo_trai"
+    },
+    {
+     "img": "meo",
+     "size": 102,
+     "name": "meo_phai"
+    }
+   ],
+   "prompt": [
+    {
+     "img": "speaker",
+     "x": 0,
+     "y": 163,
+     "w": 104,
+     "h": 104
+    },
+    {
+     "img": "nha",
+     "x": 0,
+     "y": 370,
+     "w": 170,
+     "h": 170
+    }
+   ],
+   "mult": 1,
+   "pool": "tp_phai",
+   "subject": "tp_meo"
+  }
+ ]
 }

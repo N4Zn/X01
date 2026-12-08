@@ -68,7 +68,7 @@ public static class GameRegistry
     // lớp bị bỏ, "chia sau" theo quyết định của user, xem CLAUDE.md Track A). Có thể tăng thêm
     // nữa sau này — chỉ cần tăng số này + thêm dòng CategoryNames + Set() tương ứng, không cần
     // sửa gì khác.
-    public const int CATEGORY_COUNT   = 9;
+    public const int CATEGORY_COUNT   = 10;
     public const int MAX_PER_CATEGORY = 200;
 
     // ── Tên hiển thị cho từng tab category (= môn học) ────────────────────────
@@ -83,6 +83,7 @@ public static class GameRegistry
         "Trí nhớ",        // 6
         "Vận động",       // 7
         "Khác",           // 8
+        "Tuyển sinh",     // 9 — control panel xếp đầu (categoryOrder trong game_registry.json); không đổi chỉ số các môn cũ
     };
 
     // ── Bảng game ────────────────────────────────────────────────────────────
@@ -198,7 +199,9 @@ public static class GameRegistry
         Set(8, 1, "TestTongHop", "Tổng hợp (thử nghiệm)", "TestTongHopGame", Engine.TongHopGame, bg: "Background/Counting_DongCo");
         Set(8, 2, "FRTest",      "Test nhận diện mặt",    "FRTestGame",      Engine.MiniGameKit);
         Set(8, 3, "PoseTest",    "Test khung xương",      "PoseTestGame",    Engine.MiniGameKit);
-        Set(8, 4, "TuyenSinhLop1", "Tuyển sinh lớp 1",    "TuyenSinhGame",   Engine.MiniGameKit);
+
+        // ── Category 9: Tuyển sinh ──
+        Set(9, 0, "TuyenSinhLop1", "Tuyển sinh lớp 1",    "TuyenSinhGame",   Engine.MiniGameKit);
 
         // ── Game import từ .zip (Tools/GenericGame/Import Zip) — importer tự chèn Set(...) vào ngay phía trên dòng marker, KHÔNG xoá marker ──
         Set(0, 9, "CuaHangKemTruocSau", "cửa hàng kem ( trước , sau)", "CuaHangKemTruocSau", Engine.MiniGameKit, group: "Vị trí, định hướng");
