@@ -221,6 +221,13 @@ Code đã sửa, aar `faceenroll`/`controlui`/`unityplugin` đã build — CHƯA
 - [ ] Nghe thử TongHopToan: round Đếm đọc "có bao nhiêu con vật", round Cộng/Trừ đọc "tìm số điền vào dấu hỏi", lặp sau `QuestionAudioRepeat`, tắt khi trả lời — (2026-11-17)
 - [ ] Quyết định có áp nền chung cho Fruit/Animal/WaterAnimal/Things/SaveEnvironment (cùng scene `TestTongHopGame`) hay không — (2026-11-17)
 
+## Tuyển sinh lớp 1 + chọn học sinh (2026-12-08) — cần build APK trong Unity rồi test K02
+- [ ] Mở Unity compile; chơi thử: To và nhỏ, trái/phải (thứ tự ngẫu nhiên), câu quy luật (ô gần hơn), âm lượng chữ cái, âm đầu câu không cụt — (2026-12-08)
+- [ ] Màn chọn 2 học sinh: ô to, chọn/bỏ/đổi bên, nền xám bạn đã chơi; "+ Học sinh" hiện bàn phím (cả sau 1 ván); trùng tên cùng lớp / khác lớp không dính lịch sử cũ; Quản lý lớp nạp đúng tên gọi — (2026-12-08)
+- [ ] Vuốt tắt app trong Recents tắt hẳn ngay (`TaskRemovedWatcherService`) — (2026-12-08)
+- [ ] Chỉnh góc camera: video đầu tiên cắt mất phần dưới vùng chiếu — (2026-12-08)
+- [ ] Tuỳ chọn: Quản lý lớp (FaceEnroll) cũng đặt tên không trùng như "+ Học sinh" — (2026-12-08)
+
 ## Chế độ TEST + game mới (2026-12-07) — cần build APK trong Unity rồi test K02
 - [ ] Test TEST mode: bàn phím, hộp chọn người chơi, danh sách lớp toàn màn hình, dải tên ĐỎ VS XANH (tên dài), tên giữ qua game/chơi lại, không nhận diện mặt — (2026-12-07)
 - [ ] Mở Unity compile + chơi thử `TongHopToan2` (1 đội = bên kia chỉ nền; 2 đội cùng loại câu, chờ nhau) và `Tangram2`/`Tangram3` — (2026-12-07)
