@@ -61,9 +61,9 @@ function doPost(e) {
     var bytes = Utilities.newBlob(body).getBytes().length;
     if (bytes > MAX_BODY) return json_({ ok: false, error: 'too large' });
 
-    // ?action=put: đẩy file cấu hình/trang báo cáo vào _report (chỉ 2 tên cho phép; xem Aggregate.gs, ReportGateway.gs)
+    // ?action=put: đẩy file cấu hình/trang báo cáo vào _report (chỉ 3 tên cho phép: config.json, dashboard.html, live.html; xem Aggregate.gs, ReportGateway.gs)
     if (p.action === 'put') {
-      if (name !== 'config.json' && name !== 'dashboard.html') return json_({ ok: false, error: 'name not allowed' });
+      if (name !== 'config.json' && name !== 'dashboard.html' && name !== 'live.html') return json_({ ok: false, error: 'name not allowed' });
       lock.waitLock(20000);
       writeText_(sub_(root_(), '_report'), name, body);
       return json_({ ok: true, path: '_report/' + name, bytes: bytes });
@@ -84,7 +84,7 @@ function doPost(e) {
     } else {
       dayFolder.createFile(name, body, MimeType.PLAIN_TEXT);
     }
-    return json_({ ok: true, path: device + '/' + day + '/' + name, bytes: bytes });
+    return json_({ ok: true, path: device + '/' + day + '/' + name, bytes: bytes, serverMs: Date.now() });
   } catch (err) {
     return json_({ ok: false, error: String(err) });
   } finally {
@@ -116,6 +116,7 @@ function listFiles_(device, since) {
   while (devs.hasNext()) {
     var d = devs.next();
     if (device && d.getName() !== device) continue;
+    if (d.getName().charAt(0) === '_') continue;   // _report, _state, _Old (log đồng hồ sai đã dọn): không tính vào báo cáo
     var days = d.getFolders();
     while (days.hasNext()) {
       var day = days.next();

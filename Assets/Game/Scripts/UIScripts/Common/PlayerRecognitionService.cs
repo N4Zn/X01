@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Globalization;
 using System.IO;
 using UnityEngine;
 
@@ -64,7 +65,10 @@ public class PlayerRecognitionService : Singleton<PlayerRecognitionService>
     // static: sống qua các scene/ván; ControlActivity gửi lại (hoặc xoá) trước MỖI lần Start. Chỉ áp ở chế độ cá nhân (1 vs 1).
     static readonly string[] _preset = new string[2];
 
-    [Serializable] class PresetDto { public string left; public string right; public string solo; public bool test; }
+    [Serializable] class PresetDto { public string left; public string right; public string solo; public bool test; public string cls; }
+
+    // Lớp của 2 bạn đã chọn ở ControlActivity (chế độ TEST) — ghi vào mỗi dòng log round; rỗng = không biết.
+    static string _presetClass = "";
 
     // Chế độ TEST của ControlActivity: KHÔNG nhận diện mặt; slot không có tên dùng tên mặc định.
     static bool _testMode;
@@ -78,6 +82,7 @@ public class PlayerRecognitionService : Singleton<PlayerRecognitionService>
         _preset[0] = _preset[1] = null;
         SoloSide = -1;
         _testMode = false;
+        _presetClass = "";
         if (!string.IsNullOrWhiteSpace(json))
         {
             try
@@ -89,6 +94,7 @@ public class PlayerRecognitionService : Singleton<PlayerRecognitionService>
                     _preset[1] = string.IsNullOrWhiteSpace(d.right) ? null : d.right.Trim();
                     SoloSide = d.solo == "left" ? 0 : d.solo == "right" ? 1 : -1;
                     _testMode = d.test;
+                    _presetClass = d.cls ?? "";
                 }
             }
             catch (Exception e) { Debug.LogWarning("[PlayerRecognitionService] preset JSON lỗi: " + e.Message); }
@@ -145,6 +151,69 @@ public class PlayerRecognitionService : Singleton<PlayerRecognitionService>
         for (int s = 0; s < 2; s++) SetSessionName(s, PresetFor(s) ?? DefaultName(s));
         // File này tự được SheetsSyncManager gửi nguyên văn lên Drive (mỗi phiên 1 file, cùng tên).
         _sessionFileName = $"{DateTime.Now:yyyy-MM-dd_HHmmss}_{gameName}.json";
+        AddLinkEntries();
+    }
+
+    // ── Thời gian thật khi đồng hồ máy sai (K02 không có pin giữ giờ: mất mạng thì mở máy ra ngày mặc định) ──
+    // Mỗi dòng log mang `boot` (mã lần mở app) + `mono` (giây từ lúc mở app, không nhảy theo đồng hồ). Có "anchor" (giờ server nhận
+    // được lúc upload) thì giờ thật = anchor + chênh mono. Không có anchor: dòng "link" đầu file cho biết file gần nhất trước nó + số thứ tự `seq`.
+    static readonly string _bootId = Guid.NewGuid().ToString("N").Substring(0, 8);
+    static long _anchorServerMs;
+    static float _anchorMono;
+    int _seq;
+    static string StatePath => Path.Combine(SharedStorage.LogsDir, "seq.txt");   // seq|file|giờ dòng cuối|boot (nằm cạnh log, sống qua cài lại app)
+
+    LogEntry Special(string type) => new LogEntry
+    {
+        time = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss"), game = _currentGameName ?? "Unknown", eventType = type,
+        slot = "", name = "", questionId = "", question = "", answer = "", correctAnswer = "", shown = "",
+        round = -1, answerTimeSec = -1f, recognizeElapsedSec = -1f, recognizeConfidence = -1f, pickSlot = -1, correctSlot = -1, realSec = -1f,
+        className = _presetClass, seq = _seq,
+    };
+
+    void AddLinkEntries()
+    {
+        string prevFile = "", prevTime = "", prevBoot = "";
+        int prevSeq = 0;
+        try
+        {
+            if (File.Exists(StatePath))
+            {
+                var a = File.ReadAllText(StatePath).Split('|');
+                if (a.Length >= 4) { int.TryParse(a[0], out prevSeq); prevFile = a[1]; prevTime = a[2]; prevBoot = a[3]; }
+            }
+        }
+        catch { }
+        _seq = prevSeq + 1;
+        bool trusted = !(DateTime.TryParseExact(prevTime, "yyyy-MM-dd HH:mm:ss", CultureInfo.InvariantCulture, DateTimeStyles.None, out var pt) && DateTime.Now < pt);
+        var link = Special("link");
+        link.prevFile = prevFile; link.prevSeq = prevSeq; link.prevTime = prevTime; link.prevBoot = prevBoot; link.clockTrusted = trusted;
+        _logEntries.Add(link);
+        if (_anchorServerMs > 0) AddAnchorEntry();
+        SaveState();
+    }
+
+    void AddAnchorEntry()
+    {
+        var a = Special("anchor");
+        a.serverMs = _anchorServerMs; a.mono = _anchorMono;
+        _logEntries.Add(a);
+    }
+
+    void SaveState()
+    {
+        try { File.WriteAllText(StatePath, $"{_seq}|{_sessionFileName}|{DateTime.Now:yyyy-MM-dd HH:mm:ss}|{_bootId}"); } catch { }
+    }
+
+    /// <summary>SheetsSyncManager gọi khi script Drive trả giờ server (ms UTC) sau 1 lần upload thành công: ghi dòng "anchor" 1 lần mỗi lần mở app.</summary>
+    public void SetAnchor(long serverMs)
+    {
+        if (_anchorServerMs > 0 || serverMs <= 0) return;
+        _anchorServerMs = serverMs;
+        _anchorMono = Time.realtimeSinceStartup;
+        if (_sessionFileName == null) return;
+        AddAnchorEntry();
+        WriteLogNow();
     }
 
     /// <summary>
@@ -301,7 +370,7 @@ public class PlayerRecognitionService : Singleton<PlayerRecognitionService>
     /// Trả về tên đã gán cho round (cùng tên ghi vào log local). `pushSheets`, `topic`: GIỮ CHỮ KÝ cho nơi gọi cũ,
     /// không còn tác dụng — log lên Drive đi theo nguyên file phiên (SheetsSyncManager), không đẩy từng dòng.
     /// </summary>
-    public string LogRound(int slot, int round, string question, string answer, bool correct, float answerTimeSec, string correctAnswer = "", string questionId = "", bool pushSheets = true, string topic = "")
+    public string LogRound(int slot, int round, string question, string answer, bool correct, float answerTimeSec, string correctAnswer = "", string questionId = "", bool pushSheets = true, string topic = "", string shown = "", int pickSlot = -1, int correctSlot = -1, float realSec = -1f)
     {
         string name = (slot == 0 || slot == 1) ? _lastName[slot] : null;
         // 1 vs 1: cả ván chỉ có 1 người mỗi bên → mọi round ghi tên người đang giữ chỗ, kể cả round không nhận ra ai.
@@ -335,6 +404,11 @@ public class PlayerRecognitionService : Singleton<PlayerRecognitionService>
             correctAnswer       = correctAnswer ?? "",
             correct             = correct,
             answerTimeSec       = (float)Math.Round(answerTimeSec, 2),
+            className           = _presetClass,
+            shown               = shown ?? "",
+            pickSlot            = pickSlot,
+            correctSlot         = correctSlot,
+            realSec             = realSec < 0f ? -1f : (float)Math.Round(realSec, 2),
         });
         WriteLogNow();
         // Đẩy từng round sang ControlActivity (tính điểm 50 round gần nhất + lịch sử chi tiết từng câu).
@@ -342,6 +416,16 @@ public class PlayerRecognitionService : Singleton<PlayerRecognitionService>
             round, questionId ?? "", question ?? "", answer ?? "", correctAnswer ?? "", correct, (float)Math.Round(answerTimeSec, 2));
         // Lên Drive: SheetsSyncManager gửi nguyên file log vừa ghi ở trên (WriteLogNow), không đẩy từng dòng nữa.
         return name;
+    }
+
+    /// <summary>Ghi 1 dòng cấu hình đầu ván (eventType "config"): `baseSec` = thời gian cơ bản mỗi câu lúc bắt đầu chơi.
+    /// Báo cáo nhân với hệ số thời gian của từng câu để ra giới hạn, không phải đoán.</summary>
+    public void LogConfig(float baseSec)
+    {
+        var c = Special("config");
+        c.baseSec = baseSec;
+        _logEntries.Add(c);
+        WriteLogNow();
     }
 
     /// <summary>Điểm/số liệu gộp theo TỪNG người chơi thật (tên nhận diện được) trong 1 bên
@@ -399,6 +483,7 @@ public class PlayerRecognitionService : Singleton<PlayerRecognitionService>
 
         // Lịch sử chơi lưu ở /sdcard/EduXplore/GameLogs (sống qua lần cài lại app).
         WriteFile(Path.Combine(SharedStorage.LogsDir, _sessionFileName), json);
+        SaveState();
     }
 
     static void WriteFile(string path, string json)
@@ -428,5 +513,18 @@ public class PlayerRecognitionService : Singleton<PlayerRecognitionService>
         public string correctAnswer;       // đáp án đúng (rỗng nếu game chưa cung cấp)
         public bool   correct;
         public float  answerTimeSec;       // -1 for "recognition" entries
+        public string className;           // lớp (chỉ khi chọn người chơi ở ControlActivity), rỗng = không biết
+        public string shown;               // đáp án đúng thứ tự hiện trên sàn (trái→phải), ngăn bởi '|' — cho phiếu báo cáo từng câu
+        public int    pickSlot;            // ô bé chạm (chỉ số trong `shown`), -1 = không trả lời
+        public int    correctSlot;         // ô đáp án đúng (chỉ số trong `shown`)
+        public float  realSec;             // thời gian THẬT từ lúc đáp án sáng (đọc đề xong) tới lúc chạm; -1 = không có (log cũ). Có thể > giới hạn vì lúc phát lại đề đồng hồ đứng
+        public float  baseSec;             // chỉ dòng "config": thời gian cơ bản mỗi câu
+        public string boot = _bootId;      // mã lần mở app (mọi dòng)
+        public float  mono = Time.realtimeSinceStartup;   // giây từ lúc mở app, không nhảy theo đồng hồ máy (mọi dòng)
+        public int    seq;                 // số thứ tự file log (tăng dần, lưu cạnh log)
+        public long   serverMs;            // chỉ dòng "anchor": giờ server (ms UTC) lúc nhận ở `mono`
+        public string prevFile, prevTime, prevBoot;   // chỉ dòng "link": file log gần nhất trước file này
+        public int    prevSeq;
+        public bool   clockTrusted;        // chỉ dòng "link": đồng hồ máy không lùi so với dòng cuối của file trước
     }
 }

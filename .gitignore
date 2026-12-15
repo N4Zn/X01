@@ -119,3 +119,6 @@ Tools/ip_camera_test/out/
 Tools/pose_bench/app/build/
 Tools/pose_bench/.gradle/
 Tools/pose_bench/app/src/main/assets/*.task
+
+# Ban SINH tu live_src.html (Tools/build_tuyensinh_live.py); live_sample.json chua ten hoc sinh that
+WebTools/TuyenSinhLive/dist/

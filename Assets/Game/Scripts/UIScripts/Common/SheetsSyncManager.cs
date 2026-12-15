@@ -50,6 +50,7 @@ public class SheetsSyncManager : Singleton<SheetsSyncManager>
         public string error;
         public string path;
         public int bytes;
+        public long serverMs;   // giờ server (ms UTC) lúc nhận: mốc "anchor" cho giờ thật khi đồng hồ máy sai
     }
 
     private struct Retry
@@ -318,6 +319,7 @@ public class SheetsSyncManager : Singleton<SheetsSyncManager>
                 yield break;
             }
 
+            if (ack.serverMs > 0) PlayerRecognitionService.Instance?.SetAnchor(ack.serverMs);
             _synced[name] = sig;
             _stateDirty = true;
             _retry.Remove(name);

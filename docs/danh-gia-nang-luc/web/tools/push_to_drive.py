@@ -2,11 +2,12 @@
 
   set EDUX_DRIVE_KEY=<SECRET>            (không ghi vào repo)
   python -I -X utf8 push_to_drive.py            # cả config.json và dashboard.html
-  python -I -X utf8 push_to_drive.py --only config|dashboard
+  python -I -X utf8 push_to_drive.py --only config|dashboard|live
 
 - config.json  = bản chép của ../../tool/pipeline/config.json (NGUỒN DUY NHẤT vẫn là file trong repo; bản trên Drive chỉ là sản phẩm sinh).
   Aggregate.gs tự tính lại từ đầu khi config đổi. Chỉ giữ các khoá Aggregate.gs dùng (không đẩy ghi chú/_doc).
 - dashboard.html = web đóng gói 1 file, chừa chỗ dữ liệu (bundle.py --template).
+- live.html = trang xem Tuyển sinh trực tiếp (Tools/build_tuyensinh_live.py sinh WebTools/TuyenSinhLive/dist/live.html; cổng ReportGateway phục vụ ở ?page=live).
 URL lấy từ drive_url trong config.json.
 """
 import argparse
@@ -39,7 +40,7 @@ def put(url, key, name, body):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('--only', choices=['config', 'dashboard'])
+    ap.add_argument('--only', choices=['config', 'dashboard', 'live'])
     a = ap.parse_args()
     key = os.environ.get('EDUX_DRIVE_KEY', '')
     cfg = json.load(open(os.path.join(PIPE, 'config.json'), encoding='utf-8'))
@@ -52,6 +53,9 @@ def main():
         out = os.path.join(WEB, 'dist', 'dashboard-template.html')
         subprocess.run([sys.executable, '-I', '-X', 'utf8', os.path.join(HERE, 'bundle.py'), '--template', '--out', out], check=True)
         put(url, key, 'dashboard.html', open(out, encoding='utf-8').read())
+    if a.only == 'live':   # không nằm trong mặc định: trang riêng, đẩy khi sửa live_src.html
+        subprocess.run([sys.executable, '-I', '-X', 'utf8', os.path.join(HERE, '..', '..', '..', '..', 'Tools', 'build_tuyensinh_live.py')], check=True)
+        put(url, key, 'live.html', open(os.path.join(HERE, '..', '..', '..', '..', 'WebTools', 'TuyenSinhLive', 'dist', 'live.html'), encoding='utf-8').read())
 
 
 if __name__ == '__main__':
