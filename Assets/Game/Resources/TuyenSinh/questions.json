@@ -86,19 +86,23 @@
    "layout": "arc3",
    "shuffle": "all",
    "disc": 135,
+   "invisible": true,
    "correct": 0,
    "options": [
     {
-     "img": "tron_xanh",
-     "size": 80
+     "name": "tron_xanh",
+     "img": "tron_xanh_vien",
+     "size": 105
     },
     {
-     "img": "vuong_xanh",
-     "size": 80
+     "name": "vuong_xanh",
+     "img": "vuong_xanh_vien",
+     "size": 105
     },
     {
-     "img": "tamgiac_xanh",
-     "size": 80
+     "name": "tamgiac_xanh",
+     "img": "tamgiac_xanh_vien",
+     "size": 105
     }
    ],
    "prompt": [],
@@ -112,19 +116,23 @@
    "layout": "arc3",
    "shuffle": "all",
    "disc": 135,
+   "invisible": true,
    "correct": 0,
    "options": [
     {
-     "img": "tamgiac_vang",
-     "size": 80
+     "name": "tamgiac_vang",
+     "img": "tamgiac_vang_vien",
+     "size": 105
     },
     {
-     "img": "tron_vang",
-     "size": 80
+     "name": "tron_vang",
+     "img": "tron_vang_vien",
+     "size": 105
     },
     {
-     "img": "vuong_vang",
-     "size": 80
+     "name": "vuong_vang",
+     "img": "vuong_vang_vien",
+     "size": 105
     }
    ],
    "prompt": [],
@@ -138,19 +146,23 @@
    "layout": "arc3",
    "shuffle": "all",
    "disc": 135,
+   "invisible": true,
    "correct": 0,
    "options": [
     {
-     "img": "vuong_do",
-     "size": 80
+     "name": "vuong_do",
+     "img": "vuong_do_vien",
+     "size": 105
     },
     {
-     "img": "tron_do",
-     "size": 80
+     "name": "tron_do",
+     "img": "tron_do_vien",
+     "size": 105
     },
     {
-     "img": "tamgiac_do",
-     "size": 80
+     "name": "tamgiac_do",
+     "img": "tamgiac_do_vien",
+     "size": 105
     }
    ],
    "prompt": [],
@@ -554,38 +566,7 @@
   },
   {
    "id": "quyluat_4",
-   "group": "Quy luật",
-   "say": "Mảnh nào còn thiếu?",
-   "audio": "ql_khoi",
-   "layout": "arc3low",
-   "shuffle": "all",
-   "disc": 110,
-   "correct": 0,
-   "options": [
-    {
-     "img": "khoi_dung",
-     "size": 110
-    },
-    {
-     "img": "khoi_sai_canh",
-     "size": 110
-    },
-    {
-     "img": "khoi_sai_mat",
-     "size": 110
-    }
-   ],
-   "prompt": [
-    {
-     "img": "khoi_de",
-     "x": 0,
-     "y": 180,
-     "w": 220,
-     "h": 197
-    }
-   ],
-   "mult": 4,
-   "bare": true
+   "pool": "ql4"
   }
  ],
  "tutorial": [
@@ -2435,6 +2416,486 @@
    "mult": 1,
    "pool": "tp_phai",
    "subject": "tp_meo"
+  },
+  {
+   "id": "ql4_1",
+   "pool": "ql4",
+   "perSide": true,
+   "group": "Quy luật",
+   "say": "Mảnh nào còn thiếu?",
+   "audio": "ql_khoi",
+   "layout": "arc3low",
+   "shuffle": "all",
+   "disc": 110,
+   "mult": 4,
+   "bare": true,
+   "correct": 0,
+   "options": [
+    {
+     "img": "manh_r1_b",
+     "size": 110
+    },
+    {
+     "img": "manh_r1_a",
+     "size": 110
+    },
+    {
+     "img": "manh_r1_c",
+     "size": 110
+    }
+   ],
+   "prompt": [
+    {
+     "img": "khoi_r1",
+     "x": 0,
+     "y": 180,
+     "w": 220,
+     "h": 202
+    }
+   ]
+  },
+  {
+   "id": "ql4_2",
+   "pool": "ql4",
+   "perSide": true,
+   "group": "Quy luật",
+   "say": "Mảnh nào còn thiếu?",
+   "audio": "ql_khoi",
+   "layout": "arc3low",
+   "shuffle": "all",
+   "disc": 110,
+   "mult": 4,
+   "bare": true,
+   "correct": 0,
+   "options": [
+    {
+     "img": "manh_r2_c",
+     "size": 110
+    },
+    {
+     "img": "manh_r2_a",
+     "size": 110
+    },
+    {
+     "img": "manh_r2_b",
+     "size": 110
+    }
+   ],
+   "prompt": [
+    {
+     "img": "khoi_r2",
+     "x": 0,
+     "y": 180,
+     "w": 220,
+     "h": 202
+    }
+   ]
+  },
+  {
+   "id": "ql4_3",
+   "pool": "ql4",
+   "perSide": true,
+   "group": "Quy luật",
+   "say": "Mảnh nào còn thiếu?",
+   "audio": "ql_khoi",
+   "layout": "arc3low",
+   "shuffle": "all",
+   "disc": 110,
+   "mult": 4,
+   "bare": true,
+   "correct": 0,
+   "options": [
+    {
+     "img": "manh_r3_a",
+     "size": 110
+    },
+    {
+     "img": "manh_r3_b",
+     "size": 110
+    },
+    {
+     "img": "manh_r3_c",
+     "size": 110
+    }
+   ],
+   "prompt": [
+    {
+     "img": "khoi_r3",
+     "x": 0,
+     "y": 180,
+     "w": 220,
+     "h": 202
+    }
+   ]
+  },
+  {
+   "id": "ql4_4",
+   "pool": "ql4",
+   "perSide": true,
+   "group": "Quy luật",
+   "say": "Mảnh nào còn thiếu?",
+   "audio": "ql_khoi",
+   "layout": "arc3low",
+   "shuffle": "all",
+   "disc": 110,
+   "mult": 4,
+   "bare": true,
+   "correct": 0,
+   "options": [
+    {
+     "img": "manh_r4_a",
+     "size": 110
+    },
+    {
+     "img": "manh_r4_b",
+     "size": 110
+    },
+    {
+     "img": "manh_r4_c",
+     "size": 110
+    }
+   ],
+   "prompt": [
+    {
+     "img": "khoi_r4",
+     "x": 0,
+     "y": 180,
+     "w": 220,
+     "h": 202
+    }
+   ]
+  },
+  {
+   "id": "ql4_5",
+   "pool": "ql4",
+   "perSide": true,
+   "group": "Quy luật",
+   "say": "Mảnh nào còn thiếu?",
+   "audio": "ql_khoi",
+   "layout": "arc3low",
+   "shuffle": "all",
+   "disc": 110,
+   "mult": 4,
+   "bare": true,
+   "correct": 0,
+   "options": [
+    {
+     "img": "manh_r5_b",
+     "size": 110
+    },
+    {
+     "img": "manh_r5_a",
+     "size": 110
+    },
+    {
+     "img": "manh_r5_c",
+     "size": 110
+    }
+   ],
+   "prompt": [
+    {
+     "img": "khoi_r5",
+     "x": 0,
+     "y": 180,
+     "w": 220,
+     "h": 202
+    }
+   ]
+  },
+  {
+   "id": "ql4_6",
+   "pool": "ql4",
+   "perSide": true,
+   "group": "Quy luật",
+   "say": "Mảnh nào còn thiếu?",
+   "audio": "ql_khoi",
+   "layout": "arc3low",
+   "shuffle": "all",
+   "disc": 110,
+   "mult": 4,
+   "bare": true,
+   "correct": 0,
+   "options": [
+    {
+     "img": "manh_r6_c",
+     "size": 110
+    },
+    {
+     "img": "manh_r6_a",
+     "size": 110
+    },
+    {
+     "img": "manh_r6_b",
+     "size": 110
+    }
+   ],
+   "prompt": [
+    {
+     "img": "khoi_r6",
+     "x": 0,
+     "y": 180,
+     "w": 220,
+     "h": 202
+    }
+   ]
+  },
+  {
+   "id": "ql4_7",
+   "pool": "ql4",
+   "perSide": true,
+   "group": "Quy luật",
+   "say": "Mảnh nào còn thiếu?",
+   "audio": "ql_khoi",
+   "layout": "arc3low",
+   "shuffle": "all",
+   "disc": 110,
+   "mult": 4,
+   "bare": true,
+   "correct": 0,
+   "options": [
+    {
+     "img": "manh_r7_a",
+     "size": 110
+    },
+    {
+     "img": "manh_r7_b",
+     "size": 110
+    },
+    {
+     "img": "manh_r7_c",
+     "size": 110
+    }
+   ],
+   "prompt": [
+    {
+     "img": "khoi_r7",
+     "x": 0,
+     "y": 180,
+     "w": 220,
+     "h": 202
+    }
+   ]
+  },
+  {
+   "id": "ql4_8",
+   "pool": "ql4",
+   "perSide": true,
+   "group": "Quy luật",
+   "say": "Mảnh nào còn thiếu?",
+   "audio": "ql_khoi",
+   "layout": "arc3low",
+   "shuffle": "all",
+   "disc": 110,
+   "mult": 4,
+   "bare": true,
+   "correct": 0,
+   "options": [
+    {
+     "img": "manh_r8_b",
+     "size": 110
+    },
+    {
+     "img": "manh_r8_a",
+     "size": 110
+    },
+    {
+     "img": "manh_r8_c",
+     "size": 110
+    }
+   ],
+   "prompt": [
+    {
+     "img": "khoi_r8",
+     "x": 0,
+     "y": 180,
+     "w": 220,
+     "h": 202
+    }
+   ]
+  },
+  {
+   "id": "ql4_9",
+   "pool": "ql4",
+   "perSide": true,
+   "group": "Quy luật",
+   "say": "Mảnh nào còn thiếu?",
+   "audio": "ql_khoi",
+   "layout": "arc3low",
+   "shuffle": "all",
+   "disc": 110,
+   "mult": 4,
+   "bare": true,
+   "correct": 0,
+   "options": [
+    {
+     "img": "manh_r9_c",
+     "size": 110
+    },
+    {
+     "img": "manh_r9_a",
+     "size": 110
+    },
+    {
+     "img": "manh_r9_b",
+     "size": 110
+    }
+   ],
+   "prompt": [
+    {
+     "img": "khoi_r9",
+     "x": 0,
+     "y": 180,
+     "w": 220,
+     "h": 202
+    }
+   ]
+  },
+  {
+   "id": "ql4_10",
+   "pool": "ql4",
+   "perSide": true,
+   "group": "Quy luật",
+   "say": "Mảnh nào còn thiếu?",
+   "audio": "ql_khoi",
+   "layout": "arc3low",
+   "shuffle": "all",
+   "disc": 110,
+   "mult": 4,
+   "bare": true,
+   "correct": 0,
+   "options": [
+    {
+     "img": "manh_r10_a",
+     "size": 110
+    },
+    {
+     "img": "manh_r10_b",
+     "size": 110
+    },
+    {
+     "img": "manh_r10_c",
+     "size": 110
+    }
+   ],
+   "prompt": [
+    {
+     "img": "khoi_r10",
+     "x": 0,
+     "y": 180,
+     "w": 220,
+     "h": 202
+    }
+   ]
+  },
+  {
+   "id": "ql4_11",
+   "pool": "ql4",
+   "perSide": true,
+   "group": "Quy luật",
+   "say": "Mảnh nào còn thiếu?",
+   "audio": "ql_khoi",
+   "layout": "arc3low",
+   "shuffle": "all",
+   "disc": 110,
+   "mult": 4,
+   "bare": true,
+   "correct": 0,
+   "options": [
+    {
+     "img": "manh_r11_b",
+     "size": 110
+    },
+    {
+     "img": "manh_r11_a",
+     "size": 110
+    },
+    {
+     "img": "manh_r11_c",
+     "size": 110
+    }
+   ],
+   "prompt": [
+    {
+     "img": "khoi_r11",
+     "x": 0,
+     "y": 180,
+     "w": 220,
+     "h": 202
+    }
+   ]
+  },
+  {
+   "id": "ql4_12",
+   "pool": "ql4",
+   "perSide": true,
+   "group": "Quy luật",
+   "say": "Mảnh nào còn thiếu?",
+   "audio": "ql_khoi",
+   "layout": "arc3low",
+   "shuffle": "all",
+   "disc": 110,
+   "mult": 4,
+   "bare": true,
+   "correct": 0,
+   "options": [
+    {
+     "img": "manh_r12_c",
+     "size": 110
+    },
+    {
+     "img": "manh_r12_a",
+     "size": 110
+    },
+    {
+     "img": "manh_r12_b",
+     "size": 110
+    }
+   ],
+   "prompt": [
+    {
+     "img": "khoi_r12",
+     "x": 0,
+     "y": 180,
+     "w": 220,
+     "h": 202
+    }
+   ]
+  },
+  {
+   "id": "quyluat_4",
+   "pool": "ql4_cu",
+   "group": "Quy luật",
+   "say": "Mảnh nào còn thiếu?",
+   "audio": "ql_khoi",
+   "layout": "arc3low",
+   "shuffle": "all",
+   "disc": 110,
+   "mult": 4,
+   "bare": true,
+   "correct": 0,
+   "options": [
+    {
+     "img": "khoi_dung",
+     "size": 110
+    },
+    {
+     "img": "khoi_sai_canh",
+     "size": 110
+    },
+    {
+     "img": "khoi_sai_mat",
+     "size": 110
+    }
+   ],
+   "prompt": [
+    {
+     "img": "khoi_de",
+     "x": 0,
+     "y": 180,
+     "w": 220,
+     "h": 197
+    }
+   ]
   }
  ]
 }

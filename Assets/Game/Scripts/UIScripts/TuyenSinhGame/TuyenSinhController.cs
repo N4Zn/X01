@@ -27,6 +27,7 @@ public class TuyenSinhController : MonoBehaviour
         public string id, group, say, audio, layout, shuffle;
         public string other;               // id câu mà bé bên đỏ làm cùng lúc (khác đề, không nhìn theo được)
         public bool bare;                  // true = ảnh đáp án tự là ô (ô vuông trong suốt / mảnh khối), không lót ô tròn trắng
+        public bool invisible;             // true = vẫn có vùng chạm tròn `disc` (như game khác) nhưng KHÔNG vẽ ô tròn trắng; hình tự mang viền trắng mỏng
         public float mult, disc;           // mult = hệ số nhân thời gian cơ bản
         public int correct;
         public Opt[] options;
@@ -53,8 +54,10 @@ public class TuyenSinhController : MonoBehaviour
         public readonly List<TuyenSinhTile> tiles = new List<TuyenSinhTile>();
         public Image startZone, startRing, feet;
         public float lastAnswerAreaTap = -99f, lastStartTap = -99f;
+        public float openAt, realTime;       // lúc đáp án sáng (Open) / thời gian thật từ đó tới lúc chạm
         public bool done;
         public int chosen = -1;              // chỉ số đáp án GỐC (trước khi xáo)
+        public int[] shownOrder;             // thứ tự đáp án đang hiện: ô thứ i trên sàn = options[shownOrder[i]]
         public float answerTime;
         public int score;
         public readonly List<int> correctSlots = new List<int>();
@@ -164,6 +167,7 @@ public class TuyenSinhController : MonoBehaviour
         }
 
         var exam = BuildExam();
+        PlayerRecognitionService.Instance?.LogConfig(RoundSeconds);
         for (int i = 0; i < exam.Count; i++)
         {
             if (i > 0) yield return BetweenRounds();
@@ -172,6 +176,11 @@ public class TuyenSinhController : MonoBehaviour
         yield return new WaitForSeconds(0.5f);
         Finish();
     }
+
+    const float FireworkSeconds = 1.2f;
+    const float HitScale = 1.07f;   // đĩa trắng nhìn thấy: vùng chạm tròn = 1,07 lần đĩa (bằng mức phình lớn nhất)
+    float _lastChoose = -99f;   // lúc bé chạm chọn gần nhất
+    bool _timedOut;   // câu vừa rồi hết giờ khi còn bé chưa chọn
 
     IEnumerator Ask(Question q, int number)
     {
@@ -184,6 +193,10 @@ public class TuyenSinhController : MonoBehaviour
 
         Open(q, (side, tile) => Choose(side, tile));
         yield return Countdown(seconds, false);
+        // Hết giờ mà còn bé chưa chọn: khoá mọi ô NGAY (log ghi ngay sau đây, chạm trễ không được tính), rồi xoá câu + đáp án CẢ 2 BÊN
+        // cùng lúc — nếu có bé chạm sát giờ thì chờ pháo hoa của bé đó xong mới xoá (xem cuối hàm).
+        _timedOut = Active.Any(s => !s.done);
+        if (_timedOut) foreach (var s in _sides) foreach (var tl in s.tiles) tl.onTap = null;
 
         foreach (var s in Active)
         {
@@ -195,7 +208,16 @@ public class TuyenSinhController : MonoBehaviour
                 answered ? Describe(own, s.chosen) : "(không trả lời)",
                 correct,
                 answered ? s.answerTime : seconds,
-                Describe(own, own.correct), own.id, true, own.group);
+                Describe(own, own.correct), own.id, true, own.group,
+                Shown(own, s.shownOrder), answered && s.shownOrder != null ? Array.IndexOf(s.shownOrder, s.chosen) : -1,
+                s.shownOrder != null ? Array.IndexOf(s.shownOrder, own.correct) : -1,
+                answered ? s.realTime : seconds);
+        }
+        if (_timedOut)
+        {
+            float wait = _lastChoose + FireworkSeconds - Time.time;   // chạm sát giờ: chờ pháo hoa xong
+            if (wait > 0f) yield return new WaitForSeconds(wait);
+            ClearQuestion();
         }
     }
 
@@ -204,6 +226,8 @@ public class TuyenSinhController : MonoBehaviour
         if (side.done) return;                 // chạm đầu là chốt
         side.done = true;
         side.chosen = tile.option;
+        side.realTime = Time.time - side.openAt;
+        _lastChoose = Time.time;
         foreach (var t in side.tiles)
         {
             t.StopBreathing();
@@ -256,7 +280,7 @@ public class TuyenSinhController : MonoBehaviour
     /// <summary>Giữ hình để xem pháo hoa → dọn câu → "Chờ chuyển round" (Cài đặt) → chờ bé rời vùng đáp án.</summary>
     IEnumerator BetweenRounds()
     {
-        if (Active.Any(s => s.done)) yield return new WaitForSeconds(1.2f);
+        if (!_timedOut && Active.Any(s => s.done)) yield return new WaitForSeconds(FireworkSeconds);   // chỉ khi CẢ HAI đã chọn trước giờ: để bé chọn sau cùng xem pháo hoa của mình
         ClearQuestion();
         float delay = GameSettings.Instance != null ? GameSettings.Instance.RoundEndDelay : 2f;
         yield return new WaitForSeconds(delay);
@@ -359,6 +383,13 @@ public class TuyenSinhController : MonoBehaviour
         RefreshNames();
         float seconds = Duration(q) * 2f;   // câu tập trong hướng dẫn: gấp đôi thời gian lúc thi
         hud.UpdateTimer(seconds);
+        if (hint)
+        {
+            // Câu tập đầu: nhắc bé di chuyển đến vị trí thích hợp rồi mới đọc "con mèo"
+            float move = PlayClip("di_chuyen");
+            for (float t = 0f; t < move && !_startRequested; t += Time.deltaTime) yield return null;
+            if (_startRequested) yield break;
+        }
         float len = PlayVoice(q);
         for (float t = 0f; t < len && !_startRequested; t += Time.deltaTime) yield return null;
         if (_startRequested) yield break;
@@ -457,6 +488,18 @@ public class TuyenSinhController : MonoBehaviour
                 options = options.Select(c => new Opt { img = CardOf(c), size = 135, name = c }).ToArray(), prompt = new Deco[0],
             };
         }).ToList();
+    }
+
+    /// <summary>Đáp án theo thứ tự trên sàn cho phiếu báo cáo: chữ, hoặc "ảnh@kích-thước" (kích thước phân biệt to/nhỏ).</summary>
+    static string Shown(Question q, int[] order)
+    {
+        if (order == null) return "";
+        return string.Join("|", order.Select(i =>
+        {
+            var o = q.options[i];
+            if (!string.IsNullOrEmpty(o.text)) return "t:" + o.text;
+            return o.img + (o.size > 0 ? "@" + Mathf.RoundToInt(o.size) : "");
+        }));
     }
 
     static string Describe(Question q, int index)
@@ -560,6 +603,7 @@ public class TuyenSinhController : MonoBehaviour
 
             var order = Order(q, s, first);
             first = first ?? order;
+            s.shownOrder = order;
 
             for (int slot = 0; slot < order.Length; slot++)
             {
@@ -569,9 +613,21 @@ public class TuyenSinhController : MonoBehaviour
                 if (q.layout == "tonho") { box = o.size; y -= box * 0.5f; }
                 var disc = NewImage(s.layer, q.bare ? o.img : "disc", x, y, box, box);
                 disc.preserveAspect = q.bare;
+                if (q.invisible) disc.color = Color.clear;   // vùng chạm tròn vô hình (raycast vẫn nhận, không vẽ)
                 disc.raycastTarget = true;
                 var tile = disc.gameObject.AddComponent<TuyenSinhTile>();
                 tile.option = order[slot];
+                tile.round = q.layout == "tonho";
+                if (!q.bare && !q.invisible)   // chỉ đĩa trắng nhìn thấy; vùng tròn của ảnh trần / câu hình vốn đã rộng hơn hình
+                {
+                    // Vùng chạm tròn RỘNG hơn hình vẽ (chân bé/LiDAR lệch), nhưng không chạm sang ô bên cạnh.
+                    float near = float.MaxValue;
+                    for (int k = 0; k < order.Length; k++)
+                        if (k != slot) near = Mathf.Min(near, Vector2.Distance(pos[k], pos[slot]));
+                    tile.hitScale = Mathf.Clamp(near * 0.97f / box, 1f, HitScale);
+                    float m = box * (tile.hitScale - 1f) * 0.5f;
+                    disc.raycastPadding = new Vector4(-m, -m, -m, -m);
+                }
                 tile.group = disc.gameObject.AddComponent<CanvasGroup>();
                 tile.group.alpha = 0.45f;
 
@@ -581,7 +637,10 @@ public class TuyenSinhController : MonoBehaviour
                     var pic = NewImage(disc.rectTransform, o.img, 0, 0, o.size, o.size, true);
                     pic.preserveAspect = true;
                 }
-                tile.ring = NewImage(disc.rectTransform, q.bare ? "ring_o" : "ring", 0, 0, box, box, true);
+                float ringBox = q.invisible ? box * 1.1f : box;   // câu hình: vòng chọn to hơn, bao trọn hình (cả góc ô vuông)
+                bool rectRing = q.bare && q.layout != "tonho";   // ô ảnh trần có nền mờ bo góc (quy luật, mảnh khối): viền chữ nhật bo góc bao đúng nền
+                if (rectRing) { ringBox = box + 6f; tile.ring = NewImage(disc.rectTransform, "ring_rect", 0, 0, ringBox, ringBox, true); tile.ring.type = Image.Type.Sliced; }
+                else tile.ring = NewImage(disc.rectTransform, "ring_thin", 0, 0, ringBox, ringBox, true);
                 tile.ring.enabled = false;
                 tile.StartBreathing();
                 s.tiles.Add(tile);
@@ -623,6 +682,7 @@ public class TuyenSinhController : MonoBehaviour
         foreach (var s in Active)
         {
             var side = s;
+            side.openAt = Time.time;
             foreach (var t in s.tiles)
             {
                 t.group.alpha = 1f;
@@ -790,13 +850,16 @@ public class TuyenSinhTile : MonoBehaviour, IPointerDownHandler, ICanvasRaycastF
 
     public void OnPointerDown(PointerEventData e) => onTap?.Invoke(this);
 
+    public float hitScale = 1f;   // vùng chạm tròn / hình vẽ
+    public bool round;   // ảnh trần nhưng vùng chạm vẫn là hình tròn nội tiếp ô (câu to/nhỏ)
+
     public bool IsRaycastLocationValid(Vector2 screenPoint, Camera eventCamera)
     {
         var name = GetComponent<Image>().sprite != null ? GetComponent<Image>().sprite.name : null;
-        if (name != "disc") return true;
+        if (name != "disc" && !round) return true;
         var rt = (RectTransform)transform;
         if (!RectTransformUtility.ScreenPointToLocalPointInRectangle(rt, screenPoint, eventCamera, out var local)) return false;
-        return (local - rt.rect.center).magnitude <= rt.rect.width * 0.5f;
+        return (local - rt.rect.center).magnitude <= rt.rect.width * 0.5f * hitScale;
     }
 
     public void Mark(Color color)
