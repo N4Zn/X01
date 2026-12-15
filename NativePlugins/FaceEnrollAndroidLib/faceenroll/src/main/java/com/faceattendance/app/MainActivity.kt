@@ -2009,7 +2009,7 @@ class MainActivity : AppCompatActivity(), USBMonitor.OnDeviceConnectListener {
         }
         fun refreshHeaderText() {
             val alias = attendanceStore.aliasOf(name)
-            val realLine = if (alias != name) "\nTên thật: $name" else ""
+            val realLine = if (alias != name) "\nTên thật: ${attendanceStore.shownName(name)}" else ""
             headerText.text = "$alias$realLine\n${attendanceStore.samplesOf(name).size} mẫu"
         }
         refreshHeaderText()

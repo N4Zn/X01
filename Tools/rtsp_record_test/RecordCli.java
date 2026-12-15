@@ -33,10 +33,22 @@ public class RecordCli {
         if (changed) Thread.sleep(1500);
 
         final Mp4Segment[] seg = {null};
+        final long[] t0Frame = {0};
         final long[] stat = {0, 0, 0, 0}; // khung, byte, pts cuối, I-frame
         long t0 = System.currentTimeMillis();
         try {
-            new RtspH264Client(localIp, host, cfg.optInt("rtspPort", 554), "/Streaming/Channels/" + channel, user, pass, timeout)
+            final RtspH264Client client = new RtspH264Client(localIp, host, cfg.optInt("rtspPort", 554), "/Streaming/Channels/" + channel, user, pass, timeout);
+            final long[] au = {-1, 0, 0}; // mốc µs, rtp đầu, số AU
+            client.setAudioSink(new RtspH264Client.AudioSink() {
+                @Override public void onPcmu(byte[] b, int off, int len) { }
+                @Override public void onAac(byte[] b, int off, int len, long ts) {
+                    if (seg[0] == null || !seg[0].hasAudio()) return;
+                    if (au[0] < 0) { au[0] = (System.currentTimeMillis() - t0Frame[0]) * 1000; au[1] = ts; }
+                    seg[0].writeAudio(b, off, len, au[0] + (int) (ts - au[1]) * 1000000L / client.audioRate());
+                    au[2]++;
+                }
+            });
+            client
                     .run(new RtspH264Client.Listener() {
                         @Override
                         public boolean onFrame(byte[] frame, boolean key, long ptsUs, byte[] sps, byte[] pps) throws IOException {
@@ -44,7 +56,10 @@ public class RecordCli {
                                 if (!key) return true;
                                 int[] size = H264Sps.size(sps);
                                 System.out.println("hình " + size[0] + "x" + size[1]);
-                                seg[0] = new Mp4Segment(out, ptsUs, sps, pps, rotate);
+                                boolean aac = client.hasAudio() && client.audioIsAac();
+                                System.out.println("tiếng: " + (client.hasAudio() ? (aac ? "AAC " + client.audioRate() + "Hz x" + client.audioChannels() : "PCMU") : "không"));
+                                seg[0] = aac ? new Mp4Segment(out, ptsUs, sps, pps, rotate, client.aacConfig(), client.audioRate(), client.audioChannels()) : new Mp4Segment(out, ptsUs, sps, pps, rotate);
+                                t0Frame[0] = System.currentTimeMillis();
                             }
                             seg[0].write(frame, key, ptsUs);
                             stat[0]++;

@@ -1383,6 +1383,7 @@ public class ControlActivity extends Activity {
                 if (testLeft != null && testRight == null) pj.put("solo", "left");
                 else if (testRight != null && testLeft == null) pj.put("solo", "right");
                 pj.put("test", true); // Unity: không nhận diện mặt, slot trống = tên mặc định
+                if (classKey != null) pj.put("cls", classKey); // lớp của 2 bạn: ghi vào log để trang xem trực tiếp lọc theo lớp
                 pendingPlayersJson = pj.toString();
             } catch (org.json.JSONException e) { pendingPlayersJson = ""; }
             startGame(false);

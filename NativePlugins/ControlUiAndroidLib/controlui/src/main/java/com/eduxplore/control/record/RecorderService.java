@@ -132,7 +132,7 @@ public class RecorderService extends Service {
         stopRecording();
     }
 
-    private final class Session extends Thread implements RtspH264Client.Listener {
+    private final class Session extends Thread implements RtspH264Client.Listener, RtspH264Client.AudioSink {
         private final Session previous;
         private final String label;
         private final int quality, maxSec, quotaGb;
@@ -148,6 +148,10 @@ public class RecorderService extends Service {
         private long fileStartMs, shiftUs;
         private boolean newConnection; // chờ I-frame đầu của kết nối mới rồi mới ghi
         private int rotate;
+        private boolean audioEnabled = true;
+        private WavSegment wav;
+        private boolean audioSeen;
+        private long connectMs, aacAnchorUs = -1, aacTs0;
         private String error;
 
         Session(Session previous, Intent i) {
@@ -197,6 +201,7 @@ public class RecorderService extends Service {
             String pass = cfg.optString("password", "");
             int timeout = cfg.optInt("timeoutMs", 5000);
             rotate = cfg.optBoolean("rotate180", false) ? 180 : 0;
+            audioEnabled = cfg.optBoolean("recordAudio", true); // ipcamera.json: "recordAudio": false để tắt tiếng
 
             Date now = new Date();
             dir = new File(VIDEO_DIR, new SimpleDateFormat("yyyy-MM-dd", Locale.US).format(now));
@@ -220,8 +225,12 @@ public class RecorderService extends Service {
             while (!cancelled && System.currentTimeMillis() < deadline) {
                 client = new RtspH264Client(localIp, host, cfg.optInt("rtspPort", 554), "/Streaming/Channels/" + channel,
                         user, pass, timeout);
+                if (audioEnabled) client.setAudioSink(this);
                 if (cancelled) break;
                 newConnection = true;
+                audioSeen = false;
+                aacAnchorUs = -1;
+                connectMs = System.currentTimeMillis();
                 try {
                     writeStatus("Đang ghi…");
                     client.run(this);
@@ -242,6 +251,9 @@ public class RecorderService extends Service {
             if (cancelled || System.currentTimeMillis() >= deadline) return false;
             if (newConnection) {
                 if (!keyFrame) return true;
+                // AAC: chờ gói tiếng đầu (tối đa 6 s) rồi mới mở file, để track tiếng không rỗng.
+                if (audioEnabled && client != null && client.hasAudio() && client.audioIsAac() && !audioSeen
+                        && System.currentTimeMillis() - connectMs < 6000) return true;
                 // Camera đổi độ phân giải giữa ván thì buộc phải sang file mới.
                 if (mp4 != null && !Arrays.equals(sps, fileSps)) closeFile();
                 if (mp4 == null) openFile(sps, pps);
@@ -253,18 +265,64 @@ public class RecorderService extends Service {
             return true;
         }
 
+        /** PCMU (camera chưa đặt AAC) → file .wav cạnh video. */
+        @Override
+        public void onPcmu(byte[] buf, int off, int len) {
+            audioSeen = true;
+            WavSegment w = wav;
+            if (w == null || newConnection) return;
+            try {
+                w.write(buf, off, len);
+            } catch (IOException e) {
+                Log.w(TAG, "ghi tiếng lỗi, bỏ tiếng: " + e);
+                w.close();
+                wav = null;
+            }
+        }
+
+        /** AAC thô của camera → track tiếng trong MP4. Giờ lấy theo RTP, mốc đầu = lúc nhận AU đầu trong file. */
+        @Override
+        public void onAac(byte[] buf, int off, int len, long rtpTs) {
+            audioSeen = true;
+            Mp4Segment m = mp4;
+            if (m == null || newConnection || !m.hasAudio()) return;
+            if (aacAnchorUs < 0) {
+                aacAnchorUs = (System.currentTimeMillis() - fileStartMs) * 1000;
+                aacTs0 = rtpTs;
+            }
+            long rate = Math.max(1, client.audioRate());
+            m.writeAudio(buf, off, len, aacAnchorUs + (int) (rtpTs - aacTs0) * 1000000L / rate);
+        }
+
         private void openFile(byte[] sps, byte[] pps) throws IOException {
             cleanup(quotaGb * 1000000000L);
             if (!dir.exists() && !dir.mkdirs()) throw new IllegalStateException("Không tạo được " + dir);
             if (dir.getUsableSpace() < MIN_FREE_BYTES) throw new IllegalStateException("Máy sắp đầy bộ nhớ, không ghi");
             String suffix = ++files > 1 ? "_" + files : "";
-            mp4 = new Mp4Segment(new File(dir, baseName + suffix + ".mp4"), 0, sps, pps, rotate);
+            File base = new File(dir, baseName + suffix);
+            wav = null;
+            boolean audio = audioEnabled && client != null && client.hasAudio();
+            if (audio && client.audioIsAac()) {
+                mp4 = new Mp4Segment(new File(base.getPath() + ".mp4"), 0, sps, pps, rotate, client.aacConfig(), client.audioRate(), client.audioChannels());
+            } else {
+                mp4 = new Mp4Segment(new File(base.getPath() + ".mp4"), 0, sps, pps, rotate);
+                if (audio) {
+                    try {
+                        wav = new WavSegment(new File(base.getPath() + ".wav"));
+                    } catch (IOException e) {
+                        Log.w(TAG, "không tạo được file tiếng: " + e);
+                    }
+                }
+            }
             fileSps = sps;
             fileStartMs = System.currentTimeMillis();
         }
 
         private void closeFile() {
             if (mp4 == null) return;
+            WavSegment w = wav;
+            wav = null;
+            if (w != null) w.close();
             if (mp4.close()) saved++;
             else Log.e(TAG, "đóng file lỗi");
             mp4 = null;
@@ -309,6 +367,7 @@ public class RecorderService extends Service {
             long len = files.get(i).length();
             if (files.get(i).delete()) {
                 total -= len;
+                new File(files.get(i).getPath().replaceAll("\\.mp4$", ".wav")).delete();
                 files.get(i).getParentFile().delete(); // chỉ xoá được khi thư mục rỗng
             }
         }

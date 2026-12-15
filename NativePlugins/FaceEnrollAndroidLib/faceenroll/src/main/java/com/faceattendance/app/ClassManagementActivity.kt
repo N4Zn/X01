@@ -89,7 +89,7 @@ class ClassManagementActivity : AppCompatActivity() {
      * cắt 1 âm tiết sẽ coi 2 tên này ngang hàng rồi phá hoà bằng cả chuỗi, tức sắp theo HỌ thay vì
      * theo TÊN/đệm, kết quả "...Văn An" nhảy lên trước "Minh An" một cách vô lý). */
     private fun reversedWords(s: String): List<String> =
-        s.trim().split(Regex("\\s+")).filter { it.isNotEmpty() }.asReversed()
+        attendanceStore.baseName(s).trim().split(Regex("\\s+")).filter { it.isNotEmpty() }.asReversed()
 
     /** Điểm tổng THẬT của 1 học sinh (trung bình các môn đã chơi, thang 100) — cùng công thức với
      * ControlActivity, xem ScoreBook. -1 = chưa chơi gì → UI in "-" (KHÔNG phải 0). */
@@ -121,7 +121,8 @@ class ClassManagementActivity : AppCompatActivity() {
                 if (result != 0) break
             }
             if (result == 0) result = wa.size - wb.size
-            if (sortAscending) result else -result
+            if (result != 0) { if (sortAscending) result else -result }
+            else attendanceStore.dupSuffix(a).compareTo(attendanceStore.dupSuffix(b))   // trùng tên thật: bạn gốc trước, (B), (C)... liền kề
         }
         return names.sortedWith(cmp)
     }
@@ -161,7 +162,7 @@ class ClassManagementActivity : AppCompatActivity() {
     /** Chữ đầu tên đầu + chữ đầu tên cuối, vd "Vũ Minh An" -> "VA" (giống bản xem trước HTML) —
      * chỉ 1 chữ nếu tên có đúng 1 âm tiết. */
     private fun initialOf(name: String): String {
-        val parts = name.trim().split(Regex("\\s+")).filter { it.isNotEmpty() }
+        val parts = attendanceStore.baseName(name).trim().split(Regex("\\s+")).filter { it.isNotEmpty() }
         val first = parts.firstOrNull()?.firstOrNull()?.uppercaseChar() ?: return "?"
         val last = if (parts.size > 1) parts.last().firstOrNull()?.uppercaseChar() else null
         return if (last != null) "$first$last" else first.toString()
@@ -654,7 +655,7 @@ class ClassManagementActivity : AppCompatActivity() {
             val alias = attendanceStore.aliasOf(name)
             container.addView(
                 listRow(
-                    "${i + 1}", alias, if (alias != name) name else "—",
+                    "${i + 1}", alias, if (alias != name) attendanceStore.shownName(name) else "—",
                     ScoreBook.text(scoreOf(name)),
                     if (needsUpdate) "Cần thêm ảnh" else "${samples.size} ảnh",
                     warn = needsUpdate,
@@ -741,7 +742,7 @@ class ClassManagementActivity : AppCompatActivity() {
         val alias = attendanceStore.aliasOf(name)
         // Tên chính hiện trên card đổi theo sortMode — bấm nút sort "Tên thật" thì tên thật lên
         // thành tên chính thay vì tên thường gọi (đồng bộ với buildListView()'s emphasizeReal).
-        val primaryName = if (sortMode == "real") name else alias
+        val primaryName = if (sortMode == "real") attendanceStore.shownName(name) else alias
         return card { openStudent(name) }.apply {
             gravity = Gravity.CENTER_HORIZONTAL
             addView(TextView(this@ClassManagementActivity).apply {
@@ -1152,7 +1153,7 @@ class ClassManagementActivity : AppCompatActivity() {
 
         leftCol.addView(fieldLabel("TÊN THẬT"))
         val realInput = EditText(this).apply {
-            setText(currentName)
+            setText(attendanceStore.shownName(currentName))
             setSingleLine(true)
             imeOptions = android.view.inputmethod.EditorInfo.IME_ACTION_NEXT
         }
@@ -1386,7 +1387,7 @@ class ClassManagementActivity : AppCompatActivity() {
             addView(panelActionButton("Lưu", cAccent) {
                 val newAlias = aliasInput.text.toString()
                 val newReal = realInput.text.toString().trim()
-                if (newReal.isNotEmpty() && newReal != currentName) {
+                if (newReal.isNotEmpty() && newReal != attendanceStore.shownName(currentName)) {
                     if (attendanceStore.renameEnrollment(currentName, newReal)) {
                         currentName = newReal
                     } else {

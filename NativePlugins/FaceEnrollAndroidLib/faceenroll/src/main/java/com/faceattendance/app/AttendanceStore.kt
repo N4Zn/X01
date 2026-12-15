@@ -420,8 +420,17 @@ class AttendanceStore(private val context: Context) {
 
     /** Default nickname suggestion when a teacher enters the real name: the last 2 syllables
      * (e.g. "Nguyễn Khánh Vy" -> "Khánh Vy"), or the whole name if it's 1-2 syllables already. */
+    /** Tên hiển thị của 1 khoá: bỏ đuôi " · tên lớp" (đuôi chỉ để tách 2 bạn cùng tên ở 2 lớp, không hiện ra UI). */
+    fun shownName(key: String): String = key.replace(Regex(" · .*$"), "")
+
+    /** Tên bỏ cả đuôi " (B)" của bạn trùng tên thật trong lớp — dùng cho viết tắt, tên gọi mặc định, sắp xếp. */
+    fun baseName(key: String): String = shownName(key).replace(Regex(" \\([B-Z]\\)$"), "")
+
+    /** Chữ phân biệt ("B", "C"...) của bạn trùng tên, "" nếu là bạn đầu tiên. */
+    fun dupSuffix(key: String): String = Regex(" \\(([B-Z])\\)$").find(shownName(key))?.groupValues?.get(1) ?: ""
+
     @Synchronized fun defaultAliasFor(realName: String): String {
-        val parts = realName.trim().split(Regex("\\s+")).filter { it.isNotEmpty() }
+        val parts = baseName(realName).trim().split(Regex("\\s+")).filter { it.isNotEmpty() }
         return if (parts.size <= 2) parts.joinToString(" ") else parts.takeLast(2).joinToString(" ")
     }
 

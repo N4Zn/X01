@@ -151,6 +151,13 @@ public final class ClassRepo {
         }
     }
 
+    /** Tên gọi gợi ý: 2 tiếng cuối ("Nguyễn Văn Quốc Anh" → "Quốc Anh"); tên 1–2 tiếng giữ nguyên. Giống AttendanceStore.defaultAliasFor. */
+    public static String defaultAlias(String realName) {
+        String[] parts = realName.trim().split("\\s+");
+        if (parts.length <= 2) return String.join(" ", parts);
+        return parts[parts.length - 2] + " " + parts[parts.length - 1];
+    }
+
     // Tên lưu (khoá) KHÔNG trùng trong toàn hệ thống: "Tên", "Tên (B)" (trùng cùng lớp), "Tên · Lớp" (trùng lớp khác), "Tên (B) · Lớp".
     public static String shownName(String key) { return key.replaceFirst(" · .*$", ""); }
 
@@ -201,8 +208,20 @@ public final class ClassRepo {
             org.json.JSONArray ss = target.optJSONArray("students");
             if (ss == null) { ss = new org.json.JSONArray(); target.put("students", ss); }
             org.json.JSONObject added = new org.json.JSONObject().put("name", name).put("gender", "nam");
-            // Tên có hậu tố thì ghi sẵn tên gọi, kẻo Quản lý lớp tự lấy 2 tiếng cuối ("· CGDA1", "Anh (B)").
-            String alias = baseName(name).equals(name) ? null : shownName(name);
+            // Tên gọi mặc định = 2 tiếng cuối của tên (giống Quản lý lớp), giữ hậu tố "(B)" nếu có. Ghi luôn vào roster
+            // để hiện ngay, và để Quản lý lớp khỏi tự suy ra từ cả khoá ("· CGDA1", "Anh (B)").
+            String base = baseName(name), suffix = shownName(name).substring(base.length());
+            // Tên gọi trùng bạn khác trong lớp (vd "Quốc Anh" của Nguyễn Văn Quốc Anh và Lê Quốc Anh) → lấy thêm tiếng đứng trước, hết thì dùng tên đầy đủ.
+            Set<String> taken = new java.util.HashSet<>();
+            for (Student o : snap.inClass(className)) taken.add(norm(o.display));
+            String[] syl = base.split(" ");
+            String alias = null;
+            for (int k = Math.min(2, syl.length); k <= syl.length; k++) {
+                String cand = String.join(" ", java.util.Arrays.copyOfRange(syl, syl.length - k, syl.length)) + suffix;
+                alias = cand;
+                if (!taken.contains(norm(cand))) break;
+            }
+            if (alias.equals(name)) alias = null;
             if (alias != null) added.put("alias", alias);
             ss.put(added);
             File parent = f.getParentFile(); if (parent != null) parent.mkdirs();

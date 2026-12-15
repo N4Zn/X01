@@ -18,12 +18,25 @@ final class RtspH264Client {
         boolean onFrame(byte[] frame, boolean keyFrame, long ptsUs, byte[] sps, byte[] pps) throws IOException;
     }
 
+    /** Tiếng của camera. PCMU: payload RTP thô. AAC (RFC 3640 AAC-hbr): từng AU thô, rtpTs = giờ RTP (tần số audioRate()) của AU đó. */
+    interface AudioSink {
+        void onPcmu(byte[] buf, int off, int len) throws IOException;
+
+        void onAac(byte[] buf, int off, int len, long rtpTs) throws IOException;
+    }
+
     private static final byte[] START = {0, 0, 0, 1};
 
     private final String localIp, host, url;
     private final int port, timeoutMs;
     private final DigestAuth auth;
 
+    private AudioSink audioSink;
+    private String audioControl;
+    private boolean audioOk;
+    private boolean audioAac;
+    private byte[] aacConfig;
+    private int audioRate = 8000, audioChannels = 1, sizeLen = 13, indexLen = 3;
     private volatile boolean stopped;
     private volatile Socket socket;
     private InputStream in;
@@ -48,6 +61,33 @@ final class RtspH264Client {
         this.auth = new DigestAuth(user, pass);
     }
 
+    /** Đặt trước run(): có thì kéo thêm track tiếng (nếu camera có PCMU). */
+    void setAudioSink(AudioSink sink) {
+        audioSink = sink;
+    }
+
+    /** Sau khi PLAY: kết nối này có nhận tiếng không. */
+    boolean hasAudio() {
+        return audioOk;
+    }
+
+    /** true = AAC (ghi thẳng vào MP4), false = PCMU (ghi .wav). */
+    boolean audioIsAac() {
+        return audioAac;
+    }
+
+    byte[] aacConfig() {
+        return aacConfig;
+    }
+
+    int audioRate() {
+        return audioRate;
+    }
+
+    int audioChannels() {
+        return audioChannels;
+    }
+
     /** Gọi được từ luồng khác. */
     void stop() {
         stopped = true;
@@ -67,6 +107,16 @@ final class RtspH264Client {
             String sess = s.headers.get("session");
             if (sess == null) throw new IOException("SETUP không trả Session");
             session = sess.split(";")[0].trim();
+            audioOk = false;
+            if (audioSink != null && audioControl != null) {
+                try {
+                    call("SETUP", audioControl.startsWith("rtsp://") ? audioControl : (base.endsWith("/") ? base : base + "/") + audioControl,
+                            "Transport: RTP/AVP/TCP;unicast;interleaved=2-3\r\n");
+                    audioOk = true;
+                } catch (IOException e) {
+                    audioOk = false; // không có tiếng thì vẫn ghi hình
+                }
+            }
             call("PLAY", base, "Range: npt=0.000-\r\n");
             receive(listener, base);
             try { send("TEARDOWN", base, ""); } catch (IOException ignored) { }
@@ -87,6 +137,7 @@ final class RtspH264Client {
                 if (channel < 0 || len < 0) throw new IOException("Camera đóng kết nối");
                 Wire.readFully(in, packet, len);
                 if (channel == 0 && !rtp(packet, len, listener)) return;
+                if (channel == 2 && audioOk) audio(packet, len);
             } else {
                 // Phản hồi keepalive xen giữa luồng RTP.
                 Wire.readResponse(in, (char) first + Wire.readLine(in));
@@ -95,6 +146,33 @@ final class RtspH264Client {
                 lastPing = System.currentTimeMillis();
                 send("GET_PARAMETER", base, "");
             }
+        }
+    }
+
+    private void audio(byte[] p, int len) throws IOException {
+        if (len < 12) return;
+        int off = 12 + (p[0] & 0x0F) * 4;
+        if ((p[0] & 0x10) != 0 && off + 4 <= len) off += 4 + (((p[off + 2] & 0xFF) << 8) | (p[off + 3] & 0xFF)) * 4;
+        if ((p[0] & 0x20) != 0) len -= p[len - 1] & 0xFF;
+        if (off >= len) return;
+        if (!audioAac) {
+            audioSink.onPcmu(p, off, len - off);
+            return;
+        }
+        // AAC-hbr: [AU-headers-length 16 bit][mỗi AU: sizeLen bit kích thước + indexLen bit][dữ liệu các AU nối nhau]
+        if (off + 2 > len) return;
+        int headerBits = ((p[off] & 0xFF) << 8) | (p[off + 1] & 0xFF);
+        int perAu = sizeLen + indexLen, n = headerBits / perAu;
+        int data = off + 2 + (headerBits + 7) / 8;
+        long ts = ((p[4] & 0xFFL) << 24) | ((p[5] & 0xFF) << 16) | ((p[6] & 0xFF) << 8) | (p[7] & 0xFF);
+        int bit = (off + 2) * 8;
+        for (int i = 0; i < n; i++) {
+            int size = 0;
+            for (int b = 0; b < sizeLen; b++, bit++) size = (size << 1) | ((p[bit >> 3] >> (7 - (bit & 7))) & 1);
+            bit += indexLen;
+            if (size <= 0 || data + size > len) return; // AU bị cắt qua nhiều gói: bỏ
+            audioSink.onAac(p, data, size, ts + (long) i * 1024);
+            data += size;
         }
     }
 
@@ -179,11 +257,41 @@ final class RtspH264Client {
 
     /** Lấy a=control của track video và SPS/PPS (sprop-parameter-sets). */
     private String parseSdp(String sdp) throws IOException {
-        boolean video = false;
-        String control = null, codec = "";
+        boolean video = false, audio = false, pcmu = false, aac = false;
+        String control = null, codec = "", aControl = null;
+        audioControl = null;
+        audioAac = false;
+        aacConfig = null;
         for (String raw : sdp.split("\n")) {
             String line = raw.trim();
-            if (line.startsWith("m=")) video = line.startsWith("m=video");
+            if (line.startsWith("m=")) {
+                video = line.startsWith("m=video");
+                audio = line.startsWith("m=audio");
+            }
+            if (audio) {
+                if (line.startsWith("a=control:")) aControl = line.substring(10);
+                String low = line.toLowerCase(java.util.Locale.US);
+                if (low.startsWith("a=rtpmap:") && line.contains("PCMU/8000")) pcmu = true;
+                if (low.startsWith("a=rtpmap:") && low.contains("mpeg4-generic/")) {
+                    aac = true;
+                    String[] f = line.substring(line.indexOf(' ') + 1).split("/");
+                    try {
+                        audioRate = Integer.parseInt(f[1].trim());
+                        audioChannels = f.length > 2 ? Integer.parseInt(f[2].trim()) : 1;
+                    } catch (NumberFormatException ignored) { }
+                }
+                if (low.startsWith("a=fmtp:")) {
+                    for (String kv : line.substring(line.indexOf(' ') + 1).split(";")) {
+                        String[] t = kv.trim().split("=", 2);
+                        if (t.length < 2) continue;
+                        String k = t[0].toLowerCase(java.util.Locale.US), v = t[1].trim();
+                        if (k.equals("config")) aacConfig = hex(v);
+                        else if (k.equals("sizelength")) sizeLen = Integer.parseInt(v);
+                        else if (k.equals("indexlength")) indexLen = Integer.parseInt(v);
+                    }
+                }
+                continue;
+            }
             if (!video) continue;
             if (line.startsWith("a=control:")) control = line.substring(10);
             if (line.startsWith("a=rtpmap:")) codec = line.substring(line.indexOf(' ') + 1);
@@ -196,9 +304,23 @@ final class RtspH264Client {
                 }
             }
         }
+        if (aac && aacConfig != null && aControl != null) {
+            audioControl = aControl;
+            audioAac = true;
+        } else if (pcmu) {
+            audioControl = aControl;
+            audioRate = 8000;
+            audioChannels = 1;
+        }
         if (control == null) throw new IOException("Camera không có track video");
         if (!codec.startsWith("H264")) throw new IOException("Luồng không phải H.264 (" + codec + "), đổi trong web camera");
         return control;
+    }
+
+    private static byte[] hex(String s) {
+        byte[] out = new byte[s.length() / 2];
+        for (int i = 0; i < out.length; i++) out[i] = (byte) Integer.parseInt(s.substring(2 * i, 2 * i + 2), 16);
+        return out;
     }
 
     private static byte[] base64(String s) {

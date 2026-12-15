@@ -58,6 +58,7 @@ final class CameraStreamSetup {
         xml = set(xml, "videoCodecType", "H.264");
         xml = set(xml, "videoResolutionWidth", String.valueOf(w));
         xml = set(xml, "videoResolutionHeight", String.valueOf(h));
+        xml = set(xml, "audioCompressionType", "AAC"); // tiếng AAC: chép thẳng vào MP4, K02 không có codec để đổi G.711
         xml = set(xml, "constantBitRate", String.valueOf(kbps));
         xml = set(xml, "vbrUpperCap", String.valueOf(kbps));
         // I-frame mỗi 2 giây (maxFrameRate tính theo 1/100 hình/giây).
