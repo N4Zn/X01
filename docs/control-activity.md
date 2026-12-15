@@ -2,7 +2,7 @@
 
 > **TL;DR**: K02 dùng 2 Activity/2 display: ControlActivity (Java View, display 0) điều khiển, UnityPlayerActivity (máy chiếu) chạy game. Stop KHÔNG destroy Unity; Start lần 2 gửi UnitySendMessage. Cài đặt game gửi bằng JSON.
 > **Đọc khi**: sửa NativePlugins/ControlUiAndroidLib, GameControlBridge/ControlBridge, tab Cài đặt, luồng Start/Pause/Stop, lớp/điểm/registry hiển thị.
-> **Cập nhật**: 2026-10-04 (2026-10-08: bố cục tab Trò chơi + bottom bar; 2026-10-05: roster tab hiện cả lớp, settings; trước đó tách nguyên văn từ CLAUDE.md gốc)
+> **Cập nhật**: 2026-12-15 @ 0667464e (chế độ TEST, ghi video kèm wav; 2026-10-04; 2026-10-08: bố cục tab Trò chơi + bottom bar; 2026-10-05: roster tab hiện cả lớp, settings; trước đó tách nguyên văn từ CLAUDE.md gốc)
 
 ## Track A — K02 dual-display + LiDAR touch (session "Dual display setup K02")
 

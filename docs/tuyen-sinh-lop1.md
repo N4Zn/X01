@@ -1,6 +1,6 @@
 # Game Tuyển sinh lớp 1 (`TuyenSinhLop1`, scene TuyenSinhGame)
 
-> **Cập nhật**: 2026-12-08 @ 4bc0a61b
+> **Cập nhật**: 2026-12-15 @ d16ef2a3 (phiếu từng câu, trang xem trực tiếp, tốc độ, giờ thật)
 
 Bài kiểm tra 2 bé (xanh = nửa trái sàn, đỏ = nửa phải): chơi thử → cô bấm VÀO CHƠI → bài thi. Không báo đúng/sai; cố ý KHÔNG dùng MiniGameControllerBase. Code: `UIScripts/TuyenSinhGame/TuyenSinhController.cs`.
 
