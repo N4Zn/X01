@@ -93,6 +93,8 @@ Deployment K02 song song luồng MenuScene: tablet xuất HDMI ra máy chiếu, 
 | Thuật toán chạm D200 (cụm/cửa sổ/tick), độ trễ, option cảm biến C1 (`lidar_model`), tool đo trên laptop | `docs/lidar-touch-algorithm.md`, `Tools/lidar_bench/README.md` |
 | Nhận diện khung xương (PoseTest, MediaPipe trên K02, số đo fps) | `docs/pose-k02.md` |
 | Chạm ô này nhận ô khác / đáp án đúng bị báo sai (raycast rộng, ô chồng mép) | `docs/touch-wrong-target.md` |
+| Kiểu chia sàn 1–6 người (bản vẽ đã duyệt) | `docs/floor-layouts.md` |
+| Trợ giảng: chia tổ, gọi tên vào vị trí, điểm danh, lệnh giọng nói | `docs/tro-giang.md`; kịch bản cả ngày `docs/tro-giang-kich-ban.md`; việc `docs/tro-giang-viec.md` |
 | Log/report/Google Sheets | `docs/sheets-report.md` |
 | Báo cáo đánh giá năng lực học sinh (công thức điểm, mã HS, tool dựng báo cáo) | `docs/danh-gia-nang-luc/README.md` |
 | Web báo cáo kết quả theo khối/lớp/học sinh cho máy chiếu sàn, nhúng vào web khác | `docs/danh-gia-nang-luc/web/INTEGRATION.md` |

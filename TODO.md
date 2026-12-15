@@ -2,6 +2,10 @@
 
 Định dạng: `- [ ] việc — (ngày thêm)`. Xong thì tick `[x]` + ngày; `/logwork` dọn việc đã xong sang notes.
 
+## Trợ giảng gọi tên theo tổ
+
+- [ ] GĐ1 → GĐ4: danh sách chi tiết ở `docs/tro-giang-viec.md` — (2026-12-15)
+
 ## Game settings (ControlActivity)
 - [ ] Mở Unity compile các sửa đổi của agent (FloorZoneClearer, Base, LaneTrack, controller cũ) — (2026-10-04)
 - [ ] Test K02: đổi từng tham số khi đang chơi, cold-boot, Start lần 2; tắt ô "chờ clear" thử 1 game Independent + 1 game cũ — (2026-10-04)
