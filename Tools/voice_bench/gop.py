@@ -145,20 +145,61 @@ class Zip:
         return out
 
 
-def best_scores(z, x, names, lengths=range(8, 38, 2)):
-    """Điểm cao nhất của từng tên "<tên> ơi" trên mọi cửa sổ của đoạn x. Điểm > 0 gần như chắc chắn là đúng tên."""
+def best_scores(z, x, names, lengths=range(8, 38, 2), suffix=" ơi", return_win=False):
+    """Điểm cao nhất của từng câu đích "<tên><suffix>" trên mọi cửa sổ của đoạn x. Điểm > 0 gần như chắc chắn là đúng câu.
+    return_win=True: trả thêm (enc, {tên: (a, L) của cửa sổ tốt nhất}) để chấm câu khác quanh đúng cửa sổ đó (near_scores)."""
     enc = z.encode(x)
-    targets = {n: z.tokenize(n + " ơi") for n in names}
+    targets = {n: z.tokenize(n + suffix) for n in names}
     lat = {n: z.lattice(enc, t) for n, t in targets.items()}
     best = {n: -1e9 for n in names}
+    win = {n: (0, lengths[0]) for n in names}
     for a in range(0, max(1, len(enc) - lengths[0] + 1), 2):
         cum = z.greedy_cum(enc, a, lengths[-1])
         for L in lengths:
             if a + L > len(enc) or L > len(cum):
                 break
             for n in names:
+                s = z.forward(*lat[n], a, a + L) - cum[L - 1]
+                if s > best[n]:
+                    best[n], win[n] = s, (a, L)
+    return (best, enc, win) if return_win else best
+
+
+def near_scores(z, enc, names, around, da=6, dL=6, lengths=range(8, 42, 3)):
+    """Chấm các câu `names` chỉ trên các cửa sổ QUANH cửa sổ `around`=(a, L) (lệch đầu ±da khung, dài ±dL): nhanh hơn quét cả đoạn
+    cỡ 10 lần, và so đúng chỗ tên được nói. Dùng cho danh sách đen."""
+    a0, L0 = around
+    lat = {n: z.lattice(enc, z.tokenize(n)) for n in names}
+    best = {n: -1e9 for n in names}
+    for a in range(max(0, a0 - da), a0 + da + 1, 2):
+        cum = z.greedy_cum(enc, a, lengths[-1] + dL)
+        for L in range(max(lengths[0], L0 - dL), L0 + dL + 1, 3):
+            if a + L > len(enc) or L > len(cum):
+                break
+            for n in names:
                 best[n] = max(best[n], z.forward(*lat[n], a, a + L) - cum[L - 1])
     return best
+
+
+def contrast(z, x, target, others, lengths=range(8, 42, 3)):
+    """So CÙNG MỘT CỬA SỔ: tìm cửa sổ khớp câu đích nhất, rồi chấm các câu `others` (kể cả câu con của đích như "Mi ô ơi")
+    đúng trên cửa sổ đó. Câu con không thể chọn cửa sổ hẹp bỏ sót âm đầu nên không thắng khi cô gọi đủ tên.
+    Trả về (điểm đích, {câu: điểm trên cùng cửa sổ}, (a, L))."""
+    enc = z.encode(x)
+    lat_t = z.lattice(enc, z.tokenize(target))
+    lat_o = {o: z.lattice(enc, z.tokenize(o)) for o in others}
+    best, win = -1e9, (0, lengths[0])
+    for a in range(0, max(1, len(enc) - lengths[0] + 1), 2):
+        cum = z.greedy_cum(enc, a, lengths[-1])
+        for L in lengths:
+            if a + L > len(enc) or L > len(cum):
+                break
+            s = z.forward(*lat_t, a, a + L) - cum[L - 1]
+            if s > best:
+                best, win = s, (a, L)
+    a, L = win
+    cum = z.greedy_cum(enc, a, L)
+    return best, {o: z.forward(*lat_o[o], a, a + L) - cum[L - 1] for o in others}, win
 
 
 def read16k(path):

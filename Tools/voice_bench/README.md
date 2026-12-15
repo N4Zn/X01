@@ -68,6 +68,24 @@ Giọng `vais1000`, bắt đúng / 6 khi 0 báo nhầm (trần = tiếng Việt 
 
 So âm tiết cứu được các tên có âm lạ (A ri, Léc xi, Mi a) mà máy chép chữ không ra. Giọng tổng hợp chỉ là chỉ dẫn.
 
+## Giọng thật (2026-12-15, 1 người đọc, phòng yên tĩnh, mic laptop; so âm tiết, so chữ đã bỏ vì máy chép "tonio", "sunio", "sumi ôi")
+Trần báo nhầm = điểm cao nhất trên 557 file tiếng Việt trong Assets (`stage1.py`). 12 đoạn nói chuyện thật (~60 s) không vượt trần nào.
+
+| Tên | Bắt đúng | Chênh so với trần |
+|---|---|---|
+| Xu mi ô ơi, người 1 | 5/5 | +12,3 .. +19,5 |
+| Xu mi ô ơi, người 2 | 5/5 | +12,0 .. +23,1 |
+| Xu mi ô (không ơi), người 1 | 5/5 | +2,9 .. +9,8 (câu gọi trơn chỉ +2,9) |
+| Xu mi ô (không ơi), người 2 | 5/5 | +6,1 .. +16,6 |
+
+Nhận cả hai (đích nào vượt trần của nó thì bắt): 10/10 cả hai người, chênh nhỏ nhất +2,9. Mọi câu có "ơi" đều vượt cả trần của đích không ơi,
+nên "nhận cả hai" thực chất là dùng đích không ơi (biên mỏng hơn). Dòng không ơi lọt trần đích ơi: người 1 2/5 (+0,4, +5,6), người 2 2/5 (+0,1, +1,9).
+
+Giọng tổng hợp, sáu tên (`stage1.py`): Xu ni ô ơi và Xu mi ô ơi có biên lớn nhất (~12); bỏ "ơi" làm biên giảm còn ~6; Vi ta ơi báo nhầm với "vitamin";
+Xu ta ơi và Vi ta ơi vượt trần của nhau; mi và ni không tách được. Điểm giọng tổng hợp của cùng một câu dao động vài chục phần trăm giữa các lần sinh.
+
+Đã thu thử bằng `record.ps1` rồi: bản thu nằm ở `%TEMP%\voice_bench\thu_ten.wav` (ghi đè mỗi lần, không vào repo).
+
 ## Chưa làm
 Giọng thật với tên mới; mic Bluetooth, đứng xa; chạy trên K02 (dịch vụ nghe `:voice`, thư viện và mô hình trong APK);
 nối `VoiceCommandMatcher` vào ControlActivity.

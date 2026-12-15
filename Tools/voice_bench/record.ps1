@@ -8,6 +8,8 @@ public static extern int mciSendString(string cmd, System.Text.StringBuilder ret
 '@
 function Send-Mci([string]$c) { $r = [W.Mci]::mciSendString($c, $null, 0, [IntPtr]::Zero); if ($r -ne 0) { Write-Host "MCI err $r : $c" } }
 Get-Content -Encoding UTF8 "$PSScriptRoot\lines.txt" | ForEach-Object { Write-Host "  $_" }
+Write-Host "`nSan sang thi bam Enter de BAT DAU thu."
+[void][Console]::ReadLine()
 Send-Mci "open new type waveaudio alias rec"
 Send-Mci "set rec bitspersample 16 samplespersec 16000 channels 1 bytespersec 32000 alignment 2"
 Send-Mci "record rec"
