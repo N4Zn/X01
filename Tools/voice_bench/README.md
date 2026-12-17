@@ -6,7 +6,7 @@
 ```powershell
 powershell -ExecutionPolicy Bypass -File Tools\voice_bench\record.ps1
 ```
-Đọc 18 dòng trong `lines.txt` (6 tên x 3 câu, nghỉ 1 giây giữa 2 dòng), bấm Enter, chờ kết quả (so chữ + so âm tiết). `.local/` (venv + mô hình, 370 MB, không commit)
+Máy hiện từng câu trong `lines.txt` (`+` phải bắt, `-` câu dễ nhầm), đọc xong bấm Enter; hết câu thì tự chấm (so âm tiết, đích "san ta ơi"). `.local/` (venv + mô hình, 370 MB, không commit)
 đã chép sẵn trên máy này; máy khác phải dựng lại: Python 3.11, `sherpa-onnx==1.13.8`, `numpy`, `soundfile`,
 mô hình `sherpa-onnx-zipformer-vi-int8-2025-04-20`, `silero_vad.onnx`.
 
@@ -18,7 +18,7 @@ mô hình `sherpa-onnx-zipformer-vi-int8-2025-04-20`, `silero_vad.onnx`.
 | `bench.py <models> <vad> <out> names\|hotwords\|falsealarm\|noise` | sàng tên bằng giọng tổng hợp, đếm báo nhầm, đo khi ồn |
 | `voice_eval.py` | chấm bản thu vòng 1 (file wav để ngoài repo) |
 | `gop.py`, `gop_eval.py`, `gop_names.py` | so âm tiết kiểu Elsa Speak: xác suất câu đích so với đường nghe tốt nhất (cùng mô hình STT) |
-| `record.ps1`, `score.py`, `lines.txt` | thu giọng thật rồi chấm cả hai cách |
+| `record.ps1`, `score.py`, `lines.txt` | thu giọng thật từng câu rồi chấm từ đánh thức đang thử |
 
 ## Kết quả 2026-12-15
 Giọng tổng hợp chỉ để **loại bớt**, không để chốt: giọng `25hours` đọc hầu như không ra, không giọng nào đọc đúng "Robot",
