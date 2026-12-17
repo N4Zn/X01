@@ -13,8 +13,10 @@ SENTENCES = os.path.join(REPO, "docs", "tro-giang-cau-thu.md")
 REGISTRY = os.path.join(REPO, "NativePlugins", "ControlUiAndroidLib", "controlui", "src", "main", "assets", "game_registry.json")
 FROZEN = os.path.join(REPO, "handoff", "FROZEN.txt")
 SAMPLE_NAMES = ["Bông", "Na", "Tí", "Minh Anh", "Gia Bảo"]     # tên mẫu, không phải danh sách lớp
-EXPAND = {"số": [str(i) for i in range(1, 31)], "tổ": [str(i) for i in range(1, 5)],
+EXPAND = {"cô": ["cô", "thầy"], "bạn": ["bạn", "các bạn"],
+          "số": [str(i) for i in range(1, 31)], "tổ": [str(i) for i in range(1, 5)],
           "đội": ["đội xanh", "đội đỏ"], "điểm": [str(i) for i in range(31)]}
+STATE = ("cô", "bạn")    # trang thử tự chọn (nút Cô/Thầy, số tên đang chọn), còn lại bấm ‹ ›
 SLOTS = ("tên", "tên…", "tên_ơi", "game")
 
 
@@ -38,13 +40,13 @@ def cap(s):
 
 
 def variants(text):
-    """Nở các chỗ điền ít giá trị thành cả câu: [(nhãn, câu)]."""
-    out = [("", text)]
+    """Nở các chỗ điền ít giá trị thành cả câu: [({chỗ trong STATE: giá trị}, câu)]."""
+    out = [({}, text)]
     for key, values in EXPAND.items():
         tag = "{" + key + "}"
-        if any(tag in t for _, t in out):
-            out = [(f"{lab} {v}".strip(), t.replace(tag, v)) for lab, t in out for v in values]
-    return [(lab, cap(t)) for lab, t in out]
+        if tag in text:
+            out = [({**pick, key: v} if key in STATE else pick, t.replace(tag, v)) for pick, t in out for v in values]
+    return [(pick, cap(t)) for pick, t in out]
 
 
 def parts(text):
@@ -133,11 +135,11 @@ def main():
 
     for group, code, text in sentences():
         rows = []
-        for label, full in variants(text):
-            rows.append({"label": label, "parts": [[kind, add(v) if kind == "chữ" else v] for kind, v in parts(full)]})
+        for pick, full in variants(text):
+            rows.append({"pick": pick, "parts": [[kind, add(v) if kind == "chữ" else v] for kind, v in parts(full)]})
         data["sentences"].append({"group": group, "code": code, "text": text, "variants": rows})
     for n in who:
-        add(f"bạn {n}"), add(f"{n} ơi")
+        add(n), add(f"{n} ơi")
     for shown, say in game_list:
         data["games"].append([shown, add(f"trò {say}")])
 
@@ -150,7 +152,7 @@ def main():
            f'start /wait notepad "%~dp0ten.txt"\r\n"{sys.executable}" "{os.path.abspath(__file__)}"\r\npause\r\n')
     open(os.path.join(OUT, "Them_Ten.bat"), "w", encoding="utf-8", newline="").write(bat)
     n_var = sum(len(s["variants"]) for s in data["sentences"])
-    size = sum(os.path.getsize(os.path.join(MP3, f)) for f in os.listdir(MP3))
+    size = sum(os.path.getsize(clip(t)) for t in data["audio"])
     print(f"{len(data['sentences'])} mẫu câu ({n_var} câu sau khi điền số/tổ/đội/điểm), {len(who)} tên, {len(game_list)} game")
     print(f"{len(data['audio'])} file tiếng, {size / 1e6:.1f} MB")
     print(os.path.join(OUT, "thu.html"))
