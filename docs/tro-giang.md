@@ -2,7 +2,7 @@
 
 > **TL;DR**: cô chọn game; máy gọi tên theo tổ, hiện người vào sân + người chuẩn bị, tự chuyển lượt; cô nói để báo vắng / đổi tổ / điều khiển.
 > **Đọc khi**: làm chia tổ, gọi tên, điểm danh, lệnh giọng nói.
-> **Cập nhật**: 2026-12-15 — phân tích, CHƯA code phần mới. Kiểu chia sàn: [floor-layouts.md](floor-layouts.md).
+> **Cập nhật**: 2026-12-17 @ 0e130c0b — phân tích; giọng trả lời đổi (mục 9). Kiểu chia sàn: [floor-layouts.md](floor-layouts.md).
 
 Danh sách việc: [tro-giang-viec.md](tro-giang-viec.md).
 
@@ -96,4 +96,4 @@ Giọng → STT → hiểu lệnh cố định ──┼→ BỘ LỆNH (1 danh 
 | Sổ lớp, tổng kết | ghi việc, tổng kết | không |
 | Cài đặt hệ thống | calib, mạng, xoá dữ liệu, ghi video | KHÔNG mở cho giọng nói |
 
-ĐÃ CHỐT (2026-12-15): chưa làm tắt tiếng tổng, dùng **tạm dừng** thay. Giọng trợ giảng là 1 giọng duy nhất (thu sẵn, ghép câu). Cài đặt hệ thống không mở cho giọng nói.
+ĐÃ CHỐT (2026-12-15): chưa làm tắt tiếng tổng, dùng **tạm dừng** thay. Giọng trợ giảng là 1 giọng duy nhất, tải/thu sẵn: đọc cả câu, chỉ tách ở tên bé / tên game (2026-12-17; tạm dùng Google TTS, câu nói ở [tro-giang-cau-thu.md](tro-giang-cau-thu.md)). Cài đặt hệ thống không mở cho giọng nói.

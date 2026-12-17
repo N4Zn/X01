@@ -1,6 +1,27 @@
 # voice_bench: đo từ đánh thức và lệnh giọng nói trên laptop
 
-> **Cập nhật**: 2026-12-15. Phân tích trợ giảng: `docs/tro-giang.md`.
+> **Cập nhật**: 2026-12-17 @ 0e130c0b. Phân tích trợ giảng: `docs/tro-giang.md`.
+>
+> Mục "Kết quả" là số đo với "Xu mi ô ơi". `score.py` đang thử "san ta ơi" (chưa ghi kết quả), `listen.py` vẫn nghe "Xu mi ô".
+
+## Giọng trả lời (offline)
+```powershell
+Tools\voice_bench\.local\venv\Scripts\python Tools\voice_bench\giong.py
+```
+Đọc câu từ `docs/tro-giang-cau-thu.md`, tên game từ `game_registry.json`, tải phần còn thiếu (Google TTS không chính thức) rồi dựng
+`.local/giong/thu.html` (mở bằng Chrome). Thêm tên: `.local/giong/Them_Ten.bat`. `ghep.py` là thử ghép từ đơn, **đã bỏ** (dính âm đuôi).
+
+## Thử LLM nhỏ
+`llm_bench.py`: 20 câu tiếng Việt, llama.cpp + model ở `D:\LLM_test` (ngoài repo, ~2,1 GB; ổ C gần đầy nên không để ở C).
+Kết quả ở `.local/llm/ket_qua.md`. 2026-12-17, CPU laptop, câu dặn gốc:
+
+| Model | gọi hàm /12 (3 cách khai báo) | trả lời /8 | RAM |
+|---|---|---|---|
+| Gemma 3 270M | 0 · 0 · 0 | 2 | 0,4 GB |
+| Qwen3.5 0.8B | 5 · 9 · 6 | 5 | 1 GB |
+| Qwen3.5 2B | 3 · 2 · 5 | 5 | 2 GB |
+
+Kết quả đổi hẳn theo câu dặn và thứ tự khai báo hàm (dặn gắt "phải gọi hàm": 0.8B 6/12, 2B 9/12).
 
 ## Thu giọng thật và chấm (việc cần làm tiếp)
 ```powershell

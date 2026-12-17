@@ -5,6 +5,10 @@
 ## Trợ giảng gọi tên theo tổ
 
 - [ ] GĐ1 → GĐ4: danh sách chi tiết ở `docs/tro-giang-viec.md` — (2026-12-15)
+- [ ] Nghe thử bộ giọng (`Tools/voice_bench/.local/giong/thu.html`), duyệt lời; chọn giọng Bắc trên Google Cloud TTS (cần bật thanh toán + `gcloud`) rồi thêm chọn giọng vào `giong.py` — (2026-12-17)
+- [ ] Từ đánh thức: chốt "Xu mi ô ơi" hay "Santa ơi" (`score.py` đã sang "san ta ơi", `listen.py` còn "Xu mi ô") — (2026-12-17)
+- [ ] Quyết: lệnh điều khiển bằng khớp từ khoá tại máy (LLM nhỏ gọi hàm không ổn định) — (2026-12-17)
+- [ ] Bàn tiếp câu hỏi tự do về game: AI online hay LLM server riêng, cách không lộ tên/dữ liệu (chưa duyệt hướng); điều khoản Gemini API cấm ứng dụng người dưới 18 tiếp cận, Vertex AI chưa đọc — (2026-12-17)
 
 ## Game settings (ControlActivity)
 - [ ] Mở Unity compile các sửa đổi của agent (FloorZoneClearer, Base, LaneTrack, controller cũ) — (2026-10-04)

@@ -26,6 +26,7 @@
 - [ ] P5. Web builder khai game hỗ trợ layout nào. Game cũ giữ 2 người (tạm xoay cặp tổ 1-2, 3-1, 2-3); game đóng băng không đụng.
 
 ### Giọng đọc (file thu sẵn, 1 giọng)
+2026-12-17: tạm dùng Google TTS tải sẵn (`Tools/voice_bench/giong.py`, chỉ tách ở tên); thu người thật (C1) tính sau. Tốc độ mặc định 1.1, cô chỉnh được.
 - [ ] C1. Màn thu âm: thu / nghe lại câu và tên đầy đủ ([tro-giang-cau-thu.md](tro-giang-cau-thu.md)); nhập file chép vào.
 - [ ] C2. Ghép phát câu + tên + số, thay `CallVoice`.
 - [ ] C3. Báo câu / tên chưa thu.
